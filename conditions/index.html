@@ -1,0 +1,2828 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>可用条件列表 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="Home Assistant 中所有可用条件的参考，按集成分组。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/conditions/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="可用条件列表">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/conditions/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="Home Assistant 中所有可用条件的参考，按集成分组。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="可用条件列表">
+<meta name="twitter:description" content="Home Assistant 中所有可用条件的参考，按集成分组。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+    <script>
+      (function () {
+        var redirects = {"logical-conditions":"/home-assistant/conditions/and/","and-condition":"/home-assistant/conditions/and/","or-condition":"/home-assistant/conditions/or/","mixed-and-and-or-conditions":"/conditions/or/#automation-remind-you-to-take-a-jacket-when-its-cold-or-rainy","not-condition":"/home-assistant/conditions/not/","state-condition":"/home-assistant/conditions/state/","numeric-state-condition":"/home-assistant/conditions/numeric_state/","time-condition":"/home-assistant/conditions/time/","template-condition":"/home-assistant/conditions/template/","template-condition-shorthand-notation":"/conditions/template/#shorthand-notation","trigger-condition":"/home-assistant/conditions/trigger/","triggered-by-condition":"/home-assistant/conditions/trigger/","device-conditions":"/home-assistant/conditions/device/","sun-condition":"/home-assistant/conditions/sun/","sun-conditions":"/home-assistant/conditions/sun/","sun-state-condition":"/home-assistant/conditions/sun/","sun-elevation-condition":"/home-assistant/conditions/sun/","sunsetsunrise-condition":"/home-assistant/conditions/sun/","zone-condition":"/home-assistant/conditions/zone/","zone-conditions":"/home-assistant/conditions/zone/","disabling-a-condition":"/docs/automation/condition/#disabling-a-condition"};
+        var target = redirects[decodeURIComponent(window.location.hash.slice(1))];
+        if (target) window.location.replace(target);
+      })();
+    </script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#homeassistant"> 通用</a></li>
+<li class="toc-entry toc-h3"><a href="#air_quality"> Air quality</a></li>
+<li class="toc-entry toc-h3"><a href="#alarm_control_panel"> Alarm control panel</a></li>
+<li class="toc-entry toc-h3"><a href="#assist_satellite"> Assist Satellite</a></li>
+<li class="toc-entry toc-h3"><a href="#battery"> Battery</a></li>
+<li class="toc-entry toc-h3"><a href="#button"> Button</a></li>
+<li class="toc-entry toc-h3"><a href="#calendar"> Calendar</a></li>
+<li class="toc-entry toc-h3"><a href="#climate"> Climate</a></li>
+<li class="toc-entry toc-h3"><a href="#counter"> Counter</a></li>
+<li class="toc-entry toc-h3"><a href="#cover"> Cover</a></li>
+<li class="toc-entry toc-h3"><a href="#device_automation"> Device automation</a></li>
+<li class="toc-entry toc-h3"><a href="#door"> Door</a></li>
+<li class="toc-entry toc-h3"><a href="#fan"> Fan</a></li>
+<li class="toc-entry toc-h3"><a href="#garage_door"> Garage door</a></li>
+<li class="toc-entry toc-h3"><a href="#gate"> Gate</a></li>
+<li class="toc-entry toc-h3"><a href="#humidifier"> Humidifier</a></li>
+<li class="toc-entry toc-h3"><a href="#humidity"> Humidity</a></li>
+<li class="toc-entry toc-h3"><a href="#illuminance"> Illuminance</a></li>
+<li class="toc-entry toc-h3"><a href="#lawn_mower"> Lawn mower</a></li>
+<li class="toc-entry toc-h3"><a href="#light"> Light</a></li>
+<li class="toc-entry toc-h3"><a href="#lock"> Lock</a></li>
+<li class="toc-entry toc-h3"><a href="#media_player"> Media player</a></li>
+<li class="toc-entry toc-h3"><a href="#moisture"> Moisture</a></li>
+<li class="toc-entry toc-h3"><a href="#moon"> Moon</a></li>
+<li class="toc-entry toc-h3"><a href="#motion"> Motion</a></li>
+<li class="toc-entry toc-h3"><a href="#occupancy"> Occupancy</a></li>
+<li class="toc-entry toc-h3"><a href="#power"> Power</a></li>
+<li class="toc-entry toc-h3"><a href="#remote"> Remote</a></li>
+<li class="toc-entry toc-h3"><a href="#schedule"> Schedule</a></li>
+<li class="toc-entry toc-h3"><a href="#select"> Select</a></li>
+<li class="toc-entry toc-h3"><a href="#siren"> Siren</a></li>
+<li class="toc-entry toc-h3"><a href="#sun"> Sun</a></li>
+<li class="toc-entry toc-h3"><a href="#switch"> Switch</a></li>
+<li class="toc-entry toc-h3"><a href="#temperature"> Temperature</a></li>
+<li class="toc-entry toc-h3"><a href="#text"> Text</a></li>
+<li class="toc-entry toc-h3"><a href="#timer"> Timer</a></li>
+<li class="toc-entry toc-h3"><a href="#todo"> To-do list</a></li>
+<li class="toc-entry toc-h3"><a href="#update"> Update</a></li>
+<li class="toc-entry toc-h3"><a href="#vacuum"> Vacuum</a></li>
+<li class="toc-entry toc-h3"><a href="#valve"> Valve</a></li>
+<li class="toc-entry toc-h3"><a href="#vibration"> Vibration</a></li>
+<li class="toc-entry toc-h3"><a href="#water_heater"> Water heater</a></li>
+<li class="toc-entry toc-h3"><a href="#window"> Window</a></li>
+<li class="toc-entry toc-h3"><a href="#zone"> Zone</a></li>
+<li class="toc-entry toc-h3"><a href="#zwave_js"> Z-Wave</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+    <h1 class="title indent">
+      
+        可用条件列表
+      
+    </h1>
+  </header>
+  
+  
+  <p>
+  条件用于控制自动化的运行。触发器响应后，Home Assistant 会检查每一个条件，只有当所有条件都通过时，才会运行动作。使用条件可以确保自动化只在应当运行时运行，例如仅在日落后调暗灯光，或仅在你在家时才通知你。
+</p>
+<p>
+  请在下方浏览完整列表，或使用搜索框按名称或描述查找特定条件。每种条件都有独立的页面，包含分步的界面操作指南、示例以及完整的字段参考。
+</p>
+<p>
+  刚接触条件？请阅读<a href="/home-assistant/docs/automation/condition/">自动化中的条件</a>，了解它们如何与触发器和动作配合使用。
+</p>
+
+<div class="grid">
+  <div class="grid__item six-sixths lap-one-whole palm-one-whole">
+    <div class="component-search">
+      <form onsubmit="event.preventDefault(); return false">
+        <input type="text" name="search" id="search" class="search text-input" placeholder="搜索条件..." autofocus>
+      </form>
+    </div>
+  </div>
+
+  <div class="grid__item six-sixths lap-one-whole palm-one-whole">
+    <div id="tf-container">
+<div class="tf-category" data-category="homeassistant">
+          <h3 id="homeassistant">
+<iconify-icon inline icon="simple-icons:homeassistant"></iconify-icon> 通用 <a class="title-link" name="" href="#"></a>
+</h3>
+<p>适用于任何实体、时间或触发器的条件，而非仅适用于某一类型的设备。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="and 与" data-desc="测试其所有条件是否都通过。">
+              <a href="/home-assistant/conditions/and/">
+                <span class="tf-title">与</span>
+                <code class="tf-fn">and</code>
+              </a>
+              <span class="tf-desc">测试其所有条件是否都通过。</span>
+            </li>
+<li class="tf-item" data-title="homeassistant.host_reboot_required 主机需要重启" data-desc="测试主机是否需要重启才能应用已安装的更新或已更改的设置。">
+              <a href="/home-assistant/conditions/homeassistant.host_reboot_required/">
+                <span class="tf-title">主机需要重启</span>
+                <code class="tf-fn">homeassistant.host_reboot_required</code>
+              </a>
+              <span class="tf-desc">测试主机是否需要重启才能应用已安装的更新或已更改的设置。</span>
+            </li>
+<li class="tf-item" data-title="homeassistant.restart_required 需要重启" data-desc="测试 home assistant 是否需要重启才能应用已安装的更新或已更改的设置。">
+              <a href="/home-assistant/conditions/homeassistant.restart_required/">
+                <span class="tf-title">需要重启</span>
+                <code class="tf-fn">homeassistant.restart_required</code>
+              </a>
+              <span class="tf-desc">测试 Home Assistant 是否需要重启才能应用已安装的更新或已更改的设置。</span>
+            </li>
+<li class="tf-item" data-title="not not" data-desc="测试其所有条件是否均不通过。">
+              <a href="/home-assistant/conditions/not/">
+                <span class="tf-title">Not</span>
+                <code class="tf-fn">not</code>
+              </a>
+              <span class="tf-desc">测试其所有条件是否均不通过。</span>
+            </li>
+<li class="tf-item" data-title="numeric_state 数值状态" data-desc="测试实体状态中的数字，或其某个属性中的数字，是否高于或低于某个限值。">
+              <a href="/home-assistant/conditions/numeric_state/">
+                <span class="tf-title">数值状态</span>
+                <code class="tf-fn">numeric_state</code>
+              </a>
+              <span class="tf-desc">测试实体状态中的数字，或其某个属性中的数字，是否高于或低于某个限值。</span>
+            </li>
+<li class="tf-item" data-title="or or（或）" data-desc="测试其条件中是否至少有一个通过。">
+              <a href="/home-assistant/conditions/or/">
+                <span class="tf-title">Or（或）</span>
+                <code class="tf-fn">or</code>
+              </a>
+              <span class="tf-desc">测试其条件中是否至少有一个通过。</span>
+            </li>
+<li class="tf-item" data-title="state 状态" data-desc="测试实体或其某个属性是否具有特定状态。">
+              <a href="/home-assistant/conditions/state/">
+                <span class="tf-title">状态</span>
+                <code class="tf-fn">state</code>
+              </a>
+              <span class="tf-desc">测试实体或其某个属性是否具有特定状态。</span>
+            </li>
+<li class="tf-item" data-title="template 模板" data-desc="测试模板是否渲染为 true。">
+              <a href="/home-assistant/conditions/template/">
+                <span class="tf-title">模板</span>
+                <code class="tf-fn">template</code>
+              </a>
+              <span class="tf-desc">测试模板是否渲染为 true。</span>
+            </li>
+<li class="tf-item" data-title="time 时间" data-desc="测试当前时间是在某个时间之后还是之前，或者今天是否为所选的星期几之一。">
+              <a href="/home-assistant/conditions/time/">
+                <span class="tf-title">时间</span>
+                <code class="tf-fn">time</code>
+              </a>
+              <span class="tf-desc">测试当前时间是在某个时间之后还是之前，或者今天是否为所选的星期几之一。</span>
+            </li>
+<li class="tf-item" data-title="trigger 由触发器触发" data-desc="测试是否由特定触发器启动了自动化。">
+              <a href="/home-assistant/conditions/trigger/">
+                <span class="tf-title">由触发器触发</span>
+                <code class="tf-fn">trigger</code>
+              </a>
+              <span class="tf-desc">测试是否由特定触发器启动了自动化。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="air_quality">
+          <h3 id="air_quality">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Air quality <a class="title-link" name="air-quality" href="#air-quality"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="air_quality.is_co2_value 二氧化碳数值" data-desc="测试一个或多个实体的二氧化碳水平。">
+              <a href="/home-assistant/conditions/air_quality.is_co2_value/">
+                <span class="tf-title">二氧化碳数值</span>
+                <code class="tf-fn">air_quality.is_co2_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的二氧化碳水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_co_cleared 一氧化碳已解除" data-desc="测试一个或多个一氧化碳传感器是否已解除警报。">
+              <a href="/home-assistant/conditions/air_quality.is_co_cleared/">
+                <span class="tf-title">一氧化碳已解除</span>
+                <code class="tf-fn">air_quality.is_co_cleared</code>
+              </a>
+              <span class="tf-desc">测试一个或多个一氧化碳传感器是否已解除警报。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_co_detected 检测到一氧化碳" data-desc="测试是否有一个或多个一氧化碳传感器正在检测到一氧化碳。">
+              <a href="/home-assistant/conditions/air_quality.is_co_detected/">
+                <span class="tf-title">检测到一氧化碳</span>
+                <code class="tf-fn">air_quality.is_co_detected</code>
+              </a>
+              <span class="tf-desc">测试是否有一个或多个一氧化碳传感器正在检测到一氧化碳。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_co_value 一氧化碳数值" data-desc="测试一个或多个实体的一氧化碳浓度。">
+              <a href="/home-assistant/conditions/air_quality.is_co_value/">
+                <span class="tf-title">一氧化碳数值</span>
+                <code class="tf-fn">air_quality.is_co_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的一氧化碳浓度。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_gas_cleared 燃气已解除" data-desc="测试一个或多个燃气传感器是否已解除警报。">
+              <a href="/home-assistant/conditions/air_quality.is_gas_cleared/">
+                <span class="tf-title">燃气已解除</span>
+                <code class="tf-fn">air_quality.is_gas_cleared</code>
+              </a>
+              <span class="tf-desc">测试一个或多个燃气传感器是否已解除警报。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_gas_detected 检测到气体" data-desc="测试一个或多个气体传感器是否正在检测到气体。">
+              <a href="/home-assistant/conditions/air_quality.is_gas_detected/">
+                <span class="tf-title">检测到气体</span>
+                <code class="tf-fn">air_quality.is_gas_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个气体传感器是否正在检测到气体。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_n2o_value 一氧化二氮数值" data-desc="测试一个或多个实体的一氧化二氮水平。">
+              <a href="/home-assistant/conditions/air_quality.is_n2o_value/">
+                <span class="tf-title">一氧化二氮数值</span>
+                <code class="tf-fn">air_quality.is_n2o_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的一氧化二氮水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_no2_value 二氧化氮数值" data-desc="测试一个或多个实体的二氧化氮水平。">
+              <a href="/home-assistant/conditions/air_quality.is_no2_value/">
+                <span class="tf-title">二氧化氮数值</span>
+                <code class="tf-fn">air_quality.is_no2_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的二氧化氮水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_no_value 一氧化氮数值" data-desc="测试一个或多个实体的一氧化氮水平。">
+              <a href="/home-assistant/conditions/air_quality.is_no_value/">
+                <span class="tf-title">一氧化氮数值</span>
+                <code class="tf-fn">air_quality.is_no_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的一氧化氮水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_ozone_value 臭氧值" data-desc="测试一个或多个实体的臭氧水平。">
+              <a href="/home-assistant/conditions/air_quality.is_ozone_value/">
+                <span class="tf-title">臭氧值</span>
+                <code class="tf-fn">air_quality.is_ozone_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的臭氧水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_pm10_value pm10 数值" data-desc="测试一个或多个实体的 pm10 水平。">
+              <a href="/home-assistant/conditions/air_quality.is_pm10_value/">
+                <span class="tf-title">PM10 数值</span>
+                <code class="tf-fn">air_quality.is_pm10_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的 PM10 水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_pm1_value pm1 数值" data-desc="测试一个或多个实体的 pm1 水平。">
+              <a href="/home-assistant/conditions/air_quality.is_pm1_value/">
+                <span class="tf-title">PM1 数值</span>
+                <code class="tf-fn">air_quality.is_pm1_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的 PM1 水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_pm25_value pm2.5 值" data-desc="测试一个或多个实体的 pm2.5 水平。">
+              <a href="/home-assistant/conditions/air_quality.is_pm25_value/">
+                <span class="tf-title">PM2.5 值</span>
+                <code class="tf-fn">air_quality.is_pm25_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的 PM2.5 水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_pm4_value pm4 值" data-desc="测试一个或多个实体的 pm4 水平。">
+              <a href="/home-assistant/conditions/air_quality.is_pm4_value/">
+                <span class="tf-title">PM4 值</span>
+                <code class="tf-fn">air_quality.is_pm4_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的 PM4 水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_radon_value 氡浓度值" data-desc="测试一个或多个实体的氡浓度水平。">
+              <a href="/home-assistant/conditions/air_quality.is_radon_value/">
+                <span class="tf-title">氡浓度值</span>
+                <code class="tf-fn">air_quality.is_radon_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的氡浓度水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_smoke_cleared 烟雾已清除" data-desc="测试一个或多个烟雾传感器是否已清除。">
+              <a href="/home-assistant/conditions/air_quality.is_smoke_cleared/">
+                <span class="tf-title">烟雾已清除</span>
+                <code class="tf-fn">air_quality.is_smoke_cleared</code>
+              </a>
+              <span class="tf-desc">测试一个或多个烟雾传感器是否已清除。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_smoke_detected 检测到烟雾" data-desc="测试一个或多个烟雾传感器是否检测到烟雾。">
+              <a href="/home-assistant/conditions/air_quality.is_smoke_detected/">
+                <span class="tf-title">检测到烟雾</span>
+                <code class="tf-fn">air_quality.is_smoke_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个烟雾传感器是否检测到烟雾。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_so2_value 二氧化硫数值" data-desc="测试一个或多个实体的二氧化硫水平。">
+              <a href="/home-assistant/conditions/air_quality.is_so2_value/">
+                <span class="tf-title">二氧化硫数值</span>
+                <code class="tf-fn">air_quality.is_so2_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的二氧化硫水平。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_voc_ratio_value 挥发性有机化合物比率值" data-desc="测试一个或多个实体的挥发性有机化合物比率。">
+              <a href="/home-assistant/conditions/air_quality.is_voc_ratio_value/">
+                <span class="tf-title">挥发性有机化合物比率值</span>
+                <code class="tf-fn">air_quality.is_voc_ratio_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的挥发性有机化合物比率。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.is_voc_value 挥发性有机化合物值" data-desc="测试一个或多个实体的挥发性有机化合物水平。">
+              <a href="/home-assistant/conditions/air_quality.is_voc_value/">
+                <span class="tf-title">挥发性有机化合物值</span>
+                <code class="tf-fn">air_quality.is_voc_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的挥发性有机化合物水平。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="alarm_control_panel">
+          <h3 id="alarm_control_panel">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Alarm control panel <a class="title-link" name="alarm-control-panel" href="#alarm-control-panel"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="alarm_control_panel.is_armed 警报已布防" data-desc="测试一个或多个警报是否已布防。">
+              <a href="/home-assistant/conditions/alarm_control_panel.is_armed/">
+                <span class="tf-title">警报已布防</span>
+                <code class="tf-fn">alarm_control_panel.is_armed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个警报是否已布防。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.is_armed_away 警报已设为离家布防" data-desc="检查一个或多个警报是否处于离家模式布防状态。">
+              <a href="/home-assistant/conditions/alarm_control_panel.is_armed_away/">
+                <span class="tf-title">警报已设为离家布防</span>
+                <code class="tf-fn">alarm_control_panel.is_armed_away</code>
+              </a>
+              <span class="tf-desc">检查一个或多个警报是否处于离家模式布防状态。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.is_armed_home 警报已在家布防" data-desc="检查一个或多个警报是否处于在家模式布防状态。">
+              <a href="/home-assistant/conditions/alarm_control_panel.is_armed_home/">
+                <span class="tf-title">警报已在家布防</span>
+                <code class="tf-fn">alarm_control_panel.is_armed_home</code>
+              </a>
+              <span class="tf-desc">检查一个或多个警报是否处于在家模式布防状态。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.is_armed_night 警报已夜间布防" data-desc="测试一个或多个警报是否处于夜间模式布防状态。">
+              <a href="/home-assistant/conditions/alarm_control_panel.is_armed_night/">
+                <span class="tf-title">警报已夜间布防</span>
+                <code class="tf-fn">alarm_control_panel.is_armed_night</code>
+              </a>
+              <span class="tf-desc">测试一个或多个警报是否处于夜间模式布防状态。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.is_armed_vacation 警报处于度假布防状态" data-desc="测试一个或多个警报是否处于度假模式布防状态。">
+              <a href="/home-assistant/conditions/alarm_control_panel.is_armed_vacation/">
+                <span class="tf-title">警报处于度假布防状态</span>
+                <code class="tf-fn">alarm_control_panel.is_armed_vacation</code>
+              </a>
+              <span class="tf-desc">测试一个或多个警报是否处于度假模式布防状态。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.is_disarmed alarm is disarmed" data-desc="测试一个或多个警报是否已撤防。">
+              <a href="/home-assistant/conditions/alarm_control_panel.is_disarmed/">
+                <span class="tf-title">Alarm is disarmed</span>
+                <code class="tf-fn">alarm_control_panel.is_disarmed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个警报是否已撤防。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.is_triggered 警报已触发" data-desc="测试一个或多个警报是否已触发。">
+              <a href="/home-assistant/conditions/alarm_control_panel.is_triggered/">
+                <span class="tf-title">警报已触发</span>
+                <code class="tf-fn">alarm_control_panel.is_triggered</code>
+              </a>
+              <span class="tf-desc">测试一个或多个警报是否已触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="assist_satellite">
+          <h3 id="assist_satellite">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Assist Satellite <a class="title-link" name="assist-satellite" href="#assist-satellite"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="assist_satellite.is_idle 卫星空闲" data-desc="测试一个或多个 assist 卫星是否空闲。">
+              <a href="/home-assistant/conditions/assist_satellite.is_idle/">
+                <span class="tf-title">卫星空闲</span>
+                <code class="tf-fn">assist_satellite.is_idle</code>
+              </a>
+              <span class="tf-desc">测试一个或多个 Assist 卫星是否空闲。</span>
+            </li>
+<li class="tf-item" data-title="assist_satellite.is_listening 卫星正在监听" data-desc="测试一个或多个 assist 卫星是否正在监听语音命令。">
+              <a href="/home-assistant/conditions/assist_satellite.is_listening/">
+                <span class="tf-title">卫星正在监听</span>
+                <code class="tf-fn">assist_satellite.is_listening</code>
+              </a>
+              <span class="tf-desc">测试一个或多个 Assist 卫星是否正在监听语音命令。</span>
+            </li>
+<li class="tf-item" data-title="assist_satellite.is_processing 卫星正在处理" data-desc="检查一个或多个 assist 卫星是否正在处理语音命令。">
+              <a href="/home-assistant/conditions/assist_satellite.is_processing/">
+                <span class="tf-title">卫星正在处理</span>
+                <code class="tf-fn">assist_satellite.is_processing</code>
+              </a>
+              <span class="tf-desc">检查一个或多个 Assist 卫星是否正在处理语音命令。</span>
+            </li>
+<li class="tf-item" data-title="assist_satellite.is_responding 卫星正在响应" data-desc="测试一个或多个 assist 卫星是否正在播放响应。">
+              <a href="/home-assistant/conditions/assist_satellite.is_responding/">
+                <span class="tf-title">卫星正在响应</span>
+                <code class="tf-fn">assist_satellite.is_responding</code>
+              </a>
+              <span class="tf-desc">测试一个或多个 Assist 卫星是否正在播放响应。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="battery">
+          <h3 id="battery">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Battery <a class="title-link" name="battery" href="#battery"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="battery.is_charging 电池正在充电" data-desc="测试一个或多个电池供电设备是否正在充电。">
+              <a href="/home-assistant/conditions/battery.is_charging/">
+                <span class="tf-title">电池正在充电</span>
+                <code class="tf-fn">battery.is_charging</code>
+              </a>
+              <span class="tf-desc">测试一个或多个电池供电设备是否正在充电。</span>
+            </li>
+<li class="tf-item" data-title="battery.is_level 电池电量" data-desc="测试电池电量是否高于阈值、低于阈值或处于某个数值范围内。">
+              <a href="/home-assistant/conditions/battery.is_level/">
+                <span class="tf-title">电池电量</span>
+                <code class="tf-fn">battery.is_level</code>
+              </a>
+              <span class="tf-desc">测试电池电量是否高于阈值、低于阈值或处于某个数值范围内。</span>
+            </li>
+<li class="tf-item" data-title="battery.is_low 电池电量低" data-desc="测试一个或多个电池是否报告电量不足。">
+              <a href="/home-assistant/conditions/battery.is_low/">
+                <span class="tf-title">电池电量低</span>
+                <code class="tf-fn">battery.is_low</code>
+              </a>
+              <span class="tf-desc">测试一个或多个电池是否报告电量不足。</span>
+            </li>
+<li class="tf-item" data-title="battery.is_not_charging 电池未在充电" data-desc="检查一个或多个电池供电设备是否未在充电。">
+              <a href="/home-assistant/conditions/battery.is_not_charging/">
+                <span class="tf-title">电池未在充电</span>
+                <code class="tf-fn">battery.is_not_charging</code>
+              </a>
+              <span class="tf-desc">检查一个或多个电池供电设备是否未在充电。</span>
+            </li>
+<li class="tf-item" data-title="battery.is_not_low 电池电量不低" data-desc="测试一个或多个电池是否未报告电量过低。">
+              <a href="/home-assistant/conditions/battery.is_not_low/">
+                <span class="tf-title">电池电量不低</span>
+                <code class="tf-fn">battery.is_not_low</code>
+              </a>
+              <span class="tf-desc">测试一个或多个电池是否未报告电量过低。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="button">
+          <h3 id="button">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Button <a class="title-link" name="button" href="#button"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="button.is_being_held 按钮正被按住" data-desc="测试一个或多个按钮是否正被按住。">
+              <a href="/home-assistant/conditions/button.is_being_held/">
+                <span class="tf-title">按钮正被按住</span>
+                <code class="tf-fn">button.is_being_held</code>
+              </a>
+              <span class="tf-desc">测试一个或多个按钮是否正被按住。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="calendar">
+          <h3 id="calendar">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Calendar <a class="title-link" name="calendar" href="#calendar"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="calendar.is_event_active 日历事件进行中" data-desc="测试一个或多个日历是否有正在进行的事件。">
+              <a href="/home-assistant/conditions/calendar.is_event_active/">
+                <span class="tf-title">日历事件进行中</span>
+                <code class="tf-fn">calendar.is_event_active</code>
+              </a>
+              <span class="tf-desc">测试一个或多个日历是否有正在进行的事件。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="climate">
+          <h3 id="climate">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Climate <a class="title-link" name="climate" href="#climate"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="climate.is_cooling 恒温器正在制冷" data-desc="测试一个或多个恒温器是否正在制冷。">
+              <a href="/home-assistant/conditions/climate.is_cooling/">
+                <span class="tf-title">恒温器正在制冷</span>
+                <code class="tf-fn">climate.is_cooling</code>
+              </a>
+              <span class="tf-desc">测试一个或多个恒温器是否正在制冷。</span>
+            </li>
+<li class="tf-item" data-title="climate.is_drying 温控器正在除湿" data-desc="测试一个或多个温控器是否正在除湿。">
+              <a href="/home-assistant/conditions/climate.is_drying/">
+                <span class="tf-title">温控器正在除湿</span>
+                <code class="tf-fn">climate.is_drying</code>
+              </a>
+              <span class="tf-desc">测试一个或多个温控器是否正在除湿。</span>
+            </li>
+<li class="tf-item" data-title="climate.is_heating 温控器正在加热" data-desc="测试一个或多个温控器是否正在加热。">
+              <a href="/home-assistant/conditions/climate.is_heating/">
+                <span class="tf-title">温控器正在加热</span>
+                <code class="tf-fn">climate.is_heating</code>
+              </a>
+              <span class="tf-desc">测试一个或多个温控器是否正在加热。</span>
+            </li>
+<li class="tf-item" data-title="climate.is_hvac_mode 恒温器 hvac 模式" data-desc="测试一个或多个恒温器是否设置为特定的 hvac 模式。">
+              <a href="/home-assistant/conditions/climate.is_hvac_mode/">
+                <span class="tf-title">恒温器 HVAC 模式</span>
+                <code class="tf-fn">climate.is_hvac_mode</code>
+              </a>
+              <span class="tf-desc">测试一个或多个恒温器是否设置为特定的 HVAC 模式。</span>
+            </li>
+<li class="tf-item" data-title="climate.is_off 温控器已关闭" data-desc="测试一个或多个温控器是否处于关闭状态。">
+              <a href="/home-assistant/conditions/climate.is_off/">
+                <span class="tf-title">温控器已关闭</span>
+                <code class="tf-fn">climate.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个温控器是否处于关闭状态。</span>
+            </li>
+<li class="tf-item" data-title="climate.is_on 恒温器已开启" data-desc="测试一个或多个恒温器是否已开启。">
+              <a href="/home-assistant/conditions/climate.is_on/">
+                <span class="tf-title">恒温器已开启</span>
+                <code class="tf-fn">climate.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个恒温器是否已开启。</span>
+            </li>
+<li class="tf-item" data-title="climate.is_target_humidity 恒温器目标湿度" data-desc="测试一个或多个恒温器的目标湿度。">
+              <a href="/home-assistant/conditions/climate.is_target_humidity/">
+                <span class="tf-title">恒温器目标湿度</span>
+                <code class="tf-fn">climate.is_target_humidity</code>
+              </a>
+              <span class="tf-desc">测试一个或多个恒温器的目标湿度。</span>
+            </li>
+<li class="tf-item" data-title="climate.is_target_temperature 恒温器目标温度" data-desc="测试一个或多个恒温器的目标温度。">
+              <a href="/home-assistant/conditions/climate.is_target_temperature/">
+                <span class="tf-title">恒温器目标温度</span>
+                <code class="tf-fn">climate.is_target_temperature</code>
+              </a>
+              <span class="tf-desc">测试一个或多个恒温器的目标温度。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="counter">
+          <h3 id="counter">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Counter <a class="title-link" name="counter" href="#counter"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="counter.is_value 计数器值" data-desc="测试一个或多个计数器的值。">
+              <a href="/home-assistant/conditions/counter.is_value/">
+                <span class="tf-title">计数器值</span>
+                <code class="tf-fn">counter.is_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个计数器的值。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="cover">
+          <h3 id="cover">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Cover <a class="title-link" name="cover" href="#cover"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="cover.awning_is_closed 遮阳篷已关闭" data-desc="检查一个或多个遮阳篷是否已关闭。">
+              <a href="/home-assistant/conditions/cover.awning_is_closed/">
+                <span class="tf-title">遮阳篷已关闭</span>
+                <code class="tf-fn">cover.awning_is_closed</code>
+              </a>
+              <span class="tf-desc">检查一个或多个遮阳篷是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="cover.awning_is_open 遮阳篷已打开" data-desc="测试一个或多个遮阳篷是否已打开。">
+              <a href="/home-assistant/conditions/cover.awning_is_open/">
+                <span class="tf-title">遮阳篷已打开</span>
+                <code class="tf-fn">cover.awning_is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个遮阳篷是否已打开。</span>
+            </li>
+<li class="tf-item" data-title="cover.blind_is_closed 百叶窗已关闭" data-desc="测试一个或多个百叶窗是否已关闭。">
+              <a href="/home-assistant/conditions/cover.blind_is_closed/">
+                <span class="tf-title">百叶窗已关闭</span>
+                <code class="tf-fn">cover.blind_is_closed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个百叶窗是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="cover.blind_is_open 百叶窗已打开" data-desc="测试一个或多个百叶窗是否已打开。">
+              <a href="/home-assistant/conditions/cover.blind_is_open/">
+                <span class="tf-title">百叶窗已打开</span>
+                <code class="tf-fn">cover.blind_is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个百叶窗是否已打开。</span>
+            </li>
+<li class="tf-item" data-title="cover.curtain_is_closed 窗帘已关闭" data-desc="测试一个或多个窗帘是否已关闭。">
+              <a href="/home-assistant/conditions/cover.curtain_is_closed/">
+                <span class="tf-title">窗帘已关闭</span>
+                <code class="tf-fn">cover.curtain_is_closed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个窗帘是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="cover.curtain_is_open 窗帘已打开" data-desc="测试一个或多个窗帘是否已打开。">
+              <a href="/home-assistant/conditions/cover.curtain_is_open/">
+                <span class="tf-title">窗帘已打开</span>
+                <code class="tf-fn">cover.curtain_is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个窗帘是否已打开。</span>
+            </li>
+<li class="tf-item" data-title="cover.shade_is_closed 窗帘已关闭" data-desc="测试一个或多个窗帘是否已关闭。">
+              <a href="/home-assistant/conditions/cover.shade_is_closed/">
+                <span class="tf-title">窗帘已关闭</span>
+                <code class="tf-fn">cover.shade_is_closed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个窗帘是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="cover.shade_is_open 遮阳帘已打开" data-desc="测试一个或多个遮阳帘是否处于打开状态。">
+              <a href="/home-assistant/conditions/cover.shade_is_open/">
+                <span class="tf-title">遮阳帘已打开</span>
+                <code class="tf-fn">cover.shade_is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个遮阳帘是否处于打开状态。</span>
+            </li>
+<li class="tf-item" data-title="cover.shutter_is_closed 窗帘已关闭" data-desc="测试一个或多个窗帘是否已关闭。">
+              <a href="/home-assistant/conditions/cover.shutter_is_closed/">
+                <span class="tf-title">窗帘已关闭</span>
+                <code class="tf-fn">cover.shutter_is_closed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个窗帘是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="cover.shutter_is_open 百叶窗已打开" data-desc="测试一个或多个百叶窗是否已打开。">
+              <a href="/home-assistant/conditions/cover.shutter_is_open/">
+                <span class="tf-title">百叶窗已打开</span>
+                <code class="tf-fn">cover.shutter_is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个百叶窗是否已打开。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="device_automation">
+          <h3 id="device_automation">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Device automation <a class="title-link" name="device-automation" href="#device-automation"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="device 设备" data-desc="检查设备所提供的某个条件，例如某个灯是否亮着。">
+              <a href="/home-assistant/conditions/device/">
+                <span class="tf-title">设备</span>
+                <code class="tf-fn">device</code>
+              </a>
+              <span class="tf-desc">检查设备所提供的某个条件，例如某个灯是否亮着。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="door">
+          <h3 id="door">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Door <a class="title-link" name="door" href="#door"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="door.is_closed 门已关闭" data-desc="测试一个或多个门是否已关闭。">
+              <a href="/home-assistant/conditions/door.is_closed/">
+                <span class="tf-title">门已关闭</span>
+                <code class="tf-fn">door.is_closed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个门是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="door.is_open 门处于打开状态" data-desc="测试一扇或多扇门是否处于打开状态。">
+              <a href="/home-assistant/conditions/door.is_open/">
+                <span class="tf-title">门处于打开状态</span>
+                <code class="tf-fn">door.is_open</code>
+              </a>
+              <span class="tf-desc">测试一扇或多扇门是否处于打开状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="fan">
+          <h3 id="fan">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Fan <a class="title-link" name="fan" href="#fan"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="fan.is_off 风扇已关闭" data-desc="测试一个或多个风扇是否已关闭。">
+              <a href="/home-assistant/conditions/fan.is_off/">
+                <span class="tf-title">风扇已关闭</span>
+                <code class="tf-fn">fan.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个风扇是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="fan.is_on 风扇已开启" data-desc="测试一个或多个风扇是否处于开启状态。">
+              <a href="/home-assistant/conditions/fan.is_on/">
+                <span class="tf-title">风扇已开启</span>
+                <code class="tf-fn">fan.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个风扇是否处于开启状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="garage_door">
+          <h3 id="garage_door">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Garage door <a class="title-link" name="garage-door" href="#garage-door"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="garage_door.is_closed 车库门已关闭" data-desc="测试一扇或多扇车库门是否已关闭。">
+              <a href="/home-assistant/conditions/garage_door.is_closed/">
+                <span class="tf-title">车库门已关闭</span>
+                <code class="tf-fn">garage_door.is_closed</code>
+              </a>
+              <span class="tf-desc">测试一扇或多扇车库门是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="garage_door.is_open 车库门处于打开状态" data-desc="测试一个或多个车库门是否处于打开状态。">
+              <a href="/home-assistant/conditions/garage_door.is_open/">
+                <span class="tf-title">车库门处于打开状态</span>
+                <code class="tf-fn">garage_door.is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个车库门是否处于打开状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="gate">
+          <h3 id="gate">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Gate <a class="title-link" name="gate" href="#gate"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="gate.is_closed 门已关闭" data-desc="测试一扇或多扇门是否已关闭。">
+              <a href="/home-assistant/conditions/gate.is_closed/">
+                <span class="tf-title">门已关闭</span>
+                <code class="tf-fn">gate.is_closed</code>
+              </a>
+              <span class="tf-desc">测试一扇或多扇门是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="gate.is_open 门处于打开状态" data-desc="测试一个或多个门是否处于打开状态。">
+              <a href="/home-assistant/conditions/gate.is_open/">
+                <span class="tf-title">门处于打开状态</span>
+                <code class="tf-fn">gate.is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个门是否处于打开状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="humidifier">
+          <h3 id="humidifier">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Humidifier <a class="title-link" name="humidifier" href="#humidifier"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="humidifier.is_drying 加湿器正在干燥" data-desc="测试一个或多个加湿器是否正在干燥。">
+              <a href="/home-assistant/conditions/humidifier.is_drying/">
+                <span class="tf-title">加湿器正在干燥</span>
+                <code class="tf-fn">humidifier.is_drying</code>
+              </a>
+              <span class="tf-desc">测试一个或多个加湿器是否正在干燥。</span>
+            </li>
+<li class="tf-item" data-title="humidifier.is_humidifying 加湿器正在加湿" data-desc="测试一个或多个加湿器是否正在加湿。">
+              <a href="/home-assistant/conditions/humidifier.is_humidifying/">
+                <span class="tf-title">加湿器正在加湿</span>
+                <code class="tf-fn">humidifier.is_humidifying</code>
+              </a>
+              <span class="tf-desc">测试一个或多个加湿器是否正在加湿。</span>
+            </li>
+<li class="tf-item" data-title="humidifier.is_mode 加湿器处于某模式" data-desc="检查一个或多个加湿器是否设置为特定模式。">
+              <a href="/home-assistant/conditions/humidifier.is_mode/">
+                <span class="tf-title">加湿器处于某模式</span>
+                <code class="tf-fn">humidifier.is_mode</code>
+              </a>
+              <span class="tf-desc">检查一个或多个加湿器是否设置为特定模式。</span>
+            </li>
+<li class="tf-item" data-title="humidifier.is_off 加湿器已关闭" data-desc="测试一个或多个加湿器是否已关闭。">
+              <a href="/home-assistant/conditions/humidifier.is_off/">
+                <span class="tf-title">加湿器已关闭</span>
+                <code class="tf-fn">humidifier.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个加湿器是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="humidifier.is_on 加湿器已开启" data-desc="测试一个或多个加湿器是否已开启。">
+              <a href="/home-assistant/conditions/humidifier.is_on/">
+                <span class="tf-title">加湿器已开启</span>
+                <code class="tf-fn">humidifier.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个加湿器是否已开启。</span>
+            </li>
+<li class="tf-item" data-title="humidifier.is_target_humidity 加湿器目标湿度" data-desc="测试一个或多个加湿器的目标湿度。">
+              <a href="/home-assistant/conditions/humidifier.is_target_humidity/">
+                <span class="tf-title">加湿器目标湿度</span>
+                <code class="tf-fn">humidifier.is_target_humidity</code>
+              </a>
+              <span class="tf-desc">测试一个或多个加湿器的目标湿度。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="humidity">
+          <h3 id="humidity">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Humidity <a class="title-link" name="humidity" href="#humidity"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="humidity.is_value 相对湿度" data-desc="测试一个或多个实体的相对湿度。">
+              <a href="/home-assistant/conditions/humidity.is_value/">
+                <span class="tf-title">相对湿度</span>
+                <code class="tf-fn">humidity.is_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的相对湿度。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="illuminance">
+          <h3 id="illuminance">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Illuminance <a class="title-link" name="illuminance" href="#illuminance"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="illuminance.is_detected 检测到光照水平" data-desc="测试一个或多个光照传感器是否检测到光照。">
+              <a href="/home-assistant/conditions/illuminance.is_detected/">
+                <span class="tf-title">检测到光照水平</span>
+                <code class="tf-fn">illuminance.is_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个光照传感器是否检测到光照。</span>
+            </li>
+<li class="tf-item" data-title="illuminance.is_not_detected 未检测到光照" data-desc="测试一个或多个光照传感器是否未检测到光照。">
+              <a href="/home-assistant/conditions/illuminance.is_not_detected/">
+                <span class="tf-title">未检测到光照</span>
+                <code class="tf-fn">illuminance.is_not_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个光照传感器是否未检测到光照。</span>
+            </li>
+<li class="tf-item" data-title="illuminance.is_value 照度" data-desc="测试一个或多个实体的照度。">
+              <a href="/home-assistant/conditions/illuminance.is_value/">
+                <span class="tf-title">照度</span>
+                <code class="tf-fn">illuminance.is_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的照度。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="lawn_mower">
+          <h3 id="lawn_mower">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Lawn mower <a class="title-link" name="lawn-mower" href="#lawn-mower"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="lawn_mower.is_docked 割草机已停靠" data-desc="测试一台或多台割草机是否已停靠。">
+              <a href="/home-assistant/conditions/lawn_mower.is_docked/">
+                <span class="tf-title">割草机已停靠</span>
+                <code class="tf-fn">lawn_mower.is_docked</code>
+              </a>
+              <span class="tf-desc">测试一台或多台割草机是否已停靠。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.is_encountering_an_error 割草机遇到错误" data-desc="测试一个或多个割草机是否遇到错误。">
+              <a href="/home-assistant/conditions/lawn_mower.is_encountering_an_error/">
+                <span class="tf-title">割草机遇到错误</span>
+                <code class="tf-fn">lawn_mower.is_encountering_an_error</code>
+              </a>
+              <span class="tf-desc">测试一个或多个割草机是否遇到错误。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.is_idle 割草机处于空闲状态" data-desc="测试一台或多台割草机是否处于空闲状态。">
+              <a href="/home-assistant/conditions/lawn_mower.is_idle/">
+                <span class="tf-title">割草机处于空闲状态</span>
+                <code class="tf-fn">lawn_mower.is_idle</code>
+              </a>
+              <span class="tf-desc">测试一台或多台割草机是否处于空闲状态。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.is_mowing 割草机正在割草" data-desc="测试一台或多台割草机是否正在割草。">
+              <a href="/home-assistant/conditions/lawn_mower.is_mowing/">
+                <span class="tf-title">割草机正在割草</span>
+                <code class="tf-fn">lawn_mower.is_mowing</code>
+              </a>
+              <span class="tf-desc">测试一台或多台割草机是否正在割草。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.is_paused 割草机已暂停" data-desc="测试一台或多台割草机是否已暂停。">
+              <a href="/home-assistant/conditions/lawn_mower.is_paused/">
+                <span class="tf-title">割草机已暂停</span>
+                <code class="tf-fn">lawn_mower.is_paused</code>
+              </a>
+              <span class="tf-desc">测试一台或多台割草机是否已暂停。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.is_returning 割草机正在返回" data-desc="测试一台或多台割草机是否正在返回充电座。">
+              <a href="/home-assistant/conditions/lawn_mower.is_returning/">
+                <span class="tf-title">割草机正在返回</span>
+                <code class="tf-fn">lawn_mower.is_returning</code>
+              </a>
+              <span class="tf-desc">测试一台或多台割草机是否正在返回充电座。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="light">
+          <h3 id="light">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Light <a class="title-link" name="light" href="#light"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="light.is_brightness 灯光亮度" data-desc="测试一个或多个灯的亮度。">
+              <a href="/home-assistant/conditions/light.is_brightness/">
+                <span class="tf-title">灯光亮度</span>
+                <code class="tf-fn">light.is_brightness</code>
+              </a>
+              <span class="tf-desc">测试一个或多个灯的亮度。</span>
+            </li>
+<li class="tf-item" data-title="light.is_off 灯已关闭" data-desc="测试一个或多个灯是否处于关闭状态。">
+              <a href="/home-assistant/conditions/light.is_off/">
+                <span class="tf-title">灯已关闭</span>
+                <code class="tf-fn">light.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个灯是否处于关闭状态。</span>
+            </li>
+<li class="tf-item" data-title="light.is_on 灯已打开" data-desc="测试一个或多个灯当前是否已打开。">
+              <a href="/home-assistant/conditions/light.is_on/">
+                <span class="tf-title">灯已打开</span>
+                <code class="tf-fn">light.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个灯当前是否已打开。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="lock">
+          <h3 id="lock">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Lock <a class="title-link" name="lock" href="#lock"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="lock.is_jammed 锁被卡住" data-desc="测试一个或多个锁是否被卡住。">
+              <a href="/home-assistant/conditions/lock.is_jammed/">
+                <span class="tf-title">锁被卡住</span>
+                <code class="tf-fn">lock.is_jammed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个锁是否被卡住。</span>
+            </li>
+<li class="tf-item" data-title="lock.is_locked 锁已上锁" data-desc="测试一个或多个锁是否已上锁。">
+              <a href="/home-assistant/conditions/lock.is_locked/">
+                <span class="tf-title">锁已上锁</span>
+                <code class="tf-fn">lock.is_locked</code>
+              </a>
+              <span class="tf-desc">测试一个或多个锁是否已上锁。</span>
+            </li>
+<li class="tf-item" data-title="lock.is_open 锁已打开" data-desc="测试一个或多个锁是否处于打开状态。">
+              <a href="/home-assistant/conditions/lock.is_open/">
+                <span class="tf-title">锁已打开</span>
+                <code class="tf-fn">lock.is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个锁是否处于打开状态。</span>
+            </li>
+<li class="tf-item" data-title="lock.is_unlocked 锁处于未锁定状态" data-desc="测试一个或多个锁是否处于未锁定状态。">
+              <a href="/home-assistant/conditions/lock.is_unlocked/">
+                <span class="tf-title">锁处于未锁定状态</span>
+                <code class="tf-fn">lock.is_unlocked</code>
+              </a>
+              <span class="tf-desc">测试一个或多个锁是否处于未锁定状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="media_player">
+          <h3 id="media_player">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Media player <a class="title-link" name="media-player" href="#media-player"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="media_player.is_current_source 媒体播放器当前信号源" data-desc="测试一个或多个媒体播放器是否设置为特定信号源。">
+              <a href="/home-assistant/conditions/media_player.is_current_source/">
+                <span class="tf-title">媒体播放器当前信号源</span>
+                <code class="tf-fn">media_player.is_current_source</code>
+              </a>
+              <span class="tf-desc">测试一个或多个媒体播放器是否设置为特定信号源。</span>
+            </li>
+<li class="tf-item" data-title="media_player.is_muted 媒体播放器已静音" data-desc="测试一个或多个媒体播放器是否已静音。">
+              <a href="/home-assistant/conditions/media_player.is_muted/">
+                <span class="tf-title">媒体播放器已静音</span>
+                <code class="tf-fn">media_player.is_muted</code>
+              </a>
+              <span class="tf-desc">测试一个或多个媒体播放器是否已静音。</span>
+            </li>
+<li class="tf-item" data-title="media_player.is_not_playing 媒体播放器未在播放" data-desc="测试一个或多个媒体播放器是否未在播放。">
+              <a href="/home-assistant/conditions/media_player.is_not_playing/">
+                <span class="tf-title">媒体播放器未在播放</span>
+                <code class="tf-fn">media_player.is_not_playing</code>
+              </a>
+              <span class="tf-desc">测试一个或多个媒体播放器是否未在播放。</span>
+            </li>
+<li class="tf-item" data-title="media_player.is_off 媒体播放器已关闭" data-desc="测试一个或多个媒体播放器是否已关闭。">
+              <a href="/home-assistant/conditions/media_player.is_off/">
+                <span class="tf-title">媒体播放器已关闭</span>
+                <code class="tf-fn">media_player.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个媒体播放器是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="media_player.is_on 媒体播放器已开启" data-desc="测试一个或多个媒体播放器是否已开启。">
+              <a href="/home-assistant/conditions/media_player.is_on/">
+                <span class="tf-title">媒体播放器已开启</span>
+                <code class="tf-fn">media_player.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个媒体播放器是否已开启。</span>
+            </li>
+<li class="tf-item" data-title="media_player.is_paused 媒体播放器已暂停" data-desc="测试一个或多个媒体播放器是否处于暂停状态。">
+              <a href="/home-assistant/conditions/media_player.is_paused/">
+                <span class="tf-title">媒体播放器已暂停</span>
+                <code class="tf-fn">media_player.is_paused</code>
+              </a>
+              <span class="tf-desc">测试一个或多个媒体播放器是否处于暂停状态。</span>
+            </li>
+<li class="tf-item" data-title="media_player.is_playing 媒体播放器正在播放" data-desc="测试一个或多个媒体播放器是否正在播放。">
+              <a href="/home-assistant/conditions/media_player.is_playing/">
+                <span class="tf-title">媒体播放器正在播放</span>
+                <code class="tf-fn">media_player.is_playing</code>
+              </a>
+              <span class="tf-desc">测试一个或多个媒体播放器是否正在播放。</span>
+            </li>
+<li class="tf-item" data-title="media_player.is_unmuted 媒体播放器未静音" data-desc="测试一个或多个媒体播放器是否未静音。">
+              <a href="/home-assistant/conditions/media_player.is_unmuted/">
+                <span class="tf-title">媒体播放器未静音</span>
+                <code class="tf-fn">media_player.is_unmuted</code>
+              </a>
+              <span class="tf-desc">测试一个或多个媒体播放器是否未静音。</span>
+            </li>
+<li class="tf-item" data-title="media_player.is_volume 媒体播放器音量" data-desc="测试一个或多个媒体播放器的音量。">
+              <a href="/home-assistant/conditions/media_player.is_volume/">
+                <span class="tf-title">媒体播放器音量</span>
+                <code class="tf-fn">media_player.is_volume</code>
+              </a>
+              <span class="tf-desc">测试一个或多个媒体播放器的音量。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="moisture">
+          <h3 id="moisture">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Moisture <a class="title-link" name="moisture" href="#moisture"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="moisture.is_detected 检测到水分" data-desc="测试一个或多个水分传感器是否正在检测到水分。">
+              <a href="/home-assistant/conditions/moisture.is_detected/">
+                <span class="tf-title">检测到水分</span>
+                <code class="tf-fn">moisture.is_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个水分传感器是否正在检测到水分。</span>
+            </li>
+<li class="tf-item" data-title="moisture.is_not_detected 未检测到水汽" data-desc="测试一个或多个水汽传感器是否未检测到水汽。">
+              <a href="/home-assistant/conditions/moisture.is_not_detected/">
+                <span class="tf-title">未检测到水汽</span>
+                <code class="tf-fn">moisture.is_not_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个水汽传感器是否未检测到水汽。</span>
+            </li>
+<li class="tf-item" data-title="moisture.is_value 湿度水平" data-desc="测试湿度值是高于阈值、低于阈值，还是在某个数值范围内。">
+              <a href="/home-assistant/conditions/moisture.is_value/">
+                <span class="tf-title">湿度水平</span>
+                <code class="tf-fn">moisture.is_value</code>
+              </a>
+              <span class="tf-desc">测试湿度值是高于阈值、低于阈值，还是在某个数值范围内。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="moon">
+          <h3 id="moon">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Moon <a class="title-link" name="moon" href="#moon"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="moon.is_phase 月相" data-desc="测试月亮当前是否处于特定月相。">
+              <a href="/home-assistant/conditions/moon.is_phase/">
+                <span class="tf-title">月相</span>
+                <code class="tf-fn">moon.is_phase</code>
+              </a>
+              <span class="tf-desc">测试月亮当前是否处于特定月相。</span>
+            </li>
+<li class="tf-item" data-title="moon.is_waning 月亮正在亏缺" data-desc="测试月亮是否正在亏缺。">
+              <a href="/home-assistant/conditions/moon.is_waning/">
+                <span class="tf-title">月亮正在亏缺</span>
+                <code class="tf-fn">moon.is_waning</code>
+              </a>
+              <span class="tf-desc">测试月亮是否正在亏缺。</span>
+            </li>
+<li class="tf-item" data-title="moon.is_waxing 月亮渐盈" data-desc="测试月亮是否处于渐盈阶段。">
+              <a href="/home-assistant/conditions/moon.is_waxing/">
+                <span class="tf-title">月亮渐盈</span>
+                <code class="tf-fn">moon.is_waxing</code>
+              </a>
+              <span class="tf-desc">测试月亮是否处于渐盈阶段。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="motion">
+          <h3 id="motion">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Motion <a class="title-link" name="motion" href="#motion"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="motion.is_detected 检测到移动" data-desc="测试一个或多个移动传感器是否正在检测到移动。">
+              <a href="/home-assistant/conditions/motion.is_detected/">
+                <span class="tf-title">检测到移动</span>
+                <code class="tf-fn">motion.is_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个移动传感器是否正在检测到移动。</span>
+            </li>
+<li class="tf-item" data-title="motion.is_not_detected 未检测到移动" data-desc="测试一个或多个移动传感器是否未检测到移动。">
+              <a href="/home-assistant/conditions/motion.is_not_detected/">
+                <span class="tf-title">未检测到移动</span>
+                <code class="tf-fn">motion.is_not_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个移动传感器是否未检测到移动。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="occupancy">
+          <h3 id="occupancy">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Occupancy <a class="title-link" name="occupancy" href="#occupancy"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="occupancy.is_detected 检测到有人占用" data-desc="测试一个或多个占用传感器是否报告某个空间正被占用。">
+              <a href="/home-assistant/conditions/occupancy.is_detected/">
+                <span class="tf-title">检测到有人占用</span>
+                <code class="tf-fn">occupancy.is_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个占用传感器是否报告某个空间正被占用。</span>
+            </li>
+<li class="tf-item" data-title="occupancy.is_not_detected 未检测到占用" data-desc="测试一个或多个占用传感器是否报告空间未被占用。">
+              <a href="/home-assistant/conditions/occupancy.is_not_detected/">
+                <span class="tf-title">未检测到占用</span>
+                <code class="tf-fn">occupancy.is_not_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个占用传感器是否报告空间未被占用。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="power">
+          <h3 id="power">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Power <a class="title-link" name="power" href="#power"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="power.is_value 功率值" data-desc="测试一个或多个实体的功率值。">
+              <a href="/home-assistant/conditions/power.is_value/">
+                <span class="tf-title">功率值</span>
+                <code class="tf-fn">power.is_value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个实体的功率值。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="remote">
+          <h3 id="remote">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Remote <a class="title-link" name="remote" href="#remote"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="remote.is_off 遥控器已关闭" data-desc="测试一个或多个遥控器是否处于关闭状态。">
+              <a href="/home-assistant/conditions/remote.is_off/">
+                <span class="tf-title">遥控器已关闭</span>
+                <code class="tf-fn">remote.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个遥控器是否处于关闭状态。</span>
+            </li>
+<li class="tf-item" data-title="remote.is_on 遥控器已开启" data-desc="测试一个或多个遥控器是否已开启。">
+              <a href="/home-assistant/conditions/remote.is_on/">
+                <span class="tf-title">遥控器已开启</span>
+                <code class="tf-fn">remote.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个遥控器是否已开启。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="schedule">
+          <h3 id="schedule">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Schedule <a class="title-link" name="schedule" href="#schedule"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="schedule.is_off 日程已关闭" data-desc="测试一个或多个日程块当前是否未处于活动状态。">
+              <a href="/home-assistant/conditions/schedule.is_off/">
+                <span class="tf-title">日程已关闭</span>
+                <code class="tf-fn">schedule.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个日程块当前是否未处于活动状态。</span>
+            </li>
+<li class="tf-item" data-title="schedule.is_on 日程处于开启状态" data-desc="测试一个或多个日程块当前是否处于活动状态。">
+              <a href="/home-assistant/conditions/schedule.is_on/">
+                <span class="tf-title">日程处于开启状态</span>
+                <code class="tf-fn">schedule.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个日程块当前是否处于活动状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="select">
+          <h3 id="select">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Select <a class="title-link" name="select" href="#select"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="select.is_option_selected 下拉菜单选项被选中" data-desc="测试一个或多个下拉菜单是否选中了特定选项。">
+              <a href="/home-assistant/conditions/select.is_option_selected/">
+                <span class="tf-title">下拉菜单选项被选中</span>
+                <code class="tf-fn">select.is_option_selected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个下拉菜单是否选中了特定选项。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="siren">
+          <h3 id="siren">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Siren <a class="title-link" name="siren" href="#siren"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="siren.is_off 警报器已关闭" data-desc="测试一个或多个警报器是否处于关闭状态。">
+              <a href="/home-assistant/conditions/siren.is_off/">
+                <span class="tf-title">警报器已关闭</span>
+                <code class="tf-fn">siren.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个警报器是否处于关闭状态。</span>
+            </li>
+<li class="tf-item" data-title="siren.is_on 警报器已开启" data-desc="测试一个或多个警报器是否已开启。">
+              <a href="/home-assistant/conditions/siren.is_on/">
+                <span class="tf-title">警报器已开启</span>
+                <code class="tf-fn">siren.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个警报器是否已开启。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="sun">
+          <h3 id="sun">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Sun <a class="title-link" name="sun" href="#sun"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="sun 太阳" data-desc="较早的条件，用于测试当前时间是在日出或日落之前还是之后。">
+              <a href="/home-assistant/conditions/sun/">
+                <span class="tf-title">太阳</span>
+                <code class="tf-fn">sun</code>
+              </a>
+              <span class="tf-desc">较早的条件，用于测试当前时间是在日出或日落之前还是之后。</span>
+            </li>
+<li class="tf-item" data-title="sun.elevation 太阳高度角" data-desc="将太阳的高度角与您设置的阈值进行比较。">
+              <a href="/home-assistant/conditions/sun.elevation/">
+                <span class="tf-title">太阳高度角</span>
+                <code class="tf-fn">sun.elevation</code>
+              </a>
+              <span class="tf-desc">将太阳的高度角与您设置的阈值进行比较。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_ascending 太阳正在上升" data-desc="测试太阳是否正在上升。">
+              <a href="/home-assistant/conditions/sun.is_ascending/">
+                <span class="tf-title">太阳正在上升</span>
+                <code class="tf-fn">sun.is_ascending</code>
+              </a>
+              <span class="tf-desc">测试太阳是否正在上升。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_blue_hour 处于蓝调时刻" data-desc="测试当前是否处于蓝调时刻，可选指定特定时段。">
+              <a href="/home-assistant/conditions/sun.is_blue_hour/">
+                <span class="tf-title">处于蓝调时刻</span>
+                <code class="tf-fn">sun.is_blue_hour</code>
+              </a>
+              <span class="tf-desc">测试当前是否处于蓝调时刻，可选指定特定时段。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_descending 太阳正在下沉" data-desc="测试太阳是否正在下沉。">
+              <a href="/home-assistant/conditions/sun.is_descending/">
+                <span class="tf-title">太阳正在下沉</span>
+                <code class="tf-fn">sun.is_descending</code>
+              </a>
+              <span class="tf-desc">测试太阳是否正在下沉。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_evening_twilight 处于傍晚暮色" data-desc="测试当前是否处于傍晚暮色，可选指定暮色类型。">
+              <a href="/home-assistant/conditions/sun.is_evening_twilight/">
+                <span class="tf-title">处于傍晚暮色</span>
+                <code class="tf-fn">sun.is_evening_twilight</code>
+              </a>
+              <span class="tf-desc">测试当前是否处于傍晚暮色，可选指定暮色类型。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_golden_hour 黄金时刻" data-desc="测试当前是否处于黄金时刻，可选指定时段。">
+              <a href="/home-assistant/conditions/sun.is_golden_hour/">
+                <span class="tf-title">黄金时刻</span>
+                <code class="tf-fn">sun.is_golden_hour</code>
+              </a>
+              <span class="tf-desc">测试当前是否处于黄金时刻，可选指定时段。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_midnight_sun 现在是极昼" data-desc="测试当前是否为极昼。">
+              <a href="/home-assistant/conditions/sun.is_midnight_sun/">
+                <span class="tf-title">现在是极昼</span>
+                <code class="tf-fn">sun.is_midnight_sun</code>
+              </a>
+              <span class="tf-desc">测试当前是否为极昼。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_morning_twilight 处于晨曦时段" data-desc="测试当前是否处于晨曦时段，可选指定具体类型。">
+              <a href="/home-assistant/conditions/sun.is_morning_twilight/">
+                <span class="tf-title">处于晨曦时段</span>
+                <code class="tf-fn">sun.is_morning_twilight</code>
+              </a>
+              <span class="tf-desc">测试当前是否处于晨曦时段，可选指定具体类型。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_night 夜晚" data-desc="测试当前是否为夜晚。">
+              <a href="/home-assistant/conditions/sun.is_night/">
+                <span class="tf-title">夜晚</span>
+                <code class="tf-fn">sun.is_night</code>
+              </a>
+              <span class="tf-desc">测试当前是否为夜晚。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_polar_night 极夜" data-desc="测试当前是否为极夜。">
+              <a href="/home-assistant/conditions/sun.is_polar_night/">
+                <span class="tf-title">极夜</span>
+                <code class="tf-fn">sun.is_polar_night</code>
+              </a>
+              <span class="tf-desc">测试当前是否为极夜。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_set 太阳已落山" data-desc="测试太阳是否已落山。">
+              <a href="/home-assistant/conditions/sun.is_set/">
+                <span class="tf-title">太阳已落山</span>
+                <code class="tf-fn">sun.is_set</code>
+              </a>
+              <span class="tf-desc">测试太阳是否已落山。</span>
+            </li>
+<li class="tf-item" data-title="sun.is_up 太阳已升起" data-desc="测试太阳是否已升起。">
+              <a href="/home-assistant/conditions/sun.is_up/">
+                <span class="tf-title">太阳已升起</span>
+                <code class="tf-fn">sun.is_up</code>
+              </a>
+              <span class="tf-desc">测试太阳是否已升起。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="switch">
+          <h3 id="switch">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Switch <a class="title-link" name="switch" href="#switch"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="switch.is_off 开关处于关闭状态" data-desc="测试一个或多个开关是否处于关闭状态。">
+              <a href="/home-assistant/conditions/switch.is_off/">
+                <span class="tf-title">开关处于关闭状态</span>
+                <code class="tf-fn">switch.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个开关是否处于关闭状态。</span>
+            </li>
+<li class="tf-item" data-title="switch.is_on 开关处于开启状态" data-desc="测试一个或多个开关是否处于开启状态。">
+              <a href="/home-assistant/conditions/switch.is_on/">
+                <span class="tf-title">开关处于开启状态</span>
+                <code class="tf-fn">switch.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个开关是否处于开启状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="temperature">
+          <h3 id="temperature">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Temperature <a class="title-link" name="temperature" href="#temperature"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="temperature.is_value 温度值" data-desc="测试温度值是否高于阈值、低于阈值，或在某个数值范围内。">
+              <a href="/home-assistant/conditions/temperature.is_value/">
+                <span class="tf-title">温度值</span>
+                <code class="tf-fn">temperature.is_value</code>
+              </a>
+              <span class="tf-desc">测试温度值是否高于阈值、低于阈值，或在某个数值范围内。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="text">
+          <h3 id="text">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Text <a class="title-link" name="text" href="#text"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="text.is_equal_to 文本等于" data-desc="测试一个或多个文本实体是否等于指定值。">
+              <a href="/home-assistant/conditions/text.is_equal_to/">
+                <span class="tf-title">文本等于</span>
+                <code class="tf-fn">text.is_equal_to</code>
+              </a>
+              <span class="tf-desc">测试一个或多个文本实体是否等于指定值。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="timer">
+          <h3 id="timer">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Timer <a class="title-link" name="timer" href="#timer"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="timer.is_active 计时器处于活动状态" data-desc="测试一个或多个计时器是否处于活动状态。">
+              <a href="/home-assistant/conditions/timer.is_active/">
+                <span class="tf-title">计时器处于活动状态</span>
+                <code class="tf-fn">timer.is_active</code>
+              </a>
+              <span class="tf-desc">测试一个或多个计时器是否处于活动状态。</span>
+            </li>
+<li class="tf-item" data-title="timer.is_idle 计时器处于空闲状态" data-desc="测试一个或多个计时器是否处于空闲状态。">
+              <a href="/home-assistant/conditions/timer.is_idle/">
+                <span class="tf-title">计时器处于空闲状态</span>
+                <code class="tf-fn">timer.is_idle</code>
+              </a>
+              <span class="tf-desc">测试一个或多个计时器是否处于空闲状态。</span>
+            </li>
+<li class="tf-item" data-title="timer.is_paused 计时器已暂停" data-desc="测试一个或多个计时器是否处于暂停状态。">
+              <a href="/home-assistant/conditions/timer.is_paused/">
+                <span class="tf-title">计时器已暂停</span>
+                <code class="tf-fn">timer.is_paused</code>
+              </a>
+              <span class="tf-desc">测试一个或多个计时器是否处于暂停状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="todo">
+          <h3 id="todo">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> To-do list <a class="title-link" name="to-do-list" href="#to-do-list"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="todo.all_completed 所有待办事项已完成" data-desc="测试一个或多个待办列表中的所有待办事项是否都已完成。">
+              <a href="/home-assistant/conditions/todo.all_completed/">
+                <span class="tf-title">所有待办事项已完成</span>
+                <code class="tf-fn">todo.all_completed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个待办列表中的所有待办事项是否都已完成。</span>
+            </li>
+<li class="tf-item" data-title="todo.incomplete 未完成的待办事项" data-desc="测试一个或多个待办列表中未完成待办事项的数量。">
+              <a href="/home-assistant/conditions/todo.incomplete/">
+                <span class="tf-title">未完成的待办事项</span>
+                <code class="tf-fn">todo.incomplete</code>
+              </a>
+              <span class="tf-desc">测试一个或多个待办列表中未完成待办事项的数量。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="update">
+          <h3 id="update">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Update <a class="title-link" name="update" href="#update"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="update.is_available 有可用更新" data-desc="测试是否有一个或多个更新可用。">
+              <a href="/home-assistant/conditions/update.is_available/">
+                <span class="tf-title">有可用更新</span>
+                <code class="tf-fn">update.is_available</code>
+              </a>
+              <span class="tf-desc">测试是否有一个或多个更新可用。</span>
+            </li>
+<li class="tf-item" data-title="update.is_not_available 更新不可用" data-desc="测试一个或多个更新是否不可用。">
+              <a href="/home-assistant/conditions/update.is_not_available/">
+                <span class="tf-title">更新不可用</span>
+                <code class="tf-fn">update.is_not_available</code>
+              </a>
+              <span class="tf-desc">测试一个或多个更新是否不可用。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="vacuum">
+          <h3 id="vacuum">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Vacuum <a class="title-link" name="vacuum" href="#vacuum"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="vacuum.is_cleaning 吸尘器正在清扫" data-desc="当吸尘器正在清扫时通过。">
+              <a href="/home-assistant/conditions/vacuum.is_cleaning/">
+                <span class="tf-title">吸尘器正在清扫</span>
+                <code class="tf-fn">vacuum.is_cleaning</code>
+              </a>
+              <span class="tf-desc">当吸尘器正在清扫时通过。</span>
+            </li>
+<li class="tf-item" data-title="vacuum.is_docked 吸尘器已停靠" data-desc="当吸尘器已停靠时通过。">
+              <a href="/home-assistant/conditions/vacuum.is_docked/">
+                <span class="tf-title">吸尘器已停靠</span>
+                <code class="tf-fn">vacuum.is_docked</code>
+              </a>
+              <span class="tf-desc">当吸尘器已停靠时通过。</span>
+            </li>
+<li class="tf-item" data-title="vacuum.is_encountering_an_error 吸尘器遇到错误" data-desc="当吸尘器处于错误状态时通过。">
+              <a href="/home-assistant/conditions/vacuum.is_encountering_an_error/">
+                <span class="tf-title">吸尘器遇到错误</span>
+                <code class="tf-fn">vacuum.is_encountering_an_error</code>
+              </a>
+              <span class="tf-desc">当吸尘器处于错误状态时通过。</span>
+            </li>
+<li class="tf-item" data-title="vacuum.is_paused 吸尘器已暂停" data-desc="当吸尘器处于暂停状态时通过。">
+              <a href="/home-assistant/conditions/vacuum.is_paused/">
+                <span class="tf-title">吸尘器已暂停</span>
+                <code class="tf-fn">vacuum.is_paused</code>
+              </a>
+              <span class="tf-desc">当吸尘器处于暂停状态时通过。</span>
+            </li>
+<li class="tf-item" data-title="vacuum.is_returning 吸尘器正在返回" data-desc="当吸尘器正在返回充电座时通过。">
+              <a href="/home-assistant/conditions/vacuum.is_returning/">
+                <span class="tf-title">吸尘器正在返回</span>
+                <code class="tf-fn">vacuum.is_returning</code>
+              </a>
+              <span class="tf-desc">当吸尘器正在返回充电座时通过。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="valve">
+          <h3 id="valve">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Valve <a class="title-link" name="valve" href="#valve"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="valve.is_closed 阀门已关闭" data-desc="测试一个或多个阀门是否已关闭。">
+              <a href="/home-assistant/conditions/valve.is_closed/">
+                <span class="tf-title">阀门已关闭</span>
+                <code class="tf-fn">valve.is_closed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个阀门是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="valve.is_open 阀门已打开" data-desc="测试一个或多个阀门是否处于打开状态。">
+              <a href="/home-assistant/conditions/valve.is_open/">
+                <span class="tf-title">阀门已打开</span>
+                <code class="tf-fn">valve.is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个阀门是否处于打开状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="vibration">
+          <h3 id="vibration">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Vibration <a class="title-link" name="vibration" href="#vibration"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="vibration.is_detected 检测到振动" data-desc="测试一个或多个振动传感器是否正在检测到振动。">
+              <a href="/home-assistant/conditions/vibration.is_detected/">
+                <span class="tf-title">检测到振动</span>
+                <code class="tf-fn">vibration.is_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个振动传感器是否正在检测到振动。</span>
+            </li>
+<li class="tf-item" data-title="vibration.is_not_detected 未检测到振动" data-desc="测试一个或多个振动传感器是否未检测到振动。">
+              <a href="/home-assistant/conditions/vibration.is_not_detected/">
+                <span class="tf-title">未检测到振动</span>
+                <code class="tf-fn">vibration.is_not_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个振动传感器是否未检测到振动。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="water_heater">
+          <h3 id="water_heater">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Water heater <a class="title-link" name="water-heater" href="#water-heater"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="water_heater.is_off 热水器已关闭" data-desc="测试一个或多个热水器是否处于关闭状态。">
+              <a href="/home-assistant/conditions/water_heater.is_off/">
+                <span class="tf-title">热水器已关闭</span>
+                <code class="tf-fn">water_heater.is_off</code>
+              </a>
+              <span class="tf-desc">测试一个或多个热水器是否处于关闭状态。</span>
+            </li>
+<li class="tf-item" data-title="water_heater.is_on 热水器已开启" data-desc="测试一个或多个热水器是否已开启。">
+              <a href="/home-assistant/conditions/water_heater.is_on/">
+                <span class="tf-title">热水器已开启</span>
+                <code class="tf-fn">water_heater.is_on</code>
+              </a>
+              <span class="tf-desc">测试一个或多个热水器是否已开启。</span>
+            </li>
+<li class="tf-item" data-title="water_heater.is_operation_mode 热水器运行模式" data-desc="测试一个或多个热水器是否被设置为特定运行模式。">
+              <a href="/home-assistant/conditions/water_heater.is_operation_mode/">
+                <span class="tf-title">热水器运行模式</span>
+                <code class="tf-fn">water_heater.is_operation_mode</code>
+              </a>
+              <span class="tf-desc">测试一个或多个热水器是否被设置为特定运行模式。</span>
+            </li>
+<li class="tf-item" data-title="water_heater.is_target_temperature 热水器目标温度" data-desc="测试一个或多个热水器的温度设定值。">
+              <a href="/home-assistant/conditions/water_heater.is_target_temperature/">
+                <span class="tf-title">热水器目标温度</span>
+                <code class="tf-fn">water_heater.is_target_temperature</code>
+              </a>
+              <span class="tf-desc">测试一个或多个热水器的温度设定值。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="window">
+          <h3 id="window">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Window <a class="title-link" name="window" href="#window"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="window.is_closed 窗户已关闭" data-desc="测试一个或多个窗户是否已关闭。">
+              <a href="/home-assistant/conditions/window.is_closed/">
+                <span class="tf-title">窗户已关闭</span>
+                <code class="tf-fn">window.is_closed</code>
+              </a>
+              <span class="tf-desc">测试一个或多个窗户是否已关闭。</span>
+            </li>
+<li class="tf-item" data-title="window.is_open 窗户处于打开状态" data-desc="测试一个或多个窗户是否处于打开状态。">
+              <a href="/home-assistant/conditions/window.is_open/">
+                <span class="tf-title">窗户处于打开状态</span>
+                <code class="tf-fn">window.is_open</code>
+              </a>
+              <span class="tf-desc">测试一个或多个窗户是否处于打开状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="zone">
+          <h3 id="zone">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Zone <a class="title-link" name="zone" href="#zone"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="zone 地理位置区域" data-desc="较旧的条件，用于测试人员、设备跟踪器或其他具有位置信息的实体是否位于某个地理位置区域（zone）中。">
+              <a href="/home-assistant/conditions/zone/">
+                <span class="tf-title">地理位置区域</span>
+                <code class="tf-fn">zone</code>
+              </a>
+              <span class="tf-desc">较旧的条件，用于测试人员、设备跟踪器或其他具有位置信息的实体是否位于某个地理位置区域（zone）中。</span>
+            </li>
+<li class="tf-item" data-title="zone.in_zone 位于地理位置区域中" data-desc="测试一个或多个人或设备追踪器是否位于某个地理位置区域中。">
+              <a href="/home-assistant/conditions/zone.in_zone/">
+                <span class="tf-title">位于地理位置区域中</span>
+                <code class="tf-fn">zone.in_zone</code>
+              </a>
+              <span class="tf-desc">测试一个或多个人或设备追踪器是否位于某个地理位置区域中。</span>
+            </li>
+<li class="tf-item" data-title="zone.not_in_zone 不在地理位置区域中" data-desc="测试一个或多个人员或设备跟踪器是否不在某个地理位置区域中。">
+              <a href="/home-assistant/conditions/zone.not_in_zone/">
+                <span class="tf-title">不在地理位置区域中</span>
+                <code class="tf-fn">zone.not_in_zone</code>
+              </a>
+              <span class="tf-desc">测试一个或多个人员或设备跟踪器是否不在某个地理位置区域中。</span>
+            </li>
+<li class="tf-item" data-title="zone.occupancy_is_detected 检测到地理区域有人" data-desc="测试一个或多个地理区域是否有人。">
+              <a href="/home-assistant/conditions/zone.occupancy_is_detected/">
+                <span class="tf-title">检测到地理区域有人</span>
+                <code class="tf-fn">zone.occupancy_is_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个地理区域是否有人。</span>
+            </li>
+<li class="tf-item" data-title="zone.occupancy_is_not_detected 地理区域（zone）未检测到有人占用" data-desc="测试一个或多个地理区域是否无人。">
+              <a href="/home-assistant/conditions/zone.occupancy_is_not_detected/">
+                <span class="tf-title">地理区域（zone）未检测到有人占用</span>
+                <code class="tf-fn">zone.occupancy_is_not_detected</code>
+              </a>
+              <span class="tf-desc">测试一个或多个地理区域是否无人。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="zwave_js">
+          <h3 id="zwave_js">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Z-Wave <a class="title-link" name="z-wave" href="#z-wave"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="zwave_js.config_parameter z-wave js 配置参数" data-desc="测试一个或多个 z-wave js 节点上的配置参数是否具有给定值。">
+              <a href="/home-assistant/conditions/zwave_js.config_parameter/">
+                <span class="tf-title">Z-Wave JS 配置参数</span>
+                <code class="tf-fn">zwave_js.config_parameter</code>
+              </a>
+              <span class="tf-desc">测试一个或多个 Z-Wave JS 节点上的配置参数是否具有给定值。</span>
+            </li>
+<li class="tf-item" data-title="zwave_js.node_status z-wave js 节点状态" data-desc="测试一个或多个 z-wave js 节点是否具有给定状态。">
+              <a href="/home-assistant/conditions/zwave_js.node_status/">
+                <span class="tf-title">Z-Wave JS 节点状态</span>
+                <code class="tf-fn">zwave_js.node_status</code>
+              </a>
+              <span class="tf-desc">测试一个或多个 Z-Wave JS 节点是否具有给定状态。</span>
+            </li>
+<li class="tf-item" data-title="zwave_js.value z-wave js value" data-desc="测试一个或多个节点上的 z-wave 值是否等于给定值。">
+              <a href="/home-assistant/conditions/zwave_js.value/">
+                <span class="tf-title">Z-Wave JS value</span>
+                <code class="tf-fn">zwave_js.value</code>
+              </a>
+              <span class="tf-desc">测试一个或多个节点上的 Z-Wave 值是否等于给定值。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-no-results" style="display:none">
+        <div class="alert alert-note"><p class="alert-content">没有与您的搜索匹配的条件。</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var searchEl = document.getElementById('search');
+  var categories = document.querySelectorAll('.tf-category');
+  var noResults = document.querySelector('.tf-no-results');
+
+  function applyFilter() {
+    var search = searchEl.value.toLowerCase().trim();
+    var visibleCount = 0;
+
+    categories.forEach(function (cat) {
+      var catVisible = false;
+
+      cat.querySelectorAll('.tf-item').forEach(function (row) {
+        var title = row.getAttribute('data-title');
+        var desc = row.getAttribute('data-desc');
+
+        if (!search || title.indexOf(search) !== -1 || desc.indexOf(search) !== -1) {
+          row.classList.remove('hidden');
+          catVisible = true;
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      if (catVisible) {
+        cat.classList.remove('hidden');
+      } else {
+        cat.classList.add('hidden');
+      }
+    });
+
+    noResults.style.display = visibleCount === 0 ? '' : 'none';
+  }
+
+  var debounceTimer;
+  searchEl.addEventListener('input', function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(applyFilter, 200);
+  });
+
+  setTimeout(function () { searchEl.focus(); }, 1);
+})();
+</script>
+
+<noscript>
+  <ul>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_co2_value/"><code>air_quality.is_co2_value</code></a> - 测试一个或多个实体的二氧化碳水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_co_cleared/"><code>air_quality.is_co_cleared</code></a> - 测试一个或多个一氧化碳传感器是否已解除警报。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_co_detected/"><code>air_quality.is_co_detected</code></a> - 测试是否有一个或多个一氧化碳传感器正在检测到一氧化碳。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_co_value/"><code>air_quality.is_co_value</code></a> - 测试一个或多个实体的一氧化碳浓度。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_gas_cleared/"><code>air_quality.is_gas_cleared</code></a> - 测试一个或多个燃气传感器是否已解除警报。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_gas_detected/"><code>air_quality.is_gas_detected</code></a> - 测试一个或多个气体传感器是否正在检测到气体。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_n2o_value/"><code>air_quality.is_n2o_value</code></a> - 测试一个或多个实体的一氧化二氮水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_no2_value/"><code>air_quality.is_no2_value</code></a> - 测试一个或多个实体的二氧化氮水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_no_value/"><code>air_quality.is_no_value</code></a> - 测试一个或多个实体的一氧化氮水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_ozone_value/"><code>air_quality.is_ozone_value</code></a> - 测试一个或多个实体的臭氧水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_pm10_value/"><code>air_quality.is_pm10_value</code></a> - 测试一个或多个实体的 PM10 水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_pm1_value/"><code>air_quality.is_pm1_value</code></a> - 测试一个或多个实体的 PM1 水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_pm25_value/"><code>air_quality.is_pm25_value</code></a> - 测试一个或多个实体的 PM2.5 水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_pm4_value/"><code>air_quality.is_pm4_value</code></a> - 测试一个或多个实体的 PM4 水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_radon_value/"><code>air_quality.is_radon_value</code></a> - 测试一个或多个实体的氡浓度水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_smoke_cleared/"><code>air_quality.is_smoke_cleared</code></a> - 测试一个或多个烟雾传感器是否已清除。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_smoke_detected/"><code>air_quality.is_smoke_detected</code></a> - 测试一个或多个烟雾传感器是否检测到烟雾。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_so2_value/"><code>air_quality.is_so2_value</code></a> - 测试一个或多个实体的二氧化硫水平。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_voc_ratio_value/"><code>air_quality.is_voc_ratio_value</code></a> - 测试一个或多个实体的挥发性有机化合物比率。</li>
+<li>
+<a href="/home-assistant/conditions/air_quality.is_voc_value/"><code>air_quality.is_voc_value</code></a> - 测试一个或多个实体的挥发性有机化合物水平。</li>
+<li>
+<a href="/home-assistant/conditions/alarm_control_panel.is_armed/"><code>alarm_control_panel.is_armed</code></a> - 测试一个或多个警报是否已布防。</li>
+<li>
+<a href="/home-assistant/conditions/alarm_control_panel.is_armed_away/"><code>alarm_control_panel.is_armed_away</code></a> - 检查一个或多个警报是否处于离家模式布防状态。</li>
+<li>
+<a href="/home-assistant/conditions/alarm_control_panel.is_armed_home/"><code>alarm_control_panel.is_armed_home</code></a> - 检查一个或多个警报是否处于在家模式布防状态。</li>
+<li>
+<a href="/home-assistant/conditions/alarm_control_panel.is_armed_night/"><code>alarm_control_panel.is_armed_night</code></a> - 测试一个或多个警报是否处于夜间模式布防状态。</li>
+<li>
+<a href="/home-assistant/conditions/alarm_control_panel.is_armed_vacation/"><code>alarm_control_panel.is_armed_vacation</code></a> - 测试一个或多个警报是否处于度假模式布防状态。</li>
+<li>
+<a href="/home-assistant/conditions/alarm_control_panel.is_disarmed/"><code>alarm_control_panel.is_disarmed</code></a> - 测试一个或多个警报是否已撤防。</li>
+<li>
+<a href="/home-assistant/conditions/alarm_control_panel.is_triggered/"><code>alarm_control_panel.is_triggered</code></a> - 测试一个或多个警报是否已触发。</li>
+<li>
+<a href="/home-assistant/conditions/and/"><code>and</code></a> - 测试其所有条件是否都通过。</li>
+<li>
+<a href="/home-assistant/conditions/assist_satellite.is_idle/"><code>assist_satellite.is_idle</code></a> - 测试一个或多个 Assist 卫星是否空闲。</li>
+<li>
+<a href="/home-assistant/conditions/assist_satellite.is_listening/"><code>assist_satellite.is_listening</code></a> - 测试一个或多个 Assist 卫星是否正在监听语音命令。</li>
+<li>
+<a href="/home-assistant/conditions/assist_satellite.is_processing/"><code>assist_satellite.is_processing</code></a> - 检查一个或多个 Assist 卫星是否正在处理语音命令。</li>
+<li>
+<a href="/home-assistant/conditions/assist_satellite.is_responding/"><code>assist_satellite.is_responding</code></a> - 测试一个或多个 Assist 卫星是否正在播放响应。</li>
+<li>
+<a href="/home-assistant/conditions/battery.is_charging/"><code>battery.is_charging</code></a> - 测试一个或多个电池供电设备是否正在充电。</li>
+<li>
+<a href="/home-assistant/conditions/battery.is_level/"><code>battery.is_level</code></a> - 测试电池电量是否高于阈值、低于阈值或处于某个数值范围内。</li>
+<li>
+<a href="/home-assistant/conditions/battery.is_low/"><code>battery.is_low</code></a> - 测试一个或多个电池是否报告电量不足。</li>
+<li>
+<a href="/home-assistant/conditions/battery.is_not_charging/"><code>battery.is_not_charging</code></a> - 检查一个或多个电池供电设备是否未在充电。</li>
+<li>
+<a href="/home-assistant/conditions/battery.is_not_low/"><code>battery.is_not_low</code></a> - 测试一个或多个电池是否未报告电量过低。</li>
+<li>
+<a href="/home-assistant/conditions/button.is_being_held/"><code>button.is_being_held</code></a> - 测试一个或多个按钮是否正被按住。</li>
+<li>
+<a href="/home-assistant/conditions/calendar.is_event_active/"><code>calendar.is_event_active</code></a> - 测试一个或多个日历是否有正在进行的事件。</li>
+<li>
+<a href="/home-assistant/conditions/climate.is_cooling/"><code>climate.is_cooling</code></a> - 测试一个或多个恒温器是否正在制冷。</li>
+<li>
+<a href="/home-assistant/conditions/climate.is_drying/"><code>climate.is_drying</code></a> - 测试一个或多个温控器是否正在除湿。</li>
+<li>
+<a href="/home-assistant/conditions/climate.is_heating/"><code>climate.is_heating</code></a> - 测试一个或多个温控器是否正在加热。</li>
+<li>
+<a href="/home-assistant/conditions/climate.is_hvac_mode/"><code>climate.is_hvac_mode</code></a> - 测试一个或多个恒温器是否设置为特定的 HVAC 模式。</li>
+<li>
+<a href="/home-assistant/conditions/climate.is_off/"><code>climate.is_off</code></a> - 测试一个或多个温控器是否处于关闭状态。</li>
+<li>
+<a href="/home-assistant/conditions/climate.is_on/"><code>climate.is_on</code></a> - 测试一个或多个恒温器是否已开启。</li>
+<li>
+<a href="/home-assistant/conditions/climate.is_target_humidity/"><code>climate.is_target_humidity</code></a> - 测试一个或多个恒温器的目标湿度。</li>
+<li>
+<a href="/home-assistant/conditions/climate.is_target_temperature/"><code>climate.is_target_temperature</code></a> - 测试一个或多个恒温器的目标温度。</li>
+<li>
+<a href="/home-assistant/conditions/counter.is_value/"><code>counter.is_value</code></a> - 测试一个或多个计数器的值。</li>
+<li>
+<a href="/home-assistant/conditions/cover.awning_is_closed/"><code>cover.awning_is_closed</code></a> - 检查一个或多个遮阳篷是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/cover.awning_is_open/"><code>cover.awning_is_open</code></a> - 测试一个或多个遮阳篷是否已打开。</li>
+<li>
+<a href="/home-assistant/conditions/cover.blind_is_closed/"><code>cover.blind_is_closed</code></a> - 测试一个或多个百叶窗是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/cover.blind_is_open/"><code>cover.blind_is_open</code></a> - 测试一个或多个百叶窗是否已打开。</li>
+<li>
+<a href="/home-assistant/conditions/cover.curtain_is_closed/"><code>cover.curtain_is_closed</code></a> - 测试一个或多个窗帘是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/cover.curtain_is_open/"><code>cover.curtain_is_open</code></a> - 测试一个或多个窗帘是否已打开。</li>
+<li>
+<a href="/home-assistant/conditions/cover.shade_is_closed/"><code>cover.shade_is_closed</code></a> - 测试一个或多个窗帘是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/cover.shade_is_open/"><code>cover.shade_is_open</code></a> - 测试一个或多个遮阳帘是否处于打开状态。</li>
+<li>
+<a href="/home-assistant/conditions/cover.shutter_is_closed/"><code>cover.shutter_is_closed</code></a> - 测试一个或多个窗帘是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/cover.shutter_is_open/"><code>cover.shutter_is_open</code></a> - 测试一个或多个百叶窗是否已打开。</li>
+<li>
+<a href="/home-assistant/conditions/device/"><code>device</code></a> - 检查设备所提供的某个条件，例如某个灯是否亮着。</li>
+<li>
+<a href="/home-assistant/conditions/door.is_closed/"><code>door.is_closed</code></a> - 测试一个或多个门是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/door.is_open/"><code>door.is_open</code></a> - 测试一扇或多扇门是否处于打开状态。</li>
+<li>
+<a href="/home-assistant/conditions/fan.is_off/"><code>fan.is_off</code></a> - 测试一个或多个风扇是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/fan.is_on/"><code>fan.is_on</code></a> - 测试一个或多个风扇是否处于开启状态。</li>
+<li>
+<a href="/home-assistant/conditions/garage_door.is_closed/"><code>garage_door.is_closed</code></a> - 测试一扇或多扇车库门是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/garage_door.is_open/"><code>garage_door.is_open</code></a> - 测试一个或多个车库门是否处于打开状态。</li>
+<li>
+<a href="/home-assistant/conditions/gate.is_closed/"><code>gate.is_closed</code></a> - 测试一扇或多扇门是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/gate.is_open/"><code>gate.is_open</code></a> - 测试一个或多个门是否处于打开状态。</li>
+<li>
+<a href="/home-assistant/conditions/homeassistant.host_reboot_required/"><code>homeassistant.host_reboot_required</code></a> - 测试主机是否需要重启才能应用已安装的更新或已更改的设置。</li>
+<li>
+<a href="/home-assistant/conditions/homeassistant.restart_required/"><code>homeassistant.restart_required</code></a> - 测试 Home Assistant 是否需要重启才能应用已安装的更新或已更改的设置。</li>
+<li>
+<a href="/home-assistant/conditions/humidifier.is_drying/"><code>humidifier.is_drying</code></a> - 测试一个或多个加湿器是否正在干燥。</li>
+<li>
+<a href="/home-assistant/conditions/humidifier.is_humidifying/"><code>humidifier.is_humidifying</code></a> - 测试一个或多个加湿器是否正在加湿。</li>
+<li>
+<a href="/home-assistant/conditions/humidifier.is_mode/"><code>humidifier.is_mode</code></a> - 检查一个或多个加湿器是否设置为特定模式。</li>
+<li>
+<a href="/home-assistant/conditions/humidifier.is_off/"><code>humidifier.is_off</code></a> - 测试一个或多个加湿器是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/humidifier.is_on/"><code>humidifier.is_on</code></a> - 测试一个或多个加湿器是否已开启。</li>
+<li>
+<a href="/home-assistant/conditions/humidifier.is_target_humidity/"><code>humidifier.is_target_humidity</code></a> - 测试一个或多个加湿器的目标湿度。</li>
+<li>
+<a href="/home-assistant/conditions/humidity.is_value/"><code>humidity.is_value</code></a> - 测试一个或多个实体的相对湿度。</li>
+<li>
+<a href="/home-assistant/conditions/illuminance.is_detected/"><code>illuminance.is_detected</code></a> - 测试一个或多个光照传感器是否检测到光照。</li>
+<li>
+<a href="/home-assistant/conditions/illuminance.is_not_detected/"><code>illuminance.is_not_detected</code></a> - 测试一个或多个光照传感器是否未检测到光照。</li>
+<li>
+<a href="/home-assistant/conditions/illuminance.is_value/"><code>illuminance.is_value</code></a> - 测试一个或多个实体的照度。</li>
+<li>
+<a href="/home-assistant/conditions/lawn_mower.is_docked/"><code>lawn_mower.is_docked</code></a> - 测试一台或多台割草机是否已停靠。</li>
+<li>
+<a href="/home-assistant/conditions/lawn_mower.is_encountering_an_error/"><code>lawn_mower.is_encountering_an_error</code></a> - 测试一个或多个割草机是否遇到错误。</li>
+<li>
+<a href="/home-assistant/conditions/lawn_mower.is_idle/"><code>lawn_mower.is_idle</code></a> - 测试一台或多台割草机是否处于空闲状态。</li>
+<li>
+<a href="/home-assistant/conditions/lawn_mower.is_mowing/"><code>lawn_mower.is_mowing</code></a> - 测试一台或多台割草机是否正在割草。</li>
+<li>
+<a href="/home-assistant/conditions/lawn_mower.is_paused/"><code>lawn_mower.is_paused</code></a> - 测试一台或多台割草机是否已暂停。</li>
+<li>
+<a href="/home-assistant/conditions/lawn_mower.is_returning/"><code>lawn_mower.is_returning</code></a> - 测试一台或多台割草机是否正在返回充电座。</li>
+<li>
+<a href="/home-assistant/conditions/light.is_brightness/"><code>light.is_brightness</code></a> - 测试一个或多个灯的亮度。</li>
+<li>
+<a href="/home-assistant/conditions/light.is_off/"><code>light.is_off</code></a> - 测试一个或多个灯是否处于关闭状态。</li>
+<li>
+<a href="/home-assistant/conditions/light.is_on/"><code>light.is_on</code></a> - 测试一个或多个灯当前是否已打开。</li>
+<li>
+<a href="/home-assistant/conditions/lock.is_jammed/"><code>lock.is_jammed</code></a> - 测试一个或多个锁是否被卡住。</li>
+<li>
+<a href="/home-assistant/conditions/lock.is_locked/"><code>lock.is_locked</code></a> - 测试一个或多个锁是否已上锁。</li>
+<li>
+<a href="/home-assistant/conditions/lock.is_open/"><code>lock.is_open</code></a> - 测试一个或多个锁是否处于打开状态。</li>
+<li>
+<a href="/home-assistant/conditions/lock.is_unlocked/"><code>lock.is_unlocked</code></a> - 测试一个或多个锁是否处于未锁定状态。</li>
+<li>
+<a href="/home-assistant/conditions/media_player.is_current_source/"><code>media_player.is_current_source</code></a> - 测试一个或多个媒体播放器是否设置为特定信号源。</li>
+<li>
+<a href="/home-assistant/conditions/media_player.is_muted/"><code>media_player.is_muted</code></a> - 测试一个或多个媒体播放器是否已静音。</li>
+<li>
+<a href="/home-assistant/conditions/media_player.is_not_playing/"><code>media_player.is_not_playing</code></a> - 测试一个或多个媒体播放器是否未在播放。</li>
+<li>
+<a href="/home-assistant/conditions/media_player.is_off/"><code>media_player.is_off</code></a> - 测试一个或多个媒体播放器是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/media_player.is_on/"><code>media_player.is_on</code></a> - 测试一个或多个媒体播放器是否已开启。</li>
+<li>
+<a href="/home-assistant/conditions/media_player.is_paused/"><code>media_player.is_paused</code></a> - 测试一个或多个媒体播放器是否处于暂停状态。</li>
+<li>
+<a href="/home-assistant/conditions/media_player.is_playing/"><code>media_player.is_playing</code></a> - 测试一个或多个媒体播放器是否正在播放。</li>
+<li>
+<a href="/home-assistant/conditions/media_player.is_unmuted/"><code>media_player.is_unmuted</code></a> - 测试一个或多个媒体播放器是否未静音。</li>
+<li>
+<a href="/home-assistant/conditions/media_player.is_volume/"><code>media_player.is_volume</code></a> - 测试一个或多个媒体播放器的音量。</li>
+<li>
+<a href="/home-assistant/conditions/moisture.is_detected/"><code>moisture.is_detected</code></a> - 测试一个或多个水分传感器是否正在检测到水分。</li>
+<li>
+<a href="/home-assistant/conditions/moisture.is_not_detected/"><code>moisture.is_not_detected</code></a> - 测试一个或多个水汽传感器是否未检测到水汽。</li>
+<li>
+<a href="/home-assistant/conditions/moisture.is_value/"><code>moisture.is_value</code></a> - 测试湿度值是高于阈值、低于阈值，还是在某个数值范围内。</li>
+<li>
+<a href="/home-assistant/conditions/moon.is_phase/"><code>moon.is_phase</code></a> - 测试月亮当前是否处于特定月相。</li>
+<li>
+<a href="/home-assistant/conditions/moon.is_waning/"><code>moon.is_waning</code></a> - 测试月亮是否正在亏缺。</li>
+<li>
+<a href="/home-assistant/conditions/moon.is_waxing/"><code>moon.is_waxing</code></a> - 测试月亮是否处于渐盈阶段。</li>
+<li>
+<a href="/home-assistant/conditions/motion.is_detected/"><code>motion.is_detected</code></a> - 测试一个或多个移动传感器是否正在检测到移动。</li>
+<li>
+<a href="/home-assistant/conditions/motion.is_not_detected/"><code>motion.is_not_detected</code></a> - 测试一个或多个移动传感器是否未检测到移动。</li>
+<li>
+<a href="/home-assistant/conditions/not/"><code>not</code></a> - 测试其所有条件是否均不通过。</li>
+<li>
+<a href="/home-assistant/conditions/numeric_state/"><code>numeric_state</code></a> - 测试实体状态中的数字，或其某个属性中的数字，是否高于或低于某个限值。</li>
+<li>
+<a href="/home-assistant/conditions/occupancy.is_detected/"><code>occupancy.is_detected</code></a> - 测试一个或多个占用传感器是否报告某个空间正被占用。</li>
+<li>
+<a href="/home-assistant/conditions/occupancy.is_not_detected/"><code>occupancy.is_not_detected</code></a> - 测试一个或多个占用传感器是否报告空间未被占用。</li>
+<li>
+<a href="/home-assistant/conditions/or/"><code>or</code></a> - 测试其条件中是否至少有一个通过。</li>
+<li>
+<a href="/home-assistant/conditions/power.is_value/"><code>power.is_value</code></a> - 测试一个或多个实体的功率值。</li>
+<li>
+<a href="/home-assistant/conditions/remote.is_off/"><code>remote.is_off</code></a> - 测试一个或多个遥控器是否处于关闭状态。</li>
+<li>
+<a href="/home-assistant/conditions/remote.is_on/"><code>remote.is_on</code></a> - 测试一个或多个遥控器是否已开启。</li>
+<li>
+<a href="/home-assistant/conditions/schedule.is_off/"><code>schedule.is_off</code></a> - 测试一个或多个日程块当前是否未处于活动状态。</li>
+<li>
+<a href="/home-assistant/conditions/schedule.is_on/"><code>schedule.is_on</code></a> - 测试一个或多个日程块当前是否处于活动状态。</li>
+<li>
+<a href="/home-assistant/conditions/select.is_option_selected/"><code>select.is_option_selected</code></a> - 测试一个或多个下拉菜单是否选中了特定选项。</li>
+<li>
+<a href="/home-assistant/conditions/siren.is_off/"><code>siren.is_off</code></a> - 测试一个或多个警报器是否处于关闭状态。</li>
+<li>
+<a href="/home-assistant/conditions/siren.is_on/"><code>siren.is_on</code></a> - 测试一个或多个警报器是否已开启。</li>
+<li>
+<a href="/home-assistant/conditions/state/"><code>state</code></a> - 测试实体或其某个属性是否具有特定状态。</li>
+<li>
+<a href="/home-assistant/conditions/sun/"><code>sun</code></a> - 较早的条件，用于测试当前时间是在日出或日落之前还是之后。</li>
+<li>
+<a href="/home-assistant/conditions/sun.elevation/"><code>sun.elevation</code></a> - 将太阳的高度角与您设置的阈值进行比较。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_ascending/"><code>sun.is_ascending</code></a> - 测试太阳是否正在上升。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_blue_hour/"><code>sun.is_blue_hour</code></a> - 测试当前是否处于蓝调时刻，可选指定特定时段。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_descending/"><code>sun.is_descending</code></a> - 测试太阳是否正在下沉。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_evening_twilight/"><code>sun.is_evening_twilight</code></a> - 测试当前是否处于傍晚暮色，可选指定暮色类型。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_golden_hour/"><code>sun.is_golden_hour</code></a> - 测试当前是否处于黄金时刻，可选指定时段。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_midnight_sun/"><code>sun.is_midnight_sun</code></a> - 测试当前是否为极昼。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_morning_twilight/"><code>sun.is_morning_twilight</code></a> - 测试当前是否处于晨曦时段，可选指定具体类型。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_night/"><code>sun.is_night</code></a> - 测试当前是否为夜晚。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_polar_night/"><code>sun.is_polar_night</code></a> - 测试当前是否为极夜。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_set/"><code>sun.is_set</code></a> - 测试太阳是否已落山。</li>
+<li>
+<a href="/home-assistant/conditions/sun.is_up/"><code>sun.is_up</code></a> - 测试太阳是否已升起。</li>
+<li>
+<a href="/home-assistant/conditions/switch.is_off/"><code>switch.is_off</code></a> - 测试一个或多个开关是否处于关闭状态。</li>
+<li>
+<a href="/home-assistant/conditions/switch.is_on/"><code>switch.is_on</code></a> - 测试一个或多个开关是否处于开启状态。</li>
+<li>
+<a href="/home-assistant/conditions/temperature.is_value/"><code>temperature.is_value</code></a> - 测试温度值是否高于阈值、低于阈值，或在某个数值范围内。</li>
+<li>
+<a href="/home-assistant/conditions/template/"><code>template</code></a> - 测试模板是否渲染为 true。</li>
+<li>
+<a href="/home-assistant/conditions/text.is_equal_to/"><code>text.is_equal_to</code></a> - 测试一个或多个文本实体是否等于指定值。</li>
+<li>
+<a href="/home-assistant/conditions/time/"><code>time</code></a> - 测试当前时间是在某个时间之后还是之前，或者今天是否为所选的星期几之一。</li>
+<li>
+<a href="/home-assistant/conditions/timer.is_active/"><code>timer.is_active</code></a> - 测试一个或多个计时器是否处于活动状态。</li>
+<li>
+<a href="/home-assistant/conditions/timer.is_idle/"><code>timer.is_idle</code></a> - 测试一个或多个计时器是否处于空闲状态。</li>
+<li>
+<a href="/home-assistant/conditions/timer.is_paused/"><code>timer.is_paused</code></a> - 测试一个或多个计时器是否处于暂停状态。</li>
+<li>
+<a href="/home-assistant/conditions/todo.all_completed/"><code>todo.all_completed</code></a> - 测试一个或多个待办列表中的所有待办事项是否都已完成。</li>
+<li>
+<a href="/home-assistant/conditions/todo.incomplete/"><code>todo.incomplete</code></a> - 测试一个或多个待办列表中未完成待办事项的数量。</li>
+<li>
+<a href="/home-assistant/conditions/trigger/"><code>trigger</code></a> - 测试是否由特定触发器启动了自动化。</li>
+<li>
+<a href="/home-assistant/conditions/update.is_available/"><code>update.is_available</code></a> - 测试是否有一个或多个更新可用。</li>
+<li>
+<a href="/home-assistant/conditions/update.is_not_available/"><code>update.is_not_available</code></a> - 测试一个或多个更新是否不可用。</li>
+<li>
+<a href="/home-assistant/conditions/vacuum.is_cleaning/"><code>vacuum.is_cleaning</code></a> - 当吸尘器正在清扫时通过。</li>
+<li>
+<a href="/home-assistant/conditions/vacuum.is_docked/"><code>vacuum.is_docked</code></a> - 当吸尘器已停靠时通过。</li>
+<li>
+<a href="/home-assistant/conditions/vacuum.is_encountering_an_error/"><code>vacuum.is_encountering_an_error</code></a> - 当吸尘器处于错误状态时通过。</li>
+<li>
+<a href="/home-assistant/conditions/vacuum.is_paused/"><code>vacuum.is_paused</code></a> - 当吸尘器处于暂停状态时通过。</li>
+<li>
+<a href="/home-assistant/conditions/vacuum.is_returning/"><code>vacuum.is_returning</code></a> - 当吸尘器正在返回充电座时通过。</li>
+<li>
+<a href="/home-assistant/conditions/valve.is_closed/"><code>valve.is_closed</code></a> - 测试一个或多个阀门是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/valve.is_open/"><code>valve.is_open</code></a> - 测试一个或多个阀门是否处于打开状态。</li>
+<li>
+<a href="/home-assistant/conditions/vibration.is_detected/"><code>vibration.is_detected</code></a> - 测试一个或多个振动传感器是否正在检测到振动。</li>
+<li>
+<a href="/home-assistant/conditions/vibration.is_not_detected/"><code>vibration.is_not_detected</code></a> - 测试一个或多个振动传感器是否未检测到振动。</li>
+<li>
+<a href="/home-assistant/conditions/water_heater.is_off/"><code>water_heater.is_off</code></a> - 测试一个或多个热水器是否处于关闭状态。</li>
+<li>
+<a href="/home-assistant/conditions/water_heater.is_on/"><code>water_heater.is_on</code></a> - 测试一个或多个热水器是否已开启。</li>
+<li>
+<a href="/home-assistant/conditions/water_heater.is_operation_mode/"><code>water_heater.is_operation_mode</code></a> - 测试一个或多个热水器是否被设置为特定运行模式。</li>
+<li>
+<a href="/home-assistant/conditions/water_heater.is_target_temperature/"><code>water_heater.is_target_temperature</code></a> - 测试一个或多个热水器的温度设定值。</li>
+<li>
+<a href="/home-assistant/conditions/window.is_closed/"><code>window.is_closed</code></a> - 测试一个或多个窗户是否已关闭。</li>
+<li>
+<a href="/home-assistant/conditions/window.is_open/"><code>window.is_open</code></a> - 测试一个或多个窗户是否处于打开状态。</li>
+<li>
+<a href="/home-assistant/conditions/zone/"><code>zone</code></a> - 较旧的条件，用于测试人员、设备跟踪器或其他具有位置信息的实体是否位于某个地理位置区域（zone）中。</li>
+<li>
+<a href="/home-assistant/conditions/zone.in_zone/"><code>zone.in_zone</code></a> - 测试一个或多个人或设备追踪器是否位于某个地理位置区域中。</li>
+<li>
+<a href="/home-assistant/conditions/zone.not_in_zone/"><code>zone.not_in_zone</code></a> - 测试一个或多个人员或设备跟踪器是否不在某个地理位置区域中。</li>
+<li>
+<a href="/home-assistant/conditions/zone.occupancy_is_detected/"><code>zone.occupancy_is_detected</code></a> - 测试一个或多个地理区域是否有人。</li>
+<li>
+<a href="/home-assistant/conditions/zone.occupancy_is_not_detected/"><code>zone.occupancy_is_not_detected</code></a> - 测试一个或多个地理区域是否无人。</li>
+<li>
+<a href="/home-assistant/conditions/zwave_js.config_parameter/"><code>zwave_js.config_parameter</code></a> - 测试一个或多个 Z-Wave JS 节点上的配置参数是否具有给定值。</li>
+<li>
+<a href="/home-assistant/conditions/zwave_js.node_status/"><code>zwave_js.node_status</code></a> - 测试一个或多个 Z-Wave JS 节点是否具有给定状态。</li>
+<li>
+<a href="/home-assistant/conditions/zwave_js.value/"><code>zwave_js.value</code></a> - 测试一个或多个节点上的 Z-Wave 值是否等于给定值。</li>
+</ul>
+</noscript>
+
+
+  
+
+
+
+  
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+  <ul>
+    <li>
+      <iconify-icon inline icon='mdi:sign-direction' title='Sign direction'></iconify-icon> <a  href='/home-assistant/docs/automation/which-tool-to-use/'>使用哪种工具 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> <a  href='/home-assistant/docs/automation/basics/'>了解自动化 </a>
+      
+      <ul>
+        <li><a  href='/home-assistant/docs/automation/editor/'>自动化编辑器 </a></li>
+        <li>
+          <a  href='/home-assistant/docs/automation/trigger/'>触发器 </a>
+          <ul>
+            <li><a  href='/home-assistant/triggers/'>所有触发器 </a></li>
+          </ul>
+        </li>
+        <li>
+          <a  href='/home-assistant/docs/automation/condition/'>条件 </a>
+          <ul>
+            <li><a class='active' href='/home-assistant/conditions/'>所有条件 </a></li>
+          </ul>
+        </li>
+        <li>
+          <a  href='/home-assistant/docs/automation/action/'>动作 </a>
+          <ul>
+            <li><a  href='/home-assistant/actions/'>所有动作 </a></li>
+            <li>
+              <a  href='/home-assistant/docs/automation/building-blocks/'>构建块 </a>
+              <ul>
+                <li><a  href='/home-assistant/building-blocks/'>所有构建块 </a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a  href='/home-assistant/docs/automation/targets/'>目标 </a></li>
+        <li><a  href='/home-assistant/docs/automation/durations/'>时长 </a></li>
+        <li><a  href='/home-assistant/docs/automation/how-automations-react-to-changes/'>自动化如何响应变化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/modes/'>自动化模式 </a></li>
+        <li><a  href='/home-assistant/docs/automation/yaml/'>YAML 中的自动化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/trigger-data/'>模板中的触发器数据 </a></li>
+        <li><a  href='/home-assistant/docs/automation/testing/'>测试自动化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/troubleshooting/'>自动化故障排除 </a></li>
+      </ul>
+      
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/scene/'>场景 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:script-text-play' title='Script text play'></iconify-icon> <a  href='/home-assistant/docs/script/'>脚本 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:palette-swatch' title='Palette swatch'></iconify-icon> <a  href='/home-assistant/docs/blueprint/'>蓝图 </a>
+      
+    </li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#homeassistant"> 通用</a></li>
+<li class="toc-entry toc-h3"><a href="#air_quality"> Air quality</a></li>
+<li class="toc-entry toc-h3"><a href="#alarm_control_panel"> Alarm control panel</a></li>
+<li class="toc-entry toc-h3"><a href="#assist_satellite"> Assist Satellite</a></li>
+<li class="toc-entry toc-h3"><a href="#battery"> Battery</a></li>
+<li class="toc-entry toc-h3"><a href="#button"> Button</a></li>
+<li class="toc-entry toc-h3"><a href="#calendar"> Calendar</a></li>
+<li class="toc-entry toc-h3"><a href="#climate"> Climate</a></li>
+<li class="toc-entry toc-h3"><a href="#counter"> Counter</a></li>
+<li class="toc-entry toc-h3"><a href="#cover"> Cover</a></li>
+<li class="toc-entry toc-h3"><a href="#device_automation"> Device automation</a></li>
+<li class="toc-entry toc-h3"><a href="#door"> Door</a></li>
+<li class="toc-entry toc-h3"><a href="#fan"> Fan</a></li>
+<li class="toc-entry toc-h3"><a href="#garage_door"> Garage door</a></li>
+<li class="toc-entry toc-h3"><a href="#gate"> Gate</a></li>
+<li class="toc-entry toc-h3"><a href="#humidifier"> Humidifier</a></li>
+<li class="toc-entry toc-h3"><a href="#humidity"> Humidity</a></li>
+<li class="toc-entry toc-h3"><a href="#illuminance"> Illuminance</a></li>
+<li class="toc-entry toc-h3"><a href="#lawn_mower"> Lawn mower</a></li>
+<li class="toc-entry toc-h3"><a href="#light"> Light</a></li>
+<li class="toc-entry toc-h3"><a href="#lock"> Lock</a></li>
+<li class="toc-entry toc-h3"><a href="#media_player"> Media player</a></li>
+<li class="toc-entry toc-h3"><a href="#moisture"> Moisture</a></li>
+<li class="toc-entry toc-h3"><a href="#moon"> Moon</a></li>
+<li class="toc-entry toc-h3"><a href="#motion"> Motion</a></li>
+<li class="toc-entry toc-h3"><a href="#occupancy"> Occupancy</a></li>
+<li class="toc-entry toc-h3"><a href="#power"> Power</a></li>
+<li class="toc-entry toc-h3"><a href="#remote"> Remote</a></li>
+<li class="toc-entry toc-h3"><a href="#schedule"> Schedule</a></li>
+<li class="toc-entry toc-h3"><a href="#select"> Select</a></li>
+<li class="toc-entry toc-h3"><a href="#siren"> Siren</a></li>
+<li class="toc-entry toc-h3"><a href="#sun"> Sun</a></li>
+<li class="toc-entry toc-h3"><a href="#switch"> Switch</a></li>
+<li class="toc-entry toc-h3"><a href="#temperature"> Temperature</a></li>
+<li class="toc-entry toc-h3"><a href="#text"> Text</a></li>
+<li class="toc-entry toc-h3"><a href="#timer"> Timer</a></li>
+<li class="toc-entry toc-h3"><a href="#todo"> To-do list</a></li>
+<li class="toc-entry toc-h3"><a href="#update"> Update</a></li>
+<li class="toc-entry toc-h3"><a href="#vacuum"> Vacuum</a></li>
+<li class="toc-entry toc-h3"><a href="#valve"> Valve</a></li>
+<li class="toc-entry toc-h3"><a href="#vibration"> Vibration</a></li>
+<li class="toc-entry toc-h3"><a href="#water_heater"> Water heater</a></li>
+<li class="toc-entry toc-h3"><a href="#window"> Window</a></li>
+<li class="toc-entry toc-h3"><a href="#zone"> Zone</a></li>
+<li class="toc-entry toc-h3"><a href="#zwave_js"> Z-Wave</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

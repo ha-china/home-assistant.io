@@ -1,0 +1,55 @@
+blueprint:
+  name: easyEnergy 在低价时打开设备
+  description: >
+    当当前用电价格低于您选择的阈值时打开开关。例如，启动一台可以通过
+    开关启动程序的洗碗机。当价格跌破阈值时运行一次，并在价格上涨时
+    保持开关开启。在价格已低于阈值时启用自动化不会打开开关。
+    当价格数据重新可用且数值低于阈值时，它也可以运行。
+  domain: automation
+  author: klaasnicolaas
+
+  input:
+    price_sensor:
+      name: 当前用电价格
+      description: >
+        选择 easyEnergy 的 Energy market price - Usage 设备上的
+        当前小时传感器。其单位为 EUR/kWh。
+        不要选择回馈、燃气、下一小时或每日汇总传感器。
+      selector:
+        entity:
+          filter:
+            - integration: easyenergy
+              domain: sensor
+
+    price_threshold:
+      name: 价格阈值
+      description: >
+        当价格低于此值（EUR/kWh）时运行。
+        传感器价格包含增值税，但不包含能源税和采购成本。
+        支持负阈值。
+      default: 0.15
+      selector:
+        number:
+          mode: box
+          step: 0.001
+          unit_of_measurement: EUR/kWh
+
+    switch_entity:
+      name: 设备开关
+      description: >
+        在低价时要打开的开关。对于洗碗机，请选择能启动其程序的
+        开关，而不仅仅是电源开关。
+      selector:
+        entity:
+          filter:
+            - domain: switch
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input price_sensor
+    below: !input price_threshold
+
+actions:
+  - action: switch.turn_on
+    target:
+      entity_id: !input switch_entity

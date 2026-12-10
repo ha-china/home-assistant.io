@@ -1,0 +1,2135 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Blinds & curtains integrations - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="Blinds, curtains, shutters, awnings, garage doors and gates.">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/category/blinds_curtains/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Blinds &amp; curtains integrations">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/category/blinds_curtains/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="Blinds, curtains, shutters, awnings, garage doors and gates.">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Blinds &amp; curtains integrations">
+<meta name="twitter:description" content="Blinds, curtains, shutters, awnings, garage doors and gates.">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  id="components-page" class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          
+
+          
+          
+
+          
+          <div class="grid__item one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Blinds & curtains integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/category/blinds_curtains/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        Blinds & curtains integrations
+      
+    </h1>
+  </header>
+  
+  
+  <div class="integrations-browser"><div class="browse-toolbar">
+  <button type="button" class="browse-button" data-open-panel="category-panel">
+    <iconify-icon class="browse-button-icon" icon="mdi:blinds-horizontal"></iconify-icon>
+    <span class="browse-button-label">
+      <span class="browse-button-category">Blinds & curtains</span>
+      <span class="browse-button-subcategory"></span>
+    </span>
+  </button>
+  <button type="button" class="browse-button" data-open-panel="filters-panel">
+    <iconify-icon icon="mdi:tune-variant"></iconify-icon>
+    <span class="browse-button-label">筛选 <span class="filters-count"></span></span>
+  </button>
+</div>
+
+<dialog class="browse-panel category-panel" id="category-panel" aria-label="分类">
+  <div class="browse-panel-header">
+    <h2>分类</h2>
+    <button type="button" class="browse-panel-close" data-close-panel aria-label="关闭">
+      <iconify-icon icon="mdi:close"></iconify-icon>
+    </button>
+  </div>
+  <div class="browse-panel-content">
+  <nav class="category-sidebar" aria-label="集成分类">
+    <a href="/home-assistant/integrations/" class="category-link" data-category="">
+      <iconify-icon icon="mdi:view-grid-outline"></iconify-icon>
+      <span class="category-name">所有集成</span>
+      <span class="category-count" data-category-count=""></span>
+    </a>
+    <a href="/home-assistant/integrations/category/ai_voice/" class="category-link" data-category="ai_voice">
+      <iconify-icon icon="mdi:creation"></iconify-icon>
+      <span class="category-name">AI & voice</span>
+      <span class="category-count" data-category-count="ai_voice"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="ai_voice" aria-label="AI & voice的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/ai_voice/ai_models/" class="subcategory-link" data-category="ai_voice" data-subcategory="ai_models">
+          <iconify-icon icon="mdi:robot"></iconify-icon>
+          <span class="category-name">AI models</span>
+          <span class="category-count" data-subcategory-count="ai_voice.ai_models"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/ai_voice/image_recognition/" class="subcategory-link" data-category="ai_voice" data-subcategory="image_recognition">
+          <iconify-icon icon="mdi:image-search"></iconify-icon>
+          <span class="category-name">Image recognition</span>
+          <span class="category-count" data-subcategory-count="ai_voice.image_recognition"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/ai_voice/speech/" class="subcategory-link" data-category="ai_voice" data-subcategory="speech">
+          <iconify-icon icon="mdi:microphone-message"></iconify-icon>
+          <span class="category-name">Speech</span>
+          <span class="category-count" data-subcategory-count="ai_voice.speech"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/ai_voice/voice_assistants/" class="subcategory-link" data-category="ai_voice" data-subcategory="voice_assistants">
+          <iconify-icon icon="mdi:account-voice"></iconify-icon>
+          <span class="category-name">Voice assistants</span>
+          <span class="category-count" data-subcategory-count="ai_voice.voice_assistants"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/appliances_cleaning/" class="category-link" data-category="appliances_cleaning">
+      <iconify-icon icon="mdi:washing-machine"></iconify-icon>
+      <span class="category-name">Appliances & cleaning</span>
+      <span class="category-count" data-category-count="appliances_cleaning"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="appliances_cleaning" aria-label="Appliances & cleaning的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/appliances_cleaning/cleaning/" class="subcategory-link" data-category="appliances_cleaning" data-subcategory="cleaning">
+          <iconify-icon icon="mdi:robot-vacuum"></iconify-icon>
+          <span class="category-name">Cleaning</span>
+          <span class="category-count" data-subcategory-count="appliances_cleaning.cleaning"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/appliances_cleaning/cooking/" class="subcategory-link" data-category="appliances_cleaning" data-subcategory="cooking">
+          <iconify-icon icon="mdi:stove"></iconify-icon>
+          <span class="category-name">Cooking</span>
+          <span class="category-count" data-subcategory-count="appliances_cleaning.cooking"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/appliances_cleaning/laundry/" class="subcategory-link" data-category="appliances_cleaning" data-subcategory="laundry">
+          <iconify-icon icon="mdi:tumble-dryer"></iconify-icon>
+          <span class="category-name">Laundry</span>
+          <span class="category-count" data-subcategory-count="appliances_cleaning.laundry"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/blinds_curtains/" class="category-link active" data-category="blinds_curtains" aria-current="page">
+      <iconify-icon icon="mdi:blinds-horizontal"></iconify-icon>
+      <span class="category-name">Blinds & curtains</span>
+      <span class="category-count" data-category-count="blinds_curtains"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/buttons_remotes/" class="category-link" data-category="buttons_remotes">
+      <iconify-icon icon="mdi:remote"></iconify-icon>
+      <span class="category-name">Buttons & remotes</span>
+      <span class="category-count" data-category-count="buttons_remotes"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/climate/" class="category-link" data-category="climate">
+      <iconify-icon icon="mdi:thermostat"></iconify-icon>
+      <span class="category-name">Climate</span>
+      <span class="category-count" data-category-count="climate"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="climate" aria-label="Climate的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/climate/air_purifiers_humidifiers/" class="subcategory-link" data-category="climate" data-subcategory="air_purifiers_humidifiers">
+          <iconify-icon icon="mdi:air-purifier"></iconify-icon>
+          <span class="category-name">Air purifiers & humidifiers</span>
+          <span class="category-count" data-subcategory-count="climate.air_purifiers_humidifiers"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/climate/fans_ventilation/" class="subcategory-link" data-category="climate" data-subcategory="fans_ventilation">
+          <iconify-icon icon="mdi:fan"></iconify-icon>
+          <span class="category-name">Fans & ventilation</span>
+          <span class="category-count" data-subcategory-count="climate.fans_ventilation"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/climate/heat_pumps_air_conditioning/" class="subcategory-link" data-category="climate" data-subcategory="heat_pumps_air_conditioning">
+          <iconify-icon icon="mdi:heat-pump"></iconify-icon>
+          <span class="category-name">Heat pumps & air conditioning</span>
+          <span class="category-count" data-subcategory-count="climate.heat_pumps_air_conditioning"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/climate/thermostats_heating/" class="subcategory-link" data-category="climate" data-subcategory="thermostats_heating">
+          <iconify-icon icon="mdi:radiator"></iconify-icon>
+          <span class="category-name">Thermostats & heating</span>
+          <span class="category-count" data-subcategory-count="climate.thermostats_heating"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/climate/water_heaters/" class="subcategory-link" data-category="climate" data-subcategory="water_heaters">
+          <iconify-icon icon="mdi:water-boiler"></iconify-icon>
+          <span class="category-name">Water heaters</span>
+          <span class="category-count" data-subcategory-count="climate.water_heaters"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/computers_network/" class="category-link" data-category="computers_network">
+      <iconify-icon icon="mdi:server-network"></iconify-icon>
+      <span class="category-name">Computers & network</span>
+      <span class="category-count" data-category-count="computers_network"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="computers_network" aria-label="Computers & network的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/computers_network/cloud_developer_tools/" class="subcategory-link" data-category="computers_network" data-subcategory="cloud_developer_tools">
+          <iconify-icon icon="mdi:cloud-braces"></iconify-icon>
+          <span class="category-name">Cloud & developer tools</span>
+          <span class="category-count" data-subcategory-count="computers_network.cloud_developer_tools"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/computers_network/monitoring/" class="subcategory-link" data-category="computers_network" data-subcategory="monitoring">
+          <iconify-icon icon="mdi:monitor-dashboard"></iconify-icon>
+          <span class="category-name">Monitoring</span>
+          <span class="category-count" data-subcategory-count="computers_network.monitoring"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/computers_network/nas_servers/" class="subcategory-link" data-category="computers_network" data-subcategory="nas_servers">
+          <iconify-icon icon="mdi:nas"></iconify-icon>
+          <span class="category-name">NAS & servers</span>
+          <span class="category-count" data-subcategory-count="computers_network.nas_servers"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/computers_network/printers/" class="subcategory-link" data-category="computers_network" data-subcategory="printers">
+          <iconify-icon icon="mdi:printer"></iconify-icon>
+          <span class="category-name">Printers</span>
+          <span class="category-count" data-subcategory-count="computers_network.printers"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/computers_network/routers_network/" class="subcategory-link" data-category="computers_network" data-subcategory="routers_network">
+          <iconify-icon icon="mdi:router-wireless"></iconify-icon>
+          <span class="category-name">Routers & network</span>
+          <span class="category-count" data-subcategory-count="computers_network.routers_network"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/diy_makers/" class="category-link" data-category="diy_makers">
+      <iconify-icon icon="mdi:chip"></iconify-icon>
+      <span class="category-name">DIY & makers</span>
+      <span class="category-count" data-category-count="diy_makers"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="diy_makers" aria-label="DIY & makers的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/diy_makers/boards_hardware/" class="subcategory-link" data-category="diy_makers" data-subcategory="boards_hardware">
+          <iconify-icon icon="mdi:developer-board"></iconify-icon>
+          <span class="category-name">Boards & hardware interfaces</span>
+          <span class="category-count" data-subcategory-count="diy_makers.boards_hardware"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/diy_makers/web_data_connectors/" class="subcategory-link" data-category="diy_makers" data-subcategory="web_data_connectors">
+          <iconify-icon icon="mdi:api"></iconify-icon>
+          <span class="category-name">Web & data connectors</span>
+          <span class="category-count" data-subcategory-count="diy_makers.web_data_connectors"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/energy/" class="category-link" data-category="energy">
+      <iconify-icon icon="mdi:lightning-bolt"></iconify-icon>
+      <span class="category-name">Energy</span>
+      <span class="category-count" data-category-count="energy"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="energy" aria-label="Energy的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/energy/backup_power/" class="subcategory-link" data-category="energy" data-subcategory="backup_power">
+          <iconify-icon icon="mdi:battery-charging-high"></iconify-icon>
+          <span class="category-name">Backup power</span>
+          <span class="category-count" data-subcategory-count="energy.backup_power"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/energy/energy_prices/" class="subcategory-link" data-category="energy" data-subcategory="energy_prices">
+          <iconify-icon icon="mdi:cash-clock"></iconify-icon>
+          <span class="category-name">Energy prices</span>
+          <span class="category-count" data-subcategory-count="energy.energy_prices"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/energy/ev_charging/" class="subcategory-link" data-category="energy" data-subcategory="ev_charging">
+          <iconify-icon icon="mdi:ev-station"></iconify-icon>
+          <span class="category-name">EV charging</span>
+          <span class="category-count" data-subcategory-count="energy.ev_charging"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/energy/meters_monitoring/" class="subcategory-link" data-category="energy" data-subcategory="meters_monitoring">
+          <iconify-icon icon="mdi:meter-electric"></iconify-icon>
+          <span class="category-name">Meters & monitoring</span>
+          <span class="category-count" data-subcategory-count="energy.meters_monitoring"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/energy/solar_batteries/" class="subcategory-link" data-category="energy" data-subcategory="solar_batteries">
+          <iconify-icon icon="mdi:solar-power-variant"></iconify-icon>
+          <span class="category-name">Solar & batteries</span>
+          <span class="category-count" data-subcategory-count="energy.solar_batteries"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/finance/" class="category-link" data-category="finance">
+      <iconify-icon icon="mdi:finance"></iconify-icon>
+      <span class="category-name">Finance</span>
+      <span class="category-count" data-category-count="finance"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/garden_plants/" class="category-link" data-category="garden_plants">
+      <iconify-icon icon="mdi:flower"></iconify-icon>
+      <span class="category-name">Garden & plants</span>
+      <span class="category-count" data-category-count="garden_plants"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/health_wellbeing/" class="category-link" data-category="health_wellbeing">
+      <iconify-icon icon="mdi:heart-pulse"></iconify-icon>
+      <span class="category-name">Health & wellbeing</span>
+      <span class="category-count" data-category-count="health_wellbeing"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/helpers/" class="category-link" data-category="helpers">
+      <iconify-icon icon="mdi:tools"></iconify-icon>
+      <span class="category-name">Helpers</span>
+      <span class="category-count" data-category-count="helpers"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="helpers" aria-label="Helpers的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/helpers/calculate_value/" class="subcategory-link" data-category="helpers" data-subcategory="calculate_value">
+          <iconify-icon icon="mdi:calculator-variant"></iconify-icon>
+          <span class="category-name">Calculate a value</span>
+          <span class="category-count" data-subcategory-count="helpers.calculate_value"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/helpers/store_value/" class="subcategory-link" data-category="helpers" data-subcategory="store_value">
+          <iconify-icon icon="mdi:form-textbox"></iconify-icon>
+          <span class="category-name">Store a value</span>
+          <span class="category-count" data-subcategory-count="helpers.store_value"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/hubs_protocols/" class="category-link" data-category="hubs_protocols">
+      <iconify-icon icon="mdi:hub"></iconify-icon>
+      <span class="category-name">Hubs & protocols</span>
+      <span class="category-count" data-category-count="hubs_protocols"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="hubs_protocols" aria-label="Hubs & protocols的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/hubs_protocols/building_automation/" class="subcategory-link" data-category="hubs_protocols" data-subcategory="building_automation">
+          <iconify-icon icon="mdi:office-building-cog"></iconify-icon>
+          <span class="category-name">Building automation</span>
+          <span class="category-count" data-subcategory-count="hubs_protocols.building_automation"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/hubs_protocols/smart_home_hubs/" class="subcategory-link" data-category="hubs_protocols" data-subcategory="smart_home_hubs">
+          <iconify-icon icon="mdi:home-automation"></iconify-icon>
+          <span class="category-name">Smart home hubs</span>
+          <span class="category-count" data-subcategory-count="hubs_protocols.smart_home_hubs"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/hubs_protocols/wireless_protocols/" class="subcategory-link" data-category="hubs_protocols" data-subcategory="wireless_protocols">
+          <iconify-icon icon="mdi:zigbee"></iconify-icon>
+          <span class="category-name">Wireless protocols</span>
+          <span class="category-count" data-subcategory-count="hubs_protocols.wireless_protocols"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/lighting/" class="category-link" data-category="lighting">
+      <iconify-icon icon="mdi:lightbulb"></iconify-icon>
+      <span class="category-name">Lighting</span>
+      <span class="category-count" data-category-count="lighting"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="lighting" aria-label="Lighting的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/lighting/bulbs_lamps/" class="subcategory-link" data-category="lighting" data-subcategory="bulbs_lamps">
+          <iconify-icon icon="mdi:lamp"></iconify-icon>
+          <span class="category-name">Bulbs & lamps</span>
+          <span class="category-count" data-subcategory-count="lighting.bulbs_lamps"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/lighting/led_strips_controllers/" class="subcategory-link" data-category="lighting" data-subcategory="led_strips_controllers">
+          <iconify-icon icon="mdi:led-strip-variant"></iconify-icon>
+          <span class="category-name">LED strips & controllers</span>
+          <span class="category-count" data-subcategory-count="lighting.led_strips_controllers"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/lighting/lighting_systems/" class="subcategory-link" data-category="lighting" data-subcategory="lighting_systems">
+          <iconify-icon icon="mdi:lightbulb-group"></iconify-icon>
+          <span class="category-name">Lighting systems</span>
+          <span class="category-count" data-subcategory-count="lighting.lighting_systems"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/local_services/" class="category-link" data-category="local_services">
+      <iconify-icon icon="mdi:city-variant"></iconify-icon>
+      <span class="category-name">Local services</span>
+      <span class="category-count" data-category-count="local_services"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/media_entertainment/" class="category-link" data-category="media_entertainment">
+      <iconify-icon icon="mdi:television-play"></iconify-icon>
+      <span class="category-name">Media & entertainment</span>
+      <span class="category-count" data-category-count="media_entertainment"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="media_entertainment" aria-label="Media & entertainment的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/media_entertainment/gaming/" class="subcategory-link" data-category="media_entertainment" data-subcategory="gaming">
+          <iconify-icon icon="mdi:gamepad-variant"></iconify-icon>
+          <span class="category-name">Gaming</span>
+          <span class="category-count" data-subcategory-count="media_entertainment.gaming"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/media_entertainment/music_radio_services/" class="subcategory-link" data-category="media_entertainment" data-subcategory="music_radio_services">
+          <iconify-icon icon="mdi:music"></iconify-icon>
+          <span class="category-name">Music & radio services</span>
+          <span class="category-count" data-subcategory-count="media_entertainment.music_radio_services"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/media_entertainment/speakers_audio/" class="subcategory-link" data-category="media_entertainment" data-subcategory="speakers_audio">
+          <iconify-icon icon="mdi:speaker"></iconify-icon>
+          <span class="category-name">Speakers & audio</span>
+          <span class="category-count" data-subcategory-count="media_entertainment.speakers_audio"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/media_entertainment/tv_streaming/" class="subcategory-link" data-category="media_entertainment" data-subcategory="tv_streaming">
+          <iconify-icon icon="mdi:television"></iconify-icon>
+          <span class="category-name">TV & streaming</span>
+          <span class="category-count" data-subcategory-count="media_entertainment.tv_streaming"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/messaging_notifications/" class="category-link" data-category="messaging_notifications">
+      <iconify-icon icon="mdi:message-badge"></iconify-icon>
+      <span class="category-name">Messaging & notifications</span>
+      <span class="category-count" data-category-count="messaging_notifications"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="messaging_notifications" aria-label="Messaging & notifications的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/messaging_notifications/chat_apps/" class="subcategory-link" data-category="messaging_notifications" data-subcategory="chat_apps">
+          <iconify-icon icon="mdi:chat"></iconify-icon>
+          <span class="category-name">Chat apps</span>
+          <span class="category-count" data-subcategory-count="messaging_notifications.chat_apps"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/messaging_notifications/email_sms_calls/" class="subcategory-link" data-category="messaging_notifications" data-subcategory="email_sms_calls">
+          <iconify-icon icon="mdi:email"></iconify-icon>
+          <span class="category-name">Email, SMS & calls</span>
+          <span class="category-count" data-subcategory-count="messaging_notifications.email_sms_calls"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/messaging_notifications/push_notifications/" class="subcategory-link" data-category="messaging_notifications" data-subcategory="push_notifications">
+          <iconify-icon icon="mdi:bell-ring"></iconify-icon>
+          <span class="category-name">Push notifications</span>
+          <span class="category-count" data-subcategory-count="messaging_notifications.push_notifications"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/news_social_media/" class="category-link" data-category="news_social_media">
+      <iconify-icon icon="mdi:newspaper-variant"></iconify-icon>
+      <span class="category-name">News & social media</span>
+      <span class="category-count" data-category-count="news_social_media"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/other_ecosystems/" class="category-link" data-category="other_ecosystems">
+      <iconify-icon icon="mdi:home-export-outline"></iconify-icon>
+      <span class="category-name">Other ecosystems</span>
+      <span class="category-count" data-category-count="other_ecosystems"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/pets/" class="category-link" data-category="pets">
+      <iconify-icon icon="mdi:paw"></iconify-icon>
+      <span class="category-name">Pets</span>
+      <span class="category-count" data-category-count="pets"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/plugs_switches/" class="category-link" data-category="plugs_switches">
+      <iconify-icon icon="mdi:power-socket-eu"></iconify-icon>
+      <span class="category-name">Plugs & switches</span>
+      <span class="category-count" data-category-count="plugs_switches"></span>
+    </a>
+    <a href="/home-assistant/integrations/category/presence_location/" class="category-link" data-category="presence_location">
+      <iconify-icon icon="mdi:map-marker-account"></iconify-icon>
+      <span class="category-name">Presence & location</span>
+      <span class="category-count" data-category-count="presence_location"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="presence_location" aria-label="Presence & location的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/presence_location/network_presence/" class="subcategory-link" data-category="presence_location" data-subcategory="network_presence">
+          <iconify-icon icon="mdi:lan-connect"></iconify-icon>
+          <span class="category-name">Network presence</span>
+          <span class="category-count" data-subcategory-count="presence_location.network_presence"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/presence_location/phones_companion_apps/" class="subcategory-link" data-category="presence_location" data-subcategory="phones_companion_apps">
+          <iconify-icon icon="mdi:cellphone"></iconify-icon>
+          <span class="category-name">Phones & companion apps</span>
+          <span class="category-count" data-subcategory-count="presence_location.phones_companion_apps"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/presence_location/trackers/" class="subcategory-link" data-category="presence_location" data-subcategory="trackers">
+          <iconify-icon icon="mdi:crosshairs-gps"></iconify-icon>
+          <span class="category-name">Trackers</span>
+          <span class="category-count" data-subcategory-count="presence_location.trackers"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/productivity_information/" class="category-link" data-category="productivity_information">
+      <iconify-icon icon="mdi:calendar-check"></iconify-icon>
+      <span class="category-name">Productivity & information</span>
+      <span class="category-count" data-category-count="productivity_information"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="productivity_information" aria-label="Productivity & information的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/productivity_information/calendars_todos/" class="subcategory-link" data-category="productivity_information" data-subcategory="calendars_todos">
+          <iconify-icon icon="mdi:calendar"></iconify-icon>
+          <span class="category-name">Calendars & to-dos</span>
+          <span class="category-count" data-subcategory-count="productivity_information.calendars_todos"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/productivity_information/documents_photos/" class="subcategory-link" data-category="productivity_information" data-subcategory="documents_photos">
+          <iconify-icon icon="mdi:file-document-multiple"></iconify-icon>
+          <span class="category-name">Documents & photos</span>
+          <span class="category-count" data-subcategory-count="productivity_information.documents_photos"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/productivity_information/shopping_groceries/" class="subcategory-link" data-category="productivity_information" data-subcategory="shopping_groceries">
+          <iconify-icon icon="mdi:cart"></iconify-icon>
+          <span class="category-name">Shopping & groceries</span>
+          <span class="category-count" data-subcategory-count="productivity_information.shopping_groceries"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/security_safety/" class="category-link" data-category="security_safety">
+      <iconify-icon icon="mdi:shield-home"></iconify-icon>
+      <span class="category-name">Security & safety</span>
+      <span class="category-count" data-category-count="security_safety"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="security_safety" aria-label="Security & safety的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/security_safety/alarm_systems/" class="subcategory-link" data-category="security_safety" data-subcategory="alarm_systems">
+          <iconify-icon icon="mdi:alarm-light"></iconify-icon>
+          <span class="category-name">Alarm systems</span>
+          <span class="category-count" data-subcategory-count="security_safety.alarm_systems"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/security_safety/cameras/" class="subcategory-link" data-category="security_safety" data-subcategory="cameras">
+          <iconify-icon icon="mdi:cctv"></iconify-icon>
+          <span class="category-name">Cameras</span>
+          <span class="category-count" data-subcategory-count="security_safety.cameras"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/security_safety/doorbells_intercoms/" class="subcategory-link" data-category="security_safety" data-subcategory="doorbells_intercoms">
+          <iconify-icon icon="mdi:doorbell-video"></iconify-icon>
+          <span class="category-name">Doorbells & intercoms</span>
+          <span class="category-count" data-subcategory-count="security_safety.doorbells_intercoms"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/security_safety/locks_access/" class="subcategory-link" data-category="security_safety" data-subcategory="locks_access">
+          <iconify-icon icon="mdi:lock"></iconify-icon>
+          <span class="category-name">Locks & access</span>
+          <span class="category-count" data-subcategory-count="security_safety.locks_access"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/security_safety/smoke_co_alarms/" class="subcategory-link" data-category="security_safety" data-subcategory="smoke_co_alarms">
+          <iconify-icon icon="mdi:smoke-detector"></iconify-icon>
+          <span class="category-name">Smoke & CO alarms</span>
+          <span class="category-count" data-subcategory-count="security_safety.smoke_co_alarms"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/sensors/" class="category-link" data-category="sensors">
+      <iconify-icon icon="mdi:motion-sensor"></iconify-icon>
+      <span class="category-name">Sensors</span>
+      <span class="category-count" data-category-count="sensors"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="sensors" aria-label="Sensors的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/sensors/air_quality/" class="subcategory-link" data-category="sensors" data-subcategory="air_quality">
+          <iconify-icon icon="mdi:air-filter"></iconify-icon>
+          <span class="category-name">Air quality</span>
+          <span class="category-count" data-subcategory-count="sensors.air_quality"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/sensors/door_window/" class="subcategory-link" data-category="sensors" data-subcategory="door_window">
+          <iconify-icon icon="mdi:door-open"></iconify-icon>
+          <span class="category-name">Door & window</span>
+          <span class="category-count" data-subcategory-count="sensors.door_window"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/sensors/motion_presence/" class="subcategory-link" data-category="sensors" data-subcategory="motion_presence">
+          <iconify-icon icon="mdi:walk"></iconify-icon>
+          <span class="category-name">Motion & presence</span>
+          <span class="category-count" data-subcategory-count="sensors.motion_presence"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/sensors/temperature_humidity/" class="subcategory-link" data-category="sensors" data-subcategory="temperature_humidity">
+          <iconify-icon icon="mdi:thermometer-water"></iconify-icon>
+          <span class="category-name">Temperature & humidity</span>
+          <span class="category-count" data-subcategory-count="sensors.temperature_humidity"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/vehicles_transport/" class="category-link" data-category="vehicles_transport">
+      <iconify-icon icon="mdi:car"></iconify-icon>
+      <span class="category-name">Vehicles & transport</span>
+      <span class="category-count" data-category-count="vehicles_transport"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="vehicles_transport" aria-label="Vehicles & transport的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/vehicles_transport/bikes_scooters/" class="subcategory-link" data-category="vehicles_transport" data-subcategory="bikes_scooters">
+          <iconify-icon icon="mdi:bicycle"></iconify-icon>
+          <span class="category-name">Bikes & scooters</span>
+          <span class="category-count" data-subcategory-count="vehicles_transport.bikes_scooters"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/vehicles_transport/cars_evs/" class="subcategory-link" data-category="vehicles_transport" data-subcategory="cars_evs">
+          <iconify-icon icon="mdi:car-electric"></iconify-icon>
+          <span class="category-name">Cars & EVs</span>
+          <span class="category-count" data-subcategory-count="vehicles_transport.cars_evs"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/vehicles_transport/flights/" class="subcategory-link" data-category="vehicles_transport" data-subcategory="flights">
+          <iconify-icon icon="mdi:airplane"></iconify-icon>
+          <span class="category-name">Flights</span>
+          <span class="category-count" data-subcategory-count="vehicles_transport.flights"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/vehicles_transport/public_transport/" class="subcategory-link" data-category="vehicles_transport" data-subcategory="public_transport">
+          <iconify-icon icon="mdi:bus"></iconify-icon>
+          <span class="category-name">Public transport</span>
+          <span class="category-count" data-subcategory-count="vehicles_transport.public_transport"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/water/" class="category-link" data-category="water">
+      <iconify-icon icon="mdi:water"></iconify-icon>
+      <span class="category-name">Water</span>
+      <span class="category-count" data-category-count="water"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="water" aria-label="Water的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/water/meters_leak_detection/" class="subcategory-link" data-category="water" data-subcategory="meters_leak_detection">
+          <iconify-icon icon="mdi:water-alert"></iconify-icon>
+          <span class="category-name">Meters & leak detection</span>
+          <span class="category-count" data-subcategory-count="water.meters_leak_detection"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/water/pools_spas/" class="subcategory-link" data-category="water" data-subcategory="pools_spas">
+          <iconify-icon icon="mdi:pool"></iconify-icon>
+          <span class="category-name">Pools & spas</span>
+          <span class="category-count" data-subcategory-count="water.pools_spas"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/water/water_treatment/" class="subcategory-link" data-category="water" data-subcategory="water_treatment">
+          <iconify-icon icon="mdi:water-check"></iconify-icon>
+          <span class="category-name">Water treatment</span>
+          <span class="category-count" data-subcategory-count="water.water_treatment"></span>
+        </a>
+      </li>
+    </ul>
+    <a href="/home-assistant/integrations/category/weather_alerts/" class="category-link" data-category="weather_alerts">
+      <iconify-icon icon="mdi:weather-partly-cloudy"></iconify-icon>
+      <span class="category-name">Weather & alerts</span>
+      <span class="category-count" data-category-count="weather_alerts"></span>
+    </a>
+    <ul class="subcategory-nav" data-category="weather_alerts" aria-label="Weather & alerts的子分类" hidden>
+      <li>
+        <a href="/home-assistant/integrations/category/weather_alerts/air_quality_pollen/" class="subcategory-link" data-category="weather_alerts" data-subcategory="air_quality_pollen">
+          <iconify-icon icon="mdi:flower-pollen"></iconify-icon>
+          <span class="category-name">Air quality & pollen</span>
+          <span class="category-count" data-subcategory-count="weather_alerts.air_quality_pollen"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/weather_alerts/forecasts/" class="subcategory-link" data-category="weather_alerts" data-subcategory="forecasts">
+          <iconify-icon icon="mdi:weather-partly-rainy"></iconify-icon>
+          <span class="category-name">Forecasts</span>
+          <span class="category-count" data-subcategory-count="weather_alerts.forecasts"></span>
+        </a>
+      </li>
+      <li>
+        <a href="/home-assistant/integrations/category/weather_alerts/public_warnings/" class="subcategory-link" data-category="weather_alerts" data-subcategory="public_warnings">
+          <iconify-icon icon="mdi:alert"></iconify-icon>
+          <span class="category-name">Public warnings</span>
+          <span class="category-count" data-subcategory-count="weather_alerts.public_warnings"></span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  </div>
+  <div class="browse-panel-footer">
+    <button type="button" class="browse-panel-show" data-close-panel>显示集成</button>
+  </div>
+</dialog>
+
+<div class="integrations-main">
+
+
+<dialog class="browse-panel filters-panel" id="filters-panel" aria-label="筛选">
+  <div class="browse-panel-header">
+    <h2>筛选</h2>
+    <button type="button" class="browse-panel-close" data-close-panel aria-label="关闭">
+      <iconify-icon icon="mdi:close"></iconify-icon>
+    </button>
+  </div>
+  <div class="browse-panel-content grid">
+
+
+  <div class="grid-filters">
+    <div class="grid__item one-quarter lap-one-whole palm-one-whole">
+      <div class="integration-filter integration-filter-select">
+        <label class="filter-title" for="filter-connection">连接方式</label>
+        <div class="filter-field">
+          <iconify-icon class="filter-icon" icon="mdi:lan-connect"></iconify-icon>
+          <select class="filter-select" name="connection" data-id="connection" id="filter-connection">
+            <option value="#">所有连接方式</option>
+            <option value="local">本地</option>
+            <option value="cloud">云端</option>
+          </select>
+          <iconify-icon class="filter-chevron" icon="mdi:chevron-down"></iconify-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid__item one-quarter lap-one-whole palm-one-whole">
+      <div class="integration-filter integration-filter-select">
+        <label class="filter-title" for="filter-version">版本</label>
+        <div class="filter-field">
+          <iconify-icon class="filter-icon" icon="mdi:tag-outline"></iconify-icon>
+          <select class="filter-select" name="versions" data-id="version" id="filter-version">
+            <option value="#">所有版本</option><optgroup label="2026.X (257)"><option value="2026.12">2026.12</option><option value="2026.11">2026.11</option><option value="2026.10">2026.10</option><option value="2026.9">2026.9</option><option value="2026.8">2026.8</option><option value="2026.7">2026.7</option><option value="2026.6">2026.6</option><option value="2026.5">2026.5</option><option value="2026.4">2026.4</option><option value="2026.3">2026.3</option><option value="2026.2">2026.2</option><option value="2026.1">2026.1</option></optgroup><optgroup label="2025.X (93)"><option value="2025.12">2025.12</option><option value="2025.11">2025.11</option><option value="2025.10">2025.10</option><option value="2025.9">2025.9</option><option value="2025.8">2025.8</option><option value="2025.7">2025.7</option><option value="2025.6">2025.6</option><option value="2025.5">2025.5</option><option value="2025.4">2025.4</option><option value="2025.3">2025.3</option><option value="2025.2">2025.2</option><option value="2025.1">2025.1</option></optgroup><optgroup label="2024.X (101)"><option value="2024.12">2024.12</option><option value="2024.11">2024.11</option><option value="2024.10">2024.10</option><option value="2024.9">2024.9</option><option value="2024.8">2024.8</option><option value="2024.7">2024.7</option><option value="2024.6">2024.6</option><option value="2024.5">2024.5</option><option value="2024.4">2024.4</option><option value="2024.3">2024.3</option><option value="2024.2">2024.2</option><option value="2024.1">2024.1</option></optgroup><optgroup label="2023.X (108)"><option value="2023.12">2023.12</option><option value="2023.11">2023.11</option><option value="2023.10">2023.10</option><option value="2023.9">2023.9</option><option value="2023.8">2023.8</option><option value="2023.7">2023.7</option><option value="2023.6">2023.6</option><option value="2023.5">2023.5</option><option value="2023.4">2023.4</option><option value="2023.3">2023.3</option><option value="2023.2">2023.2</option><option value="2023.1">2023.1</option></optgroup><optgroup label="2022.X (121)"><option value="2022.12">2022.12</option><option value="2022.11">2022.11</option><option value="2022.10">2022.10</option><option value="2022.9">2022.9</option><option value="2022.8">2022.8</option><option value="2022.7">2022.7</option><option value="2022.6">2022.6</option><option value="2022.5">2022.5</option><option value="2022.4">2022.4</option><option value="2022.3">2022.3</option><option value="2022.2">2022.2</option></optgroup><optgroup label="2021.X (74)"><option value="2021.12">2021.12</option><option value="2021.11">2021.11</option><option value="2021.10">2021.10</option><option value="2021.9">2021.9</option><option value="2021.8">2021.8</option><option value="2021.7">2021.7</option><option value="2021.6">2021.6</option><option value="2021.5">2021.5</option><option value="2021.4">2021.4</option><option value="2021.3">2021.3</option><option value="2021.2">2021.2</option></optgroup><optgroup label="2020.X (35)"><option value="2020.12">2020.12</option></optgroup><optgroup label="0.11X (68)"><option value="0.118">0.118</option><option value="0.117">0.117</option><option value="0.116">0.116</option><option value="0.115">0.115</option><option value="0.114">0.114</option><option value="0.113">0.113</option><option value="0.112">0.112</option><option value="0.111">0.111</option><option value="0.110">0.110</option></optgroup><optgroup label="0.10X (57)"><option value="0.109">0.109</option><option value="0.108">0.108</option><option value="0.107">0.107</option><option value="0.106">0.106</option><option value="0.105">0.105</option><option value="0.104">0.104</option><option value="0.103">0.103</option><option value="0.102">0.102</option><option value="0.101">0.101</option><option value="0.100">0.100</option></optgroup><optgroup label="0.9X (58)"><option value="0.99">0.99</option><option value="0.98">0.98</option><option value="0.97">0.97</option><option value="0.96">0.96</option><option value="0.95">0.95</option><option value="0.94">0.94</option><option value="0.93">0.93</option><option value="0.92">0.92</option><option value="0.91">0.91</option><option value="0.90">0.90</option></optgroup><optgroup label="0.8X (98)"><option value="0.89">0.89</option><option value="0.88">0.88</option><option value="0.87">0.87</option><option value="0.86">0.86</option><option value="0.85">0.85</option><option value="0.84">0.84</option><option value="0.83">0.83</option><option value="0.82">0.82</option><option value="0.81">0.81</option><option value="0.80">0.80</option></optgroup><optgroup label="0.7X (46)"><option value="0.79">0.79</option><option value="0.78">0.78</option><option value="0.77">0.77</option><option value="0.76">0.76</option><option value="0.75">0.75</option><option value="0.74">0.74</option><option value="0.73">0.73</option><option value="0.72">0.72</option><option value="0.71">0.71</option><option value="0.70">0.70</option></optgroup><optgroup label="0.6X (62)"><option value="0.69">0.69</option><option value="0.68">0.68</option><option value="0.67">0.67</option><option value="0.66">0.66</option><option value="0.65">0.65</option><option value="0.64">0.64</option><option value="0.63">0.63</option><option value="0.62">0.62</option><option value="0.61">0.61</option><option value="0.60">0.60</option></optgroup><optgroup label="0.5X (78)"><option value="0.59">0.59</option><option value="0.58">0.58</option><option value="0.57">0.57</option><option value="0.56">0.56</option><option value="0.55">0.55</option><option value="0.54">0.54</option><option value="0.53">0.53</option><option value="0.52">0.52</option><option value="0.51">0.51</option><option value="0.50">0.50</option></optgroup><optgroup label="0.4X (68)"><option value="0.49">0.49</option><option value="0.48">0.48</option><option value="0.47">0.47</option><option value="0.45">0.45</option><option value="0.44">0.44</option><option value="0.43">0.43</option><option value="0.42">0.42</option><option value="0.41">0.41</option><option value="0.40">0.40</option></optgroup><optgroup label="0.3X (95)"><option value="0.39">0.39</option><option value="0.38">0.38</option><option value="0.37">0.37</option><option value="0.36">0.36</option><option value="0.35">0.35</option><option value="0.34">0.34</option><option value="0.33">0.33</option><option value="0.32">0.32</option><option value="0.31">0.31</option><option value="0.30">0.30</option></optgroup><optgroup label="0.2X (62)"><option value="0.29">0.29</option><option value="0.28">0.28</option><option value="0.27">0.27</option><option value="0.26">0.26</option><option value="0.25">0.25</option><option value="0.24">0.24</option><option value="0.23">0.23</option><option value="0.22">0.22</option><option value="0.21">0.21</option><option value="0.20">0.20</option></optgroup><optgroup label="0.1X (59)"><option value="0.19">0.19</option><option value="0.18">0.18</option><option value="0.17">0.17</option><option value="0.16">0.16</option><option value="0.15">0.15</option><option value="0.14">0.14</option><option value="0.13">0.13</option><option value="0.12">0.12</option><option value="0.11">0.11</option><option value="0.10">0.10</option></optgroup><optgroup label="0.X (104)"><option value="0.9">0.9</option><option value="0.8">0.8</option><option value="0.7.6">0.7.6</option><option value="0.7.4">0.7.4</option><option value="0.7.3">0.7.3</option><option value="0.7.2">0.7.2</option><option value="0.7">0.7</option><option value="0.0">0.0</option></optgroup></select>
+          <iconify-icon class="filter-chevron" icon="mdi:chevron-down"></iconify-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid__item one-quarter lap-one-whole palm-one-whole">
+      <div class="integration-filter integration-filter-select">
+        <label class="filter-title" for="filter-iot_class">IoT 类别</label>
+        <div class="filter-field">
+          <iconify-icon class="filter-icon" icon="mdi:access-point"></iconify-icon>
+          <select class="filter-select" name="iot_classes" data-id="iot_class" id="filter-iot_class">
+            <option value="#">所有 IoT 类别</option><option value="local-push">Local Push</option><option value="local-polling">Local Polling</option><option value="cloud-push">Cloud Push</option><option value="cloud-polling">Cloud Polling</option><option value="assumed-state">Assumed State</option><option value="calculated">Calculated</option><option value="configurable">Configurable</option></select>
+          <iconify-icon class="filter-chevron" icon="mdi:chevron-down"></iconify-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid__item one-quarter lap-one-whole palm-one-whole">
+      <div class="integration-filter integration-filter-select">
+        <label class="filter-title" for="filter-quality_scale">质量等级</label>
+        <div class="filter-field">
+          <iconify-icon class="filter-icon" icon="mdi:medal-outline"></iconify-icon>
+          <select class="filter-select" name="quality_scales" data-id="quality_scale" id="filter-quality_scale">
+            <option value="#">所有质量等级</option><option value="platinum">Platinum</option><option value="gold">Gold 或更高</option><option value="silver">Silver 或更高</option><option value="bronze">Bronze 或更高</option><option value="internal">Internal</option><option value="legacy">Legacy</option></select>
+          <iconify-icon class="filter-chevron" icon="mdi:chevron-down"></iconify-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="browse-panel-footer">
+    <button type="button" class="browse-panel-show" data-close-panel>显示集成</button>
+  </div>
+</dialog>
+
+<div class="grid">
+
+  <div class="grid__item six-sixths lap-one-whole palm-one-whole">
+    <div class="component-search">
+      <form onsubmit="event.preventDefault(); return false">
+        <input type="text" name="search" id="search" data-id="search" class="search text-input"
+          placeholder="搜索集成..." autofocus />
+        <button type="button" class="search-clear" aria-label="清除搜索" style="display: none">
+          <iconify-icon icon="mdi:close-circle"></iconify-icon>
+        </button>
+      </form>
+    </div>
+    <div class="quick-filters" role="group" aria-label="快速筛选">
+      <button type="button" class="quick-filter" data-quick-filter="featured" aria-pressed="false">
+        <iconify-icon icon="mdi:star"></iconify-icon>
+        精选
+      </button>
+      <button type="button" class="quick-filter" data-quick-filter="partners" aria-pressed="false">
+        <iconify-icon icon="mdi:check-decagram"></iconify-icon>
+        适用于 Home Assistant
+      </button>
+      <span class="results-count" aria-live="polite"></span>
+    </div>
+    <p class="search-elsewhere" hidden>找不到？Cover 等实体集成、系统集成以及 MQTT Light 等附加集成页面不在此处列出。请在 <a href="/home-assistant/docs/configuration/all-entity-and-system-integrations/">所有实体和系统集成</a> 中搜索。</p>
+    <header class="category-header">
+      <p class="category-description">
+        <iconify-icon icon="mdi:blinds-horizontal"></iconify-icon>
+        <span class="category-description-text">Blinds, curtains, shutters, awnings, garage doors and gates.</span>
+      </p>
+    </header>
+  </div>
+
+
+  <div class="grid__item six-sixths lap-one-whole palm-one-whole">
+    <div class="hass-option-cards" id="componentContainer"> </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  (function () {
+    const SITE_TITLE = "Home Assistant";
+    const MAIN_TITLE = "集成 - 与 Home Assistant 配合使用的设备和服务";
+    const CATEGORIES = [{"slug":"ai_voice","name":"AI & voice","description":"AI models and agents, voice assistants, speech-to-text, text-to-speech and image recognition.","icon":"mdi:creation","subcategories":[{"slug":"ai_models","name":"AI models","icon":"mdi:robot"},{"slug":"image_recognition","name":"Image recognition","icon":"mdi:image-search"},{"slug":"speech","name":"Speech","icon":"mdi:microphone-message"},{"slug":"voice_assistants","name":"Voice assistants","icon":"mdi:account-voice"}]},{"slug":"appliances_cleaning","name":"Appliances & cleaning","description":"Cooking and kitchen appliances (ovens, coffee machines, sous vide, cooking thermometers, brewing), laundry, robot vacuums and mops, and fragrance diffusers.","icon":"mdi:washing-machine","subcategories":[{"slug":"cleaning","name":"Cleaning","icon":"mdi:robot-vacuum"},{"slug":"cooking","name":"Cooking","icon":"mdi:stove"},{"slug":"laundry","name":"Laundry","icon":"mdi:tumble-dryer"}]},{"slug":"blinds_curtains","name":"Blinds & curtains","description":"Blinds, curtains, shutters, awnings, garage doors and gates.","icon":"mdi:blinds-horizontal","subcategories":[]},{"slug":"buttons_remotes","name":"Buttons & remotes","description":"Smart buttons, remote controls, and infrared or radio blasters that control other devices.","icon":"mdi:remote","subcategories":[]},{"slug":"climate","name":"Climate","description":"Heating, cooling and ventilation: thermostats, heat pumps, air conditioners, fans, humidifiers, air purifiers and water heaters.","icon":"mdi:thermostat","subcategories":[{"slug":"air_purifiers_humidifiers","name":"Air purifiers & humidifiers","icon":"mdi:air-purifier"},{"slug":"fans_ventilation","name":"Fans & ventilation","icon":"mdi:fan"},{"slug":"heat_pumps_air_conditioning","name":"Heat pumps & air conditioning","icon":"mdi:heat-pump"},{"slug":"thermostats_heating","name":"Thermostats & heating","icon":"mdi:radiator"},{"slug":"water_heaters","name":"Water heaters","icon":"mdi:water-boiler"}]},{"slug":"computers_network","name":"Computers & network","description":"Routers, NAS, servers, printers, 3D printers, cloud hosting, developer tools and uptime monitoring.","icon":"mdi:server-network","subcategories":[{"slug":"cloud_developer_tools","name":"Cloud & developer tools","icon":"mdi:cloud-braces"},{"slug":"monitoring","name":"Monitoring","icon":"mdi:monitor-dashboard"},{"slug":"nas_servers","name":"NAS & servers","icon":"mdi:nas"},{"slug":"printers","name":"Printers","icon":"mdi:printer"},{"slug":"routers_network","name":"Routers & network","icon":"mdi:router-wireless"}]},{"slug":"diy_makers","name":"DIY & makers","description":"Build your own: firmware, message brokers, and generic connectors for web APIs, databases, serial ports and Modbus.","icon":"mdi:chip","subcategories":[{"slug":"boards_hardware","name":"Boards & hardware interfaces","icon":"mdi:developer-board"},{"slug":"web_data_connectors","name":"Web & data connectors","icon":"mdi:api"}]},{"slug":"energy","name":"Energy","description":"Solar panels, home batteries, energy meters, EV chargers, generators, UPS, gas and propane tanks, and energy prices.","icon":"mdi:lightning-bolt","subcategories":[{"slug":"backup_power","name":"Backup power","icon":"mdi:battery-charging-high"},{"slug":"energy_prices","name":"Energy prices","icon":"mdi:cash-clock"},{"slug":"ev_charging","name":"EV charging","icon":"mdi:ev-station"},{"slug":"meters_monitoring","name":"Meters & monitoring","icon":"mdi:meter-electric"},{"slug":"solar_batteries","name":"Solar & batteries","icon":"mdi:solar-power-variant"}]},{"slug":"finance","name":"Finance","description":"Bank accounts, budgeting tools, stocks, currency exchange rates and cryptocurrency.","icon":"mdi:finance","subcategories":[]},{"slug":"garden_plants","name":"Garden & plants","description":"Irrigation, lawn mowers, plant sensors, hydroponics and greenhouses.","icon":"mdi:flower","subcategories":[]},{"slug":"health_wellbeing","name":"Health & wellbeing","description":"Scales, toothbrushes, sleep and fitness tracking, glucose monitoring and baby care.","icon":"mdi:heart-pulse","subcategories":[]},{"slug":"helpers","name":"Helpers","description":"Entities you create yourself, without a device behind them: toggles, numbers, timers and schedules, and values calculated from other entities.","icon":"mdi:tools","subcategories":[{"slug":"calculate_value","name":"Calculate a value","icon":"mdi:calculator-variant"},{"slug":"store_value","name":"Store a value","icon":"mdi:form-textbox"}]},{"slug":"hubs_protocols","name":"Hubs & protocols","description":"Smart home hubs and radio protocols that each bring in many kinds of devices.","icon":"mdi:hub","subcategories":[{"slug":"building_automation","name":"Building automation","icon":"mdi:office-building-cog"},{"slug":"smart_home_hubs","name":"Smart home hubs","icon":"mdi:home-automation"},{"slug":"wireless_protocols","name":"Wireless protocols","icon":"mdi:zigbee"}]},{"slug":"lighting","name":"Lighting","description":"Smart bulbs, light strips, fixtures and lighting systems.","icon":"mdi:lightbulb","subcategories":[{"slug":"bulbs_lamps","name":"Bulbs & lamps","icon":"mdi:lamp"},{"slug":"led_strips_controllers","name":"LED strips & controllers","icon":"mdi:led-strip-variant"},{"slug":"lighting_systems","name":"Lighting systems","icon":"mdi:lightbulb-group"}]},{"slug":"local_services","name":"Local services","description":"Waste collection, power outages, parking, fuel prices and other city or utility information.","icon":"mdi:city-variant","subcategories":[]},{"slug":"media_entertainment","name":"Media & entertainment","description":"TVs, speakers, streaming, music services, receivers, game consoles, game servers and radio.","icon":"mdi:television-play","subcategories":[{"slug":"gaming","name":"Gaming","icon":"mdi:gamepad-variant"},{"slug":"music_radio_services","name":"Music & radio services","icon":"mdi:music"},{"slug":"speakers_audio","name":"Speakers & audio","icon":"mdi:speaker"},{"slug":"tv_streaming","name":"TV & streaming","icon":"mdi:television"}]},{"slug":"messaging_notifications","name":"Messaging & notifications","description":"Send and receive messages: push notifications, email, chat apps, SMS and phone calls.","icon":"mdi:message-badge","subcategories":[{"slug":"chat_apps","name":"Chat apps","icon":"mdi:chat"},{"slug":"email_sms_calls","name":"Email, SMS & calls","icon":"mdi:email"},{"slug":"push_notifications","name":"Push notifications","icon":"mdi:bell-ring"}]},{"slug":"news_social_media","name":"News & social media","description":"Follow news and RSS feeds, and follow or post to social networks, blogs and video channels.","icon":"mdi:newspaper-variant","subcategories":[]},{"slug":"other_ecosystems","name":"Other ecosystems","description":"Use your Home Assistant devices in Apple Home, Alexa, Google Home and other platforms.","icon":"mdi:home-export-outline","subcategories":[]},{"slug":"pets","name":"Pets","description":"Feeders, litter boxes, pet doors, pet trackers and aquariums.","icon":"mdi:paw","subcategories":[]},{"slug":"plugs_switches","name":"Plugs & switches","description":"Smart plugs, light switches, dimmers and relays.","icon":"mdi:power-socket-eu","subcategories":[]},{"slug":"presence_location","name":"Presence & location","description":"Know who is home and where devices are: phones, trackers and network presence.","icon":"mdi:map-marker-account","subcategories":[{"slug":"network_presence","name":"Network presence","icon":"mdi:lan-connect"},{"slug":"phones_companion_apps","name":"Phones & companion apps","icon":"mdi:cellphone"},{"slug":"trackers","name":"Trackers","icon":"mdi:crosshairs-gps"}]},{"slug":"productivity_information","name":"Productivity & information","description":"Calendars, to-do and shopping lists, grocery delivery, package tracking, documents, photos and bookmarks.","icon":"mdi:calendar-check","subcategories":[{"slug":"calendars_todos","name":"Calendars & to-dos","icon":"mdi:calendar"},{"slug":"documents_photos","name":"Documents & photos","icon":"mdi:file-document-multiple"},{"slug":"shopping_groceries","name":"Shopping & groceries","icon":"mdi:cart"}]},{"slug":"security_safety","name":"Security & safety","description":"Cameras, doorbells, locks, keypads, alarm systems, sirens, and smoke alarms.","icon":"mdi:shield-home","subcategories":[{"slug":"alarm_systems","name":"Alarm systems","icon":"mdi:alarm-light"},{"slug":"cameras","name":"Cameras","icon":"mdi:cctv"},{"slug":"doorbells_intercoms","name":"Doorbells & intercoms","icon":"mdi:doorbell-video"},{"slug":"locks_access","name":"Locks & access","icon":"mdi:lock"},{"slug":"smoke_co_alarms","name":"Smoke & CO alarms","icon":"mdi:smoke-detector"}]},{"slug":"sensors","name":"Sensors","description":"Motion, door and window, temperature, humidity and air quality sensors.","icon":"mdi:motion-sensor","subcategories":[{"slug":"air_quality","name":"Air quality","icon":"mdi:air-filter"},{"slug":"door_window","name":"Door & window","icon":"mdi:door-open"},{"slug":"motion_presence","name":"Motion & presence","icon":"mdi:walk"},{"slug":"temperature_humidity","name":"Temperature & humidity","icon":"mdi:thermometer-water"}]},{"slug":"vehicles_transport","name":"Vehicles & transport","description":"Cars, EVs, e-bikes, public transport and flight tracking.","icon":"mdi:car","subcategories":[{"slug":"bikes_scooters","name":"Bikes & scooters","icon":"mdi:bicycle"},{"slug":"cars_evs","name":"Cars & EVs","icon":"mdi:car-electric"},{"slug":"flights","name":"Flights","icon":"mdi:airplane"},{"slug":"public_transport","name":"Public transport","icon":"mdi:bus"}]},{"slug":"water","name":"Water","description":"Water meters, leak detection, softeners and filters, tanks, pools and spas.","icon":"mdi:water","subcategories":[{"slug":"meters_leak_detection","name":"Meters & leak detection","icon":"mdi:water-alert"},{"slug":"pools_spas","name":"Pools & spas","icon":"mdi:pool"},{"slug":"water_treatment","name":"Water treatment","icon":"mdi:water-check"}]},{"slug":"weather_alerts","name":"Weather & alerts","description":"Forecasts, outdoor air quality, pollen, and public warnings for storms, floods, earthquakes or air raids.","icon":"mdi:weather-partly-cloudy","subcategories":[{"slug":"air_quality_pollen","name":"Air quality & pollen","icon":"mdi:flower-pollen"},{"slug":"forecasts","name":"Forecasts","icon":"mdi:weather-partly-rainy"},{"slug":"public_warnings","name":"Public warnings","icon":"mdi:alert"}]}];
+    // Letters that are not a letter with an accent, so removing the accents
+    // does not turn them into a plain letter.
+    const SPECIAL_LETTERS = { ß: 'ss', ø: 'o', æ: 'ae', œ: 'oe', ł: 'l', đ: 'd', þ: 'th', ı: 'i' };
+    const CATEGORY_NAMES = {};
+    CATEGORIES.forEach(category => {
+      CATEGORY_NAMES[category.slug] = category.name;
+      category.subcategories.forEach(subcategory => {
+        CATEGORY_NAMES[`${category.slug}.${subcategory.slug}`] = subcategory.name;
+      });
+    });
+
+    // The state of the page lives in the URL: the category and subcategory
+    // in the path, the filters and the search in the query string. The URL
+    // can be shared, and Back and Forward just work. Every action builds the
+    // next state and adds one entry to the history; render() then makes the
+    // page, the controls, and the list match it. The one exception is a
+    // search you are still refining: see unsavedSearch.
+    const FILTERS = ['connection', 'version', 'iot_class', 'quality_scale'];
+    const QUICK_FILTERS = ['featured', 'partners'];
+    const QUERY_KEYS = [...QUICK_FILTERS, ...FILTERS, 'search'];
+    // Best first.
+    const QUALITY_TIERS = ['platinum', 'gold', 'silver', 'bronze'];
+
+    const filterSelects = [...document.querySelectorAll('.integration-filter select')];
+    const quickFilterButtons = [...document.querySelectorAll('.quick-filter')];
+    const categoryLinks = [...document.querySelectorAll('.category-link')];
+    const subcategoryLists = [...document.querySelectorAll('.subcategory-nav')];
+    const subcategoryLinks = [...document.querySelectorAll('.subcategory-link')];
+    const panels = [...document.querySelectorAll('.browse-panel')];
+    const desktop = window.matchMedia('(min-width: 1140px)');
+    const searchInputEl = document.querySelector('.component-search input');
+    const searchClearEl = document.querySelector('.search-clear');
+    const componentContainerEl = document.querySelector('#componentContainer');
+    const resultsCountEl = document.querySelector('.results-count');
+    const searchElsewhereEl = document.querySelector('.search-elsewhere');
+    let integrations = [];
+    let noResultsEl;
+    let shownPlace = null;
+    // Typed in the search field, but not searched for yet.
+    let searchPending = false;
+    // Refining a search shows the results at once, but only writes the URL
+    // once you stop typing. Until then, the search shown lives here.
+    let unsavedSearch = null;
+    let saveSearchTimeout;
+
+    function findCategory(slug) {
+      return CATEGORIES.find(category => category.slug === slug);
+    }
+
+    // /integrations/category/climate/water_heaters/ is Climate, narrowed down
+    // to Water heaters.
+    function readState(url = location) {
+      const state = {};
+      const [, category, subcategory] =
+        url.pathname.match(/^\/integrations\/category\/([^/]+)\/(?:([^/]+)\/)?/) || [];
+      const categoryData = findCategory(category);
+      if (categoryData) {
+        state.category = category;
+        if (categoryData.subcategories.some(item => item.slug === subcategory)) {
+          state.subcategory = subcategory;
+        }
+      }
+
+      const params = new URLSearchParams(url.search);
+      QUERY_KEYS.forEach(key => {
+        const value = (params.get(key) || '').trim();
+        if (value) state[key] = value;
+      });
+      // Featured is "true" when you turned it on. On the main page it is on
+      // by default, so "false" there means you turned it off.
+      if (!['true', 'false'].includes(state.featured) || state.partners) delete state.featured;
+      if (state.featured === 'false' && state.category) delete state.featured;
+      return state;
+    }
+
+    // The state as shown: the URL, plus a search that is not saved to it yet.
+    function currentState() {
+      const state = readState();
+      if (unsavedSearch !== null) state.search = unsavedSearch;
+      return state;
+    }
+
+    // Writes a refined search to the URL. It replaces the entry the search
+    // started, so Back does not walk through every word you typed.
+    function saveSearch() {
+      clearTimeout(saveSearchTimeout);
+      if (unsavedSearch === null) return;
+      history.replaceState(null, '', urlFor(currentState()));
+      unsavedSearch = null;
+    }
+
+    // The main page as you land on it: nothing picked yet.
+    function isLanding(state) {
+      return !state.category && !QUERY_KEYS.some(key => state[key]);
+    }
+
+    // The main page starts with Featured on. That is only a starting point,
+    // so it stays out of the URL: it goes away as soon as you search or pick
+    // a filter, and it never goes along to a category.
+    function showsFeatured(state) {
+      return state.featured === 'true' || isLanding(state);
+    }
+    function urlFor(state) {
+      let path = '/home-assistant/integrations/';
+      if (state.category) {
+        path += `category/${state.category}/`;
+        if (state.subcategory) path += `${state.subcategory}/`;
+      }
+
+      const params = new URLSearchParams();
+      QUERY_KEYS.forEach(key => {
+        if (state[key]) params.set(key, state[key]);
+      });
+      const query = params.toString();
+      return query ? `${path}?${query}` : path;
+    }
+
+    // Undoing everything on the main page shows all integrations, not the
+    // Featured ones you started with. Only a link to the main page lands
+    // there again.
+    function go(state, { landing = false } = {}) {
+      if (!landing && isLanding(state)) state.featured = 'false';
+      saveSearch();
+      history.pushState(null, '', urlFor(state));
+      render();
+    }
+
+    // Switching category does not load a new page: every integration is
+    // already here. Opening a link in a new tab still works as usual.
+    function followInPage(link) {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+
+        go(readState(new URL(link.href, location.href)), { landing: true });
+
+        closePanels();
+        if (componentContainerEl.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+      });
+    }
+
+    // Old URLs keep working: they are turned into the current form once, when
+    // the page loads. Old category links are handled at the top of the page.
+    function upgradeOldURL() {
+      const params = new URLSearchParams(location.search);
+      const hash = decodeURIComponent(location.hash.slice(1));
+      const state = readState();
+
+      const brand = params.get('brands');
+      if (brand === 'featured' || brand === 'partners') state[brand] = 'true';
+      if (hash === 'featured') state.featured = 'true';
+      if (hash === 'works-with-home-assistant') state.partners = 'true';
+      const [hashKey, ...hashValue] = hash.split('/');
+      if (hashValue.length && ['search', ...FILTERS].includes(hashKey)) {
+        state[hashKey] = hashValue.join('/');
+      }
+      if (state.featured && state.partners) delete state.featured;
+      if (hash === 'all' && isLanding(state)) state.featured = 'false';
+      history.replaceState(null, '', urlFor(state));
+    }
+
+    // Once the integrations are in, the list can show.
+    function init() {
+      integrations.forEach(prepareSearch);
+      integrations.sort((a, b) => a.title.toLowerCase().localeCompare(b.title.toLowerCase()));
+      renderCards();
+      render();
+    }
+
+    function render() {
+      const state = currentState();
+      const place = `${state.category || ''}/${state.subcategory || ''}`;
+      if (place !== shownPlace) {
+        showPlace(state);
+        shownPlace = place;
+      }
+
+      // Controls
+      filterSelects.forEach(select => {
+        select.value = state[select.dataset.id] || '#';
+        select.parentElement.classList.toggle('active', Boolean(state[select.dataset.id]));
+      });
+      quickFilterButtons.forEach(button => {
+        const isOn = button.dataset.quickFilter === 'featured' ? showsFeatured(state) : Boolean(state.partners);
+        button.setAttribute('aria-pressed', isOn);
+      });
+      // Only overwrite the search field when it says something else, so typing
+      // is never interrupted.
+      if (!searchPending && searchInputEl.value.trim() !== (state.search || '')) {
+        searchInputEl.value = state.search || '';
+      }
+      updateSearchClear();
+      updateBrowseLinks(state);
+      const filterCount = FILTERS.filter(key => state[key]).length;
+      document.querySelector('.filters-count').textContent = filterCount ? `(${filterCount})` : '';
+
+      searchElsewhereEl.hidden = !state.search;
+
+      // The list, once the integrations are in.
+      if (!noResultsEl) return;
+      const scores = state.search ? searchScores(state.search) : null;
+      const featured = showsFeatured(state);
+      const shown = integrations.filter(
+        integration => inPlace(integration, state) && passesFilters(integration, state, scores, featured)
+      );
+      // Featured is a shortcut, not a way to browse: the sidebar keeps
+      // counting every integration, also while Featured is on.
+      const counts = countPerCategory(state, scores, false);
+      showCategoryCounts(state, counts);
+
+      // While searching, the best matches come first; otherwise, A to Z.
+      const shownSet = new Set(shown);
+      integrations.forEach(integration => {
+        if (!shownSet.has(integration)) showCard(integration, false);
+      });
+      orderCards(scores ? shown.sort((a, b) => scores.get(b) - scores.get(a)) : shown);
+      shown.forEach(integration => showCard(integration, true));
+
+      noResultsEl.style.display = shown.length ? 'none' : '';
+      if (!shown.length) {
+        updateEmptyState(state, state.featured === 'true' ? countPerCategory(state, scores, true) : counts);
+      }
+
+      const total = integrations.filter(integration => inPlace(integration, state)).length;
+      resultsCountEl.textContent =
+        shown.length === total
+          ? `${total.toLocaleString('en-US')} 个集成`
+          : `${shown.length.toLocaleString('en-US')} / ${total.toLocaleString('en-US')} 个集成`;
+      document.querySelectorAll('.browse-panel-show').forEach(button => {
+        button.textContent = `显示 ${shown.length} 个集成`;
+      });
+    }
+
+    // The category and subcategory decide the title, the breadcrumbs, the
+    // description, and what is active in the sidebar. A page that was loaded
+    // has them right already; this keeps them right when you switch.
+    function showPlace(state) {
+      const category = findCategory(state.category);
+      const subcategory = category && category.subcategories.find(item => item.slug === state.subcategory);
+      const title = subcategory
+        ? `${subcategory.name} 集成`
+        : category ? `${category.name} 集成` : MAIN_TITLE;
+      document.title = `${title} - ${SITE_TITLE}`;
+      document.querySelector('h1.title').textContent = title;
+      updateBreadcrumbs(category, subcategory);
+
+      const headerEl = document.querySelector('.category-header');
+      headerEl.hidden = !category;
+      if (category) {
+        headerEl.querySelector('iconify-icon').setAttribute('icon', category.icon);
+        headerEl.querySelector('.category-description-text').textContent = category.description;
+      }
+
+      document.querySelector('.browse-button-icon').setAttribute('icon', category ? category.icon : 'mdi:view-grid-outline');
+      document.querySelector('.browse-button-category').textContent = category ? category.name : '所有分类';
+      document.querySelector('.browse-button-subcategory').textContent = subcategory ? ` › ${subcategory.name}` : '';
+
+      categoryLinks.forEach(link => {
+        const isCurrent = link.dataset.category === (state.category || '');
+        link.classList.toggle('active', isCurrent);
+        setCurrentPage(link, isCurrent && !subcategory);
+      });
+      subcategoryLists.forEach(list => {
+        list.hidden = list.dataset.category !== state.category;
+      });
+      subcategoryLinks.forEach(link => {
+        const isCurrent = link.dataset.category === state.category && link.dataset.subcategory === state.subcategory;
+        link.classList.toggle('active', isCurrent);
+        setCurrentPage(link, isCurrent);
+      });
+    }
+
+    function setCurrentPage(link, isCurrent) {
+      if (isCurrent) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+
+    // Home ▸ Integrations ▸ Climate, like the layout builds them.
+    function updateBreadcrumbs(category, subcategory) {
+      let breadcrumbsEl = document.querySelector('article.page .breadcrumbs');
+      if (!breadcrumbsEl) {
+        breadcrumbsEl = document.createElement('div');
+        breadcrumbsEl.className = 'breadcrumbs';
+        document.querySelector('h1.title').before(breadcrumbsEl);
+      }
+
+      const crumbs = [['/', '首页']];
+      if (category) crumbs.push(['/home-assistant/integrations/', '集成', '']);
+      if (subcategory) crumbs.push([`/integrations/category/${category.slug}/`, category.name, category.slug]);
+      breadcrumbsEl.hidden = crumbs.length === 1;
+      breadcrumbsEl.replaceChildren(...crumbs.flatMap(([href, name, browseCategory], index) => {
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = name;
+        // Integrations and a category work like the links in the sidebar.
+        if (browseCategory !== undefined) {
+          link.dataset.category = browseCategory;
+          followInPage(link);
+        }
+        return index ? [' ▸ ', link] : [link];
+      }));
+    }
+
+    // An integration is in a category when it lists the category itself, or
+    // one of its subcategories.
+    function inCategory(integration, category) {
+      return integration.categories.some(c => c === category || c.startsWith(`${category}.`));
+    }
+
+    function inPlace(integration, state) {
+      if (state.subcategory) {
+        return integration.categories.includes(`${state.category}.${state.subcategory}`);
+      }
+      return !state.category || inCategory(integration, state.category);
+    }
+
+    // Everything except the category: the search and the filters.
+    function passesFilters(integration, state, scores, featured) {
+      if (featured && !integration.featured) return false;
+      if (state.partners && !integration.wwha) return false;
+      if (FILTERS.some(key => state[key] && !matchesFilter(integration, key, state[key]))) return false;
+      if (scores && !scores.has(integration)) return false;
+      return true;
+    }
+
+    // A tier of the quality scale also shows the tiers above it: Silver shows
+    // Platinum, Gold, and Silver. Internal and Legacy are not tiers.
+    function matchesFilter(integration, key, value) {
+      if (key === 'quality_scale' && QUALITY_TIERS.includes(value)) {
+        const tier = QUALITY_TIERS.indexOf(integration.quality_scale);
+        return tier !== -1 && tier <= QUALITY_TIERS.indexOf(value);
+      }
+      return integration[key] == value;
+    }
+
+    // How many integrations each category has with the search and filters
+    // that go along when you switch: the numbers in the sidebar, and where
+    // the empty state points to. The key '' is all integrations.
+    function countPerCategory(state, scores, featured) {
+      const counts = new Map();
+      const add = key => counts.set(key, (counts.get(key) || 0) + 1);
+      integrations.forEach(integration => {
+        if (!passesFilters(integration, state, scores, featured)) return;
+        add('');
+        new Set(integration.categories.map(category => category.split('.')[0])).forEach(add);
+        integration.categories.filter(category => category.includes('.')).forEach(add);
+      });
+      return counts;
+    }
+
+    // While you search or filter, a category without matches fades.
+    function showCategoryCounts(state, counts) {
+      const filtering = QUERY_KEYS.some(key => key !== 'featured' && state[key]);
+      document.querySelectorAll('[data-category-count], [data-subcategory-count]').forEach(el => {
+        const count = counts.get(el.dataset.categoryCount ?? el.dataset.subcategoryCount) || 0;
+        el.textContent = count.toLocaleString('en-US');
+        el.closest('a').classList.toggle('no-results', filtering && count === 0);
+      });
+    }
+
+    // The search and the filters that go along to another category. Featured
+    // only when you turned it on yourself.
+    function carriedState(state) {
+      const carried = {};
+      QUERY_KEYS.forEach(key => {
+        if (state[key]) carried[key] = state[key];
+      });
+      if (carried.featured === 'false') delete carried.featured;
+      return carried;
+    }
+
+    // The links in the sidebar and the breadcrumbs are real links, so they
+    // also work in a new tab. The filters you picked go along.
+    function updateBrowseLinks(state) {
+      const carried = carriedState(state);
+
+      [...categoryLinks, ...document.querySelectorAll('article.page .breadcrumbs a[data-category]')].forEach(link => {
+        link.href = urlFor({ ...carried, category: link.dataset.category });
+      });
+      subcategoryLinks.forEach(link => {
+        // Selecting the current subcategory again shows the whole category.
+        const isCurrent = link.dataset.category === state.category && link.dataset.subcategory === state.subcategory;
+        link.href = urlFor({
+          ...carried,
+          category: link.dataset.category,
+          subcategory: isCurrent ? '' : link.dataset.subcategory,
+        });
+      });
+    }
+
+    categoryLinks.forEach(followInPage);
+    subcategoryLinks.forEach(followInPage);
+
+    filterSelects.forEach(select => select.addEventListener('change', () => {
+      const state = currentState();
+      if (select.value === '#') {
+        delete state[select.dataset.id];
+      } else {
+        state[select.dataset.id] = select.value;
+      }
+      go(state);
+    }));
+
+    // Featured and Works with Home Assistant: one of them, or neither.
+    quickFilterButtons.forEach(button => button.addEventListener('click', () => {
+      const key = button.dataset.quickFilter;
+      const state = currentState();
+      const wasOn = key === 'featured' ? showsFeatured(state) : Boolean(state.partners);
+      QUICK_FILTERS.forEach(quickFilter => delete state[quickFilter]);
+      if (!wasOn) state[key] = 'true';
+      go(state);
+    }));
+
+    function closePanels() {
+      panels.forEach(panel => panel.open && panel.close());
+    }
+
+    document.querySelectorAll('[data-open-panel]').forEach(button => button.addEventListener('click', () => {
+      document.getElementById(button.dataset.openPanel).showModal();
+    }));
+    document.querySelectorAll('[data-close-panel]').forEach(button => button.addEventListener('click', closePanels));
+    // A panel that is open when the window gets wide would stay a modal.
+    desktop.addEventListener('change', closePanels);
+
+    function updateSearchClear() {
+      searchClearEl.style.display = searchInputEl.value ? '' : 'none';
+    }
+
+    function clearSearch() {
+      const state = currentState();
+      delete state.search;
+      searchInputEl.value = '';
+      go(state);
+      searchInputEl.focus();
+    }
+
+    // Starting or clearing a search adds a history entry. Refining it shows
+    // the results right away, and replaces that entry once you stop typing,
+    // so Back does not walk through every word you typed.
+    function search() {
+      clearTimeout(searchTimeout);
+      searchPending = false;
+      const value = searchInputEl.value.trim();
+      if (value === (currentState().search || '')) return;
+      const saved = readState().search;
+      if (saved && value) {
+        unsavedSearch = value === saved ? null : value;
+        clearTimeout(saveSearchTimeout);
+        if (unsavedSearch !== null) saveSearchTimeout = setTimeout(saveSearch, 750);
+        render();
+        return;
+      }
+      const state = currentState();
+      if (value) {
+        state.search = value;
+      } else {
+        delete state.search;
+      }
+      go(state);
+    }
+
+    let searchTimeout;
+    searchInputEl.addEventListener('input', () => {
+      updateSearchClear();
+      searchPending = true;
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(search, 150);
+    });
+    searchInputEl.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && searchInputEl.value) {
+        clearSearch();
+      } else if (event.key === 'Enter') {
+        search();
+        saveSearch();
+      }
+    });
+    searchInputEl.addEventListener('blur', saveSearch);
+    // Reloading, or coming back to the page later, shows the same search.
+    window.addEventListener('pagehide', saveSearch);
+    searchClearEl.addEventListener('click', clearSearch);
+
+    // Lowercase, without accents, and words separated by single spaces.
+    // "Möhlenhoff" becomes "mohlenhoff", and "Nobø" becomes "nobo".
+    function normalizeText(text) {
+      return text
+        .toLowerCase()
+        .replace(/[ßøæœłđþı]/g, letter => SPECIAL_LETTERS[letter])
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
+    }
+
+    // German also writes ä, ö, and ü as ae, oe, and ue, so "moehlenhoff"
+    // finds Möhlenhoff as well.
+    function germanSpelling(text) {
+      return normalizeText(text.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue'));
+    }
+
+    function prepareSearch(integration) {
+      const title = normalizeText(integration.title);
+      const german = germanSpelling(integration.title);
+      integration.searchTitle = german === title ? title : `${title} ${german}`;
+      integration.searchTitleGerman = german;
+      integration.searchTitleWords = [...new Set(integration.searchTitle.split(' '))];
+      integration.searchDomain = normalizeText(integration.domain);
+      integration.searchCategoryWords = normalizeText(
+        integration.categories
+          .flatMap(category => [CATEGORY_NAMES[category.split('.')[0]], CATEGORY_NAMES[category]])
+          .filter(Boolean)
+          .join(' ')
+      ).split(' ').filter(Boolean);
+      integration.searchExtra = normalizeText(`${integration.iot_class} ${integration.quality_scale}`);
+    }
+
+    // The number of edits (a letter added, removed, changed, or two letters
+    // swapped) between two words, or max + 1 when it is more than max.
+    function editDistance(a, b, max) {
+      if (Math.abs(a.length - b.length) > max) return max + 1;
+      let previous = [];
+      let current = Array.from({ length: b.length + 1 }, (_, j) => j);
+      let beforePrevious = [];
+      for (let i = 1; i <= a.length; i++) {
+        beforePrevious = previous;
+        previous = current;
+        current = [i];
+        let rowMin = i;
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          let value = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost);
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+            value = Math.min(value, beforePrevious[j - 2] + 1);
+          }
+          current[j] = value;
+          rowMin = Math.min(rowMin, value);
+        }
+        if (rowMin > max) return max + 1;
+      }
+      return current[b.length];
+    }
+
+    // How well a word with a typo matches: a whole word beats the start of a
+    // longer word, and fewer edits beat more. The start of a word only counts
+    // when the first letter is right, so "philp" finds Philips, but "sonso"
+    // does not find every sensor. Returns 0 when nothing is close enough.
+    function fuzzyScore(term, words, wholeWord, startOfWord) {
+      if (term.length < 4) return 0;
+      const max = term.length >= 7 ? 2 : 1;
+      let best = 0;
+      for (const word of words) {
+        const distance = editDistance(term, word, max);
+        if (distance <= max) {
+          best = Math.max(best, wholeWord - 5 * distance);
+        } else if (word.length > term.length && word[0] === term[0]) {
+          const prefixDistance = editDistance(term, word.slice(0, term.length), max);
+          if (prefixDistance <= max) {
+            best = Math.max(best, startOfWord - 5 * prefixDistance);
+          }
+        }
+      }
+      return best;
+    }
+
+    // How well an integration matches each word of the search: its name counts
+    // most, then its domain, then its categories. Every word has to match.
+    function scoreTerm(integration, term) {
+      if (integration.searchTitleWords.includes(term)) return 120;
+      if (integration.searchTitleWords.some(word => word.startsWith(term))) return 100;
+      if (integration.searchTitle.includes(term)) return 70;
+      if (integration.searchDomain.includes(term)) return 60;
+      const titleTypo = fuzzyScore(term, integration.searchTitleWords, 55, 40);
+      if (titleTypo) return titleTypo;
+      if (integration.searchCategoryWords.some(word => word.startsWith(term))) return 40;
+      const categoryTypo = fuzzyScore(term, integration.searchCategoryWords, 25, 15);
+      if (categoryTypo) return categoryTypo;
+      if (integration.searchExtra.includes(term)) return 10;
+      return 0;
+    }
+function searchScores(search) {
+      const phrase = normalizeText(search);
+      const terms = phrase.split(' ').filter(Boolean);
+      const scores = new Map();
+      if (!terms.length) return scores;
+      integrations.forEach(integration => {
+        let score = 0;
+        for (const term of terms) {
+          const termScore = scoreTerm(integration, term);
+          if (!termScore) return;
+          score += termScore;
+        }
+        if (integration.searchTitle.startsWith(phrase) || integration.searchTitleGerman.startsWith(phrase)) score += 200;
+        // 为精选集成稍作加权，以便打破平局。
+        if (integration.featured) score += 3;
+        scores.set(integration, score);
+      });
+      return scores;
+    }
+
+    // 说明为什么没有显示结果，并只提供适用的解决途径。
+    function updateEmptyState(state, counts) {
+      const filters = [...QUICK_FILTERS, ...FILTERS].filter(key => state[key] && state[key] !== 'false');
+      const placeName = CATEGORY_NAMES[state.subcategory ? `${state.category}.${state.subcategory}` : state.category];
+      const where = placeName ? ` in ${placeName}` : '';
+      const text = noResultsEl.querySelector('.empty-state-text');
+      if (state.search && filters.length) {
+        text.textContent = `在${where}，没有任何结果与“${state.search}”及这些筛选条件匹配。`;
+      } else if (state.search) {
+        text.textContent = `在${where}，没有任何结果与“${state.search}”匹配。`;
+      } else {
+        text.textContent = `${where}没有符合这些筛选条件的集成。`;
+      }
+
+      const show = (action, visible) => {
+        noResultsEl.querySelector(`[data-empty-action="${action}"]`).style.display = visible ? '' : 'none';
+      };
+      // 其他类别中的匹配：指向那里，最匹配的优先。
+      const carried = carriedState(state);
+      const elsewhere = state.category
+        ? CATEGORIES.filter(category => counts.get(category.slug))
+          .sort((a, b) => counts.get(b.slug) - counts.get(a.slug))
+          .slice(0, 6)
+        : [];
+      noResultsEl.querySelector('.empty-state-elsewhere').hidden = !elsewhere.length;
+      noResultsEl.querySelector('.empty-state-categories').replaceChildren(...elsewhere.map(category => {
+        const link = document.createElement('a');
+        link.className = 'empty-state-category';
+        link.href = urlFor({ ...carried, category: category.slug });
+        link.textContent = `${category.name} `;
+        const count = document.createElement('span');
+        count.className = 'category-count';
+        count.textContent = counts.get(category.slug).toLocaleString('en-US');
+        link.append(count);
+        followInPage(link);
+        return link;
+      }));
+
+      const everywhere = state.category ? counts.get('') || 0 : 0;
+      show('search', Boolean(state.search));
+      show('everywhere', everywhere > 0);
+      show('filters', filters.length > 0);
+      const everywhereEl = noResultsEl.querySelector('[data-empty-action="everywhere"]');
+      everywhereEl.href = urlFor(carried);
+      everywhereEl.textContent = `显示所有类别中的全部 ${everywhere.toLocaleString('en-US')} 个结果`;
+    }
+
+    // 卡片只构建一次；筛选器只负责显示、隐藏和排序，因此
+    // 列表会立即更新，且已加载的徽标保持加载状态。
+    function renderCards() {
+      // 注意：假定所有数据均已消毒
+      componentContainerEl.innerHTML = integrations.map(component => `
+        <a href="${component.url}" class="option-card">
+          <div class="img-container">${buildImageEl(component)}</div>
+          <div class='title'>${component.title}</div>
+        </a>
+        `).join('\n') + `
+        <div class="empty-state" style="display: none">
+          <iconify-icon icon="mdi:magnify-close"></iconify-icon>
+          <h2>未找到集成</h2>
+          <p class="empty-state-text"></p>
+          <div class="empty-state-elsewhere" hidden>
+            <p>在其他类别中找到：</p>
+            <div class="empty-state-categories"></div>
+          </div>
+          <div class="empty-state-actions">
+            <button type="button" class="empty-state-action" data-empty-action="search">清除搜索</button>
+            <a class="empty-state-action" data-empty-action="everywhere" href="/home-assistant/integrations/">搜索所有类别</a>
+            <button type="button" class="empty-state-action" data-empty-action="filters">清除筛选条件</button>
+          </div>
+          <p class="empty-state-marketplace">社区可能制作了未在此列出的集成。你可以在 Home Assistant 中通过<a href="/home-assistant/integrations/marketplace/">市场（Marketplace）</a>安装它。</p>
+        </div>`;
+      const cards = componentContainerEl.querySelectorAll('.option-card');
+      integrations.forEach((integration, index) => {
+        integration.card = cards[index];
+      });
+      noResultsEl = componentContainerEl.querySelector('.empty-state');
+      noResultsEl.querySelector('[data-empty-action="search"]').addEventListener('click', clearSearch);
+      followInPage(noResultsEl.querySelector('[data-empty-action="everywhere"]'));
+      noResultsEl.querySelector('[data-empty-action="filters"]').addEventListener('click', () => {
+        const state = currentState();
+        go({ category: state.category, subcategory: state.subcategory, search: state.search });
+        searchInputEl.focus();
+      });
+    }
+
+    function showCard(integration, show) {
+      if (integration.shown === show) return;
+      integration.card.style.display = show ? '' : 'none';
+      integration.shown = show;
+    }
+
+    // 将显示的卡片按此顺序排列。卡片在页面本身中移动，
+    // 因此键盘和屏幕阅读器会遵循相同的顺序。隐藏的卡片
+    // 可以留在原处。移动卡片开销较大，因此只移动位置
+    // 不正确的卡片：当你细化搜索时，通常一张都不用移动。
+    function orderCards(ordered) {
+      const position = new Map();
+      [...componentContainerEl.children].forEach((card, index) => position.set(card, index));
+      const positions = ordered.map(integration => position.get(integration.card));
+      const inPlace = longestIncreasing(positions);
+      let next = noResultsEl;
+      for (let i = ordered.length - 1; i >= 0; i--) {
+        const card = ordered[i].card;
+        if (!inPlace.has(i)) componentContainerEl.insertBefore(card, next);
+        next = card;
+      }
+    }
+
+    // 找出最长的一段只递增的数字序列（不必相邻）。
+    // 这些卡片已经处于正确的顺序。
+    function longestIncreasing(numbers) {
+      if (numbers.every((number, i) => i === 0 || numbers[i - 1] < number)) {
+        return new Set(numbers.keys());
+      }
+      // tails[length - 1] 是结束该长度最佳序列的索引。
+      const tails = [];
+      const previous = [];
+      numbers.forEach((number, i) => {
+        let low = 0;
+        let high = tails.length;
+        while (low < high) {
+          const middle = (low + high) >> 1;
+          if (numbers[tails[middle]] < number) low = middle + 1;
+          else high = middle;
+        }
+        previous[i] = low > 0 ? tails[low - 1] : -1;
+        tails[low] = i;
+      });
+      const run = new Set();
+      for (let i = tails[tails.length - 1]; i >= 0; i = previous[i]) run.add(i);
+      return run;
+    }
+
+    function buildImageEl(component) {
+      const urlBase = [
+        'https://brands.home-assistant.io',
+        component.ha_brand ? 'brands' : '_',
+        component.domain,
+        'icon'
+      ].join('/');
+
+      return `<img src="${urlBase}.png" srcset="${urlBase}@2x.png 2x" loading="lazy" decoding="async" alt="">`;
+    }
+
+    // URL、标题、侧边栏以及后退和前进功能立即生效。
+    // 列表会在集成加载完成后随之更新。
+    upgradeOldURL();
+    // 后退和前进会显示页面当时的状态，因此尚未保存的
+    // 搜索会被丢弃。
+    window.addEventListener('popstate', () => {
+      clearTimeout(saveSearchTimeout);
+      unsavedSearch = null;
+      render();
+    });
+    render();
+    if (document.activeElement === document.body) {
+      searchInputEl.focus({ preventScroll: true });
+    }
+
+    fetch('/home-assistant/integrations/data.json')
+      .then(response => response.json())
+      .then(data => {
+        integrations = data;
+        init();
+      })
+      .catch(() => {
+        resultsCountEl.textContent = "无法加载集成。请重新加载页面后重试。";
+      });
+  })();
+</script>
+
+</div>
+</div><noscript>
+  <nav class="noscript-categories" aria-label="集成类别">
+    <ul>
+      <li><a href="/home-assistant/integrations/">所有集成</a></li>
+      <li><a href="/home-assistant/integrations/category/ai_voice/">AI & voice</a></li>
+      <li><a href="/home-assistant/integrations/category/appliances_cleaning/">Appliances & cleaning</a></li>
+      <li><a href="/home-assistant/integrations/category/blinds_curtains/">Blinds & curtains</a></li>
+      <li><a href="/home-assistant/integrations/category/buttons_remotes/">Buttons & remotes</a></li>
+      <li><a href="/home-assistant/integrations/category/climate/">Climate</a></li>
+      <li><a href="/home-assistant/integrations/category/computers_network/">Computers & network</a></li>
+      <li><a href="/home-assistant/integrations/category/diy_makers/">DIY & makers</a></li>
+      <li><a href="/home-assistant/integrations/category/energy/">Energy</a></li>
+      <li><a href="/home-assistant/integrations/category/finance/">Finance</a></li>
+      <li><a href="/home-assistant/integrations/category/garden_plants/">Garden & plants</a></li>
+      <li><a href="/home-assistant/integrations/category/health_wellbeing/">Health & wellbeing</a></li>
+      <li><a href="/home-assistant/integrations/category/helpers/">Helpers</a></li>
+      <li><a href="/home-assistant/integrations/category/hubs_protocols/">Hubs & protocols</a></li>
+      <li><a href="/home-assistant/integrations/category/lighting/">Lighting</a></li>
+      <li><a href="/home-assistant/integrations/category/local_services/">Local services</a></li>
+      <li><a href="/home-assistant/integrations/category/media_entertainment/">Media & entertainment</a></li>
+      <li><a href="/home-assistant/integrations/category/messaging_notifications/">Messaging & notifications</a></li>
+      <li><a href="/home-assistant/integrations/category/news_social_media/">News & social media</a></li>
+      <li><a href="/home-assistant/integrations/category/other_ecosystems/">Other ecosystems</a></li>
+      <li><a href="/home-assistant/integrations/category/pets/">Pets</a></li>
+      <li><a href="/home-assistant/integrations/category/plugs_switches/">Plugs & switches</a></li>
+      <li><a href="/home-assistant/integrations/category/presence_location/">Presence & location</a></li>
+      <li><a href="/home-assistant/integrations/category/productivity_information/">Productivity & information</a></li>
+      <li><a href="/home-assistant/integrations/category/security_safety/">Security & safety</a></li>
+      <li><a href="/home-assistant/integrations/category/sensors/">Sensors</a></li>
+      <li><a href="/home-assistant/integrations/category/vehicles_transport/">Vehicles & transport</a></li>
+      <li><a href="/home-assistant/integrations/category/water/">Water</a></li>
+      <li><a href="/home-assistant/integrations/category/weather_alerts/">Weather & alerts</a></li>
+    </ul>
+  </nav>
+  <ul>
+    <li><a href='/home-assistant/integrations/3_day_blinds/'>3 Day Blinds</a></li>
+    <li><a href='/home-assistant/integrations/amp_motorization/'>AMP Motorization</a></li>
+    <li><a href='/home-assistant/integrations/acomax/'>Acomax</a></li>
+    <li><a href='/home-assistant/integrations/aladdin_connect/'>Aladdin Connect</a></li>
+    <li><a href='/home-assistant/integrations/avosdim/'>Avosdim</a></li>
+    <li><a href='/home-assistant/integrations/blebox/'>BleBox devices</a></li>
+    <li><a href='/home-assistant/integrations/bliss_automation/'>Bliss Automation</a></li>
+    <li><a href='/home-assistant/integrations/bloc_blinds/'>Bloc Blinds</a></li>
+    <li><a href='/home-assistant/integrations/bond/'>Bond</a></li>
+    <li><a href='/home-assistant/integrations/brel_home/'>Brel Home</a></li>
+    <li><a href='/home-assistant/integrations/brunt/'>Brunt Blind Engine</a></li>
+    <li><a href='/home-assistant/integrations/chacon_dio/'>Chacon DiO</a></li>
+    <li><a href='/home-assistant/integrations/decorquip/'>Decorquip Dream</a></li>
+    <li><a href='/home-assistant/integrations/diaz/'>Diaz</a></li>
+    <li><a href='/home-assistant/integrations/dooya/'>Dooya</a></li>
+    <li><a href='/home-assistant/integrations/eltako/'>Eltako</a></li>
+    <li><a href='/home-assistant/integrations/fluss/'>Fluss+</a></li>
+    <li><a href='/home-assistant/integrations/garadget/'>Garadget</a></li>
+    <li><a href='/home-assistant/integrations/gaviota/'>Gaviota</a></li>
+    <li><a href='/home-assistant/integrations/gogogate2/'>Gogogate2 and ismartgate</a></li>
+    <li><a href='/home-assistant/integrations/havana_shade/'>Havana Shade</a></li>
+    <li><a href='/home-assistant/integrations/heicko/'>Heicko</a></li>
+    <li><a href='/home-assistant/integrations/hunterdouglas_powerview/'>Hunter Douglas PowerView</a></li>
+    <li><a href='/home-assistant/integrations/hurrican_shutters_wholesale/'>Hurrican Shutters Wholesale</a></li>
+    <li><a href='/home-assistant/integrations/inspired_shades/'>Inspired Shades</a></li>
+    <li><a href='/home-assistant/integrations/kaiser_nienhaus/'>Kaiser Nienhaus</a></li>
+    <li><a href='/home-assistant/integrations/krispol/'>Krispol</a></li>
+    <li><a href='/home-assistant/integrations/linx/'>Linx</a></li>
+    <li><a href='/home-assistant/integrations/lutron/'>Lutron</a></li>
+    <li><a href='/home-assistant/integrations/lutron_caseta/'>Lutron Caséta</a></li>
+    <li><a href='/home-assistant/integrations/luxaflex/'>Luxaflex</a></li>
+    <li><a href='/home-assistant/integrations/madeco/'>Madeco</a></li>
+    <li><a href='/home-assistant/integrations/martec/'>Martec</a></li>
+    <li><a href='/home-assistant/integrations/motion_blinds/'>Motionblinds</a></li>
+    <li><a href='/home-assistant/integrations/motionblinds_ble/'>Motionblinds Bluetooth</a></li>
+    <li><a href='/home-assistant/integrations/motionblinds_matter/'>Motionblinds Matter</a></li>
+    <li><a href='/home-assistant/integrations/nice_go/'>Nice G.O.</a></li>
+    <li><a href='/home-assistant/integrations/opengarage/'>OpenGarage</a></li>
+    <li><a href='/home-assistant/integrations/pglab/'>PG LAB Electronics</a></li>
+    <li><a href='/home-assistant/integrations/raven_rock_mfg/'>Raven Rock MFG</a></li>
+    <li><a href='/home-assistant/integrations/acmeda/'>Rollease Acmeda Automate</a></li>
+    <li><a href='/home-assistant/integrations/screenaway/'>ScreenAway</a></li>
+    <li><a href='/home-assistant/integrations/slide/'>Slide</a></li>
+    <li><a href='/home-assistant/integrations/slide_local/'>Slide Local</a></li>
+    <li><a href='/home-assistant/integrations/smart_home/'>Smart Home</a></li>
+    <li><a href='/home-assistant/integrations/smart_rollos/'>Smart Rollos</a></li>
+    <li><a href='/home-assistant/integrations/smart_blinds/'>Smartblinds</a></li>
+    <li><a href='/home-assistant/integrations/soma/'>Soma Connect</a></li>
+    <li><a href='/home-assistant/integrations/somfy_mylink/'>Somfy MyLink</a></li>
+    <li><a href='/home-assistant/integrations/switchbot/'>SwitchBot Bluetooth</a></li>
+    <li><a href='/home-assistant/integrations/switchbot_cloud/'>SwitchBot Cloud</a></li>
+    <li><a href='/home-assistant/integrations/switchbot_matter/'>SwitchBot Matter</a></li>
+    <li><a href='/home-assistant/integrations/switcher_kis/'>Switcher</a></li>
+    <li><a href='/home-assistant/integrations/tailwind/'>Tailwind</a></li>
+    <li><a href='/home-assistant/integrations/ublockout/'>Ublockout</a></li>
+    <li><a href='/home-assistant/integrations/uprise_smart_shades/'>Uprise Smart Shades</a></li>
+    <li><a href='/home-assistant/integrations/velux/'>Velux</a></li>
+    <li><a href='/home-assistant/integrations/wmspro/'>WMS WebControl pro</a></li>
+    <li><a href='/home-assistant/integrations/wilight/'>WiLight</a></li>
+    <li><a href='/home-assistant/integrations/ismartwindow/'>iSmartWindow</a></li>
+    <li><a href='/home-assistant/integrations/iotty/'>iotty</a></li></ul>
+</noscript>
+
+
+  
+
+
+
+  
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+        </div>
+      </div>
+
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+
+  </body>
+</html>

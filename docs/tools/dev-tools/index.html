@@ -1,0 +1,1526 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>工具 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="使用 Home Assistant 中的工具检查您的配置、查看实体的状态，并测试动作、模板、事件和 Assist 语句。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/docs/tools/dev-tools/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="工具">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/docs/tools/dev-tools/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="使用 Home Assistant 中的工具检查您的配置、查看实体的状态，并测试动作、模板、事件和 Assist 语句。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="工具">
+<meta name="twitter:description" content="使用 Home Assistant 中的工具检查您的配置、查看实体的状态，并测试动作、模板、事件和 Assist 语句。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a class="active" href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#yaml-%E6%A0%87%E7%AD%BE%E9%A1%B5">YAML 标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%87%8D%E6%96%B0%E5%8A%A0%E8%BD%BD-yaml-%E9%85%8D%E7%BD%AE">重新加载 YAML 配置</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%8A%B6%E6%80%81%E6%A0%87%E7%AD%BE%E9%A1%B5">状态标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%AD%9B%E9%80%89%E5%AE%9E%E4%BD%93%E5%88%97%E8%A1%A8">筛选实体列表</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE%E5%AE%9E%E4%BD%93%E7%9A%84%E7%8A%B6%E6%80%81">设置实体的状态</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E6%A0%87%E7%AD%BE%E9%A1%B5">动作标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%89%A7%E8%A1%8C%E5%8A%A8%E4%BD%9C">执行动作</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%9C%A8-yaml-%E6%A8%A1%E5%BC%8F%E4%B8%8B%E6%89%A7%E8%A1%8C%E5%8A%A8%E4%BD%9C">在 YAML 模式下执行动作</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%8E%86%E5%8F%B2%E6%A0%87%E7%AD%BE%E9%A1%B5">动作历史标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%9F%A5%E7%9C%8B%E5%8A%A8%E4%BD%9C%E5%8E%86%E5%8F%B2">查看动作历史</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%9F%A5%E7%9C%8B%E5%8A%A8%E4%BD%9C%E7%9A%84%E8%AF%A6%E7%BB%86%E4%BF%A1%E6%81%AF">查看动作的详细信息</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A4%8D%E5%88%B6%E5%8A%A8%E4%BD%9C%E7%9A%84-yaml">复制动作的 YAML</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%86%8D%E6%AC%A1%E6%89%A7%E8%A1%8C%E5%8A%A8%E4%BD%9C">再次执行动作</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%A8%A1%E6%9D%BF%E7%BC%96%E8%BE%91%E5%99%A8%E6%A0%87%E7%AD%BE%E9%A1%B5">模板编辑器标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%B5%8B%E8%AF%95%E6%A8%A1%E6%9D%BF">测试模板</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6%E9%80%89%E9%A1%B9%E5%8D%A1">事件选项卡</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%A7%A6%E5%8F%91%E4%BA%8B%E4%BB%B6">触发事件</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%9B%91%E5%90%AC%E4%BA%8B%E4%BB%B6">监听事件</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%BB%9F%E8%AE%A1%E9%80%89%E9%A1%B9%E5%8D%A1">统计选项卡</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BF%AE%E5%A4%8D%E7%BB%9F%E8%AE%A1%E9%97%AE%E9%A2%98">修复统计问题</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%B0%83%E6%95%B4%E7%BB%9F%E8%AE%A1%E4%BF%A1%E6%81%AF">调整统计信息</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%88%A0%E9%99%A4%E7%BB%9F%E8%AE%A1%E4%BF%A1%E6%81%AF">删除统计信息</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%88%A0%E9%99%A4%E6%97%B6%E9%97%B4%E8%8C%83%E5%9B%B4%E5%86%85%E7%9A%84%E7%BB%9F%E8%AE%A1%E4%BF%A1%E6%81%AF">删除时间范围内的统计信息</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#assist-%E9%80%89%E9%A1%B9%E5%8D%A1">Assist 选项卡</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%B5%8B%E8%AF%95%E5%8F%A5%E5%AD%90">测试句子</a></li>
+</ul>
+</li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/docs/">Documentation</a>
+          
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/docs/tools/">Tools</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Documentation",
+            "item": "https://www.hasscn.top/home-assistant/docs/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Tools",
+            "item": "https://www.hasscn.top/home-assistant/docs/tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "工具",
+            "item": "https://www.hasscn.top/home-assistant/docs/tools/dev-tools/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        工具
+      
+    </h1>
+  </header>
+  
+  
+  <p><strong>工具</strong>让您可以查看 Home Assistant 中正在发生的事情并进行尝试，而无需先创建<span class="terminology">automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span>（自动化）或仪表盘。例如，您可以查看某个<span class="terminology">entity<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>（实体）的当前<span class="terminology">state<span class="terminology-tooltip">状态保存实体的相关信息，例如灯是开还是关。每个实体恰好有一个状态，且状态一次只保存一个值。不过，实体可以存储与该状态相关的属性，例如亮度、颜色或计量单位。<a class="terminology-link" href="/home-assistant/docs/configuration/state_object/"> [Learn more]</a></span></span>（状态）、控制某个<span class="terminology">device<span class="terminology-tooltip">设备是一种模型，表示包含实体的物理或逻辑单元。</span></span>（设备）、测试<span class="terminology">template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span>（模板），或者查看发生了哪些<span class="terminology">events<span class="terminology-tooltip">每当 Home Assistant 中发生某些事情时，就会触发一个事件。例如，当实体的状态发生变化、执行诸如 <code>light.turn_on</code> 之类的动作，或 Home Assistant 启动时，都会触发不同类型的事件。所有实体都会产生状态变化事件。每当实体的状态或属性发生变化时，就会产生一个状态变化事件。事件可用于触发自动化。例如，当某个房间中的灯打开时，你可以触发自动化来打开该房间的扬声器。<a class="terminology-link" href="/home-assistant/docs/configuration/events/"> [Learn more]</a></span></span>（事件）。工具对所有管理员都有用，而不仅仅是开发者。</p>
+<p>工具仅对管理员可用。</p>
+<p>要打开工具，请前往 <a href="https://my.home-assistant.io/redirect/tools_yaml" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong></a>。</p>
+<p class="img">
+<img src="/home-assistant/images/screenshots/tools.png" alt="Screenshot showing the Tools page in Home Assistant">
+Home Assistant 工具页面的截图。
+</p>
+<p>工具页面包含以下标签页：</p>
+<ul>
+<li>
+<a href="#yaml-tab"><strong>YAML</strong> 标签页</a>：检查您的配置、重新加载 YAML 配置，以及重启 Home Assistant。</li>
+<li>
+<a href="#states-tab"><strong>状态</strong> 标签页</a>：查看实体的当前状态和属性，并设置状态以测试自动化。</li>
+<li>
+<a href="#actions-tab"><strong>动作</strong> 标签页</a>：执行任何<span class="terminology">action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span>（动作），例如控制设备。</li>
+<li>
+<a href="#action-history-tab"><strong>动作历史</strong> 标签页</a>：查看在您选择的时间段内执行过的动作。</li>
+<li>
+<a href="#template-editor-tab"><strong>模板</strong> 标签页</a>：编写模板并立即查看其结果。</li>
+<li>
+<a href="#events-tab"><strong>事件</strong> 标签页</a>：触发事件，或监听事件以查看会发生什么。</li>
+<li>
+<a href="#statistics-tab"><strong>统计</strong> 标签页</a>：查找、修复和调整<span class="terminology">long-term statistics<span class="terminology-tooltip">Home Assistant 会为具有状态类别（如 measurement、total 或 total increasing）的传感器保存统计数据。每 5 分钟保存一次短期统计数据，默认在 10 天后删除。每小时保存一次长期统计数据，这些数据不会被自动删除。能源仪表盘和统计卡片会使用这些数据。<a class="terminology-link" href="/home-assistant/docs/configuration/long-term-statistics/"> [Learn more]</a></span></span>（长期统计）。</li>
+<li>
+<a href="#assist-tab"><strong>Assist</strong> 标签页</a>：测试 Assist 如何理解一句话。</li>
+</ul>
+<h2>YAML 标签页 <a class="title-link" name="yaml-" href="#yaml-"></a>
+</h2>
+<p>YAML 标签页提供了触发配置文件检查和重新加载配置的按钮。重新加载是应用您对配置所做更改所必需的。</p>
+<p>它与<strong>快速重新加载</strong>几乎相同，后者可以从 <a href="https://my.home-assistant.io/redirect/system_dashboard" class="my" target="_blank"><strong>设置</strong> &gt; <strong>系统</strong></a> 下的电源 <iconify-icon inline icon="mdi:power" title="Power"></iconify-icon> 图标打开。唯一的区别是<strong>快速重新加载</strong>会重新加载所有配置，而此 YAML 标签页允许您一次只重新加载一个特定的配置。快速重新加载的步骤，请参阅<a href="/home-assistant/common-tasks/general/restarting/#reloading-the-yaml-configuration">重新加载 YAML 配置</a>。</p>
+<h3>重新加载 YAML 配置 <a class="title-link" name="-yaml-" href="#-yaml-"></a>
+</h3>
+<p>要使配置更改生效，必须重新加载配置。Home Assistant 中大多数集成（不与<span class="terminology">devices<span class="terminology-tooltip">设备是一种模型，表示包含实体的物理或逻辑单元。</span></span>（设备）或<span class="terminology">services<span class="terminology-tooltip">表示某个并不附带硬件事物的实体的条目。服务可以代表在线提供商、某个程序， 或 Home Assistant 自行计算出的值。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#devices-and-services"> [Learn more]</a></span></span>（服务）交互的集成）都可以重新加载对 <span class="terminology"><code>configuration.yaml</code><span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span> 中其配置所做的更改，而无需重启 Home Assistant。</p>
+<ol>
+<li>
+<p>前往 <a href="https://my.home-assistant.io/redirect/tools_yaml" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>YAML</strong></a>，并向下滚动到 <strong>YAML 配置重新加载</strong> 部分。或者，在界面的任意位置按 <strong>C</strong> 键打开<a href="/home-assistant/docs/tools/quick-search/">快速搜索</a>的命令面板，然后搜索 <code>reload</code>。</p>
+<ul>
+<li>您将看到一个集成列表，例如<strong>自动化</strong>或<strong>对话</strong>。</li>
+</ul>
+<p><img src="/home-assistant/images/docs/configuration/reloading_config.png" alt="Reload configuration changes"></p>
+</li>
+<li>
+<p>根据您在列表中找到的内容，您可以继续重新加载，或者需要重启 Home Assistant：</p>
+<ul>
+<li>如果该集成在列表中，请选择它以重新加载设置。
+<ul>
+<li>例如，如果您更改了<a href="/home-assistant/docs/configuration/basic/">常规设置</a>，可以选择<strong>位置与自定义</strong>来应用这些更改。</li>
+</ul>
+</li>
+<li>如果该集成不在列表中，您需要<strong>重启</strong> Home Assistant 才能使更改生效。</li>
+</ul>
+</li>
+</ol>
+<h2>状态标签页 <a class="title-link" name="" href="#"></a>
+</h2>
+<p><strong>状态</strong>标签页列出了您所有的<span class="terminology">entities<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>（实体），以及它们当前的<span class="terminology">state<span class="terminology-tooltip">状态保存实体的相关信息，例如灯是开还是关。每个实体恰好有一个状态，且状态一次只保存一个值。不过，实体可以存储与该状态相关的属性，例如亮度、颜色或计量单位。<a class="terminology-link" href="/home-assistant/docs/configuration/state_object/"> [Learn more]</a></span></span>（状态）和属性。这就是 Home Assistant 在那一刻所看到的内容。</p>
+<p>您也可以在这里设置实体的状态。这只会改变 Home Assistant 显示的内容，并不会控制<span class="terminology">device<span class="terminology-tooltip">设备是一种模型，表示包含实体的物理或逻辑单元。</span></span>（设备）。例如，将 <code>light.bedroom</code> 从 <code>off</code> 设置为 <code>on</code> 并不会打开灯。不过，以该状态变化为<span class="terminology">trigger<span class="terminology-tooltip">触发器是自动化的一个组成部分，当特定事件发生时使自动化启动，例如，日落时、门打开时，或按钮被按下时。<a class="terminology-link" href="/home-assistant/docs/automation/trigger/"> [Learn more]</a></span></span>（触发器）的<span class="terminology">Automations<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span>（自动化）仍会启动，这使得它对测试很有用。此更改是临时的：下次设备报告其状态时，Home Assistant 会再次显示真实状态。要控制设备，请改为在<a href="#actions-tab">动作标签页</a>中执行<span class="terminology">action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span>（动作）。</p>
+<h3>筛选实体列表 <a class="title-link" name="-1" href="#-1"></a>
+</h3>
+<p>列表可能包含数百个<span class="terminology">entities<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>（实体）。要找到您要找的实体，或者检查哪些实体具有某个<span class="terminology">state<span class="terminology-tooltip">状态保存实体的相关信息，例如灯是开还是关。每个实体恰好有一个状态，且状态一次只保存一个值。不过，实体可以存储与该状态相关的属性，例如亮度、颜色或计量单位。<a class="terminology-link" href="/home-assistant/docs/configuration/state_object/"> [Learn more]</a></span></span>（状态）或属性，请筛选列表。例如，您可以显示所有已开启的<span class="terminology">lights<span class="terminology-tooltip">灯具有可控制的亮度，还可以选择支持色温或 RGB 颜色控制。<a class="terminology-link" href="/home-assistant/integrations/light"> [Learn more]</a></span></span>（灯），或某个<span class="terminology">area<span class="terminology-tooltip">Home Assistant 中的区域是设备和实体的<a href="/home-assistant/docs/organizing/">逻辑分组</a>，代表您家中的一个房间或空间，例如客厅、厨房或车库。<a class="terminology-link" href="/home-assistant/docs/organizing/areas/"> [Learn more]</a></span></span>（区域）中的所有实体。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_states" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>状态</strong></a>。</li>
+<li>可选：要显示更多列，请在列表上方选择<strong>设备</strong>、<strong>区域</strong>或<strong>属性</strong>。这些选项在窄屏上不会显示。</li>
+<li>在列上方的筛选字段中，输入您要查找的文本。
+<ul>
+<li>筛选不区分大小写，并匹配文本的任意部分。要使用通配符，请输入 <code>*</code>，例如 <code>office*light</code>。</li>
+<li>
+<strong>筛选实体</strong>匹配实体 ID 和实体名称。</li>
+<li>
+<strong>筛选属性</strong>匹配属性的名称和值。要筛选特定属性，请输入其名称和值，以冒号分隔。例如，<code>location:3</code> 显示名称包含 <code>location</code> 且值包含 <code>3</code> 的属性的实体。</li>
+<li>结果：列表只显示匹配所有筛选条件的实体。</li>
+</ul>
+</li>
+</ol>
+<h3>设置实体的状态 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<p>使用此功能可以在不更改设备的情况下，测试自动化对状态变化的反应。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p><strong>设备意外动作的风险</strong></p>
+<p>设置状态会启动所有以该状态变化为触发器的自动化。这些自动化控制真实的设备和服务。</p>
+<p>为避免这种情况：</p>
+<ul>
+<li>
+<p>在设置状态之前，检查哪些自动化会响应此实体。</p>
+</li>
+<li>
+<p>关闭您不希望运行的这些自动化。</p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_states" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>状态</strong></a>。</li>
+<li>在列表中，选择实体 ID。或者，在顶部的<strong>设置状态</strong>部分，选择<strong>选择实体</strong>并选择该实体。
+<ul>
+<li>结果：<strong>设置状态</strong>部分会显示该实体当前的状态和属性。</li>
+</ul>
+</li>
+<li>在<strong>状态</strong>下，输入新状态。要测试触发器，请重现它所响应的变化，即其<strong>从</strong>和<strong>到</strong>选项中设置的值。如果实体已经处于新状态，请先将其设置为另一个状态。再次设置相同的状态不算状态变化，因此触发器不会响应。</li>
+<li>可选：在**状态属性（YAML，可选）**下，更改属性。</li>
+<li>选择<strong>设置状态</strong>。
+<ul>
+<li>结果：Home Assistant 显示新状态，以该状态变化为触发器的自动化会启动。设备不会更改。</li>
+</ul>
+</li>
+<li>可选：要将实体的当前状态重新加载到表单中，请选择<strong>刷新</strong> <iconify-icon inline icon="mdi:refresh" title="Refresh"></iconify-icon>。</li>
+</ol>
+<h2>动作标签页 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p><strong>动作</strong>标签页让您可以执行 Home Assistant 中可用的任何<span class="terminology">action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span>（动作），而无需创建<span class="terminology">automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span>（自动化）或<span class="terminology">script<span class="terminology-tooltip">脚本是一组已保存的步骤列表，在您启动它时运行，例如从仪表盘、通过 Assist 或从自动化中启动。与自动化不同，脚本没有触发器，因此不会自行启动。<a class="terminology-link" href="/home-assistant/docs/script/"> [Learn more]</a></span></span>（脚本）。您可以用它直接控制<span class="terminology">device<span class="terminology-tooltip">设备是一种模型，表示包含实体的物理或逻辑单元。</span></span>（设备）、在自动化中使用某个动作之前先试用它及其选项，或者查看动作返回的数据。</p>
+<p>动作列表包含所有已设置的<span class="terminology">integrations<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span>（集成）的动作，以及您的脚本。如果缺少某个动作，则提供该动作的集成未设置，或设置不正确。</p>
+<p>大多数动作作用于一个目标，例如某个<span class="terminology">entity<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>（实体）、设备或<span class="terminology">area<span class="terminology-tooltip">Home Assistant 中的区域是设备和实体的<a href="/home-assistant/docs/organizing/">逻辑分组</a>，代表您家中的一个房间或空间，例如客厅、厨房或车库。<a class="terminology-link" href="/home-assistant/docs/organizing/areas/"> [Learn more]</a></span></span>（区域）。在省略目标之前，请先检查该动作的选项，因为某些动作在未选择目标时会作用于所有受支持的实体。</p>
+<h3>执行动作 <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_actions" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>动作</strong></a>。</li>
+<li>在<strong>动作</strong>下拉列表中，选择动作。列表显示每个动作的名称，右侧是其所属的集成。例如，要打开灯，请选择<strong>打开灯</strong>，旁边是<strong>灯</strong>。您也可以按名称、集成或动作 ID 搜索，例如 <code>light.turn_on</code>。
+<ul>
+<li>结果：会显示该动作的选项。</li>
+</ul>
+</li>
+<li>如果该动作接受目标，请选择<strong>添加目标</strong>，然后选择您要控制的对象，例如某个实体或区域。</li>
+<li>可选：要排除某些实体，请选择<strong>排除目标</strong>，然后选择要排除的对象。
+<ul>
+<li>例如，排除某个区域中的一盏灯。详情请参阅<a href="/home-assistant/docs/automation/targets/#excluding-targets">排除目标</a>。</li>
+</ul>
+</li>
+<li>填写您需要的选项。</li>
+<li>选择<strong>执行动作</strong>。
+<ul>
+<li>结果：动作会运行。如果动作返回数据，数据会显示在<strong>响应</strong>下。要在模板中使用这些数据，请选择<strong>以模板形式复制到剪贴板</strong>。</li>
+</ul>
+</li>
+</ol>
+<h3>在 YAML 模式下执行动作 <a class="title-link" name="-yaml--1" href="#-yaml--1"></a>
+</h3>
+<p>某些选项以及<span class="terminology">templates<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span>（模板）仅在 <strong>YAML 模式</strong>下可用。在 <strong>UI 模式</strong>下，这些选项会列在<strong>仅在 YAML 模式下可用的参数</strong>下。</p>
+<ol>
+<li>
+<p>前往 <a href="https://my.home-assistant.io/redirect/tools_actions" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>动作</strong></a>，并在<strong>动作</strong>下拉列表中选择动作。</p>
+</li>
+<li>
+<p>选择 <strong>YAML 模式</strong>。</p>
+<ul>
+<li>结果：动作以 YAML 形式显示。其下方，<strong>所有可用参数</strong>列出了该动作的所有选项。</li>
+</ul>
+</li>
+<li>
+<p>编辑 YAML。要填入示例值，请选择<strong>填入示例数据</strong>。</p>
+<ul>
+<li>
+<p>例如，以红色全亮度打开一盏灯：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">action</span><span class="pi">:</span> <span class="s">light.turn_on</span>
+<span class="na">target</span><span class="pi">:</span>
+  <span class="na">entity_id</span><span class="pi">:</span> <span class="s">light.bedroom</span>
+<span class="na">data</span><span class="pi">:</span>
+  <span class="na">brightness</span><span class="pi">:</span> <span class="m">255</span>
+  <span class="na">rgb_color</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">255</span><span class="pi">,</span> <span class="nv">0</span><span class="pi">,</span> <span class="nv">0</span><span class="pi">]</span>
+</code></pre></div></div>
+</li>
+</ul>
+</li>
+<li>
+<p>选择<strong>执行动作</strong>。</p>
+<ul>
+<li>结果：动作会运行。如果动作返回数据，数据会显示在<strong>响应</strong>下。</li>
+</ul>
+</li>
+</ol>
+<h2>动作历史标签页 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p><strong>动作历史</strong>标签页列出了在您选择的时间段内 Home Assistant 中执行过的<span class="terminology">actions<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span>（动作）。对于每个动作，它会显示该动作作用于什么、由什么执行，以及何时执行。您可以用它来查明某个<span class="terminology">device<span class="terminology-tooltip">设备是一种模型，表示包含实体的物理或逻辑单元。</span></span>（设备）为何开启或关闭、哪个<span class="terminology">automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span>（自动化）或<span class="terminology">script<span class="terminology-tooltip">脚本是一组已保存的步骤列表，在您启动它时运行，例如从仪表盘、通过 Assist 或从自动化中启动。与自动化不同，脚本没有触发器，因此不会自行启动。<a class="terminology-link" href="/home-assistant/docs/script/"> [Learn more]</a></span></span>（脚本）执行了某个动作，或者某个动作是使用哪些数据执行的。</p>
+<p>仅当 <a href="/home-assistant/integrations/logbook/">Activity</a> 集成已加载时才会显示此标签页。<strong>Activity</strong> 是<a href="/home-assistant/integrations/default_config/">默认配置</a>的一部分。动作历史来自 <a href="/home-assistant/integrations/recorder/">Recorder</a> 维护的数据库，因此它只覆盖 Recorder 保留的时间段。</p>
+<p>列表显示以下列：</p>
+<ul>
+<li>
+<strong>动作</strong>：动作的名称。名称下方显示动作 ID，例如<strong>打开灯</strong>及 <code>light.turn_on</code>。</li>
+<li>
+<strong>目标</strong>：动作所作用的<span class="terminology">entities<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>（实体）、设备、<span class="terminology">areas<span class="terminology-tooltip">Home Assistant 中的区域是设备和实体的<a href="/home-assistant/docs/organizing/">逻辑分组</a>，代表您家中的一个房间或空间，例如客厅、厨房或车库。<a class="terminology-link" href="/home-assistant/docs/organizing/areas/"> [Learn more]</a></span></span>（区域）、楼层和标签。</li>
+<li>
+<strong>原因</strong>：执行动作的对象，例如用户、自动化、脚本、状态更改或某个<span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span>（集成）。</li>
+<li>
+<strong>时间</strong>：动作执行的日期和时间，精确到秒。最新的动作显示在最前面。</li>
+</ul>
+<h3>查看动作历史 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_action_history" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>动作历史</strong></a>。
+<ul>
+<li>结果：列表显示从上一个整点开始直到现在的动作。</li>
+</ul>
+</li>
+<li>可选：要显示不同的时间段，请在列表顶部选择日期范围。选择一个预设，或选择开始和结束日期及时间。</li>
+<li>可选：要查找某个动作，请在搜索框中输入文本。搜索会匹配动作名称、动作 ID、目标和原因。</li>
+<li>可选：要显示自您打开此标签页以来执行的动作，请选择<strong>刷新</strong> <iconify-icon inline icon="mdi:refresh" title="Refresh"></iconify-icon>。列表不会自动更新。</li>
+</ol>
+<h3>查看动作的详细信息 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_action_history" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>动作历史</strong></a>，并从列表中选择一个动作。
+<ul>
+<li>结果：对话框会显示该动作的详细信息：
+<ul>
+<li>
+<strong>时间</strong>：动作执行的日期和时间，精确到秒。</li>
+<li>
+<strong>原因</strong>：执行动作的对象或人员，以及（如果可用）触发它的原因。</li>
+<li>
+<strong>用户</strong>：为其执行动作的用户（如果该用户尚未显示为原因）。</li>
+<li>
+<strong>上下文 ID</strong>：执行动作时所在上下文的 ID。您可以用它来查找相关事件。</li>
+<li>
+<strong>数据</strong>：执行动作时使用的数据，以 YAML 格式表示，例如目标和选项。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>可选：如果显示<strong>查看追踪</strong>，请选择它以打开自动化或脚本的<a href="/home-assistant/docs/automation/troubleshooting/#traces">追踪</a>，并查看它为何运行。此选项仅在 Home Assistant 仍保留该次运行的追踪时显示。</li>
+</ol>
+<h3>复制动作的 YAML <a class="title-link" name="-yaml" href="#-yaml"></a>
+</h3>
+<p>您可以复制某个动作的 YAML，并在自动化或脚本中使用它。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_action_history" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>动作历史</strong></a>，并从列表中选择一个动作。</li>
+<li>在动作对话框中，选择<strong>以 YAML 复制</strong> <iconify-icon inline icon="mdi:content-copy" title="Content copy"></iconify-icon> 按钮来复制 YAML。
+<ul>
+<li>结果：该动作连同其目标和数据一起被复制，格式与自动化中的动作相同。</li>
+</ul>
+</li>
+</ol>
+<h3>再次执行动作 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>要使用相同的数据再次执行某个动作：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_action_history" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>动作历史</strong></a>，并从列表中选择一个动作。</li>
+<li>在动作对话框中，选择<strong>再次执行</strong>。仅当该动作仍然可用时才会显示此按钮。
+<ul>
+<li>结果：动作会再次运行，并像第一次一样控制相同的设备。</li>
+</ul>
+</li>
+</ol>
+<h2>模板编辑器标签页 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<p><span class="terminology">Templates<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span>（模板）让您可以根据 Home Assistant 数据创建动态内容，例如列出哪些灯已开启的通知。在<strong>模板</strong>标签页中，您可以编写模板并立即查看其结果，结果基于<span class="terminology">entities<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>（实体）的当前<span class="terminology">states<span class="terminology-tooltip">状态保存实体的相关信息，例如灯是开还是关。每个实体恰好有一个状态，且状态一次只保存一个值。不过，实体可以存储与该状态相关的属性，例如亮度、颜色或计量单位。<a class="terminology-link" href="/home-assistant/docs/configuration/state_object/"> [Learn more]</a></span></span>（状态）。您可以用它在<span class="terminology">automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span>（自动化）、<span class="terminology">script<span class="terminology-tooltip">脚本是一组已保存的步骤列表，在您启动它时运行，例如从仪表盘、通过 Assist 或从自动化中启动。与自动化不同，脚本没有触发器，因此不会自行启动。<a class="terminology-link" href="/home-assistant/docs/script/"> [Learn more]</a></span></span>（脚本）或模板实体中使用模板之前先进行试用。有关模板的介绍，请参阅<a href="/home-assistant/docs/templating/">模板</a>。</p>
+<p>结果会在您输入时更新，也会在模板所使用的状态发生变化时更新。结果下方，编辑器会显示模板何时更新：</p>
+<ul>
+<li>在每分钟的开始，如果模板使用了当前时间。</li>
+<li>当列出的某个实体或域发生变化时。</li>
+<li>当任何状态发生变化时，如果模板使用了所有状态。</li>
+<li>不会自动更新，如果模板未使用任何状态或当前时间。</li>
+</ul>
+<p>您的模板会保存在浏览器中，因此下次打开此标签页时它仍然存在。</p>
+<h3>测试模板 <a class="title-link" name="-10" href="#-10"></a>
+</h3>
+<p>使用此工具在将模板用于其他地方之前，检查模板是否给出您期望的结果。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_template" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Template</strong></a>。</li>
+<li>在<strong>模板编辑器</strong>中，输入您的模板。
+<ul>
+<li>编辑器初始显示一个演示模板。若要从空编辑器开始，请在编辑器工具栏中选择<strong>清除</strong> <iconify-icon inline icon="mdi:trash-can-outline" title="Trash can outline"></iconify-icon>。若要恢复演示模板，请选择<strong>重置为演示模板</strong> <iconify-icon inline icon="mdi:restore" title="Restore"></iconify-icon>。</li>
+<li>若要获取建议（例如实体 ID 的建议），请将光标放在支持此功能的函数内，然后按 <kbd>Ctrl</kbd>+<kbd>Space</kbd>。</li>
+</ul>
+</li>
+<li>如果您的模板使用了仅在自动化或集成中运行时才存在的变量，例如 <code>trigger</code>、<code>this</code> 或 <code>value_json</code>，请在模板顶部使用 <code>{% set %}</code> 自行定义它们。否则，编辑器会显示错误，或显示警告和空结果。有关示例，请参阅<a href="/home-assistant/docs/templating/where-to-use/#testing-an-incoming-data-template">测试传入数据模板</a>。有关详细信息，请参阅<a href="/home-assistant/docs/templating/debugging/#why-does-it-work-in-tools-but-not-in-my-automation">为什么我的模板在工具中表现不同？</a>。</li>
+<li>在<strong>结果</strong>下方，检查输出。
+<ul>
+<li>结果：显示模板的输出及其<strong>结果类型</strong>。如果模板有错误，则会显示错误消息。有关警告和其他问题，请参阅<a href="/home-assistant/docs/templating/debugging/">调试模板</a>。</li>
+</ul>
+</li>
+<li>当模板正常工作后，删除您在步骤 3 中定义的变量（如有）。否则，模板运行时它们会替换真实值。</li>
+<li>在工具栏中，选择<strong>复制到剪贴板</strong> <iconify-icon inline icon="mdi:content-copy" title="Content copy"></iconify-icon>。然后将模板粘贴到您的自动化、脚本或模板实体中。</li>
+</ol>
+<h2>事件选项卡 <a class="title-link" name="-11" href="#-11"></a>
+</h2>
+<p><span class="terminology">Events<span class="terminology-tooltip">每当 Home Assistant 中发生某些事情时，就会触发一个事件。例如，当实体的状态发生变化、执行诸如 <code>light.turn_on</code> 之类的动作，或 Home Assistant 启动时，都会触发不同类型的事件。所有实体都会产生状态变化事件。每当实体的状态或属性发生变化时，就会产生一个状态变化事件。事件可用于触发自动化。例如，当某个房间中的灯打开时，你可以触发自动化来打开该房间的扬声器。<a class="terminology-link" href="/home-assistant/docs/configuration/events/"> [Learn more]</a></span></span>（事件）是 Home Assistant 宣布某事已发生的方式。在<strong>事件</strong>选项卡中，您可以自行触发事件，或监听事件以查看发生了什么以及事件包含哪些数据。有关事件的更多信息，请参阅<a href="/home-assistant/docs/configuration/events/">事件</a>。</p>
+<ul>
+<li>触发一个事件来测试带有<a href="/home-assistant/triggers/event/"><strong>收到手动事件</strong></a> <span class="terminology">trigger<span class="terminology-tooltip">触发器是自动化的一个组成部分，当特定事件发生时使自动化启动，例如，日落时、门打开时，或按钮被按下时。<a class="terminology-link" href="/home-assistant/docs/automation/trigger/"> [Learn more]</a></span></span>（触发器）的 <span class="terminology">automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span>（自动化），而无需等待事件实际发生。</li>
+<li>监听一个事件以了解其事件类型和数据，从而可以设置对其作出反应的触发器。许多集成在其文档中描述了它们的事件。</li>
+</ul>
+<h3>触发事件 <a class="title-link" name="-12" href="#-12"></a>
+</h3>
+<p>使用此功能来测试自动化对事件的反应，而无需等待事件实际发生。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p><strong>设备意外操作的风险</strong></p>
+<p>触发事件会启动所有以该事件为触发器的自动化。这些自动化控制真实的设备和服务。</p>
+<p>为避免这种情况：</p>
+<ul>
+<li>
+<p>在触发事件之前，检查哪些自动化会对其作出反应。</p>
+</li>
+<li>
+<p>关闭您不希望运行的这些自动化。</p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_events" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Events</strong></a>。</li>
+<li>在<strong>事件类型</strong>下，输入事件类型。您也可以在<strong>活动监听器</strong>下选择一个事件类型。此列表显示 Home Assistant 中有东西正在监听的事件类型。</li>
+<li>可选：在**事件数据（YAML，可选）**下，输入事件的数据。要测试基于事件数据进行筛选的触发器，请至少输入与触发器中相同的数据。额外的数据无关紧要。</li>
+<li>选择<strong>触发事件</strong>。
+<ul>
+<li>结果：Home Assistant 触发该事件，以该事件为触发器的自动化随之启动。</li>
+</ul>
+</li>
+</ol>
+<p>例如，要触发一个自定义事件，请输入事件类型 <code>event_light_state_changed</code> 和以下事件数据：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">state</span><span class="pi">:</span> <span class="s">on</span>
+</code></pre></div></div>
+<p>以下自动化会对该事件作出反应：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Capture</span><span class="nv"> </span><span class="s">Event"</span>
+  <span class="na">triggers</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
+      <span class="na">event_type</span><span class="pi">:</span> <span class="s">event_light_state_changed</span>
+  <span class="na">actions</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">notify.notify</span>
+      <span class="na">data</span><span class="pi">:</span>
+        <span class="na">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Light</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">turned</span><span class="nv"> </span><span class="s">{{</span><span class="nv"> </span><span class="s">trigger.event.data.state</span><span class="nv"> </span><span class="s">}}"</span>
+</code></pre></div></div>
+<h3>监听事件 <a class="title-link" name="-13" href="#-13"></a>
+</h3>
+<p>使用此功能查看发生了哪些事件以及它们包含哪些数据。例如，监听事件以了解按下按钮时按钮发送哪个事件，从而可以设置对其作出反应的触发器。监听不会改变 Home Assistant 中的任何内容。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_events" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Events</strong></a>。</li>
+<li>在<strong>监听事件</strong>下的<strong>要订阅的事件</strong>中，输入事件类型。
+<ul>
+<li>如果您不知道事件类型，请输入 <code>*</code> 以监听所有事件。这会显示很多事件，且仅保留最新的 100 个，因此请在下一步中使用<strong>筛选事件</strong>来缩小范围。</li>
+<li>您还可以在<strong>活动监听器</strong>下、<a href="/home-assistant/docs/configuration/events/">事件页面</a>上或集成的文档中找到事件类型。</li>
+</ul>
+</li>
+<li>可选：要仅捕获包含特定文本的事件，请在<strong>筛选事件</strong>下输入该文本，例如设备的名称。筛选区分大小写，并且同时匹配事件中的名称和值。当您想监听所有事件时，这很有用。</li>
+<li>选择<strong>开始监听</strong>。</li>
+<li>让事件发生，例如按下按钮。
+<ul>
+<li>结果：每个发生的事件都会以 YAML 形式显示，包括其事件类型和数据。列表保留最新的 100 个事件。要在事件之间移动，请使用事件旁边的按钮。</li>
+</ul>
+</li>
+<li>要停止，请选择<strong>停止监听</strong>。要从列表中移除事件，请选择<strong>清除事件</strong>。</li>
+</ol>
+<h4>监听事件：示例 <a class="title-link" name="-14" href="#-14"></a>
+</h4>
+<p>例如，监听 Shelly 集成的 <code>shelly.click</code> 事件类型，当您按下按钮时会显示类似于以下的数据：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">event_type</span><span class="pi">:</span> <span class="s">shelly.click</span>
+<span class="na">data</span><span class="pi">:</span>
+  <span class="na">device_id</span><span class="pi">:</span> <span class="s">e09c64a22553484d804353ef97f6fcd6</span>
+  <span class="na">device</span><span class="pi">:</span> <span class="s">shellybutton1-A4C12A45174</span>
+  <span class="na">channel</span><span class="pi">:</span> <span class="m">1</span>
+  <span class="na">click_type</span><span class="pi">:</span> <span class="s">single</span>
+<span class="na">origin</span><span class="pi">:</span> <span class="s">LOCAL</span>
+<span class="na">time_fired</span><span class="pi">:</span> <span class="s2">"</span><span class="s">2021-04-28T08:53:12.755729+00:00"</span>
+<span class="na">context</span><span class="pi">:</span>
+  <span class="na">id</span><span class="pi">:</span> <span class="s">e0f379706563aaa0c2c1fda5174b5a0e</span>
+  <span class="na">parent_id</span><span class="pi">:</span> <span class="kc">null</span>
+  <span class="na">user_id</span><span class="pi">:</span> <span class="kc">null</span>
+</code></pre></div></div>
+<h2>统计选项卡 <a class="title-link" name="-15" href="#-15"></a>
+</h2>
+<p>Home Assistant 为随时间测量某些内容的传感器（例如温度或能耗）保留 <span class="terminology">long-term statistics<span class="terminology-tooltip">Home Assistant 会为具有状态类别（如 measurement、total 或 total increasing）的传感器保存统计数据。每 5 分钟保存一次短期统计数据，默认在 10 天后删除。每小时保存一次长期统计数据，这些数据不会被自动删除。能源仪表盘和统计卡片会使用这些数据。<a class="terminology-link" href="/home-assistant/docs/configuration/long-term-statistics/"> [Learn more]</a></span></span>（长期统计）。一些 <span class="terminology">integrations<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span>（集成）也会直接添加统计信息，而无需传感器，例如您的公用事业公司报告的能耗。Home Assistant 将统计信息存储在其数据库中，该数据库由 <a href="/home-assistant/integrations/recorder/">Recorder</a> 维护。历史图表、统计卡片和能源仪表盘都使用这些统计信息。<strong>统计</strong>选项卡列出所有长期统计信息，包括其名称、统计 ID、单位、来源以及任何问题。有关统计信息的工作原理，请参阅<a href="/home-assistant/docs/configuration/long-term-statistics/">长期统计</a>。</p>
+<p>使用<strong>统计</strong>选项卡可以：</p>
+<ul>
+<li>查找某个 <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span>（集成）创建的统计信息，例如在能源仪表盘中使用它们。</li>
+<li>修复阻止 Home Assistant 为某个实体保留统计信息的问题。</li>
+<li>纠正错误的值，例如能耗中的尖峰值。</li>
+<li>
+<a href="#deleting-statistics">删除统计信息</a>（不再需要的），或<a href="#deleting-statistics-in-a-time-range">从时间范围中移除错误读数</a>。</li>
+</ul>
+<h3>修复统计问题 <a class="title-link" name="-16" href="#-16"></a>
+</h3>
+<p>如果 Home Assistant 无法为某个实体保留统计信息，<strong>问题</strong>列会显示原因。例如，该实体不再被记录，或其单位已更改。</p>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p><strong>数据丢失的风险</strong></p>
+<p>某些修复会删除实体的统计信息。已删除的统计信息无法恢复，除非通过备份。</p>
+<p>为避免这种情况：</p>
+<ul>
+<li>
+<p>在选择<strong>删除</strong>之前，仔细阅读对话框。</p>
+</li>
+<li>
+<p>在删除统计信息之前，<a href="/home-assistant/common-tasks/general/backups/#creating-a-manual-backup">创建备份</a>。</p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<h4>修复统计问题 <a class="title-link" name="-17" href="#-17"></a>
+</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_statistics" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Statistics</strong></a>。</li>
+<li>在有问题的统计信息所在行中，选择<strong>修复问题</strong>。如果 Home Assistant 无法为您修复该问题，则按钮名称为<strong>信息</strong>。
+<ul>
+<li>结果：对话框会解释该问题以及您可以采取的措施。
+<img src="/home-assistant/images/docs/developer-tools/statistics_issue.png" alt="统计问题消息">
+</li>
+</ul>
+</li>
+<li>按照对话框中的说明操作。您可以采取的措施取决于问题：
+<ul>
+<li>如果单位已更改，请更新旧统计信息的单位，而不转换数值。或者删除旧统计信息，以便 Home Assistant 重新开始。</li>
+<li>如果平均值类型已更改，请删除旧统计信息，以便 Home Assistant 重新开始。</li>
+<li>如果实体没有状态，例如因为您移除了其设备，您可以删除其旧统计信息。</li>
+<li>如果实体未被记录或不再被记录，请将其重新包含在 <a href="/home-assistant/integrations/recorder/">Recorder</a> 中，以便 Home Assistant 可以为其保留统计信息。如果实体不再被记录且您不需要其旧统计信息，您可以删除它们。</li>
+<li>如果实体不再具有状态类（state class），则在状态类恢复之前，Home Assistant 无法为其保留统计信息。如果您自己设置了状态类，请纠正它。如果状态类由集成提供，请向该集成报告问题。如果您不再需要旧统计信息，可以删除它们。</li>
+<li>结果：该问题不再显示在列表中。删除统计信息后，问题消失可能需要一点时间。</li>
+</ul>
+</li>
+</ol>
+<h3>调整统计信息 <a class="title-link" name="-18" href="#-18"></a>
+</h3>
+<p>有时统计信息在某个时间点的数值有误，例如在仪表重置之后，或传感器报告错误读数时。这在图表和能源仪表盘中显示为尖峰。您可以纠正该值。这适用于随时间累加的统计信息，例如能源或用水量。</p>
+<h4>调整统计信息 <a class="title-link" name="-19" href="#-19"></a>
+</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_statistics" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Statistics</strong></a>。</li>
+<li>在统计信息所在行中，选择<strong>调整总和</strong> <iconify-icon inline icon="mdi:slope-uphill" title="Slope uphill"></iconify-icon>。如果未显示此按钮，则该统计信息无法调整。
+<ul>
+<li>结果：<strong>调整统计信息</strong>对话框会显示当前时间附近的变化。</li>
+</ul>
+</li>
+<li>找到错误的值：
+<ul>
+<li>要查看统计信息历史中 10 个最大的变化，请选择<strong>异常值</strong>。尖峰通常是其中之一。</li>
+<li>要查看特定时刻，请在<strong>选择时间</strong>下输入日期和时间。对话框会显示该时间前后最多五个变化。
+<img src="/home-assistant/images/docs/developer-tools/adjust-statistics.png" alt="显示调整统计信息对话框的截图，其中可以选择要调整的时间、日期和数值">
+</li>
+</ul>
+</li>
+<li>选择错误的值。</li>
+<li>在<strong>新值</strong>下，输入该时段的正确变化量，而不是仪表读数。例如，对于仪表重置后的尖峰，输入 <code>0</code>。
+<img src="/home-assistant/images/docs/developer-tools/adjust-statistic-value.png" alt="显示调整先前所选统计数值对话框的截图">
+</li>
+<li>选择<strong>调整</strong>。
+<ul>
+<li>结果：该值已被纠正，图表显示新值。</li>
+</ul>
+</li>
+</ol>
+<h3>删除统计信息 <a class="title-link" name="-20" href="#-20"></a>
+</h3>
+<p>使用此功能移除不再需要的统计信息，例如已移除的设备或集成的统计信息。</p>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p><strong>数据丢失的风险</strong></p>
+<p>已删除的统计信息无法恢复，除非通过备份。</p>
+<p>为避免这种情况：</p>
+<ul>
+<li>
+<p>检查您是否选择了正确的统计信息。</p>
+</li>
+<li>
+<p>在删除统计信息之前，<a href="/home-assistant/common-tasks/general/backups/#creating-a-manual-backup">创建备份</a>。</p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<h4>删除统计信息 <a class="title-link" name="-21" href="#-21"></a>
+</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_statistics" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Statistics</strong></a>。</li>
+<li>在搜索字段旁边，选择<strong>进入选择模式</strong> <iconify-icon inline icon="mdi:format-list-checks" title="Format list checks"></iconify-icon>。</li>
+<li>选择您要删除的统计信息。要选择所有有问题的统计信息，请打开选择菜单并选择<strong>选择所有有问题的项</strong>。</li>
+<li>选择<strong>删除所选统计信息</strong>，然后选择<strong>删除</strong>。
+<ul>
+<li>结果：统计信息已从数据库中删除。</li>
+</ul>
+</li>
+</ol>
+<h3>删除时间范围内的统计信息 <a class="title-link" name="-22" href="#-22"></a>
+</h3>
+<p>温度等数值的统计信息无法调整，但您可以删除某个时间范围内的统计信息。Home Assistant 会删除与所选范围重叠的整个五分钟和每小时统计周期，包括仅部分重叠的周期。不与该范围重叠的周期会被保留。</p>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p><strong>数据丢失的风险</strong></p>
+<p>已删除的统计信息无法恢复，除非通过备份。在删除统计信息之前，请<a href="/home-assistant/common-tasks/general/backups/#creating-a-manual-backup">创建备份</a>，并确保您选择了正确的要删除的统计信息。</p>
+  </div>
+</div>
+<p>要删除时间范围内的统计信息：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_statistics" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Statistics</strong></a>。</li>
+<li>在统计信息所在行中，选择<strong>删除时间范围内的统计信息</strong> <iconify-icon inline icon="mdi:delete-clock" title="Delete clock"></iconify-icon>。
+<ul>
+<li>结果：<strong>删除时间范围内的统计信息</strong>对话框打开。</li>
+</ul>
+</li>
+<li>选择开始和结束时间。
+<ul>
+<li>对话框会显示该范围内统计信息的图表，以便您在删除之前进行检查。</li>
+</ul>
+</li>
+<li>选择<strong>删除</strong>。
+<ul>
+<li>结果：该时间范围内的统计信息已被删除。</li>
+</ul>
+</li>
+</ol>
+<h2>Assist 选项卡 <a class="title-link" name="assist-" href="#assist-"></a>
+</h2>
+<p><strong>Assist</strong> 选项卡让您可以测试 Assist 如何理解一句话，而无需运行任何内容。Home Assistant 会将该句子与<a href="/home-assistant/voice_control/builtin_sentences/">内置句子</a>、您的<a href="/home-assistant/integrations/conversation/#adding-custom-sentences">自定义句子</a>以及您的 <span class="terminology">automations<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span>（自动化）的<a href="/home-assistant/triggers/conversation/">句子触发器</a>进行比对，并显示匹配结果。不会运行任何 <span class="terminology">action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span>（动作），也不会启动任何自动化。使用它来找出 Assist 为什么不理解某个句子，或在使用新句子之前进行检查。</p>
+<p><strong>Assist</strong> 选项卡仅测试 Home Assistant 内置的对话代理。如果您的助手使用其他对话代理（例如 AI 代理），请改为<a href="/home-assistant/voice_control/troubleshooting/#testing-a-sentence-with-an-assistant">在调试视图中测试句子</a>。</p>
+<h3>测试句子 <a class="title-link" name="-23" href="#-23"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_assist" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Assist</strong></a>。</li>
+<li>在<strong>语言</strong>下，选择句子的语言。</li>
+<li>在<strong>句子</strong>下，输入句子。要一次测试多个句子，请将每个句子单独放在一行。要换行，请按 <kbd>Shift</kbd>+<kbd>Enter</kbd>。
+<ul>
+<li>
+<strong>Assist</strong> 选项卡不知道您正在与哪个设备对话。如果句子依赖于您的语音助手所在区域，例如_打开灯_，请添加区域，例如_打开厨房的灯_。</li>
+</ul>
+</li>
+<li>选择<strong>解析句子</strong>，或按 <kbd>Enter</kbd>。
+<ul>
+<li>结果：显示每个句子的结果，最新的在最上面。如果 Assist 完全不理解某个句子，则会显示<strong>未匹配到意图</strong>。否则，详细信息将以 YAML 形式显示。</li>
+</ul>
+</li>
+<li>检查结果的详细信息：
+<ul>
+<li>
+<code>match</code>：如果 Assist 理解整个句子，则为 <code>true</code>。如果句子接近某个已知句子，但其中一部分不匹配（例如实体或区域的名称），则为 <code>false</code>。在这种情况下，<code>unmatched_slots</code> 会显示哪部分不匹配。句子旁边的 ✅ 仅表示找到了结果，因此请务必检查 <code>match</code>。</li>
+<li>
+<code>source</code>：匹配句子的来源：<code>builtin</code> 表示内置句子，<code>custom</code> 表示您的自定义句子（及其所在的 <code>file</code>），或 <code>trigger</code> 表示自动化的句子触发器。</li>
+<li>
+<code>intent</code>：句子匹配的意图名称，例如 <code>HassTurnOn</code>。</li>
+<li>
+<code>slots</code> 和 <code>details</code>：Assist 识别出的句子部分，例如区域或实体的名称。</li>
+<li>
+<code>targets</code>：句子所涉及的实体。对于诸如_哪些灯开着_的问题，<code>matched: true</code> 标记其状态符合问题的实体。</li>
+<li>
+<code>sentence_template</code>：与您的句子匹配的句式模式。</li>
+</ul>
+</li>
+<li>可选：要将结果保存为文件，请选择<strong>下载结果</strong>。要移除结果，请选择<strong>清除</strong>。</li>
+</ol>
+<p>例如，对于句子_办公室里哪些灯开着_，Assist 匹配意图 <code>HassGetState</code>，识别域 <code>light</code>、状态 <code>on</code> 和区域 <code>office</code>，并将该区域中的灯列为目标。开着的灯被标记为 <code>matched: true</code>。</p>
+<p><img src="/home-assistant/images/docs/developer-tools/Assist.png" alt="Assist 工具使用示例"></p>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_docs/tools/dev-tools.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fdocs%2Ftools%2Fdev-tools%2F&amp;version=2026.12.1&amp;labels=current" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?utf8=%E2%9C%93&amp;q=%22%2Fdocs%2Ftools%2Fdev-tools%2F%22&amp;in=body" target="_blank" title="查看本页面已有的反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看已有反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+  <ul>
+    <li><a class='active' href='/home-assistant/docs/tools/dev-tools/'>工具 </a></li>
+    <li><a  href='/home-assistant/docs/tools/quick-search/'>快速搜索 </a></li>
+    <li><a  href='/home-assistant/docs/tools/check_config/'>check_config </a></li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#yaml-%E6%A0%87%E7%AD%BE%E9%A1%B5">YAML 标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%87%8D%E6%96%B0%E5%8A%A0%E8%BD%BD-yaml-%E9%85%8D%E7%BD%AE">重新加载 YAML 配置</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%8A%B6%E6%80%81%E6%A0%87%E7%AD%BE%E9%A1%B5">状态标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%AD%9B%E9%80%89%E5%AE%9E%E4%BD%93%E5%88%97%E8%A1%A8">筛选实体列表</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE%E5%AE%9E%E4%BD%93%E7%9A%84%E7%8A%B6%E6%80%81">设置实体的状态</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E6%A0%87%E7%AD%BE%E9%A1%B5">动作标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%89%A7%E8%A1%8C%E5%8A%A8%E4%BD%9C">执行动作</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%9C%A8-yaml-%E6%A8%A1%E5%BC%8F%E4%B8%8B%E6%89%A7%E8%A1%8C%E5%8A%A8%E4%BD%9C">在 YAML 模式下执行动作</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%8E%86%E5%8F%B2%E6%A0%87%E7%AD%BE%E9%A1%B5">动作历史标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%9F%A5%E7%9C%8B%E5%8A%A8%E4%BD%9C%E5%8E%86%E5%8F%B2">查看动作历史</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%9F%A5%E7%9C%8B%E5%8A%A8%E4%BD%9C%E7%9A%84%E8%AF%A6%E7%BB%86%E4%BF%A1%E6%81%AF">查看动作的详细信息</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A4%8D%E5%88%B6%E5%8A%A8%E4%BD%9C%E7%9A%84-yaml">复制动作的 YAML</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%86%8D%E6%AC%A1%E6%89%A7%E8%A1%8C%E5%8A%A8%E4%BD%9C">再次执行动作</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%A8%A1%E6%9D%BF%E7%BC%96%E8%BE%91%E5%99%A8%E6%A0%87%E7%AD%BE%E9%A1%B5">模板编辑器标签页</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%B5%8B%E8%AF%95%E6%A8%A1%E6%9D%BF">测试模板</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6%E9%80%89%E9%A1%B9%E5%8D%A1">事件选项卡</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%A7%A6%E5%8F%91%E4%BA%8B%E4%BB%B6">触发事件</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%9B%91%E5%90%AC%E4%BA%8B%E4%BB%B6">监听事件</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%BB%9F%E8%AE%A1%E9%80%89%E9%A1%B9%E5%8D%A1">统计选项卡</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BF%AE%E5%A4%8D%E7%BB%9F%E8%AE%A1%E9%97%AE%E9%A2%98">修复统计问题</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%B0%83%E6%95%B4%E7%BB%9F%E8%AE%A1%E4%BF%A1%E6%81%AF">调整统计信息</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%88%A0%E9%99%A4%E7%BB%9F%E8%AE%A1%E4%BF%A1%E6%81%AF">删除统计信息</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%88%A0%E9%99%A4%E6%97%B6%E9%97%B4%E8%8C%83%E5%9B%B4%E5%86%85%E7%9A%84%E7%BB%9F%E8%AE%A1%E4%BF%A1%E6%81%AF">删除时间范围内的统计信息</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#assist-%E9%80%89%E9%A1%B9%E5%8D%A1">Assist 选项卡</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%B5%8B%E8%AF%95%E5%8F%A5%E5%AD%90">测试句子</a></li>
+</ul>
+</li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

@@ -1,0 +1,99 @@
+blueprint:
+  name: "Hydro-Québec 峰值事件：在峰值事件前后运行操作"
+  description: >
+    在 Hydro-Québec 峰值事件开始之前、开始时以及结束时运行操作。例如，在事件
+    开始前预热房屋，在事件开始时调低恒温器，并在事件结束时恢复正常温度。
+
+
+    Hydro-Québec 建议在事件开始前约 2 小时进行预热。
+  homeassistant:
+    min_version: 2024.10.0
+  domain: automation
+  author: Beat-YT
+  input:
+    event_begin:
+      name: 峰值事件开始传感器
+      description: 您所订阅套餐的峰值事件开始传感器。
+      selector:
+        entity:
+          filter:
+            - integration: hydroquebec_peak
+              domain: sensor
+              device_class: timestamp
+    event_end:
+      name: 峰值事件结束传感器
+      description: 同一套餐的峰值事件结束传感器。
+      selector:
+        entity:
+          filter:
+            - integration: hydroquebec_peak
+              domain: sensor
+              device_class: timestamp
+    lead_time:
+      name: 提前时间
+      description: 在事件开始前多久运行“事件开始前”操作。
+      default: "-02:00:00"
+      selector:
+        select:
+          options:
+            - label: 30 分钟前
+              value: "-00:30:00"
+            - label: 1 小时前
+              value: "-01:00:00"
+            - label: 1 小时 30 分钟前
+              value: "-01:30:00"
+            - label: 2 小时前
+              value: "-02:00:00"
+            - label: 3 小时前
+              value: "-03:00:00"
+            - label: 4 小时前
+              value: "-04:00:00"
+    before_actions:
+      name: 事件开始前
+      description: 在事件开始前运行的操作，例如预热房屋。
+      default: []
+      selector:
+        action:
+    begin_actions:
+      name: 事件开始时
+      description: 在事件开始时运行的操作，例如调低恒温器。
+      default: []
+      selector:
+        action:
+    end_actions:
+      name: 事件结束时
+      description: 在事件结束时运行的操作，例如恢复正常温度。
+      default: []
+      selector:
+        action:
+
+triggers:
+  - trigger: time
+    id: before
+    at:
+      entity_id: !input event_begin
+      offset: !input lead_time
+  - trigger: time
+    id: begin
+    at: !input event_begin
+  - trigger: time
+    id: end
+    at: !input event_end
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: before
+        sequence: !input before_actions
+      - conditions:
+          - condition: trigger
+            id: begin
+        sequence: !input begin_actions
+      - conditions:
+          - condition: trigger
+            id: end
+        sequence: !input end_actions
+
+mode: queued
+max_exceeded: silent

@@ -1,0 +1,51 @@
+blueprint:
+  name: Minecraft Server Player Count Changed
+  description: |
+    当你的 Minecraft 服务器上在线玩家数量发生变化时执行操作。
+    包含一个可编辑的默认操作，可以在 UI 中自定义或删除。
+  domain: automation
+  author: elmurato
+
+  input:
+    players_sensor:
+      name: 在线玩家传感器
+      description: >
+        选择用于跟踪在线玩家数量的 Minecraft Server 传感器。
+      selector:
+        entity:
+          filter:
+            - integration: minecraft_server
+              domain: sensor
+              unit_of_measurement: players
+
+    actions:
+      name: 操作
+      description: >
+        当玩家数量变化时要执行的操作。默认示例可以在 UI 中修改或删除。
+      selector:
+        action: {}
+      default:
+        - action: persistent_notification.create
+          data:
+            title: "Minecraft Server Player Count Changed"
+            message: |
+              Players: {{ trigger.to_state.state }}
+              Players list: {{ state_attr(trigger.entity_id, 'players_list') | join(', ') if state_attr(trigger.entity_id, 'players_list') else 'n/a' }}
+            notification_id: "minecraft_server_player_count_changed_{{ trigger.entity_id }}"
+
+mode: single
+
+triggers:
+  - trigger: state
+    entity_id: !input players_sensor
+
+conditions:
+  - condition: template
+    value_template: >
+      {{ trigger.from_state is not none and
+         trigger.to_state is not none and
+         is_number(trigger.from_state.state) and
+         is_number(trigger.to_state.state) and
+         trigger.from_state.state != trigger.to_state.state }}
+
+actions: !input actions

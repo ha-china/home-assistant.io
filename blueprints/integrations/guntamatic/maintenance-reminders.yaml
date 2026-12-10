@@ -1,0 +1,82 @@
+blueprint:
+  name: Guntamatic 维护提醒
+  description: >-
+    当 Guntamatic 加热器距离下一次维护任务的时间不多时发送通知：
+    清空灰盒或
+    定期保养。
+  domain: automation
+  input:
+    ash_empty_in_entity:
+      name: 距清空灰盒时间传感器
+      description: >-
+        加热器的 **距清空灰盒时间** 诊断传感器。
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+    ash_threshold:
+      name: 清空灰盒阈值
+      description: >-
+        当剩余小时数少于该值时，您会收到通知。
+        将其设为 0 可禁用此提醒。
+      default: 48
+      selector:
+        number:
+          min: 0
+          max: 720
+          unit_of_measurement: h
+    service_date_entity:
+      name: 保养日期传感器
+      description: >-
+        加热器的 **保养日期** 诊断传感器。
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: date
+    service_threshold:
+      name: 保养阈值
+      description: >-
+        当距离保养日期的天数少于该值时，您会收到通知。
+        将其设为 0 可禁用此提醒。
+      default: 14
+      selector:
+        number:
+          min: 0
+          max: 365
+          unit_of_measurement: d
+    notification_action:
+      name: 通知操作
+      default: notify.notify
+      selector:
+        action:
+variables:
+  service_date_entity: !input service_date_entity
+  service_threshold: !input service_threshold
+  ash_empty_in_entity: !input ash_empty_in_entity
+mode: parallel
+trigger:
+  - platform: numeric_state
+    id: ash
+    entity_id: !input ash_empty_in_entity
+    below: !input ash_threshold
+  - platform: template
+    id: service
+    value_template: >-
+      {% set svc = states(service_date_entity) %}
+      {% set thr = service_threshold | int(0) %}
+      {{ thr > 0 and svc not in ['unknown', 'unavailable', 'none', '']
+         and (strptime(svc, '%Y-%m-%d') | as_datetime | as_local - now()).days < thr }}
+actions:
+  - action: !input notification_action
+    data:
+      title: >-
+        Guntamatic: {% if trigger.id == 'ash' %}灰盒{% else %}保养{% endif %}即将到期
+      message: >-
+        {% if trigger.id == 'ash' %}
+        请在接下来的
+        {{ states(ash_empty_in_entity) }} 小时内清空灰盒。
+        {% else %}
+        请安排定期保养，日期为 {{ states(service_date_entity) }}
+        （在接下来的 {{ ((strptime(states(service_date_entity), '%Y-%m-%d') | as_datetime | as_local - now()).days) }} 天内）。
+        {% endif %}

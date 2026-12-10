@@ -1,0 +1,54 @@
+blueprint:
+  name: 白天期间刷新 OpenUV 数据
+  description: >-
+    在白天期间以固定间隔刷新选定的 OpenUV 实体，
+    并在日落后不久进行最后一次刷新。
+  domain: automation
+  input:
+    entities:
+      name: OpenUV 实体
+      description: 选择一个或多个要刷新的 OpenUV 实体。
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - integration: openuv
+              domain:
+                - sensor
+                - binary_sensor
+    refresh_interval:
+      name: 刷新间隔
+      description: 刷新所选实体的频率。
+      default: "45"
+      selector:
+        select:
+          options:
+            - label: 15 分钟
+              value: "15"
+            - label: 30 分钟
+              value: "30"
+            - label: 45 分钟
+              value: "45"
+            - label: 60 分钟
+              value: "60"
+
+trigger_variables:
+  refresh_interval: !input refresh_interval
+
+triggers:
+  - trigger: time_pattern
+    minutes: "/15"
+
+conditions:
+  - condition: sun
+    after: sunrise
+    before: sunset
+    before_offset: "+00:45:00"
+  - condition: template
+    value_template: >-
+      {{ (((as_timestamp(now()) // 60) | int) % (refresh_interval | int)) == 0 }}
+
+actions:
+  - action: homeassistant.update_entity
+    target:
+      entity_id: !input entities

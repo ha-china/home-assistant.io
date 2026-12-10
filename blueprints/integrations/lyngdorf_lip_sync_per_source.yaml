@@ -1,0 +1,80 @@
+blueprint:
+  name: Lyngdorf 每个音源的唇音同步
+  description: >
+    当 Lyngdorf 区域切换到特定音源时应用唇音同步延迟，
+    并在区域切换离开时将其重置。
+  domain: automation
+  author: fishloa
+
+  input:
+    media_player_entity:
+      name: 媒体播放器
+      description: 要监视的 Lyngdorf 区域。
+      selector:
+        entity:
+          filter:
+            - integration: lyngdorf
+              domain: media_player
+    source_name:
+      name: 音源
+      description: >
+        需要延迟的音源，使用处理器上的名称，例如 Sky。
+      selector:
+        text:
+    lip_sync_entity:
+      name: 唇音同步
+      description: 唇音同步数字实体。
+      selector:
+        entity:
+          filter:
+            - integration: lyngdorf
+              domain: number
+    delay_ms:
+      name: 延迟
+      description: 选择该音源时应用的延迟。
+      default: 80
+      selector:
+        number:
+          min: 0
+          max: 500
+          unit_of_measurement: ms
+    reset_ms:
+      name: 切换离开时的延迟
+      description: 其他音源恢复使用的延迟。
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 500
+          unit_of_measurement: ms
+
+mode: single
+
+triggers:
+  - trigger: state
+    entity_id: !input media_player_entity
+    attribute: source
+    id: source_changed
+
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ state_attr(media_player_entity, 'source') == source_name }}
+        sequence:
+          - action: number.set_value
+            target:
+              entity_id: !input lip_sync_entity
+            data:
+              value: !input delay_ms
+    default:
+      - action: number.set_value
+        target:
+          entity_id: !input lip_sync_entity
+        data:
+          value: !input reset_ms
+
+variables:
+  media_player_entity: !input media_player_entity
+  source_name: !input source_name

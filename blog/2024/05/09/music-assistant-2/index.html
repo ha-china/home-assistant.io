@@ -1,0 +1,962 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Music Assistant 2.0：你的音乐，你的播放器 - Home Assistant</title>
+    <meta name="author" content="Marcel van der Veldt">
+    <meta name="description" content="将多个音乐库连接到几乎任何智能音箱。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2024/05/09/music-assistant-2/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Music Assistant 2.0：你的音乐，你的播放器">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2024/05/09/music-assistant-2/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="将多个音乐库连接到几乎任何智能音箱。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2024-05-music-assistant/art.jpg">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Music Assistant 2.0：你的音乐，你的播放器">
+<meta name="twitter:description" content="将多个音乐库连接到几乎任何智能音箱。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2024-05-music-assistant/art.jpg">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~1 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Marcel van der Veldt">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#rainbow-connection">Rainbow Connection</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%80%E4%B9%88%E6%98%AF-music-assistant">什么是 Music Assistant？</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#start-me-up">Start me up</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85-music-assistant">如何安装 Music Assistant</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#fight-the-power">Fight the power</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89%E6%8B%A9-music-assistant">为什么选择 Music Assistant？</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#freedom-of-choice">Freedom of choice</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%BF%9E%E6%8E%A5%E4%BB%BB%E6%84%8F%E9%9F%B3%E6%BA%90%E9%9A%8F%E5%A4%84%E6%92%AD%E6%94%BE">连接任意音源，随处播放</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#come-together">Come together</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%B0%86%E6%89%80%E6%9C%89%E9%9F%B3%E4%B9%90%E7%BB%9F%E4%B8%80%E5%88%B0%E4%B8%80%E4%B8%AA%E5%BA%93%E4%B8%AD">将所有音乐统一到一个库中</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#we-are-family">We are family</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%BA-home-assistant-%E8%80%8C%E7%94%9F">为 Home Assistant 而生</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#liner-notes">Liner notes</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Music Assistant 2.0：你的音乐，你的播放器",
+        "item": "https://www.hasscn.top/home-assistant/blog/2024/05/09/music-assistant-2/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>Music Assistant 2.0：你的音乐，你的播放器</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/marcelveldt" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/marcelveldt?size=64" alt="Marcel van der Veldt">Marcel van der Veldt</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2024-05-09T00:00:01+00:00" pubdate data-updated="true"><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 9, 2024</time><time datetime="2026-11-24T00:00:00+00:00" class="updated"><iconify-icon inline icon="mdi:calendar-edit" title="Calendar edit"></iconify-icon> 更新于 November 24, 2026</time>
+    
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <p><img src="/home-assistant/images/blog/2024-05-music-assistant/art.jpg" class="no-shadow"></p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Update</p>
+  <div class="alert-content">
+<p>从 Home Assistant 2026.11 开始，HACS 已作为<a href="/home-assistant/integrations/marketplace/">市场</a>内置于 Home Assistant 中。本文描述的是撰写时的 HACS。</p>
+  </div>
+</div>
+<p>今天，整整五年前，我，Marcel，开始开发 <a target="_blank" href="https://music-assistant.io/">Music Assistant</a>。它最初只是一个用于同步播放列表、以便在流媒体服务商之间切换的快速脚本，后来却成长为一个独立的庞然大物。</p>
+<p>Music Assistant 是我想称之为”音乐库管理器”的东西——它让你完全掌控在自己的播放器上播放属于你的音乐。正如 Home Assistant 将你所有的设备和服务集中起来协同工作一样，Music Assistant 对你的音乐来源和智能音频播放设备也做着同样的事情。</p>
+<p>如果你想直接体验 Music Assistant 而不阅读它是什么（是的，我们知道有你这样的人！）：
+<a href="https://my.home-assistant.io/redirect/supervisor_addon?addon=d5369777_music_assistant&amp;repository_url=https%3A%2F%2Fgithub.com%2Fmusic-assistant%2Fhome-assistant-addon" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg"></a></p>
+<a name="read-more"></a>
+<h2>Rainbow Connection <a class="title-link" name="rainbow-connection" href="#rainbow-connection"></a>
+</h2>
+<h3 style="margin-top: -1em; opacity: .67;">什么是 Music Assistant？ <a class="title-link" name="-music-assistant" href="#-music-assistant"></a>
+</h3>
+<p><strong>你的音乐，你的播放器。</strong> 点击即播。本应如此简单。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-05-music-assistant/how-it-works.jpg">从音源到 Music Assistant 再到音箱</p>
+<h4>随时随地连接并播放 <a class="title-link" name="" href="#"></a>
+</h4>
+<p>Music Assistant 允许你快速连接一些 <a target="_blank" href="https://music-assistant.io/music-providers/">最受欢迎的流媒体服务商</a>（如 Spotify 和 Tidal）以及你的本地媒体文件。导入你喜欢的曲目、艺人、专辑和播放列表，并全部显示正确的封面图。</p>
+<p>它支持最普遍的 <a target="_blank" href="https://music-assistant.io/player-support/">流媒体协议和设备</a>，如 Airplay、Cast 和 DLNA，让你几乎可以在任何设备上播放媒体——如果一台旧音箱不支持新的服务，Music Assistant 可以让它重获新生。</p>
+<p><a href="#freedom-of-choice">阅读更多…</a></p>
+<h4>具备高级功能的统一音乐库 <a class="title-link" name="-1" href="#-1"></a>
+</h4>
+<p>你的本地和云端音乐库将被无缝合并。如果同一首曲目存在于多个位置，它只会显示一次，同时帮你找到音质最高的版本。你甚至可以使用同一服务商的多个账号，让家中的每个人都能把自己的播放列表放在同一个地方。</p>
+<p>它可以将支持的播放器分组以实现同步播放。它还支持交叉淡入淡出和音量归一化等高级播放功能——无论设备本身是否支持。</p>
+<p><a href="#come-together">阅读更多…</a></p>
+<h4>为 Home Assistant 而生 <a class="title-link" name="-home-assistant-" href="#-home-assistant-"></a>
+</h4>
+<p>将其与 Home Assistant 集成相连接——自动化和语音控制让整个体验更上一层楼。</p>
+<p><a href="#we-are-family">阅读更多…</a></p>
+<h2>Start me up <a class="title-link" name="start-me-up" href="#start-me-up"></a>
+</h2>
+<h3 style="margin-top: -1em; opacity: .67;">如何安装 Music Assistant <a class="title-link" name="-music-assistant-1" href="#-music-assistant-1"></a>
+</h3>
+<p>经过与出色的社区多年的开发和测试，我们终于可以说它已经可以日常使用了。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-05-music-assistant/start-me-up.png"></p>
+<p>尽管 Music Assistant 是一个 HA 附加组件，但它可以通过 <a rel="external nofollow" target="_blank" href="https://hacs.xyz/">HACS</a> 从头到尾完成安装。你只需安装该集成，它会自动为你安装并管理附加组件。该集成让你可以通过自动化和语音控制来控制你的设备。</p>
+<p><a href="https://my.home-assistant.io/redirect/supervisor_addon?addon=d5369777_music_assistant&amp;repository_url=https%3A%2F%2Fgithub.com%2Fmusic-assistant%2Fhome-assistant-addon" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg"></a></p>
+<p><em>Music Assistant 以 <a href="https://www.home-assistant.io/addons">Home Assistant 附加组件</a> 的形式分发——这是我们用第三方应用轻松扩展 Home Assistant 安装的方式。若要以 Docker 容器方式安装，请遵循 <a target="_blank" href="https://music-assistant.io/installation/#tertiary-installation-method-docker-image">MA 安装说明</a>。</em></p>
+<h2>Fight the power <a class="title-link" name="fight-the-power" href="#fight-the-power"></a>
+</h2>
+<h3 style="margin-top: -1em; opacity: .67;">为什么选择 Music Assistant？ <a class="title-link" name="-music-assistant-2" href="#-music-assistant-2"></a>
+</h3>
+<p>我开发 Music Assistant 的初衷，是对市面上主流选择的不满；</p>
+<ul>
+<li>
+<p>你买入了某个一体化生态系统（如 Sonos），然后由该生态系统决定现在和将来支持哪些音乐来源。</p>
+</li>
+<li>
+<p>你选择了某个流媒体服务商，然后不知怎么地，这个服务商决定你在哪里/如何播放他们的音乐。</p>
+</li>
+<li>
+<p>你想在流媒体服务商之间切换，同时保留你精心整理的播放列表，无论你想用哪个服务商来播放。</p>
+</li>
+<li>
+<p>你还有辛苦翻录成高质量文件并存储在本地的 CD 音乐收藏，你想播放它们，甚至可能与流媒体服务商的内容混合播放。</p>
+</li>
+<li>
+<p>又或者你属于不想订阅任何服务的用户，拥有精心整理的本地媒体收藏，想在这些闪亮的新播放设备上播放。</p>
+</li>
+</ul>
+<p>当我们为音乐或设备付费时，不应该被任意的限制所束缚。我们正慢慢走向一个围墙花园更多、供应商锁定更严重的世界，是时候夺回控制权了。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-05-music-assistant/fight-the-power.jpg"><i>在 Google Home 上播放 Tidal</i></p>
+<p>我花了很长时间和不少自己的钱去研究填补这些空白的现有方案。它们要么昂贵，要么封闭，要么缺乏家庭认可度——或者兼而有之。</p>
+<h2>Freedom of choice <a class="title-link" name="freedom-of-choice" href="#freedom-of-choice"></a>
+</h2>
+<h3 style="margin-top: -1em; opacity: .67;">连接任意音源，随处播放 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<p>Music Assistant 连接你喜爱的流媒体服务商和本地音乐文件，让你几乎可以在过去 20 年里的任何联网播放设备上播放它们。它基本上就是一个把音乐协议 A 转换为音箱/播放器协议 B 的翻译器。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-05-music-assistant/freedom-of-choice.png"></p>
+<p>例如，我在客厅有一套传统功放加音箱的组合，可以播放高质量的音乐，我可以坐下来聆听每一个细节。我在非常嘈杂的厨房里有 Sonos 音箱，还有一些只支持 Airplay 的 DIY 音箱。我可以把音乐播放到所有这些音箱上，而不被任何单一生态系统束缚。</p>
+<p>有人可能会说，避免所有这些烦恼的最好方法就是买入像 Sonos 这样的生态系统，让它完全替你打理这一切。虽然我是 Sonos 的忠实粉丝（并且我会因为易用性向朋友和家人推荐它们），但我并不喜欢随之而来的供应商锁定。如果 Sonos 或某个流媒体服务决定分道扬镳，我不必被挡在我的音乐之外。此外，他们并不生产每个价位的产品，这意味着你无法享受市面上新的更高保真或更实惠的硬件。</p>
+<h2>Come together <a class="title-link" name="come-together" href="#come-together"></a>
+</h2>
+<h3 style="margin-top: -1em; opacity: .67;">将所有音乐统一到一个库中 <a class="title-link" name="-3" href="#-3"></a>
+</h3>
+<p>在同一个界面中，我既可以把孩子的音乐串流到他们的音箱，也可以把我最喜爱的高解析度音乐串流到我的高保真设备上。这是一个一体化界面。再也不需要五个不同的应用来让家里多个地方开始播放，也不需要为了访问别人的播放列表而切换登录者。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-05-music-assistant/come-together.png"></p>
+<p>当你在 Music Assistant 中搜索时，它会搜索你所有的音乐库。每个流媒体服务，或你添加的本地文件，都可以选择用于播放。</p>
+<h2>We are family <a class="title-link" name="we-are-family" href="#we-are-family"></a>
+</h2>
+<h3 style="margin-top: -1em; opacity: .67;">为 Home Assistant 而生 <a class="title-link" name="-home-assistant--1" href="#-home-assistant--1"></a>
+</h3>
+<p>Music Assistant 一直与 Home Assistant 紧密相连（下文会详述）。我现在甚至为 <a target="_blank" href="https://www.nabucasa.com/">Nabu Casa</a> 工作，部分原因就是我在 Music Assistant 上的工作（不过现在我是负责 Matter 的人）。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-05-music-assistant/we-are-family.png"></p>
+<p>由于这种紧密的联系，Home Assistant 与 Music Assistant 无缝衔接，解锁了多项高级功能。MA 的播放器会暴露给 HA，并可以通过你的仪表盘、自动化和脚本进行控制。这让 HA 用户能够控制他们的音乐播放器，并使用 MA 强大的音乐搜索功能。播放器可以提供 TTS（文字转语音）播报，并可以由连接到 Home Assistant 的语音助手控制。</p>
+<h2>Liner notes <a class="title-link" name="liner-notes" href="#liner-notes"></a>
+</h2>
+<p>于是，<a rel="external nofollow" target="_blank" href="https://github.com/music-assistant/server/commit/75adea9721fa1f1b7225515087c81edd979fcc8f">整整五年前</a>，我开始开发 Music Assistant，最初只是为了我个人的使用。它始于一次学习练习——多亏了它，我学会了 asyncio Python 编程以及 Vue 前端框架。我把项目放在 GitHub 上只是为了托管代码，并没有真正打算让别人使用。</p>
+<p>在某个时刻，我清楚地意识到确实存在真实的需求，于是我发布了一些关于如何安装它的信息，这获得了一点关注。2022 年 6 月，我们发布了 Music Assistant 的 1.0 版本，虽然它还很粗糙，但已经适合许多用户使用。我们甚至组织了一场由 Home Assistant 主持的直播”<a rel="external nofollow" target="_blank" href="https://www.youtube.com/watch?v=SEH-DxOsywg">Let’s get Loud</a>”，以宣传 <a target="_blank" href="https://esphome.io/components/media_player/i2s_audio.html">ESPHome 的音频支持</a>，以及将这三个开源项目结合在一起时你能构建的超酷的东西。</p>
+<p>1.0 版本并不像我们希望的那样完美。它存在一些结构性问题，特别是在 Home Assistant 中作为自定义组件运行时。HA 的创建目的是为你提供自动化家居的最佳体验；它从未针对实时音频串流进行优化。除此之外，在某个时刻，两个项目的依赖冲突严重到 Music Assistant 在 2023 年 3 月的 HA 版本中完全无法工作。</p>
+<p>在最初的 1.0 版本发布六个月后，这个项目看起来快要死掉了，所以我决定重新开始，回到起点。MA 的引擎需要成为自己独立的组件，负责为你提供最佳的流媒体音乐体验（其中音质和延迟非常重要），而 HA 端则应负责自动化你的房屋和音乐。</p>
+<p>于是，Music Assistant Server 诞生了。它是一个独立的应用程序，你可以在 docker（或 Home Assistant 附加组件）中运行，全部通过 HACS 集成连接到 HA。该项目被拆分为多个自包含的部分。</p>
+<p>Music Assistant Server 拥有自己的网页界面，一个用 Vue 编写的现代界面。得益于 HA 的附加组件系统，这个网页界面可以从 HA 安全访问。该网页界面是一个渐进式 Web 应用（PWA），因此你也可以直接访问它并<a rel="external nofollow" target="_blank" href="https://support.google.com/chrome/answer/9658361?hl=en-GB&amp;co=GENIE.Platform=Desktop">将其安装到你的设备上</a>。我们还有一个（实验性的）<a target="_blank" href="https://music-assistant.io/companion-app/">桌面应用</a>。</p>
+<p>在过去的一年里，我们与数量惊人的 beta 测试者一起不断迭代。所以，虽然从技术上讲这是 2.0 版本，但对我个人而言，这才是第一个真正的版本，因为它终于让人感觉良好，并且拥有了正确的基础。同样令人欣喜的是，我们为项目吸引了贡献者，他们帮助创建和维护音乐集成，同时提供支持或翻译。更令人兴奋的是，一些非常重大的功能流媒体服务即将到来。我衷心感谢所有帮助这个版本落地的人。</p>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2024/05/09/music-assistant-2/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2024%2F05%2F09%2Fmusic-assistant-2%2F&text=Music+Assistant+2.0%EF%BC%9A%E4%BD%A0%E7%9A%84%E9%9F%B3%E4%B9%90%EF%BC%8C%E4%BD%A0%E7%9A%84%E6%92%AD%E6%94%BE%E5%99%A8+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2024%2F05%2F09%2Fmusic-assistant-2%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#rainbow-connection">Rainbow Connection</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%80%E4%B9%88%E6%98%AF-music-assistant">什么是 Music Assistant？</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#start-me-up">Start me up</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85-music-assistant">如何安装 Music Assistant</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#fight-the-power">Fight the power</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89%E6%8B%A9-music-assistant">为什么选择 Music Assistant？</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#freedom-of-choice">Freedom of choice</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%BF%9E%E6%8E%A5%E4%BB%BB%E6%84%8F%E9%9F%B3%E6%BA%90%E9%9A%8F%E5%A4%84%E6%92%AD%E6%94%BE">连接任意音源，随处播放</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#come-together">Come together</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%B0%86%E6%89%80%E6%9C%89%E9%9F%B3%E4%B9%90%E7%BB%9F%E4%B8%80%E5%88%B0%E4%B8%80%E4%B8%AA%E5%BA%93%E4%B8%AD">将所有音乐统一到一个库中</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#we-are-family">We are family</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%BA-home-assistant-%E8%80%8C%E7%94%9F">为 Home Assistant 而生</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#liner-notes">Liner notes</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

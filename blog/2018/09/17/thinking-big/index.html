@@ -1,0 +1,915 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>胸怀大志 - Home Assistant</title>
+    <meta name="author" content="Paulus Schoutsen">
+    <meta name="description" content="今天，我们五岁了。是时候设定一些目标了。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2018/09/17/thinking-big/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="胸怀大志">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2018/09/17/thinking-big/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="今天，我们五岁了。是时候设定一些目标了。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2018-09-thinking-big/social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+<meta name="twitter:creator" content="@balloob">
+<meta name="twitter:title" content="胸怀大志">
+<meta name="twitter:description" content="今天，我们五岁了。是时候设定一些目标了。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2018-09-thinking-big/social.png">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~1 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Paulus Schoutsen">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+    <script>
+      (function () {
+        var redirects = {"is-home-assistant-cloud-open-source":"/blog/2018/09/17/thinking-big/#is-home-assistant-link-open-source"};
+        var target = redirects[decodeURIComponent(window.location.hash.slice(1))];
+        if (target) window.location.replace(target);
+      })();
+    </script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E7%9B%AE%E6%A0%87">目标</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E5%AE%9E%E7%8E%B0%E8%BF%99%E4%B8%80%E7%9B%AE%E6%A0%87%E6%88%91%E4%BB%AC%E5%B0%86%E8%A6%81%E6%9E%84%E5%BB%BA%E4%BB%80%E4%B9%88">为实现这一目标我们将要构建什么</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E5%AE%9E%E7%8E%B0%E8%BF%99%E4%B8%80%E7%9B%AE%E6%A0%87%E6%88%91%E4%BB%AC%E8%BF%98%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88">为实现这一目标我们还需要什么</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8-home-assistant-%E5%92%8C-hassio-%E9%9C%80%E8%A6%81%E4%BB%98%E8%B4%B9%E5%90%97">使用 Home Assistant 和 Hass.io 需要付费吗？</a></li>
+<li class="toc-entry toc-h3"><a href="#home-assistant-%E5%92%8C-hassio-%E4%BC%9A%E7%BB%A7%E7%BB%AD%E4%BF%9D%E6%8C%81%E5%BC%80%E6%BA%90%E5%90%97">Home Assistant 和 Hass.io 会继续保持开源吗？</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E6%8E%A5%E5%8F%97%E6%8D%90%E8%B5%A0">为什么不接受捐赠？</a></li>
+<li class="toc-entry toc-h3"><a href="#home-assistant-link-%E6%98%AF%E5%BC%80%E6%BA%90%E7%9A%84%E5%90%97">Home Assistant Link 是开源的吗？</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%A0%E4%BB%AC%E4%BC%9A%E6%8F%90%E4%BE%9B%E4%B8%80%E6%AC%A1%E6%80%A7%E4%BB%98%E8%B4%B9%E7%9A%84%E7%BB%88%E8%BA%AB%E8%AE%A1%E5%88%92%E5%90%97">你们会提供一次性付费的终身计划吗？</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%88%91%E8%A7%89%E5%BE%97%E5%B0%B1%E6%88%91%E6%89%80%E5%BE%97%E5%88%B0%E7%9A%84%E6%9C%8D%E5%8A%A1%E8%80%8C%E8%A8%80%E4%BB%B7%E6%A0%BC%E5%A4%AA%E9%AB%98%E4%BA%86">我觉得就我所得到的服务而言，价格太高了</a></li>
+</ul>
+</li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "胸怀大志",
+        "item": "https://www.hasscn.top/home-assistant/blog/2018/09/17/thinking-big/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>胸怀大志</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/balloob" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/balloob?size=64" alt="Paulus Schoutsen">Paulus Schoutsen</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2018-09-17T01:01:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> September 17, 2018</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/announcements/">Announcements</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <p>今天是 Home Assistant 成立 5 周年的日子。我想在这篇文章中不仅回顾过去 5 年，还要展望前方的路：我们要走向何方，我们希望 Home Assistant 成为什么。</p>
+<p>Home Assistant 的诞生并非源于某种理念。我开发它是因为我买了一些智能灯，想用脚本来控制它们。我将那个脚本开源，一切便由此发展而来。随着 Home Assistant 的成长，我们周围的世界也在成长，我自己也在成长。</p>
+<p>自 Home Assistant 诞生以来，市面上出现了许多物联网产品。遗憾的是，这些产品的趋势是把所有数据发送到云端，然后从云端管理你的家。我逐渐意识到，开发一款注重隐私和本地控制的产品并不符合大公司的利益。我们的数据对它们来说太有价值了。</p>
+<p>我不喜欢这种趋势。我不愿看到我们越来越多的数据被少数巨头公司囤积，集中到少数几个系统中，并被用来影响我们在网络上的待遇。这是我们的生活、我们的数据，我们应该掌控它们，而不是被某些为提升用户参与度而优化的算法所掌控。</p>
+<p>因此，我想为 Home Assistant 提出一个目标。这个目标将决定平台在未来几年的演进方向。</p>
+<a name="read-more"></a>
+<h2>目标 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>我们的目标是打造一个以人为本的家庭自动化平台。一个开源的、优先考虑隐私和本地控制的平台。</p>
+<ul>
+<li>
+<strong>隐私。</strong> 你的所有数据都将存储在本地。</li>
+<li>
+<strong>本地控制。</strong> 所有逻辑都将在本地运行。只有在需要时才会调用云端。</li>
+<li>
+<strong>开源。</strong> 该平台对用户和公司均免费开放。选择注重隐私的平台而非基于云端的平台的人越多，对我们而言就越是一场胜利。</li>
+<li>
+<strong>互操作性。</strong> 该平台实现了 API，以便轻松共享数据。我们希望你的数据能够供你想要的任何其他应用程序使用。</li>
+</ul>
+<h2>为实现这一目标我们将要构建什么 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>很多东西！不过，以下是我最热衷的一些事项：</p>
+<ul>
+<li>远程连接到你的实例，以便在外出时控制 Home Assistant。我们将使用端到端加密，确保云端无法读取你的数据。该功能由 Home Assistant Link（前身为 Home Assistant Cloud）提供支持，因此你只需登录即可使用。这是云端接下来要开发的功能。</li>
+<li>归因。我们最近添加了用户和上下文功能。下一步是在日志簿中显示是哪个用户进行了哪项更改。</li>
+<li>权限。利用同样的用户和上下文功能，我们还将能够针对用户限制对实体的访问。</li>
+<li>改进的设备管理。我们最近在 Home Assistant 中添加了设备。作为用户，你将能够把设备放入区域、查看哪些实体属于某个设备，并确保你的实体保持最新。</li>
+<li>易用性。我们希望让 Hass.io 尽可能运行在更多的设备上，让人们能够非常轻松地开始打造一个注重隐私的家。</li>
+<li>集成 Mozilla 的 <a rel="external nofollow" target="_blank" href="https://iot.mozilla.org/wot/">Web Things API</a>，以便更轻松地与其他家庭自动化平台交互。新引入的设备管理功能使其与 Web Things 数据模型完美契合。</li>
+<li>云端透明度。我们希望让用户能够看到哪些数据正与 Amazon Alexa 和 Google Home 的云端共享。</li>
+<li>更好的 Z-Wave。我们目前的集成还有改进的空间。Z-Wave 的所有者已宣布推出公开的 SDK，我们应该探索利用它来实现与 Home Assistant 的集成。</li>
+</ul>
+<h2>为实现这一目标我们还需要什么 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>Home Assistant 的发展已经超出了我们所能期望人们在业余时间处理的范围。我们希望保持社区友好、代码质量高、升级顺畅、文档及时更新以及平台安全。</p>
+<p>在 Ubiquiti，我们找到了一个目标一致的优秀合作伙伴。他们在 4 月聘请我全职从事 Home Assistant 的开发工作，这已经带来了长足的进展——包括上面列出的一些改进。但仅有一名全职员工是不够的。</p>
+<p>因此，我创办了一家新公司来筹集资金，帮助 Home Assistant 实现其目标：<a target="_blank" href="https://www.nabucasa.com">Nabu Casa, Inc</a>。该公司将以每月 5 美元的订阅费运营 Home Assistant Link。收入将用于扩展云端功能、资助 Home Assistant 网站和社区的基础设施，并支付全职员工的报酬，让他们为 Home Assistant 贡献力量以实现其目标。</p>
+<div style="max-width: 250px; margin: 0 auto">
+<img src="/home-assistant/images/blog/2018-09-thinking-big/logo-text.svg" style="border: 0; box-shadow: none" alt="Logo of Nabu Casa, Inc">
+</div>
+<p>Nabu Casa, Inc. 将仅靠其订阅者提供资金。这样就能保证我们所做的都是对用户最有利的事情，因为用户正是提供资金的人。我们不会从投资者那里筹集任何资金。大资本往往更关心如何赚更多的钱，而不是人和隐私。我们需要保持掌控权，以确保我们的目标得以实现。</p>
+<p>如果你在过去 9 个月里一直是 Home Assistant Link 的用户，我们要感谢你参与我们的公开测试。所有公开测试的成员都将自动加入免费试用，并可以再多使用一个月的 Home Assistant Link，直到 10 月 17 日，无需对 Home Assistant 做任何更改。如果你在试用结束前没有输入任何支付信息，你将失去对 Home Assistant Link 的访问权限。</p>
+<p>更多信息：</p>
+<ul>
+<li><a target="_blank" href="https://www.nabucasa.com">Nabu Casa, Inc 主页</a></li>
+<li><a target="_blank" href="https://account.nabucasa.com">管理你的 Home Assistant Link 账户</a></li>
+</ul>
+<h2>常见问题 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<h3>使用 Home Assistant 和 Hass.io 需要付费吗？ <a class="title-link" name="-home-assistant--hassio-" href="#-home-assistant--hassio-"></a>
+</h3>
+<p>不需要。Home Assistant 是开源的，可免费安装，这一点不会改变。只有云服务将成为付费订阅的一部分。</p>
+<h3>Home Assistant 和 Hass.io 会继续保持开源吗？ <a class="title-link" name="home-assistant--hassio-" href="#home-assistant--hassio-"></a>
+</h3>
+<p>会。Nabu Casa 将只负责 Home Assistant Link，并将投入资源帮助 Home Assistant 实现其目标，并为其基础设施支付费用。</p>
+<h3>为什么不接受捐赠？ <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<p>依赖捐赠意味着无法为员工制定预算，除非让他们及其家人承担月底领不到工资的风险。</p>
+<h3>Home Assistant Link 是开源的吗？ <a class="title-link" name="home-assistant-link-" href="#home-assistant-link-"></a>
+</h3>
+<p>Home Assistant Link 的大部分是开源的。Alexa 技能的源代码在<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/alexa/smart_home.py">这里</a>（手动设置说明在<a rel="external nofollow" target="_blank" href="https://github.com/mike-grant/haaska/">这里</a>），Google Assistant 的源代码在<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/google_assistant/smart_home.py">这里</a>（手动设置说明在<a href="/home-assistant/integrations/google_assistant/">这里</a>）。我们的账户页面和中继服务（relayer）不是开源的。</p>
+<h3>你们会提供一次性付费的终身计划吗？ <a class="title-link" name="-5" href="#-5"></a>
+</h3>
+<p>不会。对云服务而言，终身计划就是一种金字塔骗局。这意味着新订阅者在为终身用户的成本买单。</p>
+<h3>我觉得就我所得到的服务而言，价格太高了 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<p>未来会添加新功能，而价格不会上涨。我们计划发布的下一个功能是对你实例的加密远程访问。</p>
+<p>订阅费不仅仅涵盖运行 Home Assistant Link 的成本。收入还将用于支付运行 Home Assistant 和社区论坛的基础设施费用。</p>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2018/09/17/thinking-big/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2018%2F09%2F17%2Fthinking-big%2F&text=%E8%83%B8%E6%80%80%E5%A4%A7%E5%BF%97+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2018%2F09%2F17%2Fthinking-big%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E7%9B%AE%E6%A0%87">目标</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E5%AE%9E%E7%8E%B0%E8%BF%99%E4%B8%80%E7%9B%AE%E6%A0%87%E6%88%91%E4%BB%AC%E5%B0%86%E8%A6%81%E6%9E%84%E5%BB%BA%E4%BB%80%E4%B9%88">为实现这一目标我们将要构建什么</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E5%AE%9E%E7%8E%B0%E8%BF%99%E4%B8%80%E7%9B%AE%E6%A0%87%E6%88%91%E4%BB%AC%E8%BF%98%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88">为实现这一目标我们还需要什么</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8-home-assistant-%E5%92%8C-hassio-%E9%9C%80%E8%A6%81%E4%BB%98%E8%B4%B9%E5%90%97">使用 Home Assistant 和 Hass.io 需要付费吗？</a></li>
+<li class="toc-entry toc-h3"><a href="#home-assistant-%E5%92%8C-hassio-%E4%BC%9A%E7%BB%A7%E7%BB%AD%E4%BF%9D%E6%8C%81%E5%BC%80%E6%BA%90%E5%90%97">Home Assistant 和 Hass.io 会继续保持开源吗？</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E6%8E%A5%E5%8F%97%E6%8D%90%E8%B5%A0">为什么不接受捐赠？</a></li>
+<li class="toc-entry toc-h3"><a href="#home-assistant-link-%E6%98%AF%E5%BC%80%E6%BA%90%E7%9A%84%E5%90%97">Home Assistant Link 是开源的吗？</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%A0%E4%BB%AC%E4%BC%9A%E6%8F%90%E4%BE%9B%E4%B8%80%E6%AC%A1%E6%80%A7%E4%BB%98%E8%B4%B9%E7%9A%84%E7%BB%88%E8%BA%AB%E8%AE%A1%E5%88%92%E5%90%97">你们会提供一次性付费的终身计划吗？</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%88%91%E8%A7%89%E5%BE%97%E5%B0%B1%E6%88%91%E6%89%80%E5%BE%97%E5%88%B0%E7%9A%84%E6%9C%8D%E5%8A%A1%E8%80%8C%E8%A8%80%E4%BB%B7%E6%A0%BC%E5%A4%AA%E9%AB%98%E4%BA%86">我觉得就我所得到的服务而言，价格太高了</a></li>
+</ul>
+</li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

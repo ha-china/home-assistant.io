@@ -1,0 +1,119 @@
+blueprint:
+  name: "Sleep as Android：触发应用操作"
+  description: >
+    通过 Home Assistant 向您所选移动设备上的 Sleep as Android 应用发送命令。
+    要求该设备运行官方 Home Assistant 伴侣应用。
+  domain: script
+  author: tr4nt0r
+  input:
+    notify_device:
+      name: 目标设备
+      description: >
+        运行 Sleep as Android 的移动设备。必须已安装并连接官方
+        Home Assistant 伴侣应用。
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+          multiple: false
+    sleep_action:
+      name: 操作
+      description: >
+        要触发的特定 Sleep as Android 命令
+      selector:
+        select:
+          options:
+            - label: 开始睡眠追踪
+              value: com.urbandroid.sleep.alarmclock.START_SLEEP_TRACK
+            - label: 开始睡眠追踪 + 为理想睡眠时长设置闹钟
+              value: com.urbandroid.sleep.alarmclock.START_SLEEP_TRACK_WITH_IDEAL_ALARM_ACTION
+            - label: 停止睡眠追踪
+              value: com.urbandroid.sleep.alarmclock.STOP_SLEEP_TRACK
+            - label: 暂停睡眠追踪 5 分钟
+              value: com.urbandroid.sleep.ACTION_PAUSE_TRACKING
+            - label: 闹钟贪睡
+              value: com.urbandroid.sleep.alarmclock.ALARM_SNOOZE
+            - label: 关闭闹钟
+              value: com.urbandroid.sleep.alarmclock.ALARM_DISMISS_CAPTCHA
+            - label: 停止摇篮曲
+              value: com.urbandroid.sleep.ACTION_LULLABY_STOP_PLAYBACK
+            - label: 请求备份
+              value: com.urbandroid.sleep.REQUEST_SYNC
+            - label: 更改闹钟状态（当前未响铃时）
+              value: com.urbandroid.sleep.alarmclock.ALARM_STATE_CHANGE
+    section_extra_snooze_time:
+      name: 闹钟贪睡附加选项
+      icon: mdi:alarm-snooze
+      collapsed: true
+      input:
+        extra_snooze_time:
+          name: 额外贪睡时间（可选）
+          description: >
+            覆盖此闹钟的贪睡时长（1-60 分钟）。
+            留空则使用 Sleep as Android 应用中设置的默认贪睡时间。
+          selector:
+            number:
+              min: 1
+              max: 60
+              unit_of_measurement: minutes
+              mode: box
+          default: ""
+    section_alarm_state_change:
+      name: 更改闹钟状态附加选项
+      icon: mdi:alarm
+      description: 使用“更改闹钟状态”操作时需要这些设置。
+      collapsed: true
+      input:
+        alarm_label:
+          name: 闹钟标签
+          description: >
+            要修改的闹钟的标签。
+            必须在 Sleep as Android 应用中**明确设置**此操作才能生效。
+            如果多个闹钟共享此标签，则只会更改其中一个（无法保证是哪一个）。
+          selector:
+            text:
+          default: "Alarm"
+        alarm_state:
+          name: 启用或禁用
+          description: >
+            选择指定的闹钟应开启（启用）还是
+            关闭（禁用）。
+          selector:
+            boolean:
+          default: false
+    section_start_in_battery_saving_mode:
+      name: 开始睡眠追踪附加选项
+      icon: mdi:record-rec
+      collapsed: true
+      input:
+        start_in_battery_saving_mode:
+          name: 以省电模式开始
+          description: 以降低的功耗开始睡眠追踪以节省电量。
+          selector:
+            boolean:
+          default: false
+mode: parallel
+sequence:
+  - variables:
+      sleep_action: !input sleep_action
+      alarm_label: !input alarm_label
+      alarm_state: !input alarm_state
+      extra_snooze_time: !input extra_snooze_time
+      start_in_battery_saving_mode: !input start_in_battery_saving_mode
+
+  - alias: 发送意图到 Sleep as Android
+    domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    message: command_broadcast_intent
+    data:
+      intent_package_name: com.urbandroid.sleep
+      intent_action: !input sleep_action
+      intent_extras: >-
+        {% if sleep_action == 'com.urbandroid.sleep.alarmclock.ALARM_STATE_CHANGE' and alarm_label %}
+          alarm_label:{{ alarm_label }},alarm_enabled:{{ alarm_state }}
+        {% elif sleep_action == 'com.urbandroid.sleep.alarmclock.ALARM_SNOOZE' and extra_snooze_time %}
+          extra_snooze_time:{{ extra_snooze_time }}
+        {% elif sleep_action == 'com.urbandroid.sleep.alarmclock.START_SLEEP_TRACK' and start_in_battery_saving_mode %}
+          START_IN_BATTERY_SAVING_MODE:true
+        {% endif %}

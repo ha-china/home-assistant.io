@@ -1,0 +1,132 @@
+blueprint:
+  name: 将 Monzo 账户余额保持在目标值
+  description: >
+    在 Monzo 账户与其某个储蓄罐之间转移资金，使账户余额保持在所选的目标值。
+    该自动化会在账户余额变化时运行，并每 15 分钟作为兜底运行一次。
+  domain: automation
+  author: Jake Martin
+  homeassistant:
+    min_version: 2026.9.0
+  input:
+    account:
+      name: Monzo 账户
+      description: 要保持目标余额的账户。
+      selector:
+        device:
+          filter:
+            - integration: monzo
+              model: Account
+    pot:
+      name: Monzo 储蓄罐
+      description: >
+        用于存入和取出资金的储蓄罐。它必须属于所选的账户和 Monzo 连接。
+      selector:
+        device:
+          filter:
+            - integration: monzo
+              model: Pot
+    account_balance:
+      name: 账户余额传感器
+      description: >
+        为所选账户选择名为 Balance 的传感器，而不是 Total balance 或 Spent today。
+      selector:
+        entity:
+          filter:
+            - integration: monzo
+              domain: sensor
+              device_class: monetary
+              device:
+                integration: monzo
+                model: Account
+    pot_balance:
+      name: 储蓄罐余额传感器
+      description: 为所选储蓄罐选择 Balance 传感器。
+      selector:
+        entity:
+          filter:
+            - integration: monzo
+              domain: sensor
+              device_class: monetary
+              device:
+                integration: monzo
+                model: Pot
+    target_balance:
+      name: 目标余额
+      description: 要在账户中保持的余额，以其货币为单位。
+      default: 1000
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          step: 0.01
+          mode: box
+
+variables:
+  account_device_input: !input account
+  pot_device_input: !input pot
+  account_balance_entity: !input account_balance
+  pot_balance_entity: !input pot_balance
+  target_balance_input: !input target_balance
+
+triggers:
+  - trigger: state
+    entity_id: !input account_balance
+  - trigger: time_pattern
+    minutes: "/15"
+
+conditions:
+  - condition: template
+    value_template: >
+      {{
+        is_number(states(account_balance_entity))
+        and is_number(states(pot_balance_entity))
+        and device_id(account_balance_entity) == account_device_input
+        and device_id(pot_balance_entity) == pot_device_input
+      }}
+
+actions:
+  - variables:
+      account_balance_value: >
+        {{ states(account_balance_entity) | float }}
+      pot_balance_value: >
+        {{ states(pot_balance_entity) | float }}
+      target_balance_value: >
+        {{ target_balance_input | float }}
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ account_balance_value > target_balance_value }}
+        sequence:
+          - action: monzo.deposit_into_pot
+            data:
+              account: !input account
+              pot: !input pot
+              amount: >
+                {{
+                  (account_balance_value - target_balance_value) | round(2)
+                }}
+      - conditions:
+          - condition: template
+            value_template: >
+              {{
+                account_balance_value < target_balance_value
+                and pot_balance_value > 0
+              }}
+        sequence:
+          - action: monzo.withdraw_from_pot
+            data:
+              account: !input account
+              pot: !input pot
+              amount: >
+                {{
+                  [
+                    target_balance_value - account_balance_value,
+                    pot_balance_value,
+                  ]
+                  | min
+                  | round(2)
+                }}
+
+mode: single
+max_exceeded: silent

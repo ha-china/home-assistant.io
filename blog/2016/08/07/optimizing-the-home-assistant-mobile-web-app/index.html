@@ -1,0 +1,921 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>优化 Home Assistant 移动端 Web 应用 - Home Assistant</title>
+    <meta name="author" content="Paulus Schoutsen">
+    <meta name="description" content="为改进我们的移动端 Web 应用所做的一系列优化的完整清单。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2016/08/07/optimizing-the-home-assistant-mobile-web-app/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="优化 Home Assistant 移动端 Web 应用">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2016/08/07/optimizing-the-home-assistant-mobile-web-app/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="为改进我们的移动端 Web 应用所做的一系列优化的完整清单。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2016-08-optimizing-web-app/performance-diagram.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="优化 Home Assistant 移动端 Web 应用">
+<meta name="twitter:description" content="为改进我们的移动端 Web 应用所做的一系列优化的完整清单。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2016-08-optimizing-web-app/performance-diagram.png">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~1 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Paulus Schoutsen">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%8A%80%E6%9C%AF%E6%A0%88">技术栈</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8F%AA%E5%8C%85%E5%90%AB%E5%B0%86%E8%A6%81%E6%98%BE%E7%A4%BA%E7%9A%84%E9%A1%B5%E9%9D%A2%E6%89%80%E9%9C%80%E7%9A%84%E7%BB%84%E4%BB%B6">只包含将要显示的页面所需的组件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B0%86-javascript-%E6%89%93%E5%8C%85%E5%B7%A5%E5%85%B7%E6%8D%A2%E6%88%90-rollup">将 JavaScript 打包工具换成 Rollup</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%A5%E6%A0%BC%E5%AE%A1%E8%A7%86%E4%BE%9D%E8%B5%96">严格审视依赖</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A7%BB%E9%99%A4-lodash">移除 Lodash</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%94%A8-fecha-%E6%9B%BF%E6%8D%A2-momentjs">用 Fecha 替换 moment.js</a></li>
+</ul>
+</li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "优化 Home Assistant 移动端 Web 应用",
+        "item": "https://www.hasscn.top/home-assistant/blog/2016/08/07/optimizing-the-home-assistant-mobile-web-app/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>优化 Home Assistant 移动端 Web 应用</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/balloob" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/balloob?size=64" alt="Paulus Schoutsen">Paulus Schoutsen</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2016-08-07T19:36:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> August 7, 2016</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/technology/">Technology</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <p><em>这篇博客文章将详细介绍最近对 Home Assistant 前端所做的性能优化。如果你对这个应用还不熟悉，可以看看<a href="/home-assistant/demo">在线演示</a>和<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant-polymer">源代码</a>。</em></p>
+<p>TL; DR：不要魔改框架，分离职责，减少交付内容，使用 service worker，使用（未来的）Web 标准。</p>
+<p>今年在 Google I/O 上，我听了 Polymer 团队的 Monica 关于 Web 组件和性能的演讲。在她的演讲中，<a rel="external nofollow" target="_blank" href="https://www.youtube.com/watch?v=zfQoleQEa4w&amp;feature=youtu.be&amp;t=1380">她提到了 Polymer 团队用来提升速度的一条信条</a>：<strong>少做事，保持懒惰</strong>。</p>
+<p>少做事，保持懒惰。听起来显而易见，但我花了一段时间才真正领悟。我认为我写的大部分代码都相当快，但我很少停下来认真审视它在实际中是如何以及何时运行的。我们什么时候需要结果？能不能推迟？</p>
+<p>于是，我开始了一段旅程，批判性地审视 Home Assistant 应用的工作方式，以及如何让它更快。下面是我为了让它变快所做的各种事情的清单。</p>
+<p>我希望这份清单能对其他人有所帮助，无论是作为优化自己应用的指南，还是作为构建新应用时避免踩坑的参考。</p>
+<p>首先要做的是测量。Home Assistant 前端是一个移动端 Web 应用，所以我们不应该在拥有 8 核处理器和数 GB 内存的机器上测量，而应该在移动端 Web 应用预期运行的设备上测量：手机。下面是使用 Home Assistant 0.18.2（优化前）和 Google Chrome 53 录制的两条时间线。<strong>在我的 Mac 上，应用启动需要 1400 毫秒，而在我的 Nexus 5x 上需要约 6500 毫秒（慢了约 4.5 倍！）。</strong></p>
+<p class="img">
+  <img src="/home-assistant/images/blog/2016-08-optimizing-web-app/performance-timeline-0.18.2.png" alt="Timeline of loading the front end in Home Assistant 0.18.2">
+</p>
+<p>虽然应用在我的手机上加载需要 6500 毫秒，但之后的运行表现良好。尽管如此，这个初始加载时间是不可接受的。你期望在手机上打开一个应用后能够快速使用它。在我应用了下面描述的所有更改之后，我成功地将启动时间缩短到 Mac 上的 900 毫秒（-35%）和 Nexus 5x 上的 2400 毫秒（-63%)。<a href="/home-assistant/demo">点击这里查看演示。</a></p>
+<p class="img">
+  <img src="/home-assistant/images/blog/2016-08-optimizing-web-app/performance-diagram.png" alt="diagram showing old and new loading times next to one another">
+  <img src="/home-assistant/images/blog/2016-08-optimizing-web-app/performance-timeline-0.26.png" alt="Timeline of loading the front end in Home Assistant 0.26">
+</p>
+<a name="read-more"></a>
+<h2>技术栈 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>Home Assistant 前端由两部分组成。一个是 <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant-js">Home Assistant JS</a>，它负责 JavaScript 与服务器之间的所有数据和交互。它是一个使用 <a rel="external nofollow" target="_blank" href="https://optimizely.github.io/nuclear-js/">NuclearJS</a> 和 <a rel="external nofollow" target="_blank" href="https://immutable-js.github.io/immutable-js/">ImmutableJS</a> 的 Flux 架构。UI 则由 <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant-polymer">Home Assistant Polymer</a> 使用 <a rel="external nofollow" target="_blank" href="https://www.polymer-project.org/">Polymer</a> 和 Web 组件实现。</p>
+<h1>不要魔改框架</h1>
+<p>我曾自作聪明。我把所有 Web 组件中的 JavaScript 部分拆分出来，用 Webpack 单独打包，这样我就可以通过 BabelJS 使用 ES2015（<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant-polymer/wiki/Using-Polymer-with-ES2015,-Babel-and-NPM">架构</a>）。这不是 Polymer 组件的编写方式，这意味着我无法使用社区提供的任何工具，也无法轻松地拆分打包文件（稍后会详细说明）。</p>
+<p>于是我把所有 Web 组件从漂亮华丽的 ES6 回退到了 ES5。你猜怎么着？其实也没那么糟。是的，无法使用简洁的对象写法和箭头函数会让代码更冗长。但最终在浏览器中运行的还是同样的代码。</p>
+<p>让每个 Web 组件包含自己的 script 标签的另一个好处是，浏览器会逐个处理它们，从而让浏览器能够在中间渲染我们的加载动画。</p>
+<p>正如你在时间线中看到的，我们成功摆脱了大部分阻塞式的组件加载。</p>
+<p class="img">
+  <img src="/home-assistant/images/blog/2016-08-optimizing-web-app/timeline-no-more-es2015.png" alt="Timeline of loading the front end before and after the optimization">
+</p>
+<h1>分离职责</h1>
+<p>每当你学习一项新技术时，你都会觉得自己获得了一种新的超能力。哇，只用 2 行代码就能做到这一切？！打包工具也给了我同样的感觉。</p>
+<p>我最初非常执着于只交付一个包含应用所需一切的单文件。入口点是我的主组件，它会引入所有 Flux 和 UI 依赖。然后，就在一切即将渲染之前，它会检查是否存在身份验证并开始获取数据。</p>
+<p>这是一个非常糟糕的模式。这意味着在 UI 准备好渲染之前，你不会开始任何数据获取。相反，你应该让数据尽可能早地被获取，并且在请求发往服务器的同时，让页面加载所有 UI 组件。</p>
+<p>为了实现这一点，我把应用核心从主打包文件中提取了出来。在当前优化后的版本中，它 gzip 压缩后为 31.1kb。它在任何其他脚本之前加载，以便能够尽早开始获取数据。</p>
+<p class="img">
+  <img src="/home-assistant/images/blog/2016-08-optimizing-web-app/timeline-corejs.png" alt="Timeline of loading the front end before and after the optimization">
+</p>
+<p>当数据在 UI 加载完成之前返回时，我们可以在开始渲染 UI 之前处理它，因为所有 Web 组件都是被单独处理的。这意味着我们的组件首次渲染时不必显示加载画面——我们可以直接用它们所需的数据来渲染组件。</p>
+<h1>减少交付内容</h1>
+<p>这背后的理论很简单：如果我们能交付更少的代码，浏览器需要处理的代码就更少，启动也就更快。</p>
+<h2>只包含将要显示的页面所需的组件 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>Home Assistant 移动端 Web 应用有 10 个不同的面板（页面）。除此之外，它还有每种设备类型用于显示更多信息的对话框。这是大量的组件和界面，而其中只有很小一部分在启动时是需要的。这意味着我们正在交付大量不必要的数据，浏览器必须在初始渲染之前处理它们！</p>
+<p>我把应用的每个面板拆分成一个独立的打包文件，按需加载。仅嵌入式地图一项就节省了 250 千字节（gzip 压缩前）！不过，这一更改需要对我们的构建流程做一些重大调整。</p>
+<p>在 JavaScript 中拆分应用很复杂，因为每个模块都显式地导入它们的依赖。拆分成多个文件后，这些依赖关系在浏览器中必须继续正常工作。Web 组件没有这个问题，因为这是平台的一部分，浏览器本身就是注册表！一个未注册的 Web 组件会被渲染为一个空的 span 元素，直到该元素被注册。加载顺序并不重要。</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="javascript"><span class="c1">// Example of the flexibility of web components.</span>
+<span class="kd">var</span> <span class="nx">spinner</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">createElement</span><span class="p">(</span><span class="dl">'</span><span class="s1">paper-spinner</span><span class="dl">'</span><span class="p">);</span>
+<span class="nx">spinner</span><span class="p">.</span><span class="nx">active</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+<span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nf">appendChild</span><span class="p">(</span><span class="nx">spinner</span><span class="p">);</span>
+</code></pre></div></div>
+<p>因为浏览器会跟踪你的 Web 组件，为应用的各个部分创建独立的打包文件就很容易了：</p>
+<ul>
+<li>找出主打包文件中包含的所有依赖（使用 <a rel="external nofollow" target="_blank" href="https://github.com/Polymer/hydrolysis">hydrolysis</a>）</li>
+<li>为每个面板（页面）创建单独的打包文件，但过滤掉主打包文件中已包含的依赖。</li>
+</ul>
+<p>用于打包和压缩主打包文件及面板打包文件的构建脚本不到 100 行。</p>
+<h2>将 JavaScript 打包工具换成 Rollup <a class="title-link" name="-javascript--rollup" href="#-javascript--rollup"></a>
+</h2>
+<p>Core.js 仍然是纯 JavaScript，需要打包。在追求更小打包文件的旅程中，我从 <a rel="external nofollow" target="_blank" href="https://webpack.github.io/">Webpack</a> 到 Webpack 2 再到 <a rel="external nofollow" target="_blank" href="http://rollupjs.org/">Rollup</a>。每一步打包文件都变得更小。Rollup 是这里的大赢家，因为它不会把你的所有模块都包裹在函数调用中，而是以最小的改动将所有文件拼接在一起使其正常工作。这不仅减小了文件体积，还提升了加载速度。这是因为 JavaScript 引擎不再需要为解析每个导入而调用一个函数，它做的工作更少了。这对计算机来说可能无关紧要，但在手机上，一切都至关重要。</p>
+<h2>严格审视依赖 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>如果目标是减少交付内容，那就该好好审视一下依赖了。我们经常决定退而求其次，引入又一个 NPM 包，它让我们的生活轻松一点，但代价是体积——这些体积通常被你可能永远用不到的功能占据。</p>
+<h3>移除 Lodash <a class="title-link" name="-lodash" href="#-lodash"></a>
+</h3>
+<p>我意识到我只用了 lodash 的几个方法。Lodash（以及之前的 underscore）曾经是我开始任何项目时最先添加的依赖之一。但在 Home Assistant 的情况下，我再也找不到保留它的理由了。即使有死代码消除（tree shaking），包含它也不值得。是的，它们支持很多边缘情况，但这些与我的使用场景无关。而且独立的 lodash 包<a rel="external nofollow" target="_blank" href="https://github.com/lodash/lodash/blob/3.1.7-npm-packages/lodash.range/index.js">仍然非常庞大</a>。唯一一个我无法用几行自己的代码替代的是 debounce。不过我找到了<a rel="external nofollow" target="_blank" href="https://github.com/component/debounce">一个 40 行的替代实现</a>。</p>
+<h3>用 Fecha 替换 moment.js <a class="title-link" name="-fecha--momentjs" href="#-fecha--momentjs"></a>
+</h3>
+<p>Moment.js 是那种功能强大的库之一。它能处理你抛给它的任何日期问题。但这显然以体积为代价。<a rel="external nofollow" target="_blank" href="https://github.com/taylorhakes/fecha">Fecha</a> 是一个日期格式化库，体积约为 moment.js 的 8%（gzip 压缩前仅 4.7kb）。它唯一不包含的功能是日期操作，而这正是我们没有用到的功能。</p>
+<h1>使用 Service worker 实现应用的即时加载</h1>
+<p>使用 service worker，我们可以将所有应用组件和核心 JavaScript 存储在浏览器中。这意味着在首次访问之后，浏览器只需要访问网络从服务器获取最新数据。</p>
+<p>使用 <a rel="external nofollow" target="_blank" href="https://github.com/GoogleChrome/sw-precache">sw-precache</a>（一个 service worker 生成工具）创建 service worker 很容易。</p>
+<p>当浏览器不支持 service worker 时，Home Assistant 会提供带有指纹标识并积极缓存的资源。只有当内容发生变化时，客户端才会重新下载该资源。</p>
+<p>在 sw-precache 中使用指纹标识需要费一些周折。<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant-polymer/blob/master/script/sw-precache.js">最终的构建脚本可以在这里找到。</a></p>
+<h1>让它感觉很快</h1>
+<p>这一条更多是心理层面的：没有人喜欢盯着白屏，因为白屏是模糊不清的：我们是在加载什么吗？是网络连接很差，还是甚至出现了脚本错误？这就是为什么在屏幕上渲染出一些东西来表明其余部分正在加载非常重要，而且要尽可能快。</p>
+<p>Home Assistant 的着陆页只包含刚好足够的 CSS 和 HTML 来渲染加载画面（不含动画）。</p>
+<p>既然应用已经足够快了，我可能会把从简版加载画面换成绘制一个空工具栏。这会让 UI 看起来几乎已经就绪。</p>
+<h1>使用基于 Web 标准构建的框架</h1>
+<p><em>我把这一条放在清单的最后，主要是因为我对此没有影响力。Polymer 恰好在我优化应用期间发布了一次更新，为加载时间带来了巨大的提升。</em></p>
+<p>通过使用 Polymer，我们能够今天就使用明天的 Web 标准。这由 polyfill 提供支持。polyfill 会用 JavaScript 来模拟本应由 Web 标准处理的行为。随着浏览器的进步，更多的工作可以从 polyfill 转移回浏览器。这很棒，因为浏览器能够更好地优化这些工作，从而更快。</p>
+<p>Polymer 1.6 于 6 月底发布，使应用能够在 Chrome 和 Firefox 中利用原生 <a rel="external nofollow" target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables">CSS 变量</a>。它还引入了延迟注册。这两者都大大加快了我们的加载时间。</p>
+<h1>未来的优化</h1>
+<p>已经应用了很多优化，但这段旅程永远不会结束。仍然有很多机会可以让事情变得更快。以下是我清单上一些待探索的想法：</p>
+<ul>
+<li>使用 shadow DOM 代替 shady DOM polyfill。</li>
+<li>使用 <a rel="external nofollow" target="_blank" href="https://developers.google.com/closure/compiler/">closure compiler</a> 优化 JavaScript。</li>
+<li>减少加载的图标数量。</li>
+<li>如果不使用 service worker，则将初始 API 响应嵌入到所提供的页面中。</li>
+<li>通过移出所有对初始绘制不可见的内容来减小初始打包文件的体积。例如显示实体（entity）更多信息的对话框。</li>
+<li>使用 <code>&lt;link rel="preload" …&gt;</code> 预取其他页面。</li>
+</ul>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2016/08/07/optimizing-the-home-assistant-mobile-web-app/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2016%2F08%2F07%2Foptimizing-the-home-assistant-mobile-web-app%2F&text=%E4%BC%98%E5%8C%96+Home+Assistant+%E7%A7%BB%E5%8A%A8%E7%AB%AF+Web+%E5%BA%94%E7%94%A8+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2016%2F08%2F07%2Foptimizing-the-home-assistant-mobile-web-app%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%8A%80%E6%9C%AF%E6%A0%88">技术栈</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8F%AA%E5%8C%85%E5%90%AB%E5%B0%86%E8%A6%81%E6%98%BE%E7%A4%BA%E7%9A%84%E9%A1%B5%E9%9D%A2%E6%89%80%E9%9C%80%E7%9A%84%E7%BB%84%E4%BB%B6">只包含将要显示的页面所需的组件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B0%86-javascript-%E6%89%93%E5%8C%85%E5%B7%A5%E5%85%B7%E6%8D%A2%E6%88%90-rollup">将 JavaScript 打包工具换成 Rollup</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%A5%E6%A0%BC%E5%AE%A1%E8%A7%86%E4%BE%9D%E8%B5%96">严格审视依赖</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A7%BB%E9%99%A4-lodash">移除 Lodash</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%94%A8-fecha-%E6%9B%BF%E6%8D%A2-momentjs">用 Fecha 替换 moment.js</a></li>
+</ul>
+</li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

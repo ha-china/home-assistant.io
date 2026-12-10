@@ -1,0 +1,1474 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>A Better Routeplanner - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="有关如何将 A Better Routeplanner 与 Home Assistant 集成的说明。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/abrp/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="A Better Routeplanner">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/abrp/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="有关如何将 A Better Routeplanner 与 Home Assistant 集成的说明。">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fabrp%2F">
+
+
+
+<meta property="og:image:installs" content="372">
+
+
+<meta property="og:image:codeowners" content="@mtandersson">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="A Better Routeplanner">
+<meta name="twitter:description" content="有关如何将 A Better Routeplanner 与 Home Assistant 集成的说明。">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fabrp%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF">使用场景</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E8%AE%BE%E5%A4%87">支持的设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%8D%E6%94%AF%E6%8C%81%E7%9A%84%E8%AE%BE%E5%A4%87">不支持的设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6">前提条件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E5%8A%9F%E8%83%BD">支持的功能</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E5%8D%A1%E7%89%87%E5%9E%8B%E5%8F%B7%E5%90%8D%E7%A7%B0">设备卡片型号名称</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E8%BF%BD%E8%B8%AA%E5%99%A8">设备追踪器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8E%A7%E5%88%B6">控制</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#a-better-routeplanner-%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A4%BA%E4%BE%8B">A Better Routeplanner 自动化示例</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E6%B1%A0%E7%94%B5%E9%87%8F%E4%BD%8E%E4%BA%8E-20-%E6%97%B6%E9%80%9A%E7%9F%A5">自动化：电池电量低于 20% 时通知</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E9%AB%98%E4%BA%8E-80-%E6%97%B6%E5%85%B3%E9%97%AD%E5%85%85%E7%94%B5%E6%8F%92%E5%BA%A7">自动化：高于 80% 时关闭充电插座</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E5%B0%86%E6%9D%A5%E8%87%AA%E5%8F%A6%E4%B8%80%E4%B8%AA%E9%9B%86%E6%88%90%E7%9A%84%E8%8D%B7%E7%94%B5%E7%8A%B6%E6%80%81%E5%8F%91%E9%80%81%E5%88%B0-abrp">自动化：将来自另一个集成的荷电状态发送到 ABRP</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0">数据更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6">已知限制</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%BD%A6%E8%BE%86%E6%8E%A7%E5%88%B6">车辆控制</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%81%A5%E6%B5%8B%E5%8F%AF%E7%94%A8%E6%80%A7">遥测可用性</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%BD%A6%E8%BE%86%E4%BD%8D%E7%BD%AE">车辆位置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%BD%A6%E8%BE%86%E5%93%81%E7%89%8C%E5%92%8C%E5%9E%8B%E5%8F%B7">车辆品牌和型号</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%B7%AF%E7%BA%BF%E8%A7%84%E5%88%92">路线规划</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%88%91%E7%9A%84%E6%9F%90%E8%BE%86%E8%BD%A6%E7%BC%BA%E5%B0%91%E4%B8%80%E4%B8%AA%E4%BC%A0%E6%84%9F%E5%99%A8">我的某辆车缺少一个传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81%E9%94%99%E8%AF%AF">身份验证错误</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE%E5%9B%A0%E6%9C%89%E5%85%B3-default_config-%E7%9A%84%E6%B6%88%E6%81%AF%E8%80%8C%E5%81%9C%E6%AD%A2">设置因有关 default_config 的消息而停止</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E7%8A%B6%E6%80%81%E4%BC%BC%E4%B9%8E%E8%BF%87%E6%97%B6">传感器状态似乎过时</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%AE%9E%E4%BD%93%E6%98%BE%E7%A4%BA%E4%B8%BA%E4%B8%8D%E5%8F%AF%E7%94%A8">实体显示为不可用</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A4%BE%E5%8C%BA%E8%AF%B4%E6%98%8E">社区说明</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A7%BB%E9%99%A4%E8%BD%A6%E8%BE%86">移除车辆</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "A Better Routeplanner",
+            "item": "https://www.hasscn.top/home-assistant/integrations/abrp/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        A Better Routeplanner
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p><strong>A Better Routeplanner (ABRP)</strong> <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 可将您的 ABRP 账户连接到 Home Assistant，让您能在一个地方监控您的电动汽车。</p>
+<h2>使用场景 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>使用此集成来跟踪电池电量和续航里程，然后在仪表盘和自动化中使用这些数据。</p>
+<p>您还可以通过动作将数据从 Home Assistant 发送到 ABRP，例如来自车辆自身集成的荷电状态，以便 ABRP 从正确的起点规划路线。</p>
+<h2>支持的设备 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>此集成适用于 <a rel="external nofollow" target="_blank" href="https://abetterrouteplanner.com/">A Better Routeplanner</a> 云服务支持且已添加到您的 ABRP 车库中的电动汽车。</p>
+<p>ABRP 支持 Tesla、Rivian、Hyundai、Kia、BMW、Audi、Mercedes-Benz、Ford、Volkswagen、Polestar 和 Volvo 等品牌的许多车型。</p>
+<p>此集成不会直接连接到您的车辆。它使用 ABRP 已经拥有的您车辆的遥测数据。</p>
+<h2>不支持的设备 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<ul>
+<li>非电动汽车。</li>
+<li>未添加到您的 ABRP 车库中的车辆。</li>
+</ul>
+<h2>前提条件 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<ul>
+<li>一个 <a rel="external nofollow" target="_blank" href="https://abetterrouteplanner.com/">A Better Routeplanner</a> 账户。</li>
+<li>您的 ABRP 车库中至少有一辆车。</li>
+<li>
+<a href="/home-assistant/integrations/cloud/">Home Assistant Link</a> 集成已加载。它包含在 <code>default_config:</code> 中，而该配置默认启用。如果您从 <span class="terminology">configuration.yaml<span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span> 中移除了 <code>default_config:</code>，请改为添加 <code>cloud:</code>。</li>
+</ul>
+<h2>配置 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>要将 A Better Routeplanner hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start?domain=abrp" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/config_flow_start.svg"></a></p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span><iconify-icon inline icon="mdi:cursor-hand"></iconify-icon> Manual configuration steps</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><iconify-icon inline icon="mdi:devices"></iconify-icon> Settings &gt; Devices &amp; services</a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start?domain=abrp" class="my" target="_blank"><iconify-icon inline icon="mdi:plus"></iconify-icon> Add Integration</a> 按钮。</p>
+</li>
+<li>
+<p>Search for <strong>A Better Routeplanner</strong> and select it.</p>
+</li>
+<li>
+<p>Follow the instructions on screen to complete the setup.</p>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<p>在设置期间，您需要登录 ABRP，并且您的 ABRP 车库中的每辆车都会添加到 Home Assistant。登录使用 Home Assistant Link 提供的账户关联功能。此服务免费，且不需要 Home Assistant Link 订阅，因此您不需要 API 凭据或开发者应用。</p>
+<p>要监控来自多个 ABRP 账户的车辆，请为每个账户添加一次集成。</p>
+<h2>支持的功能 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p>您的 ABRP 车库中的每辆车都会作为一个 Home Assistant 设备添加。</p>
+<p>遥测实体会在数据可用时添加。如果 ABRP 尚未收到某个特定指标，该实体会在首次更新后出现。</p>
+<h3>设备卡片型号名称 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<p>当 ABRP 有目录匹配时，设备卡片会显示友好的车辆名称。如果没有匹配项，Home Assistant 会回退到 ABRP 的原始类型代码标识符。</p>
+<h3>传感器 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<ul>
+<li>
+<p><strong>SoC</strong>：电池电量百分比。有关详细信息，请参阅<a href="#state-of-charge-and-state-of-energy">荷电状态与能量状态</a>。</p>
+</li>
+<li>
+<p><strong>SoE</strong>：估计的电池能量，默认以千瓦时（kWh）显示。有关详细信息，请参阅<a href="#state-of-charge-and-state-of-energy">荷电状态与能量状态</a>。</p>
+</li>
+<li>
+<p><strong>续航里程</strong>：估计的剩余续航里程。</p>
+</li>
+<li>
+<p><strong>功率</strong>：当前充电或放电功率。</p>
+</li>
+<li>
+<p><strong>HVAC 功率</strong>：用于加热和空调的功率。</p>
+</li>
+<li>
+<p><strong>充电状态</strong>：车辆是否正在充电以及如何充电。可能的状态包括：</p>
+</li>
+<li>
+<p><strong>充电状态</strong>：车辆是否正在充电以及如何充电。有关详细信息，请参阅<a href="#ac-and-dc-charging">交流充电和直流充电</a>。可能的状态包括：</p>
+<ul>
+<li>
+<strong>充电（交流）</strong>：车辆正在使用交流充电器充电。</li>
+<li>
+<strong>充电（直流）</strong>：车辆正在使用直流快充充电。</li>
+<li>
+<strong>充电</strong>：车辆正在充电，但充电类型未知。</li>
+<li>
+<strong>已连接电源</strong>：车辆已连接到充电器，但未充电。</li>
+<li>
+<strong>未充电</strong>：车辆未充电，且未报告为已插电。</li>
+</ul>
+</li>
+<li>
+<p><strong>电压</strong>：电池组电压。</p>
+</li>
+<li>
+<p><strong>电流</strong>：电池组电流。</p>
+</li>
+<li>
+<p><strong>电池温度</strong>：电池组温度。</p>
+</li>
+<li>
+<p><strong>最低电池温度</strong>：电池电芯的最低温度。此传感器<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity">默认禁用</a>。</p>
+</li>
+<li>
+<p><strong>最高电池温度</strong>：电池电芯的最高温度。此传感器<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity">默认禁用</a>。</p>
+</li>
+<li>
+<p><strong>车内温度</strong>：车辆内部温度。</p>
+</li>
+<li>
+<p><strong>外部温度</strong>：车外空气温度。</p>
+</li>
+<li>
+<p><strong>驾驶状态</strong>：车辆所处的挡位。可能的状态包括：</p>
+<ul>
+<li><strong>驻车</strong></li>
+<li><strong>倒车</strong></li>
+<li><strong>空挡</strong></li>
+<li><strong>前进</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>里程表</strong>：累计行驶距离。</p>
+</li>
+<li>
+<p><strong>校准参考消耗量</strong>：ABRP 为车辆校准后的<a rel="external nofollow" target="_blank" href="https://abrp.featurebase.app/articles/3305478-reference-consumption">参考消耗量</a>，以每单位距离的能量表示。这是根据实时数据调整的稳态基线，而不是实时消耗量。</p>
+</li>
+<li>
+<p><strong>健康状态</strong>：估计的电池健康百分比。</p>
+</li>
+<li>
+<p><strong>电池容量</strong>：估计的可用电池容量。</p>
+</li>
+</ul>
+<h4>荷电状态与能量状态 <a class="title-link" name="-8" href="#-8"></a>
+</h4>
+<p><strong>SoC</strong> 和 <strong>SoE</strong> 传感器都描述电池有多满，但测量方式不同。</p>
+<ul>
+<li>
+<strong>SoC</strong>（荷电状态）是电池电量占可用电池总容量的百分比。值 <code>80</code> 表示可用电池已充满 80%。</li>
+<li>
+<strong>SoE</strong>（能量状态）是电池中剩余的能量，以千瓦时（kWh）为单位。值 <code>45</code> 表示大约有 45 kWh 可用。</li>
+</ul>
+<p>对于简单的电池电量自动化，例如电量低时发送通知，请使用 <strong>SoC</strong>。当您想要能量数值而不是百分比时，请使用 <strong>SoE</strong>。</p>
+<p>ABRP 从您车辆的数据源报告这些值，因此车辆可能报告其中一个而不报告另一个。传感器会在 ABRP 收到其第一个值后出现。</p>
+<h4>交流充电和直流充电 <a class="title-link" name="-9" href="#-9"></a>
+</h4>
+<p><strong>充电状态</strong>传感器报告您的车辆是否正在充电。当 ABRP 知道充电类型时，该传感器也会报告该类型。</p>
+<ul>
+<li>
+<strong>充电（交流）</strong>：车辆正在使用交流电（AC）充电，例如通过壁挂式充电盒或公共交流充电点。车辆的车载充电器将交流电转换为电池所需的直流电。</li>
+<li>
+<strong>充电（直流）</strong>：车辆正在使用直流电（DC）充电，来自直流快充。充电器直接向电池提供直流电。</li>
+<li>
+<strong>充电</strong>：车辆正在充电，但 ABRP 不知道充电类型。</li>
+</ul>
+<p>其他状态 <strong>已连接电源</strong> 和 <strong>未充电</strong> 并不描述充电类型。ABRP 从您车辆的数据源报告状态，因此可用状态取决于您的车辆共享的内容。</p>
+<p>您可以在自动化中使用充电状态，例如在车辆开始直流快充时收到通知。</p>
+<h3>设备追踪器 <a class="title-link" name="-10" href="#-10"></a>
+</h3>
+<ul>
+<li>
+<strong>位置</strong>：车辆最后已知的 GPS 位置。它在车辆首次报告位置时添加，并列在设备页面的 <strong>诊断</strong> 下。</li>
+</ul>
+<h3>控制 <a class="title-link" name="-11" href="#-11"></a>
+</h3>
+<p>此集成不控制您的车辆。它不提供启动充电、停止充电、气候控制或上锁和解锁等车辆控制动作。</p>
+<h2>动作列表 <a class="title-link" name="-12" href="#-12"></a>
+</h2>
+<p>A Better Routeplanner <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 提供以下动作。下方每个链接都会打开一个专门的页面，其中包含示例、参数以及分步的 UI 操作指南。</p>
+<ul>
+<li>
+<a href="/home-assistant/actions/abrp.send_telemetry/">发送遥测数据</a>（<code>abrp.send_telemetry</code>）
+向 A Better Routeplanner 发送车辆的遥测数据点。</li>
+</ul>
+<p>有关所有集成中全部动作的概览，请参阅<a href="/home-assistant/actions/">动作参考</a>。</p>
+<h2>A Better Routeplanner 自动化示例 <a class="title-link" name="a-better-routeplanner-" href="#a-better-routeplanner-"></a>
+</h2>
+<p>借助 Home Assistant 中的车辆电池数据，您可以在自动化中对电量水平作出反应。以下是一些帮助您入门的想法。</p>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。</p>
+  </div>
+</div>
+<h3>自动化：电池电量低于 20% 时通知 <a class="title-link" name="-20-" href="#-20-"></a>
+</h3>
+<p>当车辆电池电量低于 20% 时在手机上收到通知，以便记得充电。</p>
+<ul>
+<li>
+<strong>触发器</strong>：数值状态跨越阈值
+<ul>
+<li>
+<strong>实体</strong>：您车辆的 SoC 传感器</li>
+<li>
+<strong>低于</strong>：<code>20</code>
+</li>
+</ul>
+</li>
+<li>
+<strong>动作</strong>：发送通知消息
+<ul>
+<li>
+<strong>目标</strong>：我的手机</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>YAML example for a low battery notification</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">alias: "Notify low battery"
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.my_ev_soc
+    below: 20
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_phone
+    data:
+      message: "Battery low: {{ states('sensor.my_ev_soc') }}% remaining."</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h3>自动化：高于 80% 时关闭充电插座 <a class="title-link" name="-80-" href="#-80-"></a>
+</h3>
+<p>当车辆电池电量超过 80% 后，通过关闭为充电器供电的智能插座或开关来停止充电。该自动化在 <strong>SoC</strong> 值升高超过 80 时运行，因此恰好 80% 的读数不会关闭插座。</p>
+<ul>
+<li>
+<strong>触发器</strong>：数值状态跨越阈值
+<ul>
+<li>
+<strong>实体</strong>：您车辆的 SoC 传感器</li>
+<li>
+<strong>高于</strong>：<code>80</code>
+</li>
+</ul>
+</li>
+<li>
+<strong>动作</strong>：关闭开关
+<ul>
+<li>
+<strong>目标</strong>：充电插座的开关</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>YAML example for turning off a charging outlet above 80%</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_1">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">alias: "Stop charging above 80%"
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.my_ev_soc
+    above: 80
+actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.garage_ev_outlet</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h3>自动化：将来自另一个集成的荷电状态发送到 ABRP <a class="title-link" name="-abrp" href="#-abrp"></a>
+</h3>
+<p>如果车辆自身的集成报告电池电量，请在每次变化时将其转发给 ABRP，以便路线规划始终从当前值开始。</p>
+<ul>
+<li>
+<strong>触发器</strong>：状态
+<ul>
+<li>
+<strong>实体</strong>：来自车辆集成的电池电量传感器</li>
+<li>
+<strong>至</strong>：任意状态（忽略属性变化）</li>
+</ul>
+</li>
+<li>
+<strong>条件</strong>：模板
+<ul>
+<li>
+<strong>值模板</strong>：<code>{{ is_number(trigger.to_state.state) }}</code>
+</li>
+</ul>
+</li>
+<li>
+<strong>动作</strong>：发送遥测
+<ul>
+<li>
+<strong>车辆</strong>：您在 ABRP 中的车辆</li>
+<li>
+<strong>荷电状态</strong>：<code>{{ trigger.to_state.state | float }}</code>。数字字段不接受模板，因此请在动作上选择 <strong>在 YAML 中编辑</strong> 来输入它。</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>YAML example for sending the state of charge to ABRP</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_2">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">alias: "Send battery level to ABRP"
+triggers:
+  - trigger: state
+    entity_id: sensor.my_ev_battery_level
+    to:
+conditions:
+  - condition: template
+    value_template: "{{ is_number(trigger.to_state.state) }}"
+actions:
+  - action: abrp.send_telemetry
+    data:
+      vehicle: 0d462c0c4c0b064b1a91cdbd1ffcbd31
+      soc: "{{ trigger.to_state.state | float }}"</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h2>数据更新 <a class="title-link" name="-13" href="#-13"></a>
+</h2>
+<p>当 ABRP 收到车辆更新时，遥测会从 ABRP 近实时推送。如果实时流连接断开，集成会自动重新连接。</p>
+<p>每个传感器显示 ABRP 拥有的您车辆的最新值。某些遥测（例如功率和电压）仅在您的车辆主动报告时变化，通常是在行驶或充电时。</p>
+<p>当 ABRP 收到您车辆的新位置时，设备追踪器会更新。</p>
+<p>该集成还会每小时检查您的 ABRP 车库。新车辆（包括与您共享的车辆）会自动添加，其传感器会在车辆首次报告数据时出现。如果您在 ABRP 中重命名车辆，其设备名称也会更新，除非您在 Home Assistant 中重命名了该设备。离开您车库的车辆会自动移除。有关详细信息，请参阅<a href="#removing-a-vehicle">移除车辆</a>。</p>
+<h2>已知限制 <a class="title-link" name="-14" href="#-14"></a>
+</h2>
+<h3>车辆控制 <a class="title-link" name="-15" href="#-15"></a>
+</h3>
+<p>此集成不控制您的车辆。它可以向 ABRP 发送遥测数据，但不能向车辆发送命令。要向您的车辆发送命令，请使用您车辆的制造商集成，例如 <a href="/home-assistant/integrations/tesla_fleet/">Tesla Fleet</a>、<a href="/home-assistant/integrations/volvo/">Volvo</a>、<a href="/home-assistant/integrations/renault/">Renault</a>、<a href="/home-assistant/integrations/nissan_leaf/">Nissan Leaf</a> 或 <a href="/home-assistant/integrations/subaru/">Subaru</a>。可用命令（例如充电、气候控制或上锁）取决于制造商集成和您的车辆。</p>
+<h3>遥测可用性 <a class="title-link" name="-16" href="#-16"></a>
+</h3>
+<p>数据的新鲜度和准确性取决于 ABRP 和您车辆制造商的数据源。车辆获得哪些传感器取决于 ABRP 为其收到的数据，因此某些车辆永远不会获得某些传感器。某些实体仅在收到第一个值后出现。</p>
+<h3>车辆位置 <a class="title-link" name="-17" href="#-17"></a>
+</h3>
+<p>位置按 ABRP 报告的方式显示。对于没有与 ABRP 直接连接的车辆，位置可能来自 ABRP 手机应用，因此设备追踪器会改为显示您手机的位置。</p>
+<h3>车辆品牌和型号 <a class="title-link" name="-18" href="#-18"></a>
+</h3>
+<p>如果 ABRP 无法提供车辆的品牌和型号，其设备会改为显示 ABRP 的原始车辆类型代码。当品牌和型号可用时，每小时的车库检查会更新设备。</p>
+<h3>路线规划 <a class="title-link" name="-19" href="#-19"></a>
+</h3>
+<p>路线规划详情（例如目的地和充电停靠点）不会公开。</p>
+<h2>故障排除 <a class="title-link" name="-20" href="#-20"></a>
+</h2>
+<h3>我的某辆车缺少一个传感器 <a class="title-link" name="-21" href="#-21"></a>
+</h3>
+<p>如果缺少某个传感器，通常是因为 ABRP 尚未收到该指标。</p>
+<p>要解决此问题：</p>
+<ol>
+<li>驾驶车辆或开始充电。</li>
+<li>等待 ABRP 收到新的遥测数据。</li>
+<li>再次检查 Home Assistant。新实体会自动添加。</li>
+</ol>
+<h3>身份验证错误 <a class="title-link" name="-22" href="#-22"></a>
+</h3>
+<p>如果 ABRP 不再接受您的登录，实体会变为不可用，Home Assistant 会要求您重新登录。</p>
+<p>要解决此问题：</p>
+<ol>
+<li>确认您可以在 <a rel="external nofollow" target="_blank" href="https://abetterrouteplanner.com/">A Better Routeplanner</a> 网站上登录您的账户。</li>
+<li>转到 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a>。</li>
+<li>在 <strong>需要处理</strong> 下，在 <strong>A Better Routeplanner</strong> 卡片上选择 <strong>重新配置</strong>，然后确认。</li>
+<li>使用同一个 ABRP 账户登录。如果您使用其他账户登录，重新身份验证会停止。要重试，请选择条目旁边的三点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单，选择 <strong>重新加载</strong>，然后再次选择 <strong>重新配置</strong>。</li>
+</ol>
+<p>登录后，集成会重新加载，您的实体会再次更新。</p>
+<h3>设置因有关 default_config 的消息而停止 <a class="title-link" name="-default_config-" href="#-default_config-"></a>
+</h3>
+<p>如果设置停止并要求您在启用 <code>default_config</code> 的情况下运行 Home Assistant，则表示 <a href="/home-assistant/integrations/cloud/">Home Assistant Link</a> 集成未加载。将 <code>default_config:</code> 或 <code>cloud:</code> 添加到您的 <span class="terminology">configuration.yaml<span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span>，重启 Home Assistant，然后再次添加该集成。</p>
+<h3>传感器状态似乎过时 <a class="title-link" name="-23" href="#-23"></a>
+</h3>
+<p>当车辆停放且未报告数据时，这是预期行为。每个传感器会继续显示 ABRP 拥有的最新值。</p>
+<p>Home Assistant 显示的数据与 A Better Routeplanner 应用和网站相同，因此您可以进行比较。如果该值在 ABRP 中看起来同样旧，则表示您的车辆尚未发送新的遥测数据，Home Assistant 中没有需要修复的内容。</p>
+<h3>实体显示为不可用 <a class="title-link" name="-24" href="#-24"></a>
+</h3>
+<p>当集成无法再与 ABRP 进行身份验证时，实体会变为不可用。要解决此问题，请按照<a href="#authentication-errors">身份验证错误</a>中的步骤操作。如果 Home Assistant 启动时无法访问 ABRP，实体将保持不可用，直到集成连接成功。它会自动重试。在普通连接中断期间，实体会在集成重新连接时保留其最新值。</p>
+<p>如果问题仍然存在，请启用<a href="/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics">调试日志</a>，重现该问题，并在问题报告中包含日志。</p>
+<h2>社区说明 <a class="title-link" name="-25" href="#-25"></a>
+</h2>
+<p>如果您需要帮助，请使用 <a href="https://community.home-assistant.io/">Home Assistant 社区论坛</a>，并在可能时分享调试日志和详细信息。</p>
+<h2>移除集成 <a class="title-link" name="-26" href="#-26"></a>
+</h2>
+<p>此集成遵循标准的集成移除流程。</p>
+<h3>从 Home Assistant 中移除集成实例 <a class="title-link" name="-home-assistant-" href="#-home-assistant-"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+<h3>移除车辆 <a class="title-link" name="-27" href="#-27"></a>
+</h3>
+<p>当车辆离开您的 ABRP 车库时，Home Assistant 会自动移除其设备和实体。当您从车库中移除该车辆，或车主停止与您共享它时，就会发生这种情况。</p>
+<p>Home Assistant 会在集成加载时以及之后每小时检查您的车库，因此移除最多可能需要大约一小时。如果在检查期间无法访问 ABRP，则不会移除任何内容。</p>
+<p>如果您从 ABRP 车库中移除了所有车辆，Home Assistant 不会自动移除它们。在这种情况下，请移除该 ABRP 账户的集成条目。</p>
+<p>如果您设置了多个 ABRP 账户，并且某辆车与其中多个账户共享，则该车辆只会从它离开车库的那个账户中移除。</p>
+<p>如果该车辆回到您的车库，它会在下一次车库检查时再次添加。</p>
+
+
+  
+
+<div class="text related-topics">
+  <h2>相关主题<a class="title-link" href="#related-topics" name="related-topics"></a>
+</h2>
+  <ul>
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/integrations/tesla_fleet/" class="topic">
+        Tesla fleet
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/integrations/volvo/" class="topic">
+        Volvo
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/integrations/renault/" class="topic">
+        Renault
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/integrations/nissan_leaf/" class="topic">
+        Nissan leaf
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/integrations/subaru/" class="topic">
+        Subaru
+      </a>
+    </li>
+    </ul>
+</div>
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/abrp.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Fabrp%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20abrp" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+abrp%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/abrp//logo.png' srcset='https://brands.home-assistant.io/_/abrp/logo@2x.png 2x' /><a href='https://my.home-assistant.io/redirect/config_flow_start?domain=abrp' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/config_flow_start.svg' /></a></div>
+
+  <div class='section'>A Better Routeplanner  hub 于 Home Assistant 2026.11 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          372</a> 个活跃安装使用。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:cloud-download'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Cloud Push。</a>
+    </div>
+  <div class='section'>
+    <a href='/home-assistant/docs/quality_scale/#-silver'>🥈 银牌质量</a><br /></div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/abrp" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+abrp%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+abrp%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+        
+        
+
+          
+          <div class="section">
+            我们非常感谢以下目前维护此集成的贡献者：<br />
+          </div>
+          <div class="section"><a rel="external nofollow" href="https://github.com/mtandersson" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/mtandersson?size=96" alt="@mtandersson"/> @mtandersson</a><br /></div>
+        
+    
+  </div>
+</section>
+
+
+<section id="category-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> 分类</h2>
+        <p class="integration-categories-intro">A Better Routeplanner 列在以下分类下：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/integrations/category/vehicles_transport/'>
+              <iconify-icon icon='mdi:car'></iconify-icon>
+              <span>Vehicles & transport</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/vehicles_transport/cars_evs/'>
+                  <iconify-icon icon='mdi:car-electric'></iconify-icon>
+                  <span>Cars & EVs</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section><section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接性</h2>
+        <p class="integration-categories-intro">A Better Routeplanner 通过以下方式连接：</p>
+        <ul class="integration-categories">
+          <li>
+            <iconify-icon icon='mdi:cloud'></iconify-icon>
+            <span>Cloud</span>
+          </li>
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF">使用场景</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E8%AE%BE%E5%A4%87">支持的设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%8D%E6%94%AF%E6%8C%81%E7%9A%84%E8%AE%BE%E5%A4%87">不支持的设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6">前提条件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E5%8A%9F%E8%83%BD">支持的功能</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E5%8D%A1%E7%89%87%E5%9E%8B%E5%8F%B7%E5%90%8D%E7%A7%B0">设备卡片型号名称</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E8%BF%BD%E8%B8%AA%E5%99%A8">设备追踪器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8E%A7%E5%88%B6">控制</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#a-better-routeplanner-%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A4%BA%E4%BE%8B">A Better Routeplanner 自动化示例</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E6%B1%A0%E7%94%B5%E9%87%8F%E4%BD%8E%E4%BA%8E-20-%E6%97%B6%E9%80%9A%E7%9F%A5">自动化：电池电量低于 20% 时通知</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E9%AB%98%E4%BA%8E-80-%E6%97%B6%E5%85%B3%E9%97%AD%E5%85%85%E7%94%B5%E6%8F%92%E5%BA%A7">自动化：高于 80% 时关闭充电插座</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E5%B0%86%E6%9D%A5%E8%87%AA%E5%8F%A6%E4%B8%80%E4%B8%AA%E9%9B%86%E6%88%90%E7%9A%84%E8%8D%B7%E7%94%B5%E7%8A%B6%E6%80%81%E5%8F%91%E9%80%81%E5%88%B0-abrp">自动化：将来自另一个集成的荷电状态发送到 ABRP</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0">数据更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6">已知限制</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%BD%A6%E8%BE%86%E6%8E%A7%E5%88%B6">车辆控制</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%81%A5%E6%B5%8B%E5%8F%AF%E7%94%A8%E6%80%A7">遥测可用性</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%BD%A6%E8%BE%86%E4%BD%8D%E7%BD%AE">车辆位置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%BD%A6%E8%BE%86%E5%93%81%E7%89%8C%E5%92%8C%E5%9E%8B%E5%8F%B7">车辆品牌和型号</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%B7%AF%E7%BA%BF%E8%A7%84%E5%88%92">路线规划</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%88%91%E7%9A%84%E6%9F%90%E8%BE%86%E8%BD%A6%E7%BC%BA%E5%B0%91%E4%B8%80%E4%B8%AA%E4%BC%A0%E6%84%9F%E5%99%A8">我的某辆车缺少一个传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81%E9%94%99%E8%AF%AF">身份验证错误</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE%E5%9B%A0%E6%9C%89%E5%85%B3-default_config-%E7%9A%84%E6%B6%88%E6%81%AF%E8%80%8C%E5%81%9C%E6%AD%A2">设置因有关 default_config 的消息而停止</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E7%8A%B6%E6%80%81%E4%BC%BC%E4%B9%8E%E8%BF%87%E6%97%B6">传感器状态似乎过时</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%AE%9E%E4%BD%93%E6%98%BE%E7%A4%BA%E4%B8%BA%E4%B8%8D%E5%8F%AF%E7%94%A8">实体显示为不可用</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A4%BE%E5%8C%BA%E8%AF%B4%E6%98%8E">社区说明</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A7%BB%E9%99%A4%E8%BD%A6%E8%BE%86">移除车辆</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

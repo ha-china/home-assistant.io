@@ -1,0 +1,2207 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>RFLink - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="将 RFLink 网关集成到 Home Assistant 的说明。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/rflink/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="RFLink">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/rflink/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="将 RFLink 网关集成到 Home Assistant 的说明。">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Frflink%2F">
+
+
+
+<meta property="og:image:installs" content="806">
+
+
+<meta property="og:image:codeowners" content="@javicalle">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="RFLink">
+<meta name="twitter:description" content="将 RFLink 网关集成到 Home Assistant 的说明。">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Frflink%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">设备支持</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%AE%8C%E6%95%B4%E7%A4%BA%E4%BE%8B">完整示例</a></li>
+<li class="toc-entry toc-h3"><a href="#tcp-%E6%A8%A1%E5%BC%8F">TCP 模式</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E6%B7%BB%E5%8A%A0%E8%AE%BE%E5%A4%87">自动添加设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BF%BD%E7%95%A5%E8%AE%BE%E5%A4%87">忽略设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%8F%8D%E8%BD%AC%E7%AA%97%E5%B8%98">反转窗帘</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E8%AF%86%E5%88%AB%E9%94%99%E8%AF%AF">设备识别错误</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8A%80%E6%9C%AF%E6%A6%82%E8%BF%B0">技术概述</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%B0%83%E8%AF%95%E6%97%A5%E5%BF%97">调试日志</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8">二进制传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E7%8A%B6%E6%80%81">传感器状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">二进制传感器的设备支持</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%85%B6%E4%BB%96%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B">其他配置示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%AA%97%E5%B8%98">窗帘</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE-somfy-rts-%E8%AE%BE%E5%A4%87">设置 Somfy RTS 设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE-kaku-asun-650-%E8%AE%BE%E5%A4%87">设置 KAKU ASUN-650 设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE%E9%9D%9E-rts-%E7%AA%97%E5%B8%98">设置非 RTS 窗帘</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%AA%97%E5%B8%98%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">窗帘的设备支持</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E5%A4%9A%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B">更多配置示例</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%81%AF">灯</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AF%E7%9A%84%E7%8A%B6%E6%80%81">灯的状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AF%E7%9A%84%E7%B1%BB%E5%9E%8B">灯的类型</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%9A%90%E8%97%8F%E5%BF%BD%E7%95%A5%E7%81%AF">隐藏/忽略灯</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AF%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">灯的设备支持</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%9B%B4%E5%A4%9A%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B-1">更多配置示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E7%B1%BB%E5%9E%8B">传感器类型</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%9A%90%E8%97%8F%E5%BF%BD%E7%95%A5%E4%BC%A0%E6%84%9F%E5%99%A8">隐藏/忽略传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">传感器的设备支持</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%9B%B4%E5%A4%9A%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B-2">更多配置示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%BC%80%E5%85%B3">开关</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%85%B3%E7%9A%84%E7%8A%B6%E6%80%81">开关的状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%85%B3%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">开关的设备支持</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8E-legacy-%E9%85%8D%E7%BD%AE%E6%A0%BC%E5%BC%8F%E8%BF%81%E7%A7%BB">从 legacy 配置格式迁移</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "RFLink",
+            "item": "https://www.hasscn.top/home-assistant/integrations/rflink/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        RFLink
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p><strong>RFLink</strong> <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 支持使用 <a rel="external nofollow" target="_blank" href="https://www.rflink.nl/download.php">RFLink 网关固件</a> 的设备，例如 <a rel="external nofollow" target="_blank" href="https://www.nodo-shop.nl/21-rflink-">Nodo RFLink Gateway</a>。RFLink Gateway 是一款 Arduino Mega 固件，可使用廉价的硬件（Arduino + 收发器）与众多 RF 无线设备进行双向通信。</p>
+<p>此 <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 已在以下硬件/软件上进行测试：</p>
+<ul>
+<li>Nodo RFLink Gateway V1.4/RFLink R46</li>
+</ul>
+<h3>设备支持 <a class="title-link" name="" href="#"></a>
+</h3>
+<p>433 MHz 频段被众多厂商使用。他们大多使用自己的协议/标准，通过该频段与灯光开关、窗帘、气象站、报警器以及各种其他传感器等设备进行通信。</p>
+<p>RFLink Gateway 使用各种低成本硬件支持多种 RF 频率。<a rel="external nofollow" target="_blank" href="https://www.rflink.nl">其网站</a> 提供了适用于 433MHz、868MHz 和 2.4 GHz 的各种 RF 发射器、接收器和收发器模块的详细信息。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>R44 之后的版本增加了对 IKEA Ansluta、Philips Living Colors Gen1 和 MySensors 设备的支持。</p>
+  </div>
+</div>
+<p>RFLink 支持的设备的完整列表可在<a rel="external nofollow" target="_blank" href="https://www.rflink.nl/devlist.php">这里</a>找到。</p>
+<p>尽管 RFLink 支持许多设备，但并非所有设备都经过测试/实现。如果您有 RFLink 支持但此集成不支持的设备，请考虑自行测试并添加支持。</p>
+<h2>配置 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>要在您的安装中启用 RFLink，请将以下内容添加到您的 <span class="terminology"><code>configuration.yaml</code><span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span> 文件中。
+更改 <span class="terminology"><code>configuration.yaml</code><span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span> 文件后，<a href="/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes">重启 Home Assistant</a> 以应用更改。  该集成现在显示在集成页面的 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank">Settings &gt; Devices &amp; services</a> 下方。其实体列在集成卡片本身以及 <a href="https://my.home-assistant.io/redirect/entities" class="my" target="_blank"><strong>Entities</strong></a> 标签页上。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="rflink-configuration-variables" href="#rflink-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> port </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="port" class="title-link" href="#port"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>RFLink USB/串口设备的路径，或 TCP 模式下的 TCP 端口。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> host </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="host" class="title-link" href="#host"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>切换到 TCP 模式，连接到主机而不是 USB/串口。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> wait_for_ack </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="wait_for_ack" class="title-link" href="#wait_for_ack"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>在发送新命令之前等待 RFLink 确认已发送的命令（较慢但更可靠）。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> ignore_devices </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="ignore_devices" class="title-link" href="#ignore_devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>要忽略的设备 ID 列表。支持通配符（<code>*</code>、<code>?</code>）。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> reconnect_interval </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 10</span>)</span><a name="reconnect_interval" class="title-link" href="#reconnect_interval"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>重新连接尝试之间的时间间隔（秒）。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> tcp_keepalive_idle_timer </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 3600</span>)</span><a name="tcp_keepalive_idle_timer" class="title-link" href="#tcp_keepalive_idle_timer"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>自上次看到数据包后到发送 TCP KEEPALIVE 之前等待的时间（秒）。值为 0 将禁用此功能。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>完整示例 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">ignore_devices</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">newkaku_000001_01</span>
+    <span class="pi">-</span> <span class="s">digitech_*</span>
+</code></pre></div></div>
+<h3>TCP 模式 <a class="title-link" name="tcp-" href="#tcp-"></a>
+</h3>
+<p>TCP 模式允许您通过 TCP/IP 网络连接到 RFLink 设备。当将 RFLink 设备放置在 Home Assistant 服务器旁边不理想或不方便时（例如：信号接收差），这会很有用。</p>
+<p>以下命令可用于在另一台主机（Linux）上通过 TCP 暴露 USB/串口接口。参数之间用空格分隔，所有参数的更多信息可例如在 <a rel="external nofollow" target="_blank" href="https://manpages.debian.org/stretch/socat/socat.1.en.html">Debian manpages</a> 上找到。</p>
+<ul>
+<li>
+<code>/dev/ttyACM0,b57600,rawer</code> 指定设备位置、<code>b57600</code> 57600 波特率，<code>rawer</code> 使 socat 忽略通过端口发送的控制序列（例如，它使 socat 以“最原始形式”传递所有信息，而不是捕获诸如会关闭 socat 的 control-C 等控制字符）。</li>
+<li>
+<code>TCP-LISTEN:1234,reuseaddr,range=192.168.0.0/16</code> 在 IPV4 上监听指定端口（1234，可根据需要更改），<code>reuseaddr</code> 选项背后的细节<a rel="external nofollow" target="_blank" href="https://stackoverflow.com/a/3233022/1049701">相当复杂</a>，但它允许客户端（Home Assistant）在连接断开时更快地重新连接。一个重要的安全选项是 <code>range=192.168.0.0/16</code>，它指定 socat 应只接受来自特定 IP 地址范围的连接——/16 子网掩码指定了从 192.168.0.0 到 192.168.255.255 的范围。请根据您的局域网需要进行更改。</li>
+</ul>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="bash">socat /dev/ttyACM0,b57600,rawer TCP-LISTEN:1234,reuseaddr,range<span class="o">=</span>192.168.0.0/16
+</code></pre></div></div>
+<p>其他通过 TCP 暴露串口接口的方法也是可行的（例如：ESP8266 或使用 Arduino Wifi 扩展板）。本质上，串口数据流应直接映射到 TCP 数据流。</p>
+<p>已在运行于 NodeMCU（ESP8266 Wifi 模块）上的 Wifi 串口桥接器 <a rel="external nofollow" target="_blank" href="https://github.com/jeelabs/esp-link/releases/tag/v2.2.3">esp-link V2.2.3</a> 上进行测试，ESP8266 的 TXD0（引脚 D10）和 RXD0（引脚 D9）分别连接到 Arduino MEGA 2560 的 RX（引脚 2）和 TX（引脚 3）。</p>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>由于逻辑电平不同，在 3.3V 的 NodeMCU 和 5V 的 Arduino MEGA 2560 引脚之间需要一个电平转换器。BSS138 双向逻辑电平转换器已在串口引脚上测试通过，对于 CC2500 收发器（用于 IKEA Ansluta 和 Philips Living Colors）推荐使用此<a rel="external nofollow" target="_blank" href="https://aliexpress.com/item/32238089139.html">链接</a>的产品。</p>
+  </div>
+</div>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>重新烧录 Arduino MEGA 时，请断开 ESP8266 以避免编程困难。</p>
+  </div>
+</div>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">host</span><span class="pi">:</span> <span class="s">192.168.0.10</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="m">1234</span>
+  <span class="na">tcp_keepalive_idle_timer</span><span class="pi">:</span> <span class="m">600</span>
+</code></pre></div></div>
+<h3>自动添加设备 <a class="title-link" name="-3" href="#-3"></a>
+</h3>
+<p>要让您的设备被自动发现，您需要在配置中添加以下内容。
+当按下物理遥控器上的按钮时，RFLink 会检测到信号，设备应会被自动添加到 Home Assistant。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">light</span><span class="pi">:</span>
+    <span class="na">automatic_add</span><span class="pi">:</span> <span class="kc">true</span>
+  <span class="na">sensor</span><span class="pi">:</span>
+    <span class="na">automatic_add</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+<p><a href="#switch">RFLink 开关</a>和 <a href="#binary-sensor">RFLink 二进制传感器</a>无法自动添加。</p>
+<p>RFLink 集成无法区分二进制传感器、开关和灯。因此，默认情况下所有可开关的设备都会自动添加为灯。但是，一旦知道了开关的 ID，就可以用它将其配置为 Home Assistant 中的开关或二进制传感器类型，例如，将其添加到不同的分组或配置一个友好的名称。</p>
+<h3>忽略设备 <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<p>RFLink 平台可以配置为在平台级别完全忽略某个设备。当您的邻居也使用 433 MHz 技术时，这会很有用。</p>
+<p>例如：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">ignore_devices</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">newkaku_000001_01</span>
+    <span class="pi">-</span> <span class="s">digitech_*</span>
+    <span class="pi">-</span> <span class="s">kaku_1_*</span>
+</code></pre></div></div>
+<p>此配置将忽略 ID 为 <code>000001</code> 的 <code>newkaku</code> 设备的按钮 <code>1</code>、<code>digitech</code> 协议的所有设备，以及码轮 ID 为 <code>1</code> 的 <code>kaku</code> 协议设备的所有开关。</p>
+<h3>反转窗帘 <a class="title-link" name="-5" href="#-5"></a>
+</h3>
+<p>可以通过在 <span class="terminology"><code>configuration.yaml</code><span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span> 中添加选项将设备配置为以反转模式工作：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry for inverted RTS cover</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">cover</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="c1"># Rfloader created remote control which is used by Home Assistant</span>
+      <span class="na">RTS_0a0a0a_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Blind</span><span class="nv"> </span><span class="s">office"</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">rts_0f1f2f_01</span> <span class="c1"># ID of the remote control (Somfy smove in this case)</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">inverted</span>
+</code></pre></div></div>
+<p>此配置使用 <code>0a0a0a</code> 控制反转的卷帘（发送 UP 关闭、发送 Down 打开），并监听由 <code>0f1f2f</code> 遥控器发送的命令。</p>
+<h3>设备识别错误 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<p>如果您发现某个设备被以不同的方式识别，例如协议不同、ON/OFF 被互换，或被识别为两个 ON 命令，可以使用 RFLink Rev 46（2017 年 3 月 11 日）中的 RFLink “RF 信号学习”机制来解决。<a rel="external nofollow" target="_blank" href="https://www.rflink.nl/faq.php#RFFind">更多详情请点击此链接。</a></p>
+<h3>技术概述 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<ul>
+<li>
+<code>rflink</code> Python 模块是一个 asyncio 传输/协议，设置为对 RFLink 网关接收到的每个（有效/受支持的）数据包触发回调。</li>
+<li>此集成使用该回调将“rflink 数据包事件”分发到 <a href="/home-assistant/docs/configuration/events/">Home Assistant 的事件总线</a>上，实体/平台实现可以订阅这些事件。</li>
+<li>平台实现负责为未见过的传入数据包 ID 创建新设备（如果已启用）。</li>
+<li>设备实体负责匹配数据包 ID、解释数据包内容并基于其执行动作。通用的实体逻辑维护在此主组件中。</li>
+</ul>
+<h3>调试日志 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>出于调试目的或在调查问题时获取上下文，您可以使用以下配置片段为 RFLink 启用调试日志：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">logger</span><span class="pi">:</span>
+  <span class="na">default</span><span class="pi">:</span> <span class="s">error</span>
+  <span class="na">logs</span><span class="pi">:</span>
+    <span class="na">rflink</span><span class="pi">:</span> <span class="s">debug</span>
+    <span class="na">homeassistant.components.rflink</span><span class="pi">:</span> <span class="s">debug</span>
+</code></pre></div></div>
+<p>这将为您提供类似如下所示的输出：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="bash">17-03-07 20:12:05 DEBUG <span class="o">(</span>MainThread<span class="o">)</span> <span class="o">[</span>rflink.protocol] received data: 20<span class="p">;</span>00<span class="p">;</span>Nod
+17-03-07 20:12:05 DEBUG <span class="o">(</span>MainThread<span class="o">)</span> <span class="o">[</span>rflink.protocol] received data: o RadioFrequencyLink - R
+17-03-07 20:12:05 DEBUG <span class="o">(</span>MainThread<span class="o">)</span> <span class="o">[</span>rflink.protocol] received data: FLink Gateway V1.1 - R45
+17-03-07 20:12:05 DEBUG <span class="o">(</span>MainThread<span class="o">)</span> <span class="o">[</span>rflink.protocol] received data: <span class="p">;</span>
+17-03-07 20:12:05 DEBUG <span class="o">(</span>MainThread<span class="o">)</span> <span class="o">[</span>rflink.protocol] got packet: 20<span class="p">;</span>00<span class="p">;</span>Nodo RadioFrequencyLink - RFLink Gateway V1.1 - R45<span class="p">;</span>
+17-03-07 20:12:05 DEBUG <span class="o">(</span>MainThread<span class="o">)</span> <span class="o">[</span>rflink.protocol] decoded packet: <span class="o">{</span><span class="s1">'firmware'</span>: <span class="s1">'RFLink Gateway'</span>, <span class="s1">'revision'</span>: <span class="s1">'45'</span>, <span class="s1">'node'</span>: <span class="s1">'gateway'</span>, <span class="s1">'protocol'</span>: <span class="s1">'unknown'</span>, <span class="s1">'hardware'</span>: <span class="s1">'Nodo RadioFrequencyLink'</span>, <span class="s1">'version'</span>: <span class="s1">'1.1'</span><span class="o">}</span>
+17-03-07 20:12:05 DEBUG <span class="o">(</span>MainThread<span class="o">)</span> <span class="o">[</span>rflink.protocol] got event: <span class="o">{</span><span class="s1">'version'</span>: <span class="s1">'1.1'</span>, <span class="s1">'firmware'</span>: <span class="s1">'RFLink Gateway'</span>, <span class="s1">'revision'</span>: <span class="s1">'45'</span>, <span class="s1">'hardware'</span>: <span class="s1">'Nodo RadioFrequencyLink'</span>, <span class="s1">'id'</span>: <span class="s1">'rflink'</span><span class="o">}</span>
+17-03-07 20:12:05 DEBUG <span class="o">(</span>MainThread<span class="o">)</span> <span class="o">[</span>homeassistant.components.rflink] event of <span class="nb">type </span>unknown: <span class="o">{</span><span class="s1">'version'</span>: <span class="s1">'1.1'</span>, <span class="s1">'firmware'</span>: <span class="s1">'RFLink Gateway'</span>, <span class="s1">'revision'</span>: <span class="s1">'45'</span>, <span class="s1">'hardware'</span>: <span class="s1">'Nodo RadioFrequencyLink'</span>, <span class="s1">'id'</span>: <span class="s1">'rflink'</span><span class="o">}</span>
+</code></pre></div></div>
+<h2>二进制传感器 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<p>RFLink 集成无法区分 <code>binary_sensor</code>、<code>switch</code> 和 <code>light</code>。因此，默认情况下所有可开关的设备都会自动添加为 <code>light</code>。</p>
+<p>RFLink 的 binary_sensor/switch/light ID 由以下部分组成：协议、id、开关/通道。例如：<code>newkaku_0000c6c2_1</code>。</p>
+<p>一旦知道了二进制传感器的 ID，就可以用它将其配置为 Home Assistant 中的二进制传感器类型，例如，将其隐藏或配置一个友好的名称。</p>
+<p>将设备配置为二进制传感器：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">binary_sensor</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">pt2262_00174754_0</span><span class="pi">:</span> <span class="pi">{}</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="rflink-configuration-variables" href="#rflink-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class=""><div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> devices </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="devices" class="title-link" href="#devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>二进制传感器列表。</p>
+</span></div>
+<div class="nested"><div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> rflink_ids </span><span class="config-vars-type">map</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="rflink_ids" class="title-link" href="#rflink_ids"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>设备的 RFLink ID</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> name </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: RFLink ID</span>)</span><a name="name" class="title-link" href="#name"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>设备的名称。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> aliases </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="aliases" class="title-link" href="#aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>此设备已知的其他 RFLink ID。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> device_class </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="device_class" class="title-link" href="#device_class"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>设置<a href="/home-assistant/integrations/binary_sensor/#device-class">设备的类别</a>，改变前端显示的设备状态和图标。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> off_delay </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="off_delay" class="title-link" href="#off_delay"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>对于只发送“On”状态更新的传感器，此变量设置一个延迟，之后传感器状态将被更新回“Off”。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> force_update </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="force_update" class="title-link" href="#force_update"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>即使值未改变也发送更新事件。对于只发送 <code>On</code> 的传感器很有用。</p>
+</span></div>
+</div>
+</div>
+</div></div>
+</div></div>
+</div>
+<h3>传感器状态 <a class="title-link" name="-10" href="#-10"></a>
+</h3>
+<p>最初，二进制传感器的状态是未知的。当接收到传感器更新时，状态即为已知，并将显示在前端。</p>
+<h3>二进制传感器的设备支持 <a class="title-link" name="-11" href="#-11"></a>
+</h3>
+<p>参见<a href="#device-support">设备支持</a></p>
+<h3>其他配置示例 <a class="title-link" name="-12" href="#-12"></a>
+</h3>
+<p>多个具有自定义名称、设备类别并设置 off_delay 的传感器</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">binary_sensor</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">pt2262_00174754_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">PIR Entrance</span>
+        <span class="na">device_class</span><span class="pi">:</span> <span class="s">motion</span>
+        <span class="na">off_delay</span><span class="pi">:</span> <span class="m">5</span>
+      <span class="na">pt2262_00174758_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">PIR Living Room</span>
+        <span class="na">device_class</span><span class="pi">:</span> <span class="s">motion</span>
+        <span class="na">off_delay</span><span class="pi">:</span> <span class="m">5</span>
+</code></pre></div></div>
+<h2>窗帘 <a class="title-link" name="-13" href="#-13"></a>
+</h2>
+<p>配置 RFLink 集线器后，窗帘将被自动发现并添加。Somfy RTS 设备除外。</p>
+<h3>设置 Somfy RTS 设备 <a class="title-link" name="-somfy-rts-" href="#-somfy-rts-"></a>
+</h3>
+<p>您必须使用随附的 RFlinkLoader（仅限 Windows）手动添加 Somfy RTS。</p>
+<p>按下原始 Somfy 遥控器上的 Learn 按钮，并在 3 秒内输入以下代码。您的窗帘会短暂地上下移动：</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">10;RTS;02FFFF;0412;3;PAIR;
+</code></pre></div></div>
+<p>您的窗帘将再次上下移动。这表示您的 RFLink 现在已与您的 RTS 电机配对。要检查这一点，请再次输入以下代码并查看是否有记录。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">10;RTSSHOW;
+</code></pre></div></div>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">RTS Record: 0 Address: FFFFFF RC: FFFF
+RTS Record: 1 Address: FFFFFF RC: FFFF
+RTS Record: 2 Address: FFFFFF RC: FFFF
+RTS Record: 3 Address: 02FFFF RC: 0018
+RTS Record: 4 Address: FFFFFF RC: FFFF
+RTS Record: 5 Address: FFFFFF RC: FFFF
+RTS Record: 6 Address: FFFFFF RC: FFFF
+RTS Record: 7 Address: FFFFFF RC: FFFF
+RTS Record: 8 Address: FFFFFF RC: FFFF
+RTS Record: 9 Address: FFFFFF RC: FFFF
+RTS Record: 10 Address: FFFFFF RC: FFFF
+RTS Record: 11 Address: FFFFFF RC: FFFF
+RTS Record: 12 Address: FFFFFF RC: FFFF
+RTS Record: 13 Address: FFFFFF RC: FFFF
+RTS Record: 14 Address: FFFFFF RC: FFFF
+RTS Record: 15 Address: FFFFFF RC: FFFF
+</code></pre></div></div>
+<p>配置好 RFLink Somfy RTS 后，您必须像添加任何其他 RFlink 设备一样，将窗帘添加到 <span class="terminology"><code>configuration.yaml</code><span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span> 文件中。</p>
+<p>RFLink 窗帘 ID 由以下部分组成：协议、id 和网关。例如：<code>RTS_0100F2_0</code>。</p>
+<p>一旦知道了窗帘的 ID，就可以用它来在 Home Assistant 中配置窗帘，例如，将其添加到不同的分组或设置一个友好的名称。</p>
+<p>将设备配置为窗帘：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">cover</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">RTS_0100F2_0</span><span class="pi">:</span> <span class="pi">{}</span>
+      <span class="na">bofumotor_455201_0f</span><span class="pi">:</span> <span class="pi">{}</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="rflink-configuration-variables" href="#rflink-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> device_defaults </span><span class="config-vars-type">map</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="device_defaults" class="title-link" href="#device_defaults"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>设备的默认值。</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> fire_event </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="fire_event" class="title-link" href="#fire_event"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为 RFLink 窗帘设备设置默认的 <code>fire_event</code>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> signal_repetitions </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 1</span>)</span><a name="signal_repetitions" class="title-link" href="#signal_repetitions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为 RFLink 窗帘设备设置默认的 <code>signal_repetitions</code>。</p>
+</span></div>
+</div>
+</div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> devices </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="devices" class="title-link" href="#devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>窗帘列表。</p>
+</span></div>
+<div class="nested"><div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> rflink_ids </span><span class="config-vars-type">map</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="rflink_ids" class="title-link" href="#rflink_ids"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>设备的 RFLink ID</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> name </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: RFLink ID</span>)</span><a name="name" class="title-link" href="#name"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>设备的名称。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="aliases" class="title-link" href="#aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>此设备已知的其他 RFLink ID。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> fire_event </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="fire_event" class="title-link" href="#fire_event"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>如果此设备被打开或关闭，则触发 <code>button_pressed</code> 事件。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> signal_repetitions </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="signal_repetitions" class="title-link" href="#signal_repetitions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>每个 RFLink 命令应重复的次数。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group" class="title-link" href="#group"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>允许灯响应分组命令（ALLON/ALLOFF）。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="group_aliases" class="title-link" href="#group_aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>仅响应分组命令的 <code>aliases</code>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> no_group_aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="no_group_aliases" class="title-link" href="#no_group_aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>不响应分组命令的 <code>aliases</code>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否反转（<code>inverted</code>）发送到 RFLink 设备的开/关命令（<code>standard</code>）的选项。</p>
+</span></div>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+</div>
+<h3>设置 KAKU ASUN-650 设备 <a class="title-link" name="-kaku-asun-650-" href="#-kaku-asun-650-"></a>
+</h3>
+<p>在 RFLink 中，ON 和 DOWN 命令用于关闭窗帘，OFF 和 UP 命令用于打开窗帘。而 KAKU (COCO) ASUN-650 的工作方式正好相反，它使用 ON 命令打开窗帘，使用 OFF 命令关闭窗帘。</p>
+<p>RFLink 窗帘设备有一个名为 <code>type</code> 的属性，它接受 2 个值：</p>
+<ul>
+<li>
+<code>standard</code>：不反转发送到 RFLink 设备的开/关命令。</li>
+<li>
+<code>inverted</code>：反转发送到 RFLink 设备的开/关命令。</li>
+</ul>
+<p>以下配置示例展示了如何使用 <code>type</code> 属性：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry that shows how to</span>
+<span class="c1"># use the type property.</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">cover</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">newkaku_xxxxxxxx_x</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">kaku_inverted_by_type</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">inverted</span>
+      <span class="na">newkaku_xxxxxxxx_y</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">kaku_not_inverted_by_type</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">standard</span>
+      <span class="na">newkaku_xxxxxxxx_z</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">kaku_inverted_by_default</span>
+      <span class="na">nonkaku_yyyyyyyy_x</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">non_kaku_inverted_by_type</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">inverted</span>
+      <span class="na">nonkaku_yyyyyyyy_y</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">non_kaku_not_inverted_by_type</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">standard</span>
+      <span class="na">nonkaku_yyyyyyyy_z</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">non_kaku_not_inverted_by_default</span>
+</code></pre></div></div>
+<p>上面的配置表明 <code>type</code> 属性可以省略。当 ID 以 <code>newkaku</code> 开头时，集成会确保开和关命令被反转。当 ID 不以 <code>newkaku</code> 开头时，开和关命令不会被反转。</p>
+<h3>设置非 RTS 窗帘 <a class="title-link" name="-rts-" href="#-rts-"></a>
+</h3>
+<p>为 <strong>light</strong> 域配置 <code>automatic_add</code>（是的，light 域）。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">light</span><span class="pi">:</span>
+    <span class="na">automatic_add</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+<p>当您按下遥控器按钮时，一个新灯将出现在 <a href="https://my.home-assistant.io/redirect/entities" class="my" target="_blank">实体列表</a> 中。</p>
+<p>您也可以启用 rflink 日志并查找 device_id，例如：<code>dooya_v4_654321_0f</code> 或 <code>brelmotor_3b35c7_47</code>。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">logger</span><span class="pi">:</span>
+  <span class="na">logs</span><span class="pi">:</span>
+    <span class="na">rflink</span><span class="pi">:</span> <span class="s">debug</span>
+    <span class="na">homeassistant.components.rflink</span><span class="pi">:</span> <span class="s">debug</span>
+</code></pre></div></div>
+<p>一旦知道了 <code>device_id</code>，就可以移除 light 域的配置，并将该设备配置为窗帘：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">cover</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">dooya_v4_654321_0f</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Room</span><span class="nv"> </span><span class="s">blinds"</span>
+</code></pre></div></div>
+<h3>窗帘的设备支持 <a class="title-link" name="-14" href="#-14"></a>
+</h3>
+<p>请参阅<a href="#device-support">设备支持</a>。</p>
+<h2>更多配置示例 <a class="title-link" name="-15" href="#-15"></a>
+</h2>
+<p>多个带有自定义名称和别名的卷帘</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">cover</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">RTS_0A8720_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">enanos</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">rts_31e53f_01</span>
+          <span class="pi">-</span> <span class="s">rts_32e53f_01</span>
+      <span class="na">RTS_30E542_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">comedor</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">rts_33e53f_01</span>
+          <span class="pi">-</span> <span class="s">rts_fa872e_01</span>
+      <span class="na">RTS_33E542_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">dormitorio</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">rts_30e53f_01</span>
+          <span class="pi">-</span> <span class="s">rts_32e53f_01</span>
+      <span class="na">RTS_32E542_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">habitaciones</span>
+        <span class="na">fire_event</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+<h2>灯 <a class="title-link" name="-16" href="#-16"></a>
+</h2>
+<p>配置 RFLink 集线器后，灯将被自动发现并添加。</p>
+<p>RFLink binary_sensor/switch/light 的 ID 由以下部分组成：协议、id、switch/channel。例如：<code>newkaku_0000c6c2_1</code>。</p>
+<p>一旦知道了灯的 ID，就可以用它来在 Home Assistant 中配置该灯，例如将其添加到其他分组或设置一个友好的名称。</p>
+<p>将设备配置为灯：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">light</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">NewKaku_02a48800_0</span><span class="pi">:</span> <span class="pi">{}</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span> <span class="pi">{}</span>
+      <span class="na">Ansluta_ce30_0</span><span class="pi">:</span> <span class="pi">{}</span>
+      <span class="na">Maclean_0d82_01</span><span class="pi">:</span> <span class="pi">{}</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="rflink-configuration-variables" href="#rflink-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> device_defaults </span><span class="config-vars-type">map</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="device_defaults" class="title-link" href="#device_defaults"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>The defaults for the devices.</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> fire_event </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="fire_event" class="title-link" href="#fire_event"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Set default <code>fire_event</code> for RFLink switch devices (see below).</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> signal_repetitions </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 1</span>)</span><a name="signal_repetitions" class="title-link" href="#signal_repetitions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Set default <code>signal_repetitions</code> for RFLink switch devices (see below).</p>
+</span></div>
+</div>
+</div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> automatic_add </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="automatic_add" class="title-link" href="#automatic_add"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Automatically add new/unconfigured devices to Home Assistant if detected.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> devices </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="devices" class="title-link" href="#devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>A list of lights.</p>
+</span></div>
+<div class="nested"><div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> rflink_ids </span><span class="config-vars-type">map</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="rflink_ids" class="title-link" href="#rflink_ids"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>RFLink ID of the device</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> name </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: RFLink ID</span>)</span><a name="name" class="title-link" href="#name"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Name of the device.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: switchable</span>)</span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Override automatically detected type of the light device, can be: switchable, dimmable, hybrid or toggle. See <a href="#light-types">Light Types</a> below.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="aliases" class="title-link" href="#aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Alternative RFLink IDs this device is known by.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="group_aliases" class="title-link" href="#group_aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>aliases</code> which only respond to group commands.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> no_group_aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="no_group_aliases" class="title-link" href="#no_group_aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>aliases</code> which do not respond to group commands.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> fire_event </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="fire_event" class="title-link" href="#fire_event"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Fire a <code>button_pressed</code> event when this device is turned on or off.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> signal_repetitions </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 1</span>)</span><a name="signal_repetitions" class="title-link" href="#signal_repetitions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Repeat every RFLink command this number of times.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group" class="title-link" href="#group"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Allow light to respond to group commands (ALLON/ALLOFF).</p>
+</span></div>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+</div>
+<h3>灯的状态 <a class="title-link" name="-17" href="#-17"></a>
+</h3>
+<p>灯的状态最初是未知的。当灯被打开或关闭（通过前端或遥控器）后，状态即为已知，并会显示在前端中。</p>
+<p>有时一个灯由多个遥控器控制，每个遥控器都在灯中编程了自己的代码。为了在通过其他遥控器切换时也能跟踪状态，请将相应的遥控器代码添加为 <code>aliases</code>：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">light</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">newkaku_000000001_2</span>
+          <span class="pi">-</span> <span class="s">kaku_000001_a</span>
+</code></pre></div></div>
+<p>来自任何别名 ID 的任何 <code>on</code>/<code>off</code> 命令都会更新灯的当前状态。但是，通过前端发送命令时只使用主 ID。</p>
+<h3>灯的类型 <a class="title-link" name="-18" href="#-18"></a>
+</h3>
+<p>灯设备有多种形式。有些只能开关，有些则支持调光。可调光设备可能并不总是能很好地响应重复的 <code>on</code> 命令，因为它们会进入脉动状态，直到再次按下 <code>on</code>（例如 KlikAanKlikUit）。RFLink 集成支持三种类型的灯，以便在各种情况下都能正常工作：</p>
+<ul>
+<li>
+<em>Hybrid</em>（混合）：此类型先发送 <code>dim</code> 命令，然后发送 <code>on</code> 命令；以及 <code>off</code> 命令。这会使可调光设备以请求的调光级别打开，而开/关设备则被打开。一个注意事项是此类型与信号重复不兼容，因为多个 <code>on</code> 信号会导致调光器进入迪斯科模式。</li>
+<li>
+<em>Switchable</em>（可开关）：仅发送 <code>on</code> 和 <code>off</code> 命令的设备类型。它既适用于开/关型开关，也适用于可调光型开关。但是，可调光设备在信号重复时可能会出现问题（见上文）。</li>
+<li>
+<em>Dimmable</em>（可调光）：仅发送 <code>dim</code> 和 <code>off</code> 命令。这不适用于开/关型设备，因为它们不理解 <code>dim</code> 命令。对于调光器，这不会导致信号重复的问题。</li>
+<li>
+<em>Toggle</em>（切换）：仅发送 <code>on</code> 命令来打开或关闭设备的设备类型。某些开关（例如 Livolo 灯开关）使用相同的 ‘on’ 命令来开灯和关灯。如果灯是开着的并且发送了 ‘on’，灯将关闭；如果灯是关着的并且发送了 ‘on’，灯将打开。如果设备状态未知，默认情况下会假定它是关闭的。</li>
+</ul>
+<p>默认情况下，新灯被分配 <code>switchable</code> 类型。支持调光的协议被分配 <code>hybrid</code> 类型。目前只有 <code>newkaku</code> 协议被检测为可调光。请参阅设备支持以使您的调光器获得支持。</p>
+<h3>隐藏/忽略灯 <a class="title-link" name="-19" href="#-19"></a>
+</h3>
+<p>当 RFLink 网关在空中截获无线命令时，灯会被自动添加。为避免前端杂乱，可使用以下任一方法：</p>
+<ul>
+<li>禁用自动添加未配置的新传感器（将 <code>automatic_add</code> 设置为 <code>false</code>）。</li>
+<li>使用<a href="/home-assistant/docs/configuration/customizing-entities/#hiding-an-entity">自定义</a>隐藏不需要的设备</li>
+<li><a href="#ignoring-devices">在平台级别忽略设备</a></li>
+</ul>
+<h3>灯的设备支持 <a class="title-link" name="-20" href="#-20"></a>
+</h3>
+<p>请参阅<a href="#device-support">设备支持</a></p>
+<h3>更多配置示例 <a class="title-link" name="-21" href="#-21"></a>
+</h3>
+<p>多个带有 <code>signal_repetitions</code> 和自定义名称的灯</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">light</span><span class="pi">:</span>
+    <span class="na">device_defaults</span><span class="pi">:</span>
+      <span class="na">fire_event</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="na">signal_repetitions</span><span class="pi">:</span> <span class="m">2</span>
+    <span class="na">automatic_add</span><span class="pi">:</span> <span class="kc">true</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">NewKaku_02a48800_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Kitchen</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">hybrid</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Living room</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">newkaku_000000001_2</span>
+          <span class="pi">-</span> <span class="s">kaku_000001_a</span>
+      <span class="na">Ansluta_ce30_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Kitchen Under Counter Lights</span>
+      <span class="na">Maclean_0d82_01</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Bedroom Lamp</span>
+</code></pre></div></div>
+<h2>传感器 <a class="title-link" name="-22" href="#-22"></a>
+</h2>
+<p>配置 RFLink 集线器后，传感器将被自动发现并添加。</p>
+<p>RFLink 传感器 ID 由以下部分组成：协议、ID 和类型（可选）。例如：<code>alectov1_0334_temp</code>。有些传感器会发出多种类型的数据，每种数据都会被创建为独立的传感器。</p>
+<p>一旦知道了传感器的 ID，就可以用它来在 Home Assistant 中配置该传感器，例如将其添加到其他分组或设置一个友好的名称。</p>
+<p>将设备配置为传感器：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">sensor</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">alectov1_0334_temp</span><span class="pi">:</span> <span class="pi">{}</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="rflink-configuration-variables" href="#rflink-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> automatic_add </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="automatic_add" class="title-link" href="#automatic_add"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Automatically add new/unconfigured devices to Home Assistant if detected.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> devices </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="devices" class="title-link" href="#devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>A list of sensors.</p>
+</span></div>
+<div class="nested"><div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> rflink_ids </span><span class="config-vars-type">map</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="rflink_ids" class="title-link" href="#rflink_ids"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>RFLink ID of the device</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> name </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: RFLink ID</span>)</span><a name="name" class="title-link" href="#name"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Name of the device.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> sensor_type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="sensor_type" class="title-link" href="#sensor_type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Override automatically detected type of sensor. For list of <a href="#sensor-types">values</a> see below.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> unit_of_measurement </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="unit_of_measurement" class="title-link" href="#unit_of_measurement"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Override automatically detected unit of sensor.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="aliases" class="title-link" href="#aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Alternative RFLink IDs this device is known by.</p>
+</span></div>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+</div>
+<h3>传感器类型 <a class="title-link" name="-23" href="#-23"></a>
+</h3>
+<p>传感器类型值：</p>
+<ul>
+<li>average_windspeed</li>
+<li>barometric_pressure</li>
+<li>battery</li>
+<li>co2_air_quality</li>
+<li>command</li>
+<li>current_phase_1</li>
+<li>current_phase_2</li>
+<li>current_phase_3</li>
+<li>distance</li>
+<li>doorbell_melody</li>
+<li>firmware</li>
+<li>hardware</li>
+<li>humidity</li>
+<li>humidity_status</li>
+<li>kilowatt</li>
+<li>light_intensity</li>
+<li>meter_value</li>
+<li>noise_level</li>
+<li>rain_rate</li>
+<li>revision</li>
+<li>temperature</li>
+<li>timestamp</li>
+<li>total_rain</li>
+<li>uv_intensity</li>
+<li>version</li>
+<li>voltage</li>
+<li>watt</li>
+<li>weather_forecast</li>
+<li>windchill</li>
+<li>winddirection</li>
+<li>windgusts</li>
+<li>windspeed</li>
+<li>windtemp</li>
+</ul>
+<h3>隐藏/忽略传感器 <a class="title-link" name="-24" href="#-24"></a>
+</h3>
+<p>当 RFLink 网关在空中截获无线命令时，传感器会被自动添加。为避免前端杂乱，可使用以下任一方法：</p>
+<ul>
+<li>禁用自动添加未配置的新传感器（将 <code>automatic_add</code> 设置为 <code>false</code>）。</li>
+<li><a href="#ignoring-devices">在平台级别忽略设备</a></li>
+</ul>
+<h3>传感器的设备支持 <a class="title-link" name="-25" href="#-25"></a>
+</h3>
+<p>请参阅<a href="#device-support">设备支持</a></p>
+<h3>更多配置示例 <a class="title-link" name="-26" href="#-26"></a>
+</h3>
+<p>多个禁用了 <code>automatic_add</code> 并带有 <code>aliases</code> 的传感器</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">sensor</span><span class="pi">:</span>
+    <span class="na">automatic_add</span><span class="pi">:</span> <span class="kc">false</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">oregontemp_0d93_temp</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">temperature</span>
+      <span class="na">oregontemp_0d93_bat</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">battery</span>
+      <span class="na">tunex_c001_temp</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">temperature</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">xiron_4001_temp</span>
+      <span class="na">tunex_c001_hum</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">humidity</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">xiron_4001_hum</span>
+      <span class="na">tunex_c001_bat</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">battery</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">xiron_4001_bat</span>
+</code></pre></div></div>
+<h2>开关 <a class="title-link" name="-27" href="#-27"></a>
+</h2>
+<p>RFLink 集成无法区分 <code>switch</code>、<code>binary_sensor</code> 和 <code>light</code>。因此，默认情况下所有可开关的设备都会被自动添加为 <code>light</code>。</p>
+<p>RFLink binary_sensor/switch/light 的 ID 由以下部分组成：协议、id、switch/channel。例如：<code>newkaku_0000c6c2_1</code>。</p>
+<p>一旦知道了开关的 ID，就可以用它来在 Home Assistant 中将其配置为开关类型，例如将其添加到其他分组或设置一个友好的名称。</p>
+<p>将设备配置为开关：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">switch</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span> <span class="pi">{}</span>
+      <span class="na">conrad_00785c_0a</span><span class="pi">:</span> <span class="pi">{}</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="rflink-configuration-variables" href="#rflink-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> device_defaults </span><span class="config-vars-type">map</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="device_defaults" class="title-link" href="#device_defaults"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>The defaults for the devices.</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> fire_event </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="fire_event" class="title-link" href="#fire_event"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Set default <code>fire_event</code> for RFLink switch devices (see below).</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> signal_repetitions </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 1</span>)</span><a name="signal_repetitions" class="title-link" href="#signal_repetitions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Set default <code>signal_repetitions</code> for RFLink switch devices (see below).</p>
+</span></div>
+</div>
+</div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> devices </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="devices" class="title-link" href="#devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>A list of switches.</p>
+</span></div>
+<div class="nested"><div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> rflink_ids </span><span class="config-vars-type">map</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="rflink_ids" class="title-link" href="#rflink_ids"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>RFLink ID of the device</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> name </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: RFLink ID</span>)</span><a name="name" class="title-link" href="#name"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Name of the device.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="aliases" class="title-link" href="#aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Alternative RFLink IDs this device is known by.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="group_aliases" class="title-link" href="#group_aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>aliases</code> which only respond to group commands.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> no_group_aliases </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="no_group_aliases" class="title-link" href="#no_group_aliases"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>aliases</code> which do not respond to group commands.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> fire_event </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="fire_event" class="title-link" href="#fire_event"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Fire a <code>button_pressed</code> event if this device is turned on or off.</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> signal_repetitions </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 1</span>)</span><a name="signal_repetitions" class="title-link" href="#signal_repetitions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Set default <code>signal_repetitions</code> for RFLink switch devices (see below).</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group" class="title-link" href="#group"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Allow switch to respond to group commands (ALLON/ALLOFF).</p>
+</span></div>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+</div>
+<h3>开关的状态 <a class="title-link" name="-28" href="#-28"></a>
+</h3>
+<p>开关的状态最初是未知的。当开关被打开或关闭（通过前端或无线遥控器）后，状态即为已知，并会显示在前端中。</p>
+<p>有时一个开关由多个无线遥控器控制。每个遥控器都在开关中编程了自己的代码。为了在通过其他遥控器切换时也能跟踪状态，请将相应的遥控器代码添加为 <code>aliases</code>：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">switch</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Ceiling fan</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">newkaku_000000001_2</span>
+          <span class="pi">-</span> <span class="s">kaku_000001_a</span>
+</code></pre></div></div>
+<p>来自任何别名 ID 的任何开/关命令都会更新开关的当前状态。但是，通过前端发送命令时只使用主 ID。</p>
+<h3>开关的设备支持 <a class="title-link" name="-29" href="#-29"></a>
+</h3>
+<p>请参阅<a href="#device-support">设备支持</a></p>
+<h4>更多配置示例 <a class="title-link" name="-30" href="#-30"></a>
+</h4>
+<p>多个带有信号重复和自定义名称的开关</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">switch</span><span class="pi">:</span>
+    <span class="na">device_defaults</span><span class="pi">:</span>
+      <span class="na">fire_event</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="na">signal_repetitions</span><span class="pi">:</span> <span class="m">2</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Ceiling fan</span>
+      <span class="na">conrad_00785c_0a</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Motion sensor kitchen</span>
+</code></pre></div></div>
+<h2>从 <em>legacy</em> 配置格式迁移 <a class="title-link" name="-legacy-" href="#-legacy-"></a>
+</h2>
+<p>旧版（legacy）RFLink 配置格式已被弃用，并将在 Home Assistant 2026.12.0 中移除。被弃用的配置会产生一个修复提示，引导您前往本节。</p>
+<p>如果您尚未更新配置，更改非常简单。</p>
+<p>被弃用的配置由多个块组成：一个用于 <code>rflink</code> 集成，以及每个集成到 RFLink 的 <em>平台</em>（platform）各一个块，例如：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">ignore_devices</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">newkaku_000001_01</span>
+    <span class="pi">-</span> <span class="s">digitech_*</span>
+
+<span class="na">binary_sensor</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">rflink</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">pt2262_00174754_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">PIR Entrance</span>
+        <span class="na">device_class</span><span class="pi">:</span> <span class="s">motion</span>
+        <span class="na">off_delay</span><span class="pi">:</span> <span class="m">5</span>
+      <span class="na">pt2262_00174758_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">PIR Living Room</span>
+        <span class="na">device_class</span><span class="pi">:</span> <span class="s">motion</span>
+        <span class="na">off_delay</span><span class="pi">:</span> <span class="m">5</span>
+
+<span class="na">cover</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">rflink</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">RTS_0a0a0a_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Blind</span><span class="nv"> </span><span class="s">office"</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">rts_0f1f2f_01</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">inverted</span>
+      <span class="na">dooya_v4_654321_0f</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Room</span><span class="nv"> </span><span class="s">blinds"</span>
+      <span class="na">RTS_32E542_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">habitaciones</span>
+        <span class="na">fire_event</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="na">RTS_33E542_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">dormitorio</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">rts_30e53f_01</span>
+          <span class="pi">-</span> <span class="s">rts_32e53f_01</span>
+
+<span class="na">light</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">rflink</span>
+    <span class="na">device_defaults</span><span class="pi">:</span>
+      <span class="na">fire_event</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="na">signal_repetitions</span><span class="pi">:</span> <span class="m">2</span>
+    <span class="na">automatic_add</span><span class="pi">:</span> <span class="kc">true</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">NewKaku_02a48800_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Kitchen</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">hybrid</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Living room</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">newkaku_000000001_2</span>
+          <span class="pi">-</span> <span class="s">kaku_000001_a</span>
+      <span class="na">Ansluta_ce30_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Kitchen Under Counter Lights</span>
+      <span class="na">Maclean_0d82_01</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Bedroom Lamp</span>
+
+<span class="na">sensor</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">rflink</span>
+    <span class="na">automatic_add</span><span class="pi">:</span> <span class="kc">false</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">oregontemp_0d93_temp</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">temperature</span>
+      <span class="na">oregontemp_0d93_bat</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">battery</span>
+      <span class="na">tunex_c001_temp</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">temperature</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">xiron_4001_temp</span>
+      <span class="na">tunex_c001_hum</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">humidity</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">xiron_4001_hum</span>
+      <span class="na">tunex_c001_bat</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">battery</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">xiron_4001_bat</span>
+
+<span class="na">switch</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">rflink</span>
+    <span class="na">device_defaults</span><span class="pi">:</span>
+      <span class="na">fire_event</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="na">signal_repetitions</span><span class="pi">:</span> <span class="m">2</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Ceiling fan</span>
+      <span class="na">conrad_00785c_0a</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Motion sensor kitchen</span>
+</code></pre></div></div>
+<p>在新配置中，所有设备都定义在 RFLink 集成块内。</p>
+<p>所有对 <code>- platform: rflink</code> 的引用都被移除，其余内容保持不变，只是格式相应调整（<em>platform</em> 键现在被缩进并位于 <code>rflink</code> 块内）：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">rflink</span><span class="pi">:</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="s">/dev/serial/by-id/usb-id01234</span>
+  <span class="na">wait_for_ack</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">ignore_devices</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">newkaku_000001_01</span>
+    <span class="pi">-</span> <span class="s">digitech_*</span>
+  <span class="na">binary_sensor</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">pt2262_00174754_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">PIR Entrance</span>
+        <span class="na">device_class</span><span class="pi">:</span> <span class="s">motion</span>
+        <span class="na">off_delay</span><span class="pi">:</span> <span class="m">5</span>
+      <span class="na">pt2262_00174758_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">PIR Living Room</span>
+        <span class="na">device_class</span><span class="pi">:</span> <span class="s">motion</span>
+        <span class="na">off_delay</span><span class="pi">:</span> <span class="m">5</span>
+  <span class="na">cover</span><span class="pi">:</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">RTS_0a0a0a_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Blind</span><span class="nv"> </span><span class="s">office"</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">rts_0f1f2f_01</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">inverted</span>
+      <span class="na">dooya_v4_654321_0f</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Room</span><span class="nv"> </span><span class="s">blinds"</span>
+      <span class="na">RTS_32E542_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">habitaciones</span>
+        <span class="na">fire_event</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="na">RTS_33E542_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">dormitorio</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">rts_30e53f_01</span>
+          <span class="pi">-</span> <span class="s">rts_32e53f_01</span>
+  <span class="na">light</span><span class="pi">:</span>
+    <span class="na">device_defaults</span><span class="pi">:</span>
+      <span class="na">fire_event</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="na">signal_repetitions</span><span class="pi">:</span> <span class="m">2</span>
+    <span class="na">automatic_add</span><span class="pi">:</span> <span class="kc">true</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">NewKaku_02a48800_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Kitchen</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">hybrid</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Living room</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">newkaku_000000001_2</span>
+          <span class="pi">-</span> <span class="s">kaku_000001_a</span>
+      <span class="na">Ansluta_ce30_0</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Kitchen Under Counter Lights</span>
+      <span class="na">Maclean_0d82_01</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Bedroom Lamp</span>
+  <span class="na">sensor</span><span class="pi">:</span>
+    <span class="na">automatic_add</span><span class="pi">:</span> <span class="kc">false</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">oregontemp_0d93_temp</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">temperature</span>
+      <span class="na">oregontemp_0d93_bat</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">battery</span>
+      <span class="na">tunex_c001_temp</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">temperature</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">xiron_4001_temp</span>
+      <span class="na">tunex_c001_hum</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">humidity</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">xiron_4001_hum</span>
+      <span class="na">tunex_c001_bat</span><span class="pi">:</span>
+        <span class="na">sensor_type</span><span class="pi">:</span> <span class="s">battery</span>
+        <span class="na">aliases</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="s">xiron_4001_bat</span>
+  <span class="na">switch</span><span class="pi">:</span>
+    <span class="na">device_defaults</span><span class="pi">:</span>
+      <span class="na">fire_event</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="na">signal_repetitions</span><span class="pi">:</span> <span class="m">2</span>
+    <span class="na">devices</span><span class="pi">:</span>
+      <span class="na">newkaku_0000c6c2_1</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Ceiling fan</span>
+      <span class="na">conrad_00785c_0a</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Motion sensor kitchen</span>
+</code></pre></div></div>
+
+
+  
+
+<div class="text related-topics">
+  <h2>相关主题<a class="title-link" href="#related-topics" name="related-topics"></a>
+</h2>
+  <ul>
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/docs/configuration/" class="topic">
+        配置文件
+      </a>
+    </li>
+    </ul>
+</div>
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/rflink.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Frflink%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20rflink" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+rflink%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/rflink//logo.png' srcset='https://brands.home-assistant.io/_/rflink/logo@2x.png 2x' /></div>
+
+  <div class='section'>RFLink  integration 于 Home Assistant 0.38 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          806</a> 个活跃安装使用。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:circle-half-full'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Assumed State。</a>
+    </div>
+  <div class='section'>
+    <a href='/home-assistant/docs/quality_scale/#-legacy'>💾 旧版集成</a><br /></div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/rflink" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+rflink%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+rflink%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+        
+        
+
+          
+          <div class="section">
+            我们非常感谢以下目前维护此集成的贡献者：<br />
+          </div>
+          <div class="section"><a rel="external nofollow" href="https://github.com/javicalle" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/javicalle?size=96" alt="@javicalle"/> @javicalle</a><br /></div>
+        
+    
+  </div>
+</section>
+
+
+<section id="category-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> 分类</h2>
+        <p class="integration-categories-intro">RFLink 列在以下分类下：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/integrations/category/hubs_protocols/'>
+              <iconify-icon icon='mdi:hub'></iconify-icon>
+              <span>Hubs & protocols</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/hubs_protocols/wireless_protocols/'>
+                  <iconify-icon icon='mdi:zigbee'></iconify-icon>
+                  <span>Wireless protocols</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href='/home-assistant/integrations/category/diy_makers/'>
+              <iconify-icon icon='mdi:chip'></iconify-icon>
+              <span>DIY & makers</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/diy_makers/boards_hardware/'>
+                  <iconify-icon icon='mdi:developer-board'></iconify-icon>
+                  <span>Boards & hardware interfaces</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section><section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接性</h2>
+        <p class="integration-categories-intro">RFLink 通过以下方式连接：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/connectivity/radio-frequency/'>
+              <iconify-icon icon='mdi:radio-tower'></iconify-icon>
+              <span>Radio frequency</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">设备支持</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%AE%8C%E6%95%B4%E7%A4%BA%E4%BE%8B">完整示例</a></li>
+<li class="toc-entry toc-h3"><a href="#tcp-%E6%A8%A1%E5%BC%8F">TCP 模式</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E6%B7%BB%E5%8A%A0%E8%AE%BE%E5%A4%87">自动添加设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BF%BD%E7%95%A5%E8%AE%BE%E5%A4%87">忽略设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%8F%8D%E8%BD%AC%E7%AA%97%E5%B8%98">反转窗帘</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E8%AF%86%E5%88%AB%E9%94%99%E8%AF%AF">设备识别错误</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8A%80%E6%9C%AF%E6%A6%82%E8%BF%B0">技术概述</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%B0%83%E8%AF%95%E6%97%A5%E5%BF%97">调试日志</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8">二进制传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E7%8A%B6%E6%80%81">传感器状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">二进制传感器的设备支持</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%85%B6%E4%BB%96%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B">其他配置示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%AA%97%E5%B8%98">窗帘</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE-somfy-rts-%E8%AE%BE%E5%A4%87">设置 Somfy RTS 设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE-kaku-asun-650-%E8%AE%BE%E5%A4%87">设置 KAKU ASUN-650 设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E7%BD%AE%E9%9D%9E-rts-%E7%AA%97%E5%B8%98">设置非 RTS 窗帘</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%AA%97%E5%B8%98%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">窗帘的设备支持</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E5%A4%9A%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B">更多配置示例</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%81%AF">灯</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AF%E7%9A%84%E7%8A%B6%E6%80%81">灯的状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AF%E7%9A%84%E7%B1%BB%E5%9E%8B">灯的类型</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%9A%90%E8%97%8F%E5%BF%BD%E7%95%A5%E7%81%AF">隐藏/忽略灯</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AF%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">灯的设备支持</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%9B%B4%E5%A4%9A%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B-1">更多配置示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E7%B1%BB%E5%9E%8B">传感器类型</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%9A%90%E8%97%8F%E5%BF%BD%E7%95%A5%E4%BC%A0%E6%84%9F%E5%99%A8">隐藏/忽略传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">传感器的设备支持</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%9B%B4%E5%A4%9A%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B-2">更多配置示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%BC%80%E5%85%B3">开关</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%85%B3%E7%9A%84%E7%8A%B6%E6%80%81">开关的状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%85%B3%E7%9A%84%E8%AE%BE%E5%A4%87%E6%94%AF%E6%8C%81">开关的设备支持</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8E-legacy-%E9%85%8D%E7%BD%AE%E6%A0%BC%E5%BC%8F%E8%BF%81%E7%A7%BB">从 legacy 配置格式迁移</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

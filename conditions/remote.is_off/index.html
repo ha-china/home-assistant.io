@@ -1,0 +1,1350 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>遥控器已关闭 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="测试一个或多个遥控器是否处于关闭状态。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/conditions/remote.is_off/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="遥控器已关闭">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/conditions/remote.is_off/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="测试一个或多个遥控器是否处于关闭状态。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="遥控器已关闭">
+<meta name="twitter:description" content="测试一个或多个遥控器是否处于关闭状态。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section id="toc-bar-learn-more" class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:book-open-variant' title='Book open variant'></iconify-icon> 了解更多</h2>
+                    <ul class='divided'>
+                      <li><a  href='/home-assistant/docs/automation/condition/'>关于条件 </a></li>
+<li><a  href='/home-assistant/docs/automation/'>关于自动化 </a></li>
+<li><a  href='/home-assistant/docs/automation/targets/'>目标 </a></li>
+<li><a  href='/home-assistant/docs/automation/testing/'>测试自动化 </a></li><li><a  href='/home-assistant/conditions/'>所有条件 </a></li>
+
+                    </ul>
+                  </div>
+                </section>
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%9C%A8%E7%94%A8%E6%88%B7%E7%95%8C%E9%9D%A2%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%AD%A4%E6%9D%A1%E4%BB%B6">在用户界面中使用此条件</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%95%8C%E9%9D%A2%E4%B8%AD%E7%9A%84%E9%80%89%E9%A1%B9">界面中的选项</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%9C%A8-yaml-%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%AD%A4%E6%9D%A1%E4%BB%B6">在 YAML 中使用此条件</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E4%B8%AD%E7%9A%84%E9%80%89%E9%A1%B9">YAML 中的选项</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9D%A1%E4%BB%B6%E7%9A%84%E7%9B%AE%E6%A0%87">条件的目标</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%A4%9A%E4%B8%AA%E7%9B%AE%E6%A0%87%E6%97%B6%E7%9A%84%E8%A1%8C%E4%B8%BA">多个目标时的行为</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%86%E8%A7%A3%E6%9B%B4%E5%A4%9A">了解更多</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%B2%E8%87%AA%E5%B0%9D%E8%AF%95">亲自尝试</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E5%A4%9A%E7%A4%BA%E4%BE%8B">更多示例</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BB%85%E5%BD%93%E6%89%80%E6%9C%89%E9%81%A5%E6%8E%A7%E5%99%A8%E9%83%BD%E5%85%B3%E9%97%AD%E6%97%B6%E6%89%8D%E8%BF%90%E8%A1%8C%E5%B0%B1%E5%AF%9D%E5%9C%BA%E6%99%AF">自动化：仅当所有遥控器都关闭时才运行就寝场景</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BB%85%E5%9C%A8%E5%AE%A2%E5%8E%85%E9%81%A5%E6%8E%A7%E5%99%A8%E5%A4%84%E4%BA%8E%E5%85%B3%E9%97%AD%E7%8A%B6%E6%80%81%E6%97%B6%E4%BA%8E%E6%97%A9%E6%99%A8%E5%B0%86%E5%85%B6%E6%89%93%E5%BC%80">自动化：仅在客厅遥控器处于关闭状态时于早晨将其打开</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8D%E7%84%B6%E9%81%87%E5%88%B0%E9%97%AE%E9%A2%98">仍然遇到问题？</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E6%9D%A1%E4%BB%B6">相关条件</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/conditions/">Conditions</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Conditions",
+            "item": "https://www.hasscn.top/home-assistant/conditions/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "遥控器已关闭",
+            "item": "https://www.hasscn.top/home-assistant/conditions/remote.is_off/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        遥控器已关闭
+      
+    </h1>
+  </header>
+  
+  
+  <p>当遥控器（remote）<span class="terminology">entity<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span> 当前处于关闭状态时，<strong>遥控器已关闭</strong>条件通过。使用它来限制自动化，使其仅在特定遥控器（或所有目标遥控器）已经处于非活动状态时才运行。</p>
+<p>当您以多个遥控器为目标时，条件的<strong>行为</strong>选项控制检查结果如何组合。您可以要求任意一个目标遥控器处于关闭状态，也可以要求所有遥控器都处于关闭状态。</p>
+<h2>在用户界面中使用此条件 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>如果您更喜欢以可视化方式构建自动化，Home Assistant 会逐步引导您完成此条件的设置。您只需选择要检查的内容，调整几个选项，然后保存即可。无需任何 YAML 知识。</p>
+<p>要在自动化中使用此条件：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Automations &amp; scenes</strong></a>。</li>
+<li>打开现有自动化，或选择 <strong>Create automation</strong> &gt; <strong>Create new automation</strong>。</li>
+<li>在 <strong>And if</strong> 部分，选择 <strong>Add condition</strong>。</li>
+<li>选择您要检查的内容。在 <strong>By target</strong> 下（参见<a href="#targets">目标</a>），选择您要检查的遥控器。您也可以选择区域、楼层、设备或标签。</li>
+<li>从该目标显示的条件中，选择 <strong>Remote is off</strong>。</li>
+<li>在 <strong>Condition passes if</strong> 下（参见<a href="#behavior-with-multiple-targets">行为</a>），选择 <strong>Any</strong> 或 <strong>All</strong>。</li>
+<li>在 <strong>For at least</strong> 下，设置遥控器必须已关闭多长时间。</li>
+<li>选择 <strong>Save</strong>。</li>
+</ol>
+<h3>界面中的选项 <a class="title-link" name="-1" href="#-1"></a>
+</h3>
+<div class="config-vars basic">
+<div class="config-vars-item">
+  <div class="config-vars-label">
+    <span class="config-vars-label-name">Condition passes if</span>
+    <a name="condition-passes-if" class="title-link" href="#condition-passes-if"></a>
+  </div>
+  <div class="config-vars-description-and-children">
+    <span class="config-vars-description"><p>当以多个遥控器为目标时，控制结果如何组合。选择 <strong>Any</strong> 表示只要至少一个目标遥控器处于关闭状态即通过，或选择 <strong>All</strong> 表示仅当所有目标遥控器都处于关闭状态时才通过。</p>
+</span>
+  </div>
+</div>
+<div class="config-vars-item">
+  <div class="config-vars-label">
+    <span class="config-vars-label-name">For at least</span>
+    <a name="for-at-least" class="title-link" href="#for-at-least"></a>
+  </div>
+  <div class="config-vars-description-and-children">
+    <span class="config-vars-description"><p>遥控器必须已关闭多长时间条件才通过。默认为零（无最短时长要求）。</p>
+</span>
+  </div>
+</div>
+</div>
+<h2>在 YAML 中使用此条件 <a class="title-link" name="-yaml-" href="#-yaml-"></a>
+</h2>
+<p>如果你直接使用 YAML，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了你在 YAML 中使用的字段名称、它们的类型，以及哪些是必填项。关于如何在 YAML 中构建自动化，请参阅 <a href="/home-assistant/docs/automation/yaml/">Automations in YAML</a>。</p>
+<p>在 YAML 中，将此条件特有的设置放在 <code>options</code> 下。如果条件使用了 <code>target</code>，请保留它，而 <code>alias</code> 和 <code>enabled</code> 等通用设置则放在顶层，与 <code>condition</code> 并列。</p>
+<p>在 YAML 中，此条件写作 <code>remote.is_off</code>。一个基本示例如下：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> <span class="terminology">Condition<span class="terminology-tooltip">条件用于检查某一时刻某事是否为真，例如门是否已关闭。你可以在自动化和脚本中使用条件。如果条件不满足，则同一序列中位于其后的动作不会运行。在自动化或脚本的顶层，这会停止该自动化或脚本。<a class="terminology-link" href="/home-assistant/docs/automation/condition/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">condition: remote.is_off
+target:
+  entity_id: remote.living_room</code></pre>
+  </div>
+</div>
+<p>当客厅遥控器当前处于关闭状态时，此条件通过。</p>
+<h3>YAML 中的选项 <a class="title-link" name="yaml-" href="#yaml-"></a>
+</h3>
+<div class="config-vars">
+<div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> behavior </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: any</span>)</span><a name="behavior" class="title-link" href="#behavior"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>当以多个遥控器为目标时，控制结果如何组合。接受 <code>all</code> 或 <code>any</code>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> for </span><span class="config-vars-type">string | integer | map</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 00:00:00</span>)</span><a name="for" class="title-link" href="#for"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>遥控器必须已关闭多长时间条件才通过。接受 <code>HH:MM:SS</code> 格式的时长字符串。例如，<code>00:05:00</code> 要求遥控器已关闭至少五分钟。有关所有可接受格式的列表，请参阅<a href="/home-assistant/docs/automation/durations/">自动化和脚本中的时长</a>。</p>
+</span></div>
+</div>
+</div>
+</div>
+<p><a id="targets"></a>
+<a id="targets-of-the-condition"></a></p>
+<h2>条件的目标 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>此条件需要一个目标。目标是 Home Assistant 将要检查的对象。您可以将条件指向单个 <span class="terminology">entity<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>、设备、区域、楼层或标签，Home Assistant 将评估该目标背后的每个匹配的 remote 实体。</p>
+<ul>
+<li>
+<strong>实体</strong>：一个特定的 remote 实体，例如 <code>remote.living_room</code>。</li>
+<li>
+<strong>设备</strong>：属于某个设备的每个 remote 实体。</li>
+<li>
+<strong>区域</strong>：某个房间或区域中的每个 remote 实体。</li>
+<li>
+<strong>楼层</strong>：某个楼层上的每个 remote 实体。</li>
+<li>
+<strong>标签</strong>：共享某个标签的每个 remote 实体。</li>
+</ul>
+<p>您还可以在一个条件中选择不同的目标类型。例如，您可以在同一条件中添加一个特定实体和一个区域作为目标，以便同时检查两者。</p>
+<p>要了解 Home Assistant 为设备、区域、楼层或标签包含哪些实体，以及它如何处理多个实体，请参阅<a href="/home-assistant/docs/automation/targets/">自动化目标</a>。</p>
+<p>要排除其中某些实体，请参阅<a href="/home-assistant/docs/automation/targets/#excluding-targets">排除目标</a>。例如，您可以排除某个区域中的一个 remote 实体。</p>
+<h3>多个目标时的行为 <a class="title-link" name="-3" href="#-3"></a>
+</h3>
+<p>当你的目标包含多个实体（或选择了一个包含多个实体的区域、楼层或标签）时，<strong>条件通过方式</strong>选项控制结果的组合方式：</p>
+<ul>
+<li>
+<strong>任意</strong>（默认）：只要至少一个目标实体匹配，条件即通过。例如，如果你检查三个烟雾传感器，而其中只有一个检测到烟雾，条件仍然通过。这对于”房子里任何地方有烟雾吗？“之类的问题很有用。</li>
+<li>
+<strong>全部</strong>：只有当所有目标实体都匹配时，条件才通过。例如，如果你检查同样的三个烟雾传感器，只有当三个传感器都报告正常时，条件才会通过。这对于”现在整个房子都安全了吗？“之类的检查很有用，这样当仍有一个房间存在读数时，你的自动化就不会发出解除警报的信号。</li>
+</ul>
+<h2>了解更多 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<ul>
+<li>处于 <code>unavailable</code> 或 <code>unknown</code> 状态的 Remotes 会被跳过。使用 <strong>Any</strong> 时，只要其他目标 remotes 中至少有一个匹配，条件即通过。使用 <strong>All</strong> 时，需要其他所有目标 remotes 都匹配，条件才通过。如果所有目标 remotes 都处于 <code>unavailable</code> 或 <code>unknown</code> 状态，则 <strong>All</strong> 通过，<strong>Any</strong> 失败。</li>
+<li>若要改为在遥控器处于开启状态时限制自动化，请使用<a href="/home-assistant/conditions/remote.is_on/">遥控器已开启</a>。</li>
+<li>与<a href="/home-assistant/triggers/remote.turned_off/">遥控器已关闭</a>触发器配合使用，仅在发生关闭转换时作出反应。</li>
+</ul>
+<h2>亲自尝试 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p>准备好测试了吗？前往 <a href="https://my.home-assistant.io/redirect/automations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Automations &amp; scenes</strong></a>，打开一个自动化，并添加这个条件。分别在满足条件和不满足条件的情况下触发自动化，观察它是继续执行还是停止。</p>
+<h2>更多示例 <a class="title-link" name="-6" href="#-6"></a>
+</h2>
+<p>此条件用于控制自动化运行的真实场景。复制任意示例，并根据您的设置进行调整。在可视化编辑器中，选择示例中列出的 UI 选项，或粘贴 YAML 代码。</p>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。</p>
+  </div>
+</div>
+<h3>自动化：仅当所有遥控器都关闭时才运行就寝场景 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<p>当就寝场景运行时，除非家中所有遥控器都已关闭，否则将跳过该场景，这样场景就不会打扰仍在观看内容的人。</p>
+<ul>
+<li>
+<strong>触发器</strong>：时间：23:00</li>
+<li>
+<strong>条件</strong>：遥控器已关闭
+<ul>
+<li>
+<strong>目标</strong>：所有遥控器（按标签）</li>
+<li>
+<strong>Condition passes if</strong>：All</li>
+</ul>
+</li>
+<li>
+<strong>动作</strong>：激活场景
+<ul>
+<li>
+<strong>目标</strong>：就寝场景</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>YAML example for a guarded bedtime scene</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">alias: "Bedtime scene only if every remote is off"
+triggers:
+  - trigger: time
+    at: "23:00:00"
+conditions:
+  - condition: remote.is_off
+    target:
+      label_id: all_remotes
+    options:
+      behavior: all
+actions:
+  - action: scene.turn_on
+    target:
+      entity_id: scene.bedtime</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h3>自动化：仅在客厅遥控器处于关闭状态时于早晨将其打开 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>当您的早晨例程运行时，如果客厅遥控器关闭还不到一分钟，这将避免再次发送开机命令。</p>
+<ul>
+<li>
+<strong>触发器</strong>：时间：07:00</li>
+<li>
+<strong>条件</strong>：遥控器已关闭
+<ul>
+<li>
+<strong>目标</strong>：客厅遥控器</li>
+<li>
+<strong>For at least</strong>：00:01:00</li>
+</ul>
+</li>
+<li>
+<strong>动作</strong>：通过遥控器打开
+<ul>
+<li>
+<strong>目标</strong>：客厅遥控器</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>YAML example for a guarded morning power-on</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_1">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">alias: "Power on living room remote at 07:00 if off"
+triggers:
+  - trigger: time
+    at: "07:00:00"
+conditions:
+  - condition: remote.is_off
+    target:
+      entity_id: remote.living_room
+    options:
+      for: "00:01:00"
+actions:
+  - action: remote.turn_on
+    target:
+      entity_id: remote.living_room</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h2>仍然遇到问题？ <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<p>要找出条件未通过的原因，可以在自动化编辑器中实时检查该条件，并查看本次运行的跟踪信息。详情请参阅<a href="/home-assistant/docs/automation/testing/">测试自动化</a>。有关常见问题及其解决方法，请参阅<a href="/home-assistant/docs/automation/troubleshooting/">自动化故障排除</a>。</p>
+<p>如果这些方法都没有帮助，Home Assistant 社区可以快速为你提供帮助：加入 <a rel="external nofollow" target="_blank" href="https://discord.gg/home-assistant">Discord</a> 进行实时聊天，在<a href="https://community.home-assistant.io">社区论坛</a>上发帖并附上你正在使用的条件以及你期望的结果，或者在<a rel="external nofollow" target="_blank" href="https://reddit.com/r/homeassistant">我们的 subreddit /r/homeassistant</a>上分享。</p>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>当你用通俗的语言描述自己的需求时，像 ChatGPT 或 Claude 这样的 AI 助手也能解释条件，或为你推荐合适的条件。</p>
+  </div>
+</div>
+<h2>相关条件 <a class="title-link" name="-10" href="#-10"></a>
+</h2>
+<p>探索相关条件：</p>
+<ul>
+<li>
+<a href="/home-assistant/conditions/remote.is_on/">遥控器已开启</a>：测试一个或多个遥控器是否已开启。</li>
+</ul>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_conditions/remote.is_off.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fconditions%2Fremote.is_off%2F&amp;version=2026.12.1&amp;labels=current" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?utf8=%E2%9C%93&amp;q=%22%2Fconditions%2Fremote.is_off%2F%22&amp;in=body" target="_blank" title="查看本页面已有的反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看已有反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+  <ul>
+    <li>
+      <iconify-icon inline icon='mdi:sign-direction' title='Sign direction'></iconify-icon> <a  href='/home-assistant/docs/automation/which-tool-to-use/'>使用哪种工具 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> <a  href='/home-assistant/docs/automation/basics/'>了解自动化 </a>
+      
+      <ul>
+        <li><a  href='/home-assistant/docs/automation/editor/'>自动化编辑器 </a></li>
+        <li>
+          <a  href='/home-assistant/docs/automation/trigger/'>触发器 </a>
+          <ul>
+            <li><a  href='/home-assistant/triggers/'>所有触发器 </a></li>
+          </ul>
+        </li>
+        <li>
+          <a  href='/home-assistant/docs/automation/condition/'>条件 </a>
+          <ul>
+            <li><a  href='/home-assistant/conditions/'>所有条件 </a></li>
+          </ul>
+        </li>
+        <li>
+          <a  href='/home-assistant/docs/automation/action/'>动作 </a>
+          <ul>
+            <li><a  href='/home-assistant/actions/'>所有动作 </a></li>
+            <li>
+              <a  href='/home-assistant/docs/automation/building-blocks/'>构建块 </a>
+              <ul>
+                <li><a  href='/home-assistant/building-blocks/'>所有构建块 </a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a  href='/home-assistant/docs/automation/targets/'>目标 </a></li>
+        <li><a  href='/home-assistant/docs/automation/durations/'>时长 </a></li>
+        <li><a  href='/home-assistant/docs/automation/how-automations-react-to-changes/'>自动化如何响应变化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/modes/'>自动化模式 </a></li>
+        <li><a  href='/home-assistant/docs/automation/yaml/'>YAML 中的自动化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/trigger-data/'>模板中的触发器数据 </a></li>
+        <li><a  href='/home-assistant/docs/automation/testing/'>测试自动化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/troubleshooting/'>自动化故障排除 </a></li>
+      </ul>
+      
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/scene/'>场景 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:script-text-play' title='Script text play'></iconify-icon> <a  href='/home-assistant/docs/script/'>脚本 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:palette-swatch' title='Palette swatch'></iconify-icon> <a  href='/home-assistant/docs/blueprint/'>蓝图 </a>
+      
+    </li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:help-circle-outline' title='Help circle outline'></iconify-icon> 条件：<code>remote.is_off</code></h2><div class='section'>
+      <iconify-icon inline icon='mdi:puzzle-outline' title='Puzzle outline'></iconify-icon>&nbsp;集成：<a href='/home-assistant/integrations/remote/'>Remote</a>
+    </div></div>
+</section>
+<section class="aside-module grid__item one-whole lap-one-half">
+    <div class='section'>
+      <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:link-variant' title='Link variant'></iconify-icon> 相关条件</h2>
+      <ul class='divided'><li>
+            <a href="/home-assistant/conditions/remote.is_on/">遥控器已开启</a>
+          </li></ul>
+    </div>
+  </section><section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:puzzle-outline' title='Puzzle outline'></iconify-icon> 集成</h2>
+    <ul class='divided'><li>
+          <a href='/home-assistant/conditions/#air_quality'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Air quality</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#alarm_control_panel'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Alarm control panel</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#assist_satellite'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Assist Satellite</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#battery'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Battery</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#button'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Button</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#calendar'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Calendar</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#climate'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Climate</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#counter'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Counter</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#cover'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Cover</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#device_automation'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Device automation</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#door'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Door</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#fan'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Fan</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#garage_door'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Garage door</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#gate'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Gate</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#homeassistant'><iconify-icon inline icon='simple-icons:homeassistant'></iconify-icon> 通用</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#humidifier'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Humidifier</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#humidity'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Humidity</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#illuminance'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Illuminance</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#lawn_mower'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Lawn mower</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#light'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Light</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#lock'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Lock</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#media_player'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Media player</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#moisture'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Moisture</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#moon'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Moon</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#motion'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Motion</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#occupancy'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Occupancy</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#power'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Power</a>
+        </li><li class="active">
+          <a href='/home-assistant/conditions/#remote'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Remote</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#schedule'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Schedule</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#select'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Select</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#siren'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Siren</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#sun'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Sun</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#switch'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Switch</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#temperature'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Temperature</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#text'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Text</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#timer'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Timer</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#todo'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> To-do list</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#update'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Update</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#vacuum'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Vacuum</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#valve'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Valve</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#vibration'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Vibration</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#water_heater'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Water heater</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#window'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Window</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#zone'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Zone</a>
+        </li><li>
+          <a href='/home-assistant/conditions/#zwave_js'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Z-Wave</a>
+        </li></ul>
+  </div>
+</section>
+
+<section id="learn-more-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:book-open-variant' title='Book open variant'></iconify-icon> 了解更多</h2>
+        <ul class='divided'>
+          <li><a  href='/home-assistant/docs/automation/condition/'>关于条件 </a></li>
+<li><a  href='/home-assistant/docs/automation/'>关于自动化 </a></li>
+<li><a  href='/home-assistant/docs/automation/targets/'>目标 </a></li>
+<li><a  href='/home-assistant/docs/automation/testing/'>测试自动化 </a></li><li><a  href='/home-assistant/conditions/'>所有条件 </a></li>
+
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%9C%A8%E7%94%A8%E6%88%B7%E7%95%8C%E9%9D%A2%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%AD%A4%E6%9D%A1%E4%BB%B6">在用户界面中使用此条件</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%95%8C%E9%9D%A2%E4%B8%AD%E7%9A%84%E9%80%89%E9%A1%B9">界面中的选项</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%9C%A8-yaml-%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%AD%A4%E6%9D%A1%E4%BB%B6">在 YAML 中使用此条件</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E4%B8%AD%E7%9A%84%E9%80%89%E9%A1%B9">YAML 中的选项</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9D%A1%E4%BB%B6%E7%9A%84%E7%9B%AE%E6%A0%87">条件的目标</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%A4%9A%E4%B8%AA%E7%9B%AE%E6%A0%87%E6%97%B6%E7%9A%84%E8%A1%8C%E4%B8%BA">多个目标时的行为</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%86%E8%A7%A3%E6%9B%B4%E5%A4%9A">了解更多</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%B2%E8%87%AA%E5%B0%9D%E8%AF%95">亲自尝试</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E5%A4%9A%E7%A4%BA%E4%BE%8B">更多示例</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BB%85%E5%BD%93%E6%89%80%E6%9C%89%E9%81%A5%E6%8E%A7%E5%99%A8%E9%83%BD%E5%85%B3%E9%97%AD%E6%97%B6%E6%89%8D%E8%BF%90%E8%A1%8C%E5%B0%B1%E5%AF%9D%E5%9C%BA%E6%99%AF">自动化：仅当所有遥控器都关闭时才运行就寝场景</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BB%85%E5%9C%A8%E5%AE%A2%E5%8E%85%E9%81%A5%E6%8E%A7%E5%99%A8%E5%A4%84%E4%BA%8E%E5%85%B3%E9%97%AD%E7%8A%B6%E6%80%81%E6%97%B6%E4%BA%8E%E6%97%A9%E6%99%A8%E5%B0%86%E5%85%B6%E6%89%93%E5%BC%80">自动化：仅在客厅遥控器处于关闭状态时于早晨将其打开</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8D%E7%84%B6%E9%81%87%E5%88%B0%E9%97%AE%E9%A2%98">仍然遇到问题？</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E6%9D%A1%E4%BB%B6">相关条件</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

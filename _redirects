@@ -1,0 +1,949 @@
+# These redirects are handled by Netlify
+#
+
+
+# General use redirects
+/livestream-api/* https://web-api.openhomefoundation.org/livestream/:splat 200
+/join-chat https://discord.gg/home-assistant
+/twitter https://twitter.com/home_assistant/
+/mastodon https://fosstodon.org/@homeassistant
+/bluesky https://bsky.app/profile/home-assistant.io
+/newsletter https://newsletter.openhomefoundation.org/
+/suggest-community-highlight https://docs.google.com/forms/d/e/1FAIpQLSd9VWPeVM0xg0swWL6kT3wkQUKt8vWsTL5WtPO95LAy-0cYZw/viewform
+/get-blueprints https://community.home-assistant.io/c/blueprints-exchange/53
+/merch https://store.openhomefoundation.org/
+/feature-requests https://github.com/orgs/home-assistant/discussions
+/issues https://github.com/home-assistant/core/issues
+/voice /voice_control/builtin_sentences/
+/latest-security-alert /security/
+
+# Link to latest release notes
+/latest-release-notes/ /blog/2026/12/02/release-202612/#2026121---december-7 302!
+/latest-ios-release-notes/ /blog/2024/09/16/getting-ready-for-ios18/ 302!
+
+# Matter workshop June 2022
+/skyconnect-interest https://docs.google.com/forms/d/e/1FAIpQLScEjHSBJszUZfgO3MIDO51IHr3Oeohcs8BLpRIjY1liJ58IpA/viewform?usp=sf_link
+/matter-june-22 https://docs.google.com/document/d/1MldgA337wHTEx-vPkoxlCqKHrhVm5QIcHV32iLsv_2k/edit?usp=sharing
+
+# Redirect for Energy
+/energy /home-energy-management
+/integrations/energy /docs/energy 301!
+/integrations/category /integrations/ 301
+
+/amber https://support.nabucasa.com/hc/en-us/categories/24734575925149-Home-Assistant-Yellow 301!
+/blog/2021/09/13/home-assistant-amber/ /blog/2021/09/13/home-assistant-yellow/
+
+# Design & User research
+/join-chat-design https://discord.com/channels/330944238910963714/1475553148847526123
+
+# Older development pages
+/developers https://contributors.home-assistant.io
+/developers/credits https://github.com/home-assistant/core/graphs/contributors
+/developers/add_new_platform https://contributors.home-assistant.io/core/integrations/create/
+/developers/api https://contributors.home-assistant.io/core/internals/rest-api/
+/developers/architecture_components https://contributors.home-assistant.io/architecture/core/
+/developers/architecture https://contributors.home-assistant.io/architecture/big-picture/
+/developers/asyncio_101 https://contributors.home-assistant.io/core/internals/asyncio/
+/developers/asyncio_categorizing_functions https://contributors.home-assistant.io/core/internals/asyncio/
+/developers/asyncio_misc https://contributors.home-assistant.io/core/internals/asyncio/
+/developers/asyncio_working_with_async https://contributors.home-assistant.io/core/internals/asyncio/
+/developers/asyncio https://contributors.home-assistant.io/core/internals/asyncio/
+/developers/code_review_component https://contributors.home-assistant.io/core/development/checklist/
+/developers/code_review_platform https://contributors.home-assistant.io/core/development/checklist/
+/developers/component_deps_and_reqs https://contributors.home-assistant.io/core/integrations/manifest/
+/developers/component_discovery https://contributors.home-assistant.io/core/integrations/discovery/
+/developers/component_events https://contributors.home-assistant.io/core/integrations/events/
+/developers/component_generic_discovery https://contributors.home-assistant.io/core/integrations/config-entries/
+/developers/component_loading https://contributors.home-assistant.io/core/integrations/file-structure/
+/developers/component_states https://contributors.home-assistant.io/core/entities/state-attributes/
+/developers/component_visibility https://contributors.home-assistant.io/core/integrations/create/
+/developers/creating_components https://contributors.home-assistant.io/core/integrations/create/
+/developers/development_101 https://contributors.home-assistant.io/core/internals/hass/
+/developers/development_catching_up https://contributors.home-assistant.io/core/development/catching-up/
+/developers/development_checklist https://contributors.home-assistant.io/core/development/checklist/
+/developers/development_config https://contributors.home-assistant.io/core/internals/hass/
+/developers/development_environment https://contributors.home-assistant.io/core/development/environment/
+/developers/development_events https://contributors.home-assistant.io/core/internals/events/
+/developers/development_guidelines https://contributors.home-assistant.io/core/development/style/
+/developers/development_hass_object https://contributors.home-assistant.io/core/internals/hass/
+/developers/development_services https://contributors.home-assistant.io/core/integrations/actions/
+/developers/development_states https://contributors.home-assistant.io/core/internals/states/
+/developers/development_submitting https://contributors.home-assistant.io/core/development/submitting/
+/developers/development_testing https://contributors.home-assistant.io/core/development/testing/
+/developers/development_validation https://contributors.home-assistant.io/core/development/input-validation/
+/developers/development https://contributors.home-assistant.io/core/
+/developers/documentation/create_page https://contributors.home-assistant.io/writing/guides/integration/
+/developers/documentation https://contributors.home-assistant.io/writing/
+/developers/documentation/standards https://contributors.home-assistant.io/writing/reference/style/
+/developers/frontend_add_card https://contributors.home-assistant.io/frontend/extending/state-card/
+/developers/frontend_add_more_info https://contributors.home-assistant.io/frontend/extending/more-info/
+/developers/frontend_creating_custom_panels https://contributors.home-assistant.io/frontend/custom-ui/panel/
+/developers/frontend_creating_custom_ui https://contributors.home-assistant.io/frontend/custom-ui/card/
+/developers/frontend https://contributors.home-assistant.io/frontend/
+/developers/hassio/addon_communication https://contributors.home-assistant.io/apps/guides/communication/
+/developers/hassio/addon_config https://contributors.home-assistant.io/apps/reference/configuration/
+/developers/hassio/addon_development https://contributors.home-assistant.io/apps/
+/developers/hassio/addon_presentation https://contributors.home-assistant.io/apps/guides/presentation/
+/developers/hassio/addon_publishing https://contributors.home-assistant.io/apps/guides/publishing/
+/developers/hassio/addon_repository https://contributors.home-assistant.io/apps/guides/repository/
+/developers/hassio/addon_testing https://contributors.home-assistant.io/apps/guides/testing/
+/developers/hassio/addon_tutorial https://contributors.home-assistant.io/apps/first-app/
+/developers/hassio/architecture https://contributors.home-assistant.io/os/supervisor/
+/developers/hassio/debugging https://contributors.home-assistant.io/os/supervisor/debugging/
+/developers/helpers https://contributors.home-assistant.io
+/developers/intent/conversation https://contributors.home-assistant.io/translate/voice/contributing/
+/developers/intent/firing https://contributors.home-assistant.io/core/internals/intents/
+/developers/intent/handling https://contributors.home-assistant.io/core/internals/intents/
+/developers/intent https://contributors.home-assistant.io/core/internals/intents/
+/developers/internationalization/backend_localization https://contributors.home-assistant.io/core/integrations/translations/
+/developers/internationalization/custom_component_localization https://contributors.home-assistant.io/core/integrations/translations/
+/developers/internationalization https://contributors.home-assistant.io/translate/guides/developers/
+/developers/internationalization/translation https://contributors.home-assistant.io/translate/
+/developers/maintenance https://contributors.home-assistant.io/core/development/
+/developers/multiple_instances https://contributors.home-assistant.io
+/developers/platform_example_light https://github.com/home-assistant/example-custom-config/tree/master/custom_components/example_light
+/developers/platform_example_sensor https://github.com/home-assistant/example-custom-config/tree/master/custom_components/example_sensor
+/developers/releasing https://contributors.home-assistant.io/releases/how-it-works/
+/developers/rest_api https://contributors.home-assistant.io/core/internals/rest-api/
+/developers/server_sent_events https://contributors.home-assistant.io/core/internals/rest-api/
+/developers/websocket_api https://contributors.home-assistant.io/core/internals/websocket-api/
+/developers/code_of_conduct /code_of_conduct
+
+# Platform pages to integration pages migration
+/components/alexa.flash_briefings /integrations/alexa.flash_briefings
+/components/alexa.intent /integrations/alexa.intent
+/components/alexa.smart_home /integrations/alexa.smart_home
+/components/binary_sensor.mqtt /integrations/binary_sensor.mqtt
+/components/binary_sensor.mysensors /integrations/mysensors#binary-sensor
+/components/binary_sensor.rest /integrations/binary_sensor.rest
+/components/binary_sensor.rflink /integrations/binary_sensor.rflink
+/components/camera.mqtt /integrations/camera.mqtt
+/components/climate.mqtt /integrations/climate.mqtt
+/components/climate.mysensors /integrations/mysensors#climate
+/components/cover.command_line /integrations/cover.command_line
+/components/cover.group /integrations/cover.group
+/components/cover.mqtt /integrations/cover.mqtt
+/components/cover.mysensors /integrations/mysensors#cover
+/components/cover.template /integrations/template/#cover
+/integrations/cover.template /integrations/template/#cover
+/components/device_tracker.mqtt /integrations/device_tracker.mqtt
+/components/device_tracker.mysensors /integrations/mysensors#device-tracker
+/components/fan.mqtt /integrations/fan.mqtt
+/components/fan.template /integrations/template/#fan
+/integrations/fan.template /integrations/template/#fan
+/components/light.group /integrations/light.group
+/components/light.mqtt /integrations/light.mqtt
+/components/light.mysensors /integrations/mysensors#light
+/components/light.switch /integrations/light.switch
+/components/light.template /integrations/light.template
+/integrations/light.template /integrations/template/#light
+/components/lock.mqtt /integrations/lock.mqtt
+/components/lock.template /integrations/lock.template
+/integrations/lock.template /integrations/template/#lock
+/components/notify.command_line /integrations/notify.command_line
+/components/notify.group /integrations/notify.group
+/components/notify.mysensors /integrations/mysensors#notify
+/components/notify.rest /integrations/notify.rest
+/components/public_sensor.netatmo /integrations/netatmo
+/components/sensor.command_line /integrations/sensor.command_line
+/components/sensor.mqtt /integrations/sensor.mqtt
+/components/sensor.mysensors /integrations/mysensors#sensor
+/components/switch.command_line /integrations/switch.command_line
+/components/switch.mqtt /integrations/switch.mqtt
+/components/switch.mysensors /integrations/mysensors#switch
+/components/switch.rest /integrations/switch.rest
+/components/switch.template /integrations/switch.template
+/integrations/switch.template /integrations/template/#switch
+/components/telegram_bot.broadcast /integrations/telegram_broadcast
+/components/telegram_bot.polling /integrations/telegram_polling
+/components/telegram_bot.webhooks /integrations/telegram_webhooks
+/components/vacuum.mqtt /integrations/vacuum.mqtt
+/components/vacuum.template /integrations/vacuum.template
+/integrations/vacuum.template /integrations/template/#vacuum
+/integrations/binary_sensor.group /integrations/group
+/integrations/binary_sensor.knx /integrations/knx#binary-sensor
+/integrations/binary_sensor.modbus /integrations/modbus/#configuring-binary-sensor-entities
+/integrations/binary_sensor.mysensors /integrations/mysensors#binary-sensor
+/integrations/binary_sensor.rflink /integrations/rflink/#binary-sensor
+/integrations/binary_sensor.template /integrations/template/#binary-sensor
+/integrations/binary_sensor.xiaomi_aqara/ /integrations/xiaomi_aqara/#binary-sensor
+/integrations/climate.knx /integrations/knx#climate
+/integrations/climate.modbus/ /integrations/modbus/#configuring-climate-entities
+/integrations/climate.mysensors /integrations/mysensors#climate
+/integrations/cover.command_line /integrations/command_line#Cover
+/integrations/cover.group /integrations/group
+/integrations/cover.knx /integrations/knx#cover
+/integrations/cover.mysensors /integrations/mysensors#cover
+/integrations/cover.rflink /integrations/rflink/#cover
+/integrations/cover.xiaomi_aqara/ /integrations/xiaomi_aqara/#covers
+/integrations/device_tracker.mysensors /integrations/mysensors#device-tracker
+/integrations/device_tracker.xiaomi/ /integrations/xiaomi/#router
+/integrations/fan.group /integrations/group
+/integrations/fan.xiaomi_miio /integrations/xiaomi_miio/#xiaomi-air-purifier-air-humidifier-and-standing-fan
+/integrations/light.group /integrations/group
+/integrations/light.knx /integrations/knx#light
+/integrations/light.mysensors /integrations/mysensors#light
+/integrations/light.rflink /integrations/rflink#light
+/integrations/light.xiaomi_miio /integrations/xiaomi_miio/#xiaomi-philips-light
+/integrations/light.xiaomi_aqara/ /integrations/xiaomi_aqara/#lights
+/integrations/lock.xiaomi_aqara/ /integrations/xiaomi_aqara/#locks
+/integrations/media_player.group /integrations/group
+/integrations/notify.command_line /integrations/command_line#Notify
+/integrations/notify.group /integrations/group#notify-groups
+/integrations/notify.knx /integrations/knx#notify
+/integrations/notify.mysensors /integrations/mysensors#notify
+/integrations/remote.xiaomi_miio /integrations/xiaomi_miio/#xiaomi-ir-remote
+/integrations/sensor.buienradar /integrations/buienradar/#sensor
+/integrations/sensor.command_line /integrations/command_line#Sensor
+/integrations/sensor.knx /integrations/knx#sensor
+/integrations/sensor.modbus /integrations/modbus/#configuring-sensor-entities
+/integrations/sensor.mysensors /integrations/mysensors#sensor
+/integrations/sensor.rflink /integrations/rflink/#sensor
+/integrations/sensor.websocket_api /integrations/websocket_api/#track-current-connections
+/integrations/sensor.xiaomi_miio /integrations/xiaomi_miio
+/integrations/sensor.xiaomi_aqara/ /integrations/xiaomi_aqara/#sensors
+/integrations/switch.command_line /integrations/command_line#Switch
+/integrations/switch.knx /integrations/knx#switch
+/integrations/switch.modbus /integrations/modbus/#configuring-switch-entities
+/integrations/switch.mysensors /integrations/mysensors#switch
+/integrations/switch.rflink /integrations/rflink/#switch
+/integrations/switch.xiaomi_aqara/ /integrations/xiaomi_aqara/#switches
+/integrations/switch.pca /integrations/elv/
+/integrations/switch.xiaomi_miio /integrations/xiaomi_miio/#xiaomi-smart-wi-fi-socket-and-smart-power-strip
+/integrations/telegram_broadcast /integrations/telegram_bot
+/integrations/telegram_polling /integrations/telegram_bot
+/integrations/telegram_webhooks /integrations/telegram_bot
+/integrations/vacuum.xiaomi_miio /integrations/xiaomi_miio/#xiaomi-mi-robot-vacuum
+
+/components/air_pollutants.* /integrations/:splat
+/components/air_quality.* /integrations/:splat
+/components/alarm_control_panel.* /integrations/:splat
+/components/binary_sensor.* /integrations/:splat
+/components/calendar.* /integrations/:splat
+/components/camera.* /integrations/:splat
+/components/climate.* /integrations/:splat
+/components/cover.* /integrations/:splat
+/components/device_tracker.* /integrations/:splat
+/components/fan.* /integrations/:splat
+/components/geo_location.* /integrations/:splat
+/components/image_processing.* /integrations/:splat
+/components/light.* /integrations/:splat
+/components/lock.* /integrations/:splat
+/components/media_player.* /integrations/:splat
+/components/notify.* /integrations/:splat
+/components/remote.* /integrations/:splat
+/components/scene.* /integrations/:splat
+/components/sensor.* /integrations/:splat
+/components/smartthings.* /integrations/smartthings
+/components/switch.* /integrations/:splat
+/components/tts.* /integrations/:splat
+/components/vacuum.* /integrations/:splat
+/components/water_heater.* /integrations/:splat
+/components/weather.* /integrations/:splat
+/components/* /integrations/:splat
+/components /integrations
+
+# Renamed integrations
+/integrationss/air_pollutants /integrations/air_quality
+/integrations/calendar.google /integrations/google
+/integrations/climacell /integrations/tomorrowio
+/integrations/generic_ip_camera /integrations/generic
+/integrations/homewizard_energy /integrations/homewizard
+/integrations/input_slider /integrations/input_number
+/integrations/leviton /integrations/leviton_z_wave
+/integrations/light.switch /integrations/switch_as_x
+/integrations/pca /integrations/elv
+/integrations/pollen /integrations/iqvia
+/integrations/polling /integrations/telegram_polling
+/integrations/ritassist /integrations/fleetgo
+/integrations/senseme /integrations/baf
+/integrations/synologydsm /integrations/synology_dsm
+/integrations/telegram_chatbot /integrations/telegram_bot
+/integrations/vlc-telnet /integrations/vlc_telnet
+/integrations/xiaomi /integrations/xiaomi_aqara
+/integrations/zwave /integrations/zwave_js/
+
+# Moved documentation
+/details/database /integrations/recorder
+/details/updater /integrations/analytics
+/docs/backend/database /integrations/recorder
+/docs/backend/database/ /integrations/recorder
+/docs/backend /docs/
+/docs/backend/ /docs/
+/docs/assist/ /voice_control/
+/docs/assist/android/ /voice_control/android/
+/docs/assist/apple/ /voice_control/apple/
+/docs/assist/builtin_sentences/ /voice_control/builtin_sentences/
+/docs/assist/custom_sentences/ /voice_control/custom_sentences/
+/docs/assist/using_voice_assistants_overview/ /voice_control/
+/docs/assist/voice_remote_expose_devices/ /voice_control/voice_remote_expose_devices/
+/docs/assist/voice_remote_local_assistant/ /voice_control/voice_remote_local_assistant/
+/skyconnect /connectzbt1#from-skyconnect
+/glossary/ /docs/glossary/
+/docs/automation/services /docs/automation/basics/#actions-for-automations
+/docs/automation/services/ /docs/automation/basics/#actions-for-automations
+/docs/automation/automation_integration_actions /docs/automation/basics/#actions-for-automations
+/docs/automation/automation_integration_actions/ /docs/automation/basics/#actions-for-automations
+
+# LIFX blueprints moved into a subfolder
+/blueprints/integrations/lifx_pulse_on_state_change.yaml /blueprints/integrations/lifx/pulse_on_state_change.yaml 301
+/blueprints/integrations/lifx_sky_effect_at_sunset.yaml /blueprints/integrations/lifx/sky_effect_at_sunset.yaml 301
+
+# Redirect for the QR Codes on the S3 Box
+/s3-box-no-wifi /voice_control/troubleshooting_the_s3_box/#error-unable-to-connect-to-wi-fi
+/s3-box-no-ha /voice_control/troubleshooting_the_s3_box/#error-no-home-assistant
+
+/docs/assist/troubleshooting/ /voice_control/troubleshooting/
+/docs/assist/worlds-most-private-voice-assistant/ /voice_control/worlds-most-private-voice-assistant/
+/projects/worlds-most-private-voice-assistant/ /voice_control/worlds-most-private-voice-assistant/
+/docs/assist/thirteen-usd-voice-remote/ /voice_control/thirteen-usd-voice-remote/
+/draw_assist /voice_control/s3-box-customize/#to-draw-your-own-images
+/projects/thirteen-usd-voice-remote/ /voice_control/thirteen-usd-voice-remote/
+/docs/backend/updater /integrations/analytics
+/docs/configuration/basic/#allowlist_external_urls /integrations/homeassistant/#allowlist_external_urls
+/docs/configuration/basic/#allowlist_external_dirs /integrations/homeassistant/#allowlist_external_dirs
+/docs/configuration/basic/#external_urls /integrations/homeassistant/#external_urls
+/android https://companion.home-assistant.io/
+/ios https://companion.home-assistant.io/
+/ios/nfc https://companion.home-assistant.io/
+/ios/beta https://companion.home-assistant.io/app/ios/beta
+/ios/beta-auth /docs/ecosystem/ios
+/ios/dev-auth /docs/ecosystem/ios
+/cloud /link/ 301
+/cloud/ /link/ 301
+/cloud/alexa /link/alexa
+/cloud/google_assistant /link/google_assistant
+/cloud/troubleshooting /link/troubleshooting
+/docs/ecosystem/ios/ https://companion.home-assistant.io/
+/docs/ecosystem/ios/devices_file https://companion.home-assistant.io/
+/docs/ecosystem/ios/integration https://companion.home-assistant.io/docs/integrations/integrations
+/docs/ecosystem/ios/location https://companion.home-assistant.io/docs/core/location
+/docs/ecosystem/ios/notifications https://companion.home-assistant.io/docs/notifications/notifications-basic
+/docs/ecosystem/ios/notifications/actions https://companion.home-assistant.io/docs/notifications/actionable-notifications
+/docs/ecosystem/ios/notifications/architecture https://companion.home-assistant.io/docs/notifications/notification-details
+/docs/ecosystem/ios/notifications/attachments https://companion.home-assistant.io/docs/notifications/notification-attachments
+/docs/ecosystem/ios/notifications/basic https://companion.home-assistant.io/docs/notifications/notifications-basic
+/docs/ecosystem/ios/notifications/content_extensions https://companion.home-assistant.io/docs/notifications/dynamic-content
+/docs/ecosystem/ios/notifications/privacy_security_rate_limits https://companion.home-assistant.io/docs/notifications/notifications-basic
+/docs/ecosystem/ios/notifications/requesting_location_updates https://companion.home-assistant.io/docs/notifications/notifications-basic
+/docs/ecosystem/ios/notifications/sounds https://companion.home-assistant.io/docs/notifications/notification-sounds
+/docs/ecosystem/notebooks https://contributors.home-assistant.io/data/
+/docs/ecosystem/notebooks/api https://contributors.home-assistant.io/data/
+/docs/ecosystem/notebooks/database https://contributors.home-assistant.io/data/
+/docs/ecosystem/notebooks/graph https://contributors.home-assistant.io/data/
+/docs/ecosystem/notebooks/installation https://contributors.home-assistant.io/data/
+/docs/ecosystem/notebooks/stats https://contributors.home-assistant.io/data/
+/docs/frontend/mobile https://companion.home-assistant.io
+/docs/mqtt /integrations/mqtt
+/docs/mqtt/birth_will /integrations/mqtt/#birth-and-last-will-messages
+/docs/mqtt/broker /integrations/mqtt/#broker-configuration
+/docs/mqtt/certificate /integrations/mqtt/#advanced-broker-configuration
+/docs/mqtt/discovery/ /integrations/mqtt/#mqtt-discovery
+/docs/mqtt/logging /integrations/mqtt/#logging
+/docs/mqtt/service /integrations/mqtt/#publish--dump-services
+/docs/mqtt/testing /integrations/mqtt/#testing-your-setup
+/docs/script/editor /docs/script/
+/docs/z-wave /integrations/zwave_js
+/docs/z-wave/adding /integrations/zwave_js#how-can-i-add-include-a-new-device-to-my-z-wave-network
+/docs/z-wave/control-panel /integrations/zwave_js#using-z-wave-js
+/docs/z-wave/device-specific /integrations/zwave_js
+/docs/z-wave/devices /integrations/zwave_js#supported-devices-and-command-classes
+/docs/z-wave/entities /integrations/zwave_js#using-z-wave-js
+/docs/z-wave/events /integrations/zwave_js#events
+/docs/z-wave/installation /integrations/zwave_js#configuration
+/docs/z-wave/query-stage /integrations/zwave_js
+/docs/z-wave/services /integrations/zwave_js#actions
+/ecosystem/ios/notifications https://companion.home-assistant.io/docs/notifications/notifications-basic
+/ecosystem/notebooks https://contributors.home-assistant.io/data/
+/ecosystem/notebooks/api https://contributors.home-assistant.io/data/
+/ecosystem/notebooks/database https://contributors.home-assistant.io/data/
+/ecosystem/notebooks/graph https://contributors.home-assistant.io/data/
+/ecosystem/notebooks/installation https://contributors.home-assistant.io/data/
+/ecosystem/notebooks/stats https://contributors.home-assistant.io/data/
+/examples/notify.mqtt /integrations/mqtt/#mqtt-notifications
+/ios/whats-new https://companion.home-assistant.io/docs/getting_started/getting-started
+/installation/#about-installation-methods /installation/#about-installation-types
+/installation/nuc /installation/generic-x86-64
+/integrations/auth /docs/authentication
+/integrations/automation /docs/automation
+/integrations/blueprint /docs/automation/using_blueprints
+/integrations/trace /docs/automation/testing/#traces
+/integrations/hassio /hassio
+/integrations/cloud.alexa /link/alexa
+/integrations/imap_email_content /integrations/imap/#using-events
+/integrations/webhook /triggers/webhook/
+/getting-started/automation-create-first /getting-started/automation
+/getting-started/automation-2 /getting-started/automation
+/getting-started/automation-action /docs/automation/action
+/getting-started/automation-condition /docs/automation/condition
+/getting-started/automation-examples /docs/automation/examples
+/getting-started/automation-troubleshooting /docs/automation/troubleshooting
+/getting-started/automation-trigger /docs/automation/trigger
+/getting-started/automation-templating /docs/automation/trigger-data/
+/docs/automation/templating /docs/automation/trigger-data/
+/getting-started/basic /docs/configuration/basic
+/getting-started/customizing-devices /docs/configuration/customizing-entities
+/docs/configuration/customizing-devices /docs/configuration/customizing-entities
+/getting-started/installation /docs/installation
+/getting-started/installation-docker /docs/installation/docker
+/getting-started/installation-virtualenv /docs/installation/virtualenv
+/getting-started/installation-raspberry-pi /docs/installation/raspberry-pi
+/getting-started/scripts /docs/automation/building-blocks/
+/docs/scripts /docs/automation/building-blocks/
+/getting-started/scripts-service-calls /docs/automation/action/
+/docs/scripts/service-calls /docs/automation/action/
+/docs/scripts/perform-actions /docs/automation/action/
+/getting-started/scripts-conditions /conditions/
+/docs/scripts/conditions /conditions/
+/getting-started/securing /docs/configuration/securing
+/getting-started/updating /common-tasks/os
+/getting-started/yaml /docs/configuration/yaml
+/getting-started/z-wave /integrations/zwave_js
+/getting-started/z-wave-devices /integrations/zwave_js
+/getting-started/z-wave-installation /integrations/zwave_js
+/getting-started/z-wave-panel /integrations/zwave_js
+/getting-started/z-wave-device-specific /integrations/zwave_js
+/hassio/zwave /integrations/zwave_js
+/topics/events /docs/configuration/events
+/topics/packages /docs/configuration/packages
+/topics/platform_options /docs/configuration/platform_options
+/topics/secrets /docs/configuration/secrets
+/topics/splitting_configuration /docs/configuration/splitting_configuration
+/topics/state_object /docs/configuration/state_object
+/topics/templating /docs/configuration/templating
+/common-tasks /common-tasks/os
+/docs/installation /installation
+/docs/installation/docker /installation
+/docs/installation/raspberry-pi /installation
+/docs/installation/updating /common-tasks/os
+/docs/installation/virtualenv /installation
+/hassio /getting-started
+/hassio/commandline /common-tasks/os#home-assistant-via-the-command-line
+/hassio/flashing_n2_otg /installation/odroid/#flashing-an-odroid-n2
+/hassio/haos_common_tasks /common-tasks/os
+/hassio/hassos_faq /faq
+/hassio/index /installation
+/hassio/installation /installation
+/hassio/installing_third_party_addons /common-tasks/os/apps/#adding-an-app-repository
+/integrations/faadelays /integrations/faa_delays
+/cookbook/notify.mqtt /examples#notifications
+/cookbook/#example-configurationyaml /examples/#example-configurationyaml
+/cookbook/#user-interface /examples/#user-interface
+/cookbook/#infrastructure /examples/#infrastructure
+/cookbook/#automation-examples /examples
+/cookbook /examples
+/more-info/unsupported/container /more-info/unsupported/software
+/more-info/system-health/   /more-info/system-information/
+/integrations/zigbee /integrations/zha
+/examples /
+
+# Moved marketing pages / rebranding
+/skyconnect /connectzbt1
+/no-device-left-behind /connect/aux-2/ 301
+/hardware /products/ 301
+
+# Month of "What the Heck?!"
+/wth /what-the-heck/ 301
+/wth-2026 /what-the-heck/ 301
+
+# Migrated Community Guides
+/cookbook/apache_configuration https://community.home-assistant.io/t/reverse-proxy-with-apache/196942
+/cookbook/dropboxbackup https://community.home-assistant.io/t/backing-up-to-dropbox/196960
+/cookbook/githubbackup https://community.home-assistant.io/t/sharing-your-configuration-on-github/195144
+/cookbook/tls_domain_certificate https://community.home-assistant.io/t/certificate-for-ssl-tls-via-domain-ownership/196968
+/cookbook/tls_self_signed_certificate https://community.home-assistant.io/t/certificate-authority-and-self-signed-certificate-for-ssl-tls/196970
+/cookbook/tor_configuration https://community.home-assistant.io/t/tor-onion-service-configuration/195171
+/docs/autostart/init.d https://community.home-assistant.io/t/autostart-using-init-d/199494
+/docs/autostart/macos https://community.home-assistant.io/t/autostart-on-macos/199500
+/docs/autostart/systemd https://community.home-assistant.io/t/autostart-using-systemd/199497
+/docs/autostart/upstart https://community.home-assistant.io/t/autostart-using-upstart/199499
+/docs/ecosystem/apache https://community.home-assistant.io/t/reverse-proxy-with-apache/196942
+/docs/ecosystem/backup/backup_dropbox https://community.home-assistant.io/t/backing-up-to-dropbox/196960
+/docs/ecosystem/backup/backup_github https://community.home-assistant.io/t/sharing-your-configuration-on-github/195144
+/docs/ecosystem/backup/backup_usb https://community.home-assistant.io/t/backup-configuration-to-a-usb-drive/196964
+/docs/ecosystem/caddy https://community.home-assistant.io/t/reverse-proxy-with-caddy/196943
+/docs/ecosystem/certificates https://community.home-assistant.io/tags/c/community-guides/51/remote-access
+/docs/ecosystem/certificates/lets_encrypt https://community.home-assistant.io/t/installing-tls-ssl-using-lets-encrypt/196975
+/docs/ecosystem/certificates/tls_domain_certificate https://community.home-assistant.io/t/certificate-for-ssl-tls-via-domain-ownership/196968
+/docs/ecosystem/certificates/tls_self_signed_certificate https://community.home-assistant.io/t/certificate-authority-and-self-signed-certificate-for-ssl-tls/196970
+/docs/ecosystem/haproxy https://community.home-assistant.io/t/reverse-proxy-with-haproxy/196950
+/docs/ecosystem/nginx https://community.home-assistant.io/t/reverse-proxy-using-nginx/196954
+/docs/ecosystem/nginx_subdomain https://community.home-assistant.io/t/reverse-proxy-with-nginx-using-a-subdomain/196952
+/docs/ecosystem/synology https://community.home-assistant.io/t/synology-dsm-reverse-proxy/199502
+/docs/ecosystem/tor https://community.home-assistant.io/t/tor-onion-service-configuration/195171
+/docs/installation/armbian https://community.home-assistant.io/t/home-assistant-core-python-on-armbian/196987
+/docs/installation/centos https://community.home-assistant.io/t/installing-home-assistant-core-on-centos-rhel/199512
+/docs/installation/fedora https://community.home-assistant.io/t/installing-home-assistant-core-on-fedora/199518
+/docs/installation/freenas https://community.home-assistant.io/t/installation-of-home-assistant-on-your-freenas/195158
+/ecosystem https://community.home-assistant.io/c/community-guides/51
+/ecosystem/synology https://community.home-assistant.io/t/synology-dsm-reverse-proxy/199502
+/getting-started/autostart https://community.home-assistant.io/t/autostart-using-upstart/199499
+/getting-started/autostart-init.d https://community.home-assistant.io/t/autostart-using-init-d/199494
+/getting-started/autostart-macos https://community.home-assistant.io/t/autostart-on-macos/199500
+/getting-started/autostart-systemd https://community.home-assistant.io/t/autostart-using-systemd/199497
+
+# Apps
+/addons/cec_scan https://github.com/home-assistant/addons/blob/master/cec_scan/README.md
+/addons/check_config https://github.com/home-assistant/addons/blob/master/check_config/README.md
+/addons/configurator https://github.com/home-assistant/addons/blob/master/configurator/README.md
+/addons/dhcp_server https://github.com/home-assistant/addons/blob/master/dhcp_server/README.md
+/addons/dnsmasq https://github.com/home-assistant/addons/blob/master/dnsmasq/README.md
+/addons/duckdns https://github.com/home-assistant/addons/blob/master/duckdns/README.md
+/addons/git_pull https://github.com/home-assistant/addons/blob/master/git_pull/README.md
+/addons/google_assistant https://github.com/home-assistant/addons/blob/master/google_assistant/README.md
+/addons/homematic https://github.com/home-assistant/addons/blob/master/homematic/README.md
+/addons/lets_encrypt https://github.com/home-assistant/addons/blob/master/letsencrypt/README.md
+/addons/mariadb https://github.com/home-assistant/addons/blob/master/mariadb/README.md
+/addons/mosquitto https://github.com/home-assistant/addons/blob/master/mosquitto/README.md
+/addons/nginx_proxy https://github.com/home-assistant/addons/blob/master/nginx_proxy/README.md
+/addons/rpc_shutdown https://github.com/home-assistant/addons/blob/master/rpc_shutdown/README.md
+/addons/samba https://github.com/home-assistant/addons/blob/master/samba/README.md
+/addons/snips https://github.com/home-assistant/addons/blob/master/snips/README.md
+/addons/ssh https://github.com/home-assistant/addons/blob/master/ssh/README.md
+/addons/tellstick https://github.com/home-assistant/addons/blob/master/tellstick/README.md
+
+# Redirect old /demo to new demo page
+/demo https://demo.home-assistant.io
+
+# Functionality-required redirects
+# This is a 200 so /tag/anything is a valid URL
+/tag/* /tag 200
+
+# HACS has its own website (temporary, we plan to change this)
+/integrations/hacs https://hacs.xyz/ 302
+
+# Lovelace documentation
+/lovelace/entity-button /dashboards/button
+/lovelace/views /dashboards/views/
+/lovelace/yaml-mode /dashboards/dashboards/#adding-yaml-dashboards
+/lovelace/calendar-card /dashboards/calendar
+/integrations/lovelace /dashboards
+/lovelace/* /dashboards/:splat
+/images/lovelace/* /images/dashboards/:splat
+
+# Removed documentation
+/docs/installation /getting-started
+/docs/installation/docker /getting-started
+/docs/installation/hassbian /getting-started
+/docs/installation/macos /docs/installation/virtualenv
+/docs/installation/raspberry-pi-all-in-one /getting-started
+/getting-started/hassbian /getting-started
+/getting-started/installation-raspberry-pi-all-in-one /getting-started
+/docs/tools/keyring/ /docs/configuration/secrets
+/docs/tools/credstash/ /docs/configuration/secrets
+/docs/tools/quick-bar/ /docs/tools/quick-search
+/docs/scripts/editor/ /docs/script/
+/docs/scene/editor/ /docs/scene/#live-edit-and-review-mode-in-the-scene-editor
+/getting-started/devices /integrations
+/integrations/map /dashboards/map/
+
+# Blog
+/blog/2019/05/29/release-94 /blog/2019/06/05/release-94
+/state-of-the-union /blog/2019/11/22/state-of-the-union
+/blog/2022/03/30/release-20224 /blog/2022/04/06/release-20224/
+/blog/2024/01/11/voice-assistant-contest /blog/2024/01/17/voice-assistant-contest
+/blog/categories/cloud/ /blog/categories/home-assistant-link/ 301
+
+# Removed integrations
+/integrations/acer_projector /more-info/removed-integration 301
+/integrations/alarmdotcom /more-info/removed-integration 301
+/integrations/almond /more-info/removed-integration 301
+/integrations/ambee /more-info/removed-integration 301
+/integrations/ambiclimate /more-info/removed-integration 301
+/integrations/ampio /more-info/removed-integration 301
+/integrations/apns /more-info/removed-integration 301
+/integrations/aps /more-info/removed-integration 301
+/integrations/arlo /more-info/removed-integration 301
+/integrations/arduino /more-info/removed-integration 301
+/integrations/asterisk_cdr /more-info/removed-integration 301
+/integrations/asterisk_mbox /more-info/removed-integration 301
+/integrations/aten_pe /more-info/removed-integration 301
+/_docs/asterisk_mbox.markdown /more-info/removed-integration 301
+/integrations/avion /more-info/removed-integration 301
+/integrations/bbb_gpio /more-info/removed-integration 301
+/integrations/beewi_smartclim /more-info/removed-integration 301
+/integrations/bh1750 /more-info/removed-integration 301
+/integrations/binary_sensor.mychevy /more-info/removed-integration 301
+/integrations/blinksticklight /more-info/removed-integration 301
+/integrations/blinkt /more-info/removed-integration 301
+/integrations/bloomsky /more-info/removed-integration 301
+/integrations/bluetooth_tracker /more-info/removed-integration 301
+/integrations/bme280 /more-info/removed-integration 301
+/integrations/bme680 /more-info/removed-integration 301
+/integrations/bmp280 /more-info/removed-integration 301
+/integrations/bmw_connected_drive /more-info/removed-integration 301
+/integrations/bom /more-info/removed-integration 301
+/integrations/circuit /more-info/removed-integration 301
+/integrations/ciscospark /more-info/removed-integration 301
+/integrations/clementine /more-info/removed-integration 301
+/integrations/coinmarketcap /more-info/removed-integration 301
+/integrations/coronavirus /more-info/removed-integration 301
+/integrations/crimereports /more-info/removed-integration 301
+/integrations/crownstone /more-info/removed-integration 301
+/integrations/cups /more-info/removed-integration 301
+/integrations/darksky /more-info/removed-integration 301
+/integrations/de_dietrich /more-info/removed-integration 301
+/integrations/decora /more-info/removed-integration 301
+/integrations/deutsche_bahn /more-info/removed-integration 301
+/integrations/device_tracker.trackr /more-info/removed-integration 301
+/integrations/dht /more-info/removed-integration 301
+/integrations/digitalloggers /more-info/removed-integration 301
+/integrations/discovery /more-info/removed-integration 301
+/integrations/dlib_face_detect /more-info/removed-integration 301
+/integrations/dlib_face_identify /more-info/removed-integration 301
+/integrations/dominos /more-info/removed-integration 301
+/integrations/dovado /more-info/removed-integration 301
+/integrations/dte_energy_bridge /more-info/removed-integration 301
+/integrations/dublin_bus_transport /more-info/removed-integration 301
+/integrations/duke_energy /more-info/removed-integration 301
+/integrations/dweet /more-info/removed-integration 301
+/integrations/dyson /more-info/removed-integration 301
+/integrations/eddystone_temperature /more-info/removed-integration 301
+/integrations/edp_redy /more-info/removed-integration 301
+/integrations/ee_brightbox /more-info/removed-integration 301
+/integrations/eight_sleep /more-info/removed-integration 301
+/integrations/eliqonline /more-info/removed-integration 301
+/integrations/enmax /more-info/removed-integration 301
+/integrations/envirophat /more-info/removed-integration 301
+/integrations/epsonworkforce /more-info/removed-integration 301
+/integrations/essent /more-info/removed-integration 301
+/integrations/etherscan /more-info/removed-integration 301
+/integrations/facebox /more-info/removed-integration 301
+/integrations/fedex /more-info/removed-integration 301
+/integrations/fitbit /more-info/removed-integration 301
+/integrations/flick_electric /more-info/removed-integration 301
+/integrations/flunearyou /more-info/removed-integration 301
+/integrations/fortigate /more-info/removed-integration 301
+/integrations/fritzbox_netmonitor  /more-info/removed-integration 301
+/integrations/garmin_connect /more-info/removed-integration 301
+/integrations/gearbest /more-info/removed-integration 301
+/integrations/geizhals /more-info/removed-integration 301
+/integrations/gntp /more-info/removed-integration 301
+/integrations/goalfeed /more-info/removed-integration 301
+/integrations/google_domains /more-info/removed-integration 301
+/integrations/gpmdp /more-info/removed-integration 301
+/integrations/greenwave /more-info/removed-integration 301
+/integrations/griddy /more-info/removed-integration 301
+/integrations/gstreamer /more-info/removed-integration 301
+/integrations/hangouts /more-info/removed-integration 301
+/integrations/history_graph /more-info/removed-integration 301
+/integrations/htu21d /more-info/removed-integration 301
+/integrations/huawei_router /more-info/removed-integration 301
+/integrations/hydroquebec /more-info/removed-integration 301
+/integrations/ialarm_xr /more-info/removed-integration 301
+/integrations/iota /more-info/removed-integration 301
+/integrations/juicenet /more-info/removed-integration 301
+/integrations/keyboard /more-info/removed-integration 301
+/integrations/konnected /integrations/konnected_esphome/ 301
+/integrations/lannouncer /more-info/removed-integration 301
+/integrations/lirc /more-info/removed-integration 301
+/integrations/life360 /more-info/removed-integration 301
+/integrations/lifx_legacy /more-info/removed-integration 301
+/integrations/linear_garage_door /more-info/removed-integration 301
+/integrations/linksys_ap /more-info/removed-integration 301
+/integrations/linky /more-info/removed-integration 301
+/integrations/liveboxplaytv /more-info/removed-integration 301
+/integrations/lockitron /more-info/removed-integration 301
+/integrations/logentries /more-info/removed-integration 301
+/integrations/logi_circle /more-info/removed-integration 301
+/integrations/loop_energy /more-info/removed-integration 301
+/integrations/loopenergy /more-info/removed-integration 301
+/integrations/lyft /more-info/removed-integration 301
+/integrations/magicseaweed /more-info/removed-integration 301
+/integrations/mailbox /more-info/removed-integration 301
+/integrations/mazda /more-info/removed-integration 301
+/integrations/mcp23017 /more-info/removed-integration 301
+/integrations/mercury_nz /more-info/removed-integration 301
+/integrations/mhz19 /more-info/removed-integration 301
+/integrations/microsoft_face /more-info/removed-integration 301
+/integrations/microsoft_face_detect /more-info/removed-integration 301
+/integrations/microsoft_face_identify /more-info/removed-integration 301
+/integrations/mycroft /more-info/removed-integration 301
+/integrations/myq /blog/2023/11/06/removal-of-myq-integration/ 301
+/integrations/miflora /integrations/xiaomi_ble
+/integrations/mini_connected /more-info/removed-integration 301
+/integrations/mitemp_bt /integrations/xiaomi_ble
+/integrations/mopar /more-info/removed-integration 301
+/integrations/mpchc /more-info/removed-integration 301
+/integrations/msteams /more-info/removed-integration 301
+/integrations/mychevy /more-info/removed-integration 301
+/integrations/n26 /more-info/removed-integration 301
+/integrations/national_grid_us /more-info/removed-integration 301
+/integrations/nello /more-info/removed-integration 301
+/integrations/nma /more-info/removed-integration 301
+/integrations/nuimo_controller /more-info/removed-integration 301
+/integrations/openalpr /more-info/removed-integration 301
+/integrations/openalpr_local /more-info/removed-integration 301
+/integrations/opencv /more-info/removed-integration 301
+/integrations/orangepi_gpio /more-info/removed-integration 301
+/integrations/ozw /more-info/removed-integration 301
+/integrations/pandora /more-info/removed-integration 301
+/integrations/panel_iframe /more-info/removed-integration 301
+/integrations/pcal9535a /more-info/removed-integration 301
+/integrations/pi4ioe5v9xxxx /more-info/removed-integration 301
+/integrations/piglow /more-info/removed-integration 301
+/integrations/plum_lightpad /more-info/removed-integration 301
+/integrations/portlandgeneral /more-info/removed-integration 301
+/integrations/postnl /more-info/removed-integration 301
+/integrations/prezzibenzina /more-info/removed-integration 301
+/integrations/permobil /more-info/removed-integration 301
+/integrations/ptvsd /more-info/removed-integration 301
+/integrations/pushetta /more-info/removed-integration 301
+/integrations/raincloud /more-info/removed-integration 301
+/integrations/raspihats /more-info/removed-integration 301
+/integrations/rpi_camera /more-info/removed-integration 301
+/integrations/rpi_gpio /more-info/removed-integration 301
+/integrations/rpi_gpio_pwm /more-info/removed-integration 301
+/integrations/rpi_pfio /more-info/removed-integration 301
+/integrations/rpi_rf /more-info/removed-integration 301
+/integrations/rtsp_to_webrtc /more-info/removed-integration 301
+/integrations/ruter /more-info/removed-integration 301
+/integrations/salt /more-info/removed-integration 301
+/integrations/scsgate /more-info/removed-integration 301
+/integrations/sensehat /more-info/removed-integration 301
+/integrations/shiftr /more-info/removed-integration 301
+/integrations/sht31 /more-info/removed-integration 301
+/integrations/sigfox /more-info/removed-integration 301
+/integrations/simple_alarm /more-info/removed-integration 301
+/integrations/simulated /more-info/removed-integration 301
+/integrations/smarthab /more-info/removed-integration 301
+/integrations/sms /more-info/removed-integration 301
+/integrations/snips /more-info/removed-integration 301
+/integrations/sochain /more-info/removed-integration 301
+/integrations/socialblade /more-info/removed-integration 301
+/integrations/solaredge_local /more-info/removed-integration 301
+/integrations/somfy /more-info/removed-integration 301
+/integrations/spider /more-info/removed-integration 301
+/integrations/spotcrime /more-info/removed-integration 301
+/integrations/srp_energy /more-info/removed-integration 301
+/integrations/stookalert /more-info/removed-integration 301
+/integrations/synology /more-info/removed-integration 301
+/integrations/sytadin /more-info/removed-integration 301
+/integrations/sunweg /more-info/removed-integration 301
+/integrations/tahoma /more-info/removed-integration 301
+/integrations/tensorflow /more-info/removed-integration 301
+/integrations/teksavvy /more-info/removed-integration 301
+/integrations/telegram /integrations/telegram_bot#notifiers 301
+/integrations/tesla /more-info/removed-integration 301
+/integrations/tfiac /more-info/removed-integration 301
+/integrations/thermoworks_smoke /more-info/removed-integration 301
+/integrations/tikteck /more-info/removed-integration 301
+/integrations/tof /more-info/removed-integration 301
+/integrations/tplink_lte /more-info/removed-integration 301
+/integrations/trackr /more-info/removed-integration 301
+/integrations/travisci /more-info/removed-integration 301
+/integrations/ubee /more-info/removed-integration 301
+/integrations/uber /more-info/removed-integration 301
+/integrations/ue_smart_radio /more-info/removed-integration 301
+/integrations/unifiled /more-info/removed-integration 301
+/integrations/updater /more-info/removed-integration 301
+/integrations/ups /more-info/removed-integration 301
+/integrations/uscis /more-info/removed-integration 301
+/integrations/usps /more-info/removed-integration 301
+/integrations/vlc /more-info/removed-integration 301
+/integrations/voice_assistant /integrations/assist_pipeline/ 301
+/integrations/volvooncall /more-info/removed-integration 301
+/integrations/vulcan /more-info/removed-integration 301
+/integrations/vultr /more-info/removed-integration 301
+/integrations/watson_iot /more-info/removed-integration 301
+/integrations/weather.darksky /more-info/removed-integration 301
+/integrations/weblink /more-info/removed-integration 301
+/integrations/wink /more-info/removed-integration 301
+/integrations/watson_tts /more-info/removed-integration 301
+/integrations/wunderground /more-info/removed-integration 301
+/integrations/xbee /more-info/removed-integration 301
+/integrations/xbox_live /more-info/removed-integration 301
+/integrations/xfinity /more-info/removed-integration 301
+/integrations/yessssms /more-info/removed-integration 301
+/integrations/yweather /more-info/removed-integration 301
+/integrations/zestimate /more-info/removed-integration 301
+/integrations/zengge /integrations/led_ble 301
+/integrations/google_gemini /integrations/google_generative_ai_conversation 301
+/integrations/qube_heatpump /integrations/hr_energy_qube 301
+/integrations/oru /integrations/opower 301
+/components/zwave /integrations/zwave_js
+
+# Lovelace images
+/images/dashboards/lovelace_* /images/dashboards/:splat
+
+# Old URLs that still get visitors
+/addons /docs/apps-and-integrations/#apps 301
+/apps /docs/apps-and-integrations/#apps 301
+/hassio/getting-started/* /getting-started/:splat 301
+/common-tasks/core /installation/ 301
+/common-tasks/supervised /installation/ 301
+/dashboards/dashboards-and-views /dashboards/dashboards/ 301
+/dashboards/yaml-mode /dashboards/dashboards/#adding-yaml-dashboards 301
+/docs/organizing/filtering /docs/organizing/tables/#filtering-items-in-a-table 301
+/integrations/alarm_control_panel.template /integrations/template/#alarm-control-panel 301
+/integrations/climate.template /integrations/template/ 301
+/integrations/weather.template /integrations/template/#weather 301
+
+# Unsupported reasons that are also unhealthy
+/more-info/unsupported/privileged /more-info/unhealthy/privileged
+
+# Music Assistant blog redirects
+/blog/2025/12/17/music-assistant-2-7/ https://www.music-assistant.io/blog/2025/12/17/music-assistant-2-7/ 301!
+/blog/2025/03/05/music-assistants-next-big-hit/ https://www.music-assistant.io/blog/2025/03/05/music-assistants-next-big-hit/ 301!
+/blog/2024/05/09/music-assistant-2/ https://www.music-assistant.io/blog/2024/05/09/music-assistant-2/ 301!
+
+# Misspelled or guessed installation URLs
+/instalation /installation/ 301
+/instalation/* /installation/:splat 301
+/intallation /installation/ 301
+/intallation/* /installation/:splat 301
+/istallation /installation/ 301
+/istallation/* /installation/:splat 301
+/installations /installation/ 301
+/installations/* /installation/:splat 301
+/install /installation/ 301
+/install/* /installation/:splat 301
+/installation/generic /installation/generic-x86-64/ 301
+/installation/generic-86-64 /installation/generic-x86-64/ 301
+/installation/generic-x-86-64 /installation/generic-x86-64/ 301
+/installation/generic-x84-64 /installation/generic-x86-64/ 301
+/installation/generic-x86 /installation/generic-x86-64/ 301
+/installation/generic-x86-x64 /installation/generic-x86-64/ 301
+/installation/genericx86-64 /installation/generic-x86-64/ 301
+/installation/x86 /installation/generic-x86-64/ 301
+/installation/x86-64 /installation/generic-x86-64/ 301
+/installation/raspberry-pi /installation/raspberrypi/ 301
+/installation/proxmox /installation/ 301
+/installation/virtual-machine /installation/ 301
+/installation/virtualbox /installation/ 301
+/installation/vmware /installation/ 301
+/installation/container /installation/linux/#install-home-assistant-container 301
+/installation/docker /installation/linux/#install-home-assistant-container 301
+/docs/installation/hassbian/* /installation/ 301
+/getting-started/installation-raspberry-pi-image /installation/raspberrypi/ 301
+/getting-started/installation-synology /installation/ 301
+
+# Other blog redirects
+/blog/2017/02/22/home-assistant-tshirts-have-arrived/ /blog/2026/02/19/open-home-foundation-merch-store-announcement/ 301!
+
+# Templating documentation reorganization
+/docs/configuration/templating/ /docs/templating/
+/docs/configuration/templating/#building-templates /docs/templating/syntax/
+/docs/configuration/templating/#important-template-rules /docs/templating/yaml/
+/docs/configuration/templating/#enabled-jinja-extensions /docs/templating/loops-and-conditions/
+/docs/configuration/templating/#reusing-templates /docs/templating/syntax/
+/docs/configuration/templating/#home-assistant-template-extensions /docs/templating/
+/docs/configuration/templating/#limited-templates /docs/templating/where-to-use/#limited-templates
+/docs/configuration/templating/#this /docs/templating/states/
+/docs/configuration/templating/#states /docs/templating/states/
+/docs/configuration/templating/#attributes /docs/templating/states/
+/docs/configuration/templating/#state-translated /template-functions/state_translated/
+/docs/configuration/templating/#state-attribute-translated /template-functions/state_attr_translated/
+/docs/configuration/templating/#working-with-groups /docs/templating/states/
+/docs/configuration/templating/#entities /template-functions/
+/docs/configuration/templating/#devices /template-functions/
+/docs/configuration/templating/#config-entries /template-functions/config_entry_attr/
+/docs/configuration/templating/#floors /template-functions/
+/docs/configuration/templating/#areas /template-functions/
+/docs/configuration/templating/#entities-for-an-integration /template-functions/integration_entities/
+/docs/configuration/templating/#labels /template-functions/
+/docs/configuration/templating/#issues /template-functions/
+/docs/configuration/templating/#immediate-if-iif /template-functions/iif/
+/docs/configuration/templating/#time /template-functions/now/
+/docs/configuration/templating/#tofrom-json /template-functions/from_json/
+/docs/configuration/templating/#is-defined /template-functions/is_defined/
+/docs/configuration/templating/#version /docs/templating/
+/docs/configuration/templating/#distance /template-functions/distance/
+/docs/configuration/templating/#closest /template-functions/closest/
+/docs/configuration/templating/#contains /template-functions/contains/
+/docs/configuration/templating/#numeric-functions-and-filters /docs/templating/patterns/
+/docs/configuration/templating/#complex-type-checking /docs/templating/patterns/
+/docs/configuration/templating/#type-conversions /docs/templating/patterns/
+/docs/configuration/templating/#iterating-multiple-objects /docs/templating/loops-and-conditions/
+/docs/configuration/templating/#functions-and-filters-to-process-raw-data /docs/templating/patterns/
+/docs/configuration/templating/#string-filters /docs/templating/patterns/
+/docs/configuration/templating/#hashing /docs/templating/patterns/
+/docs/configuration/templating/#regular-expressions /docs/templating/patterns/
+/docs/configuration/templating/#shuffling /template-functions/shuffle/
+/docs/configuration/templating/#flatten-a-list-of-lists /template-functions/flatten/
+/docs/configuration/templating/#find-common-elements-between-lists /template-functions/intersect/
+/docs/configuration/templating/#find-elements-in-first-list-not-in-second-list /template-functions/difference/
+/docs/configuration/templating/#find-elements-that-are-in-either-list-but-not-in-both /template-functions/symmetric_difference/
+/docs/configuration/templating/#combine-all-unique-elements-from-two-lists /template-functions/union/
+/docs/configuration/templating/#combining-dictionaries /template-functions/combine/
+/docs/configuration/templating/#working-with-macros /docs/templating/syntax/
+/docs/configuration/templating/#merge-action-responses /docs/templating/patterns/
+/docs/configuration/templating/#processing-incoming-data /docs/templating/patterns/
+/docs/configuration/templating/#using-templates-with-the-mqtt-integration /docs/templating/where-to-use/#mqtt
+/docs/configuration/templating/#using-value-templates-with-mqtt /docs/templating/where-to-use/#mqtt
+/docs/configuration/templating/#using-command-templates-with-mqtt /docs/templating/where-to-use/#mqtt
+/docs/configuration/templating/#formatting-sensor-states /docs/templating/patterns/
+/docs/configuration/templating/#determining-types /docs/templating/patterns/
+/docs/configuration/templating/#inspecting-attributes /docs/templating/debugging/
+/docs/configuration/templating/#comparing-numbers /docs/templating/patterns/
+/docs/configuration/templating/#best-practices /docs/templating/debugging/
+
+# Apps were called add-ons, the old action names still work
+/actions/hassio.addon_restart /actions/hassio.app_restart/ 301
+/actions/hassio.addon_start /actions/hassio.app_start/ 301
+/actions/hassio.addon_stdin /actions/hassio.app_stdin/ 301
+/actions/hassio.addon_stop /actions/hassio.app_stop/ 301
+
+# Deprecated iZone airflow actions, replaced by the zone damper number entities
+/actions/izone.airflow_max /integrations/izone/#zone-dampers 301
+/actions/izone.airflow_min /integrations/izone/#zone-dampers 301
+
+# Template function category pages merged into index
+/template-functions/category/area/ /template-functions/#area
+/template-functions/category/collection/ /template-functions/#collection
+/template-functions/category/comparison/ /template-functions/#comparison
+/template-functions/category/datetime/ /template-functions/#datetime
+/template-functions/category/device/ /template-functions/#device
+/template-functions/category/encoding/ /template-functions/#encoding
+/template-functions/category/entity/ /template-functions/#entity
+/template-functions/category/floor/ /template-functions/#floor
+/template-functions/category/functional/ /template-functions/#functional
+/template-functions/category/label/ /template-functions/#label
+/template-functions/category/math/ /template-functions/#math
+/template-functions/category/regex/ /template-functions/#regex
+/template-functions/category/repairs/ /template-functions/#repairs
+/template-functions/category/state/ /template-functions/#state
+/template-functions/category/strings/ /template-functions/#strings
+/template-functions/category/type/ /template-functions/#type
+
+# Notify actions named after a device, platform, or group, like notify.mobile_app_<device>
+/actions/notify /integrations/notify/ 301
+/actions/notify.mobile_app_* /integrations/notify/#companion-app-notifications 301
+/actions/notify.* /integrations/notify/ 301
+
+# Renamed entity triggers and conditions (consistent keys)
+/triggers/battery.low /triggers/battery.became_low/ 301
+/triggers/battery.not_low /triggers/battery.no_longer_low/ 301
+/triggers/battery.level_crossed /triggers/battery.level_crossed_threshold/ 301
+/triggers/lawn_mower.docked /triggers/lawn_mower.returned_to_dock/ 301
+/triggers/schedule.turned_off /triggers/schedule.block_ended/ 301
+/triggers/schedule.turned_on /triggers/schedule.block_started/ 301
+/triggers/timer.time_remaining /triggers/timer.remaining_time_reached/ 301
+/triggers/update.update_became_available /triggers/update.became_available/ 301
+/triggers/vacuum.docked /triggers/vacuum.returned_to_dock/ 301
+/conditions/climate.target_humidity /conditions/climate.is_target_humidity/ 301
+/conditions/climate.target_temperature /conditions/climate.is_target_temperature/ 301
+/integrations/axle /integrations/axle_energy 301
+/integrations/sensecap/ /integrations/sensecap_lorawan/ 301
+/integrations/bosch_shc_camera /integrations/bosch_smart_camera 301
+
+# Any trigger or condition without its own page shows an explanation instead of a plain 404.
+# Keep these rules below all other /triggers/ and /conditions/ redirects.
+/triggers/* /more-info/unknown-trigger/ 404
+/conditions/* /more-info/unknown-condition/ 404
+
+# Legacy text-to-speech platforms register their own <platform>_say action
+/actions/tts.amazon_polly_say /actions/tts.say/ 301
+/actions/tts.baidu_say /actions/tts.say/ 301
+/actions/tts.demo_say /actions/tts.say/ 301
+/actions/tts.cloud_say /actions/tts.say/ 301
+/actions/tts.google_cloud_say /actions/tts.say/ 301
+/actions/tts.google_translate_say /actions/tts.say/ 301
+/actions/tts.marytts_say /actions/tts.say/ 301
+/actions/tts.microsoft_say /actions/tts.say/ 301
+/actions/tts.voicerss_say /actions/tts.say/ 301
+/actions/tts.yandextts_say /actions/tts.say/ 301
+
+# Any action without its own page shows an explanation instead of a plain 404.
+# Keep this rule last, so the specific action redirects above it keep working.
+/actions/* /more-info/unknown-action/ 404

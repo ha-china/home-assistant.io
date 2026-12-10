@@ -1,0 +1,1170 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>0.85：ESPHome、Plum Lightpad、OpenSenseMap - Home Assistant</title>
+    <meta name="author" content="Paulus Schoutsen">
+    <meta name="description" content="2019年的首个版本。新增20个集成，其中包括ESPHome，这是将ESP芯片集成到Home Assistant的最佳方式。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2019/01/09/release-85/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="0.85：ESPHome、Plum Lightpad、OpenSenseMap">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2019/01/09/release-85/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="2019年的首个版本。新增20个集成，其中包括ESPHome，这是将ESP芯片集成到Home Assistant的最佳方式。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2019-01-release-85/components.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+<meta name="twitter:creator" content="@balloob">
+<meta name="twitter:title" content="0.85：ESPHome、Plum Lightpad、OpenSenseMap">
+<meta name="twitter:description" content="2019年的首个版本。新增20个集成，其中包括ESPHome，这是将ESP芯片集成到Home Assistant的最佳方式。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2019-01-release-85/components.png">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~10 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Paulus Schoutsen">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%96%B0%E5%B9%B3%E5%8F%B0">新平台</a></li>
+<li class="toc-entry toc-h2"><a href="#0851-%E7%89%88%E6%9C%AC---1-%E6%9C%88-11-%E6%97%A5">0.85.1 版本 - 1 月 11 日</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%A6%82%E6%9E%9C%E4%BD%A0%E9%9C%80%E8%A6%81%E5%B8%AE%E5%8A%A9">如果你需要帮助……</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8A%A5%E5%91%8A%E9%97%AE%E9%A2%98">报告问题</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%90%91%E5%90%8E%E4%B8%8D%E5%85%BC%E5%AE%B9%E7%9A%84%E5%8F%98%E6%9B%B4">向后不兼容的变更</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%B5%8B%E8%AF%95%E7%89%88%E4%BF%AE%E5%A4%8D">测试版修复</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%89%80%E6%9C%89%E5%8F%98%E6%9B%B4">所有变更</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "0.85：ESPHome、Plum Lightpad、OpenSenseMap",
+        "item": "https://www.hasscn.top/home-assistant/blog/2019/01/09/release-85/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>0.85：ESPHome、Plum Lightpad、OpenSenseMap</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/balloob" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/balloob?size=64" alt="Paulus Schoutsen">Paulus Schoutsen</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2019-01-09T00:01:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> January 9, 2019</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/core/">Core</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/release-notes/">Release-Notes</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <p><a href="/home-assistant/integrations/#version/0.85"><img src="/home-assistant/images/blog/2019-01-release-85/components.png" style="border: 0;box-shadow: none;"></a></p>
+<div class="alert alert-warning">
+  <p class="alert-title"><iconify-icon inline icon="mdi:alert-outline"></iconify-icon> Warning</p>
+  <div class="alert-content">
+<p>Slugify 发生了变化，如果实体名称中包含 <code>-</code> 或 A-Z 以外的字符，且集成没有唯一 ID，这可能会影响实体 ID 的创建。我们现在能更好地处理这些字符，用替代字符替换而不是直接删除。</p>
+  </div>
+</div>
+<p>看到这个不兼容变更警告了吗？👆 很好。让我们开始吧。这是 2019 年的第一个版本，涵盖了整整 4 周的内容，因为我们跳过了去年的最后一个版本，以便专注于家人和朋友。这将是精彩的一年，我们计划了很多很酷的东西。如果你还没看过，请查看<a href="/home-assistant/blog/2018/11/16/state-of-the-union/">国情咨文</a>，了解我们的计划。</p>
+<p>我们在休息期间做得很好，将 Lovelace 作为默认界面的时间推迟到了 86 版本，以确保它足够完善。我们预计 85 到 86 之间只会修复一些 bug，所以欢迎体验！</p>
+<p>我们还在努力处理 Home Assistant 的开放 PR 积压（目前有 170 个），如果你在过去 4 周内做出了贡献，我们会尽快处理。</p>
+<p>在休息期间，我们上线了 <a href="https://data.home-assistant.io/">Home Assistant 数据科学门户</a>。它介绍了 Home Assistant 存储的所有数据，以及如何搭建数据科学环境来自行探索这些数据。</p>
+<p>本版本还包含对 <a rel="external nofollow" target="_blank" href="https://esphomelib.com/esphomeyaml/index.html">ESPHome</a> 的原生支持，这是一个用于管理 ESP8266 和 ESP32 微芯片的系统，其 YAML 配置的灵感来自 Home Assistant。原生 API 取代了 ESPHome 固件的 MQTT，专为 Home Assistant 和极致效率而设计。🏎 它还附带一个 Hass.io 附加组件，使配置更加简单。</p>
+<h2>新平台 <a class="title-link" name="" href="#"></a>
+</h2>
+<ul>
+<li>添加 NMBS（比利时铁路）传感器平台（<a rel="external nofollow" target="_blank" href="https://github.com/thibmaek">@thibmaek</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18610">#18610</a>）（[sensor.nmbs 文档]）（new-platform）</li>
+<li>添加空气污染物组件（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18707">#18707</a>）（[air_pollutants 文档]）（[demo 文档]）（new-platform）</li>
+<li>添加对 Plum Lightpad 的支持（<a rel="external nofollow" target="_blank" href="https://github.com/ColinHarrington">@ColinHarrington</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/16576">#16576</a>）（[plum_lightpad 文档]）（[binary_sensor.plum_lightpad 文档]）（[light.plum_lightpad 文档]）（[sensor.plum_lightpad 文档]）（new-platform）</li>
+<li>添加 Ambient Weather PWS 传感器组件（<a rel="external nofollow" target="_blank" href="https://github.com/tmd224">@tmd224</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18551">#18551</a>）（[sensor.ambient_station 文档]）（new-platform）</li>
+<li>添加 Brottsplatskartan 传感器（<a rel="external nofollow" target="_blank" href="https://github.com/chrillux">@chrillux</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19018">#19018</a>）（[sensor.brottsplatskartan 文档]）（new-platform）</li>
+<li>添加原生 ESPHome API 组件（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19334">#19334</a>）（new-platform）</li>
+<li>添加 GTT 传感器（<a rel="external nofollow" target="_blank" href="https://github.com/eliseomartelli">@eliseomartelli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18449">#18449</a>）（[sensor.gtt 文档]）（new-platform）</li>
+<li>添加 openSenseMap 空气污染物平台（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19357">#19357</a>）（[air_pollutants 文档]）（new-platform）</li>
+<li>添加 Prezzibenzina（意大利燃油价格）传感器（<a rel="external nofollow" target="_blank" href="https://github.com/eliseomartelli">@eliseomartelli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19297">#19297</a>）（new-platform）</li>
+<li>为 SolarEdge 监控 API 添加传感器平台（<a rel="external nofollow" target="_blank" href="https://github.com/GidoHakvoort">@GidoHakvoort</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18846">#18846</a>）（[sensor.solaredge 文档]）（new-platform）</li>
+<li>添加 Mythic Beasts DNSAPI 组件（<a rel="external nofollow" target="_blank" href="https://github.com/thinkl33t">@thinkl33t</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18333">#18333</a>）（[mythicbeastsdns 文档]）（new-platform）</li>
+<li>添加新的传感器平台以展示伊斯兰教祈祷时间（<a rel="external nofollow" target="_blank" href="https://github.com/uchagani">@uchagani</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19444">#19444</a>）（[sensor.islamic_prayer_times 文档]）（new-platform）</li>
+<li>添加 Lutron Homeworks 组件（<a rel="external nofollow" target="_blank" href="https://github.com/dubnom">@dubnom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18311">#18311</a>）（[homeworks 文档]）（[binary_sensor.homeworks 文档]）（[light.homeworks 文档]）（new-platform）</li>
+<li>改进 Lutron RadioRA2 支持，添加开关和场景（<a rel="external nofollow" target="_blank" href="https://github.com/cdheiser">@cdheiser</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18330">#18330</a>）（[lutron 文档]）（[scene.lutron 文档]）（[switch.lutron 文档]）（new-platform）</li>
+<li>Pencom（<a rel="external nofollow" target="_blank" href="https://github.com/dubnom">@dubnom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19369">#19369</a>）（[switch.pencom 文档]）（new-platform）</li>
+<li>添加用于包裹查询的 AfterShip 传感器（<a rel="external nofollow" target="_blank" href="https://github.com/maxandersen">@maxandersen</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18034">#18034</a>）（[sensor.aftership 文档]）（new-platform）</li>
+<li>添加带传感器和设备追踪器的 Freebox 组件（<a rel="external nofollow" target="_blank" href="https://github.com/SNoof85">@SNoof85</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18472">#18472</a>）（[device_tracker 文档]）（[freebox 文档]）（[sensor.freebox 文档]）（breaking change）（new-platform）</li>
+<li>LCN 组件和灯光平台（<a rel="external nofollow" target="_blank" href="https://github.com/alengwenus">@alengwenus</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18621">#18621</a>）（[lcn 文档]）（[light.lcn 文档]）（new-platform）</li>
+<li>添加 RaspyRFM 开关平台（<a rel="external nofollow" target="_blank" href="https://github.com/markusressel">@markusressel</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19130">#19130</a>）（[switch.raspyrfm 文档]）（new-platform）</li>
+<li>添加 IDTECK 感应卡组件（<a rel="external nofollow" target="_blank" href="https://github.com/dubnom">@dubnom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18309">#18309</a>）（[idteck_prox 文档]）（new-platform）</li>
+<li>使用 nessclient 添加 ness 报警控制面板（<a rel="external nofollow" target="_blank" href="https://github.com/nickw444">@nickw444</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18463">#18463</a>）（[ness_alarm 文档]）（[alarm_control_panel.ness_alarm 文档]）（[binary_sensor.ness_alarm 文档]）（new-platform）</li>
+</ul>
+<h2>0.85.1 版本 - 1 月 11 日 <a class="title-link" name="0851----1--11-" href="#0851----1--11-"></a>
+</h2>
+<ul>
+<li>检查 config 而不是 config_entry 以获取 quirks 标志（<a rel="external nofollow" target="_blank" href="https://github.com/dmulcahey">@dmulcahey</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19730">#19730</a>）（[zha 文档]）</li>
+<li>对于单集群设备，不要将 LevelControl 映射为灯。（<a rel="external nofollow" target="_blank" href="https://github.com/Adminiuga">@Adminiuga</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19929">#19929</a>）（[zha 文档]）</li>
+<li>修复 entity_id: all 警告（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19946">#19946</a>）</li>
+<li>Lovelace：修复内联编辑器中资源被丢弃的问题</li>
+</ul>
+<h2>如果你需要帮助…… <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>……请随时使用我们非常活跃的<a href="https://community.home-assistant.io/">论坛</a>，或加入我们的<a rel="external nofollow" target="_blank" href="https://discord.gg/home-assistant">聊天</a>。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。</p>
+<h2>报告问题 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>遇到了本版本引入的问题？请在我们的<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/issues">问题追踪器</a>中报告。请确保填写问题模板中的所有字段。</p>
+<a name="read-more"></a>
+<h2>向后不兼容的变更 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<ul>
+<li>不向服务发送 entity_id 以定位某个域中所有实体的做法现已被弃用。如果你想定位所有实体，请改为发送 <code>entity_id: all</code>。旧方法在之后几个版本中仍可使用，但会打印警告。请迁移。（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19006">#19006</a>）（breaking change）</li>
+<li>天气组件的默认间隔已与传感器组件对齐，现在是 30 秒而不是 15 秒。（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19186">#19186</a>）（[weather 文档]）（breaking change）</li>
+<li>为了修复下面的 bug，默认 entity_id 将发生变化（例如，<code>sensor.17track_packages_delivered</code> 将变为 <code>sensor.seventeentrack_packages_delivered)</code>。（<a rel="external nofollow" target="_blank" href="https://github.com/bachya">@bachya</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19213">#19213</a>）（[sensor.seventeentrack 文档]）（breaking change）</li>
+<li>将 <code>STATE_AUTO</code> 改为 <code>STATE_HEAT</code>，将 <code>STATE_AWAY</code> 改为 <code>STATE_ECO</code>，以符合 climate DOMAIN 标准。此更改是为了修复该组件的 Alexa/Google Assistant 支持。（<a rel="external nofollow" target="_blank" href="https://github.com/marchingphoenix">@marchingphoenix</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19242">#19242</a>）（[climate.eq3btsmart 文档]）（breaking change）</li>
+<li>为 Daikin 添加配置流程。移除配置选项：<code>monitored_conditions</code>。同时移除 <code>sensor.daikin</code> 的配置设置。（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19182">#19182</a>）（[daikin 文档]）（[climate.daikin 文档]）（[sensor.daikin 文档]）（breaking change）</li>
+<li>为 traccar 添加 motion、speed 和 battery_level 属性。只有当该属性有数据可显示时，属性才会存在。</li>
+</ul>
+<p>（<a rel="external nofollow" target="_blank" href="https://github.com/ludeeus">@ludeeus</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19090">#19090</a>）（[device_tracker 文档]）（breaking change）</p>
+<ul>
+<li>使用 unicode slugify。不在 A 到 Z 之间的字符现在会被替换为其拉丁等价字符。连字符会被替换为下划线。（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19192">#19192</a>）（breaking change）</li>
+<li>WeMo 组件/平台的多项增强。<code>entity_id</code> 服务现在需要 <code>wemo_set_humidity</code>。（<a rel="external nofollow" target="_blank" href="https://github.com/sqldiablo">@sqldiablo</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19419">#19419</a>）（[wemo 文档]）（[binary_sensor.wemo 文档]）（[fan.wemo 文档]）（[light.wemo 文档]）（[switch.wemo 文档]）（breaking change）</li>
+<li>seven_segments 会将实体名称并入文件名，从之前硬编码的 <code>ocr.png</code> 变为 <code>ssocr-(ss_entity_name).png</code>，以使每个 ssocr 输入数据文件都是唯一的。（<a rel="external nofollow" target="_blank" href="https://github.com/deftdawg">@deftdawg</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18634">#18634</a>）（[image_processing.seven_segments 文档]）（breaking change）</li>
+<li>将 pylaunches 依赖更新到 0.2.0。launch_time 传感器属性现在将是一个可用于模板的 datetime，而不是书面文字字符串。（<a rel="external nofollow" target="_blank" href="https://github.com/DoloresHA">@DoloresHA</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19570">#19570</a>）（[sensor.launch_library 文档]）（breaking change）</li>
+<li>添加带传感器和设备追踪器的 Freebox 组件。必须删除 device_tracker 部分中 freebox 的静态配置。只需要 Freebox 组件的配置。（<a rel="external nofollow" target="_blank" href="https://github.com/SNoof85">@SNoof85</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18472">#18472</a>）（[device_tracker 文档]）（[freebox 文档]）（[sensor.freebox 文档]）（breaking change）（new-platform）</li>
+<li>重构 KNX climate 组件以支持运行类型。请参阅文档了解新的运行模式。（<a rel="external nofollow" target="_blank" href="https://github.com/marvin-w">@marvin-w</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19546">#19546</a>）（[knx 文档]）（[climate.knx 文档]）（breaking change）</li>
+<li>将 WeMo 设备发现移至 Home Assistant 启动之后运行，这样它就不会阻塞初始组件设置的快速完成。（<a rel="external nofollow" target="_blank" href="https://github.com/sqldiablo">@sqldiablo</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19563">#19563</a>）（[wemo 文档]）（[binary_sensor.wemo 文档]）（[switch.wemo 文档]）（breaking change）</li>
+</ul>
+<h2>测试版修复 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<ul>
+<li>添加 ESPHome 原生 API 发现（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19399">#19399</a>）（[esphome 文档]）（beta fix）</li>
+<li>将 air pollutants 重命名为 air quality（<a rel="external nofollow" target="_blank" href="https://github.com/eliseomartelli">@eliseomartelli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19448">#19448</a>）（[air_quality 文档]）（beta fix）</li>
+<li>仅在指定时才将制造商 ID 用于 configure_reporting。（<a rel="external nofollow" target="_blank" href="https://github.com/Adminiuga">@Adminiuga</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19729">#19729</a>）（[zha 文档]）（beta fix）</li>
+<li>简化 data_key 以获得稳定的 unique_id，因为字典的顺序不会被保留（Closes: #13522）（<a rel="external nofollow" target="_blank" href="https://github.com/syssi">@syssi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19766">#19766</a>）（[cover.xiaomi_aqara 文档]）（beta fix）</li>
+<li>不要对 unique id 进行 slugify（<a rel="external nofollow" target="_blank" href="https://github.com/syssi">@syssi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19770">#19770</a>）（[xiaomi_aqara 文档]）（beta fix）</li>
+<li>修复一些 ESPHome 竞态条件（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19772">#19772</a>）（[esphome 文档]）（beta fix）</li>
+<li>将 HAP-python 更新到 2.4.2（<a rel="external nofollow" target="_blank" href="https://github.com/cdce8p">@cdce8p</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19776">#19776</a>）（[homekit 文档]）（beta fix）</li>
+<li>修复 Lutron RadioRA2 场景支持中的一个 bug（<a rel="external nofollow" target="_blank" href="https://github.com/cdheiser">@cdheiser</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19819">#19819</a>）（[lutron 文档]）（beta fix）</li>
+<li>修复 #19814，Daikin 配置设置（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19823">#19823</a>）（[daikin 文档]）（beta fix）</li>
+<li>升级 aioesphomeapi（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19838">#19838</a>）（beta fix）</li>
+<li>解决 #17196、#18739 - Hue Beyond 灯具错误（<a rel="external nofollow" target="_blank" href="https://github.com/alistairg">@alistairg</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19874">#19874</a>）（[light.hue 文档]）（beta fix）</li>
+<li>修复在发现多个 UPnP 设备时记录已用设备出错的问题（<a rel="external nofollow" target="_blank" href="https://github.com/StevenLooman">@StevenLooman</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19875">#19875</a>）（[upnp 文档]）（beta fix）</li>
+<li>将 OZW 更新到 0.1.2（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19878">#19878</a>）（[zwave 文档]）（beta fix）</li>
+<li>使用 legacy_api_password 时将用户分配给 websocket 连接（<a rel="external nofollow" target="_blank" href="https://github.com/FlorianLudwig">@FlorianLudwig</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19797">#19797</a>）（[websocket_api 文档]）（beta fix）</li>
+</ul>
+<h2>所有变更 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<ul>
+<li>将 pylint 升级到 2.2.2（<a rel="external nofollow" target="_blank" href="https://github.com/scop">@scop</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18750">#18750</a>）</li>
+<li>添加 CM17A 支持（<a rel="external nofollow" target="_blank" href="https://github.com/swilson">@swilson</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19041">#19041</a>）（[light.x10 文档]）</li>
+<li>当错误返回超过一分钟时，将 directv 设置为不可用状态（<a rel="external nofollow" target="_blank" href="https://github.com/ehendrix23">@ehendrix23</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19014">#19014</a>）（[media_player.directv 文档]）</li>
+<li>升级 lakeside 依赖以支持更多 Eufy 设备（<a rel="external nofollow" target="_blank" href="https://github.com/mjg59">@mjg59</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19080">#19080</a>）（[eufy 文档]）</li>
+<li>自动检测 cert_expiry 使用的是 ipv4 还是 ipv6（<a rel="external nofollow" target="_blank" href="https://github.com/speedmann">@speedmann</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18916">#18916</a>）（[sensor.cert_expiry 文档]）</li>
+<li>支持新一代小米智能插座（chuangmi.plug.hmi205）（<a rel="external nofollow" target="_blank" href="https://github.com/syssi">@syssi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19071">#19071</a>）（[switch.xiaomi_miio 文档]）</li>
+<li>修复小米 Aqara 方块在 LAN 协议 2.0 下的旋转事件（Closes: #18199）（<a rel="external nofollow" target="_blank" href="https://github.com/syssi">@syssi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19104">#19104</a>）（[binary_sensor.xiaomi_aqara 文档]）</li>
+<li>升级 Mill 库（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19117">#19117</a>）（[climate.mill 文档]）</li>
+<li>添加飞利浦 Moonlight 床头灯支持（<a rel="external nofollow" target="_blank" href="https://github.com/syssi">@syssi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18496">#18496</a>）（[light.xiaomi_miio 文档]）</li>
+<li>更新 edp_redy 版本（<a rel="external nofollow" target="_blank" href="https://github.com/abmantis">@abmantis</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19078">#19078</a>）</li>
+<li>更新 Google Assistant 服务描述和请求同步超时（<a rel="external nofollow" target="_blank" href="https://github.com/edif30">@edif30</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19113">#19113</a>）</li>
+<li>修复没有事件（空列表）的 doorbird 配置（<a rel="external nofollow" target="_blank" href="https://github.com/basschipper">@basschipper</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19121">#19121</a>）（[doorbird 文档]）</li>
+<li>为 iAlarm 添加代码支持（<a rel="external nofollow" target="_blank" href="https://github.com/RyuzakiKK">@RyuzakiKK</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19124">#19124</a>）</li>
+<li>将 youtube_dl 升级到 2018.12.03（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19139">#19139</a>）（[media_extractor 文档]）</li>
+<li>将 mypy 升级到 0.650（<a rel="external nofollow" target="_blank" href="https://github.com/scop">@scop</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19150">#19150</a>）</li>
+<li>更新 geizhals 依赖（<a rel="external nofollow" target="_blank" href="https://github.com/tinloaf">@tinloaf</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19152">#19152</a>）（[sensor.geizhals 文档]）</li>
+<li>将 sphinx-autodoc-typehints 升级到 1.5.2（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19140">#19140</a>）</li>
+<li>将 slacker 升级到 0.12.0（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19142">#19142</a>）（[notify 文档]）</li>
+<li>将 radiotherm 更新到 2.0.0 并处理 tstat 错误检测的变化（<a rel="external nofollow" target="_blank" href="https://github.com/craftyguy">@craftyguy</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19107">#19107</a>）（[climate.radiotherm 文档]）</li>
+<li>将 pygtfs 更新到上游的 0.1.5（<a rel="external nofollow" target="_blank" href="https://github.com/jarondl">@jarondl</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19151">#19151</a>）（[sensor.gtfs 文档]）</li>
+<li>ZHA - 事件基础（<a rel="external nofollow" target="_blank" href="https://github.com/dmulcahey">@dmulcahey</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19095">#19095</a>）（[zha 文档]）（[binary_sensor.zha 文档]）</li>
+<li>TelldusLive 配置流程（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18758">#18758</a>）（[tellduslive 文档]）（[binary_sensor.tellduslive 文档]）（[cover.tellduslive 文档]）（[light.tellduslive 文档]）（[sensor.tellduslive 文档]）（[switch.tellduslive 文档]）</li>
+<li>使 alarmdecoder 在布防时能看到旁路 RF 地理位置区域的开/关状态（<a rel="external nofollow" target="_blank" href="https://github.com/jkeljo">@jkeljo</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18477">#18477</a>）（[alarmdecoder 文档]）（[binary_sensor.alarmdecoder 文档]）</li>
+<li>添加 SCAN_INTERVAL（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19186">#19186</a>）（[weather 文档]）（breaking change）</li>
+<li>恢复 RFLink 设备的状态（<a rel="external nofollow" target="_blank" href="https://github.com/javicalle">@javicalle</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18816">#18816</a>）（[rflink 文档]）（[cover.rflink 文档]）（[light.rflink 文档]）</li>
+<li>将 daikin 移入包中（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19187">#19187</a>）（[daikin 文档]）</li>
+<li>更新 switchbot 库（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19202">#19202</a>）（[switch.switchbot 文档]）</li>
+<li>为 SMHI 添加 unique_id（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19183">#19183</a>）（[weather.smhi 文档]）</li>
+<li>修复未找到价格时 geizhals 崩溃的问题（<a rel="external nofollow" target="_blank" href="https://github.com/tinloaf">@tinloaf</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19197">#19197</a>）</li>
+<li>添加 ZHA 设备处理程序库（<a rel="external nofollow" target="_blank" href="https://github.com/dmulcahey">@dmulcahey</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19099">#19099</a>）（[zha 文档]）</li>
+<li>为 17track.net 汇总传感器添加包裹数据属性（<a rel="external nofollow" target="_blank" href="https://github.com/bachya">@bachya</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19213">#19213</a>）（[sensor.seventeentrack 文档]）（breaking change）</li>
+<li>将 songpal 转换为使用异步 websocket 进行状态更新（<a rel="external nofollow" target="_blank" href="https://github.com/rytilahti">@rytilahti</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19129">#19129</a>）（[media_player.songpal 文档]）</li>
+<li>将 NDMS2 客户端升级到 0.0.6（<a rel="external nofollow" target="_blank" href="https://github.com/foxel">@foxel</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19244">#19244</a>）（[device_tracker 文档]）</li>
+<li>RFC：弃用服务自动定位所有目标的做法，引入 entity_id: *（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19006">#19006</a>）（breaking change）</li>
+<li>让自动化记录错误（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18965">#18965</a>）（[automation 文档]）</li>
+<li>复用连接池（<a rel="external nofollow" target="_blank" href="https://github.com/molobrakos">@molobrakos</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19249">#19249</a>）（[volvooncall 文档]）</li>
+<li>为 MQTT 灯添加设备注册表（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19013">#19013</a>）（[light.mqtt 文档]）</li>
+<li>支持 Harman Kardon AVR（<a rel="external nofollow" target="_blank" href="https://github.com/Devqon">@Devqon</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18471">#18471</a>）</li>
+<li>修复 point 传感器发现（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19245">#19245</a>）（[sensor.point 文档]）</li>
+<li>解析 IOLinc 传感器名称（<a rel="external nofollow" target="_blank" href="https://github.com/teharris1">@teharris1</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19050">#19050</a>）（[insteon 文档]）（[binary_sensor.insteon 文档]）</li>
+<li>向 Home Assistant 公开 ZoneMinder 的可用性（<a rel="external nofollow" target="_blank" href="https://github.com/rohankapoorcom">@rohankapoorcom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18946">#18946</a>）（[camera.zoneminder 文档]）（[sensor.zoneminder 文档]）</li>
+<li>将 enturclient 升级到 0.1.2（<a rel="external nofollow" target="_blank" href="https://github.com/hfurubotten">@hfurubotten</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19267">#19267</a>）（[sensor.entur_public_transport 文档]）</li>
+<li>Synology chat 添加 SSL 验证（<a rel="external nofollow" target="_blank" href="https://github.com/bremor">@bremor</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19276">#19276</a>）（[notify 文档]）</li>
+<li>添加 NMBS（比利时铁路）传感器平台（<a rel="external nofollow" target="_blank" href="https://github.com/thibmaek">@thibmaek</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18610">#18610</a>）（[sensor.nmbs 文档]）（new-platform）</li>
+<li>为灯光服务添加权限检查（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19259">#19259</a>）（[light 文档]）</li>
+<li>在能够管理配置条目之前检查管理员权限（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19265">#19265</a>）（[config 文档]）</li>
+<li>将 is_owner 装饰器重命名为 is_admin（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19266">#19266</a>）（[config 文档]）（[websocket_api 文档]）</li>
+<li>home-assistant/home-assistant#17333：更新为使用 DOMAIN 常量和标准。（<a rel="external nofollow" target="_blank" href="https://github.com/marchingphoenix">@marchingphoenix</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19242">#19242</a>）（[climate.eq3btsmart 文档]）（breaking change）</li>
+<li>使变量 <code>entity_id</code> 可用于 MQTT 二进制传感器的 value_template（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19195">#19195</a>）（[binary_sensor.mqtt 文档]）</li>
+<li>无法连接时设置为不可用（<a rel="external nofollow" target="_blank" href="https://github.com/MaxG88">@MaxG88</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19012">#19012</a>）（[media_player.gpmdp 文档]）</li>
+<li>将 ELIQ Online 传感器更新为异步 API（<a rel="external nofollow" target="_blank" href="https://github.com/molobrakos">@molobrakos</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19248">#19248</a>）（[sensor.eliqonline 文档]）</li>
+<li>添加空气污染物组件（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18707">#18707</a>）（[air_pollutants 文档]）（[demo 文档]）（new-platform）</li>
+<li>Fibaro 网关集成的设备配置（<a rel="external nofollow" target="_blank" href="https://github.com/pbalogh77">@pbalogh77</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19171">#19171</a>）</li>
+<li>将 InsteonEntity 名称设置为描述和地址的组合。（<a rel="external nofollow" target="_blank" href="https://github.com/wonderslug">@wonderslug</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17262">#17262</a>）（[insteon 文档]）</li>
+<li>添加对 Plum Lightpad 的支持（<a rel="external nofollow" target="_blank" href="https://github.com/ColinHarrington">@ColinHarrington</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/16576">#16576</a>）（[plum_lightpad 文档]）（[binary_sensor.plum_lightpad 文档]）（[light.plum_lightpad 文档]）（[sensor.plum_lightpad 文档]）（new-platform）</li>
+<li>huawei_lte：仅获取所需数据（<a rel="external nofollow" target="_blank" href="https://github.com/scop">@scop</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17618">#17618</a>）（[device_tracker 文档]）（[huawei_lte 文档]）（[sensor.huawei_lte 文档]）</li>
+<li>添加 Ambient Weather PWS 传感器组件（<a rel="external nofollow" target="_blank" href="https://github.com/tmd224">@tmd224</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18551">#18551</a>）（[sensor.ambient_station 文档]）（new-platform）</li>
+<li>在问题模板中添加关于前端问题的说明（<a rel="external nofollow" target="_blank" href="https://github.com/cgarwood">@cgarwood</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19295">#19295</a>）</li>
+<li>升级 pyEight 以修复 Single Sleeper（<a rel="external nofollow" target="_blank" href="https://github.com/mezz64">@mezz64</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19316">#19316</a>）（[eight_sleep 文档]）</li>
+<li>将 pytest 升级到 4.0.2（<a rel="external nofollow" target="_blank" href="https://github.com/scop">@scop</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19327">#19327</a>）</li>
+<li>将 pydocstyle 升级到 3.0.0（<a rel="external nofollow" target="_blank" href="https://github.com/scop">@scop</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19328">#19328</a>）</li>
+<li>将 georss_client 升级到 0.5（<a rel="external nofollow" target="_blank" href="https://github.com/exxamalte">@exxamalte</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19337">#19337</a>）（[sensor.geo_rss_events 文档]）</li>
+<li>添加 Brottsplatskartan 传感器（<a rel="external nofollow" target="_blank" href="https://github.com/chrillux">@chrillux</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19018">#19018</a>）（[sensor.brottsplatskartan 文档]）（new-platform）</li>
+<li>修复 sensor.mqtt json_attributes 损坏的弃用消息（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19349">#19349</a>）（[sensor.mqtt 文档]）</li>
+<li>将 io:OnOffIOComponent 作为开关添加到 tahoma.py（<a rel="external nofollow" target="_blank" href="https://github.com/jensihnow">@jensihnow</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19338">#19338</a>）（[tahoma 文档]）</li>
+<li>为 Daikin 添加配置流程（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19182">#19182</a>）（[daikin 文档]）（[climate.daikin 文档]）（[sensor.daikin 文档]）（breaking change）</li>
+<li>为 traccar 添加 motion、speed 和 battery_level 属性（<a rel="external nofollow" target="_blank" href="https://github.com/ludeeus">@ludeeus</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19090">#19090</a>）（[device_tracker 文档]）（breaking change）</li>
+<li>在启动时初始化 plant 属性（<a rel="external nofollow" target="_blank" href="https://github.com/PeteBa">@PeteBa</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19315">#19315</a>）（[plant 文档]）</li>
+<li>移除记录器清除保护（<a rel="external nofollow" target="_blank" href="https://github.com/amelchio">@amelchio</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19358">#19358</a>）</li>
+<li>添加原生 ESPHome API 组件（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19334">#19334</a>）（new-platform）</li>
+<li>为 Flu Near You 添加全州数据支持（<a rel="external nofollow" target="_blank" href="https://github.com/bachya">@bachya</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19341">#19341</a>）（[sensor.flunearyou 文档]）</li>
+<li>使用 unicode slugify（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19192">#19192</a>）（breaking change）</li>
+<li>将 youtube_dl 升级到 2018.12.17（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19378">#19378</a>）（[media_extractor 文档]）</li>
+<li>将 TwitterAPI 升级到 2.5.7（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19382">#19382</a>）（[notify 文档]）</li>
+<li>将 ruamel.yaml 升级到 0.15.81（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19384">#19384</a>）</li>
+<li>升级 pydaikin 版本（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19388">#19388</a>）（[daikin 文档]）（[climate.daikin 文档]）</li>
+<li>升级 keyrings.alt==3.1.1（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19386">#19386</a>）</li>
+<li>将 pytz 设置为 &gt;=2018.07（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19387">#19387</a>）</li>
+<li>将 RPi.GPIO 升级到 0.6.5（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19392">#19392</a>）（[rpi_gpio 文档]）</li>
+<li>为空气污染物添加 PROP_TO_ATTR（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19336">#19336</a>）（[air_pollutants 文档]）</li>
+<li>修复 Tellduslive 传感器的 unique_id（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19389">#19389</a>）（[sensor.tellduslive 文档]）</li>
+<li>添加原生 ESPHome API 二进制传感器（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19371">#19371</a>）（[esphome 文档]）（[binary_sensor.esphome 文档]）</li>
+<li>添加原生 ESPHome API 窗帘（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19373">#19373</a>）（[esphome 文档]）（[cover.esphome 文档]）</li>
+<li>添加原生 ESPHome API 风扇（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19374">#19374</a>）（[esphome 文档]）（[fan.esphome 文档]）</li>
+<li>添加原生 ESPHome API 灯光（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19375">#19375</a>）（[esphome 文档]）（[light.esphome 文档]）</li>
+<li>添加原生 ESPHome API 开关（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19376">#19376</a>）（[esphome 文档]）（[switch.esphome 文档]）</li>
+<li>添加原生 ESPHome API 文本传感器（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19377">#19377</a>）（[sensor.esphome 文档]）</li>
+<li>ESPHome 原生 API 在启动时恢复实体（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19379">#19379</a>）（[esphome 文档]）</li>
+<li>添加原生 ESPHome API 设备注册表功能（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19381">#19381</a>）（[esphome 文档]）</li>
+<li>添加原生 ESPHome API 服务调用功能（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19401">#19401</a>）（[esphome 文档]）</li>
+<li>将 colorlog 升级到 4.0.2（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19390">#19390</a>）</li>
+<li>为 mychevy 提供充电指示（<a rel="external nofollow" target="_blank" href="https://github.com/sdague">@sdague</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19348">#19348</a>）（[mychevy 文档]）（[sensor.mychevy 文档]）</li>
+<li>添加 GTT 传感器（<a rel="external nofollow" target="_blank" href="https://github.com/eliseomartelli">@eliseomartelli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18449">#18449</a>）（new-platform）</li>
+<li>将 volvooncall 升级到 0.8.7（<a rel="external nofollow" target="_blank" href="https://github.com/molobrakos">@molobrakos</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19398">#19398</a>）（[volvooncall 文档]）</li>
+<li>将 lametric 的 cycles 参数转换为 int（<a rel="external nofollow" target="_blank" href="https://github.com/deftdawg">@deftdawg</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19370">#19370</a>）（[notify 文档]）</li>
+<li>Satel integra 监控输出（<a rel="external nofollow" target="_blank" href="https://github.com/c-soft">@c-soft</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19149">#19149</a>）（[satel_integra 文档]）（[binary_sensor.satel_integra 文档]）</li>
+<li>修复 Raspberry Pi 上的 cpu_temp 问题（<a rel="external nofollow" target="_blank" href="https://github.com/mretegan">@mretegan</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19404">#19404</a>）（[sensor.glances 文档]）</li>
+<li>为 skybell 摄像头添加摄像头选择配置（<a rel="external nofollow" target="_blank" href="https://github.com/nhorvath">@nhorvath</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19310">#19310</a>）（[skybell 文档]）（[camera.skybell 文档]）</li>
+<li>将 pyEmby 升级到 1.6，添加频道媒体类型映射（<a rel="external nofollow" target="_blank" href="https://github.com/mezz64">@mezz64</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19318">#19318</a>）（[media_player.emby 文档]）</li>
+<li>添加 openSenseMap 空气污染物平台（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19357">#19357</a>）（[air_pollutants 文档]）（new-platform）</li>
+<li>为 mjpeg 提供可选的 SSL 验证禁用（<a rel="external nofollow" target="_blank" href="https://github.com/rohankapoorcom">@rohankapoorcom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19277">#19277</a>）（[zoneminder 文档]）（[camera.mjpeg 文档]）（[camera.zoneminder 文档]）</li>
+<li>使用字符串格式化（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19427">#19427</a>）（[sensor.brottsplatskartan 文档]）</li>
+<li>添加 Prezzibenzina（意大利燃油价格）传感器（<a rel="external nofollow" target="_blank" href="https://github.com/eliseomartelli">@eliseomartelli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19297">#19297</a>）（new-platform）</li>
+<li>将 sqlalchemy 升级到 1.2.15（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19383">#19383</a>）（[sensor.sql 文档]）</li>
+<li>将 requests 升级到 2.21.0（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19385">#19385</a>）</li>
+<li>ESPHome 的杂项清理（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19425">#19425</a>）（[esphome 文档]）（[binary_sensor.esphome 文档]）（[switch.esphome 文档]）</li>
+<li>修复拼写错误（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19433">#19433</a>）</li>
+<li>WeMo 组件/平台的多项增强（<a rel="external nofollow" target="_blank" href="https://github.com/sqldiablo">@sqldiablo</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19419">#19419</a>）（[wemo 文档]）（[binary_sensor.wemo 文档]）（[fan.wemo 文档]）（[light.wemo 文档]）（[switch.wemo 文档]）（breaking change）</li>
+<li>为 Daikin 添加 device_info（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19372">#19372</a>）（[daikin 文档]）（[climate.daikin 文档]）（[sensor.daikin 文档]）</li>
+<li>为 SolarEdge 监控 API 添加传感器平台（<a rel="external nofollow" target="_blank" href="https://github.com/GidoHakvoort">@GidoHakvoort</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18846">#18846</a>）（[sensor.solaredge 文档]）（new-platform）</li>
+<li>多项更新（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19449">#19449</a>）（[ihc 文档]）</li>
+<li>修正对 subscription.async_unsubscribe_topics 的调用（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19414">#19414</a>）</li>
+<li>ZHA 实体 ZCL 报告配置（<a rel="external nofollow" target="_blank" href="https://github.com/Adminiuga">@Adminiuga</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19177">#19177</a>）（[zha 文档]）（[binary_sensor.zha 文档]）（[fan.zha 文档]）（[light.zha 文档]）（[sensor.zha 文档]）（[switch.zha 文档]）</li>
+<li>为 MQTT 锁添加设备注册表（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19333">#19333</a>）（[lock.mqtt 文档]）</li>
+<li>为 MQTT 报警控制面板添加设备注册表（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19331">#19331</a>）（[alarm_control_panel.mqtt 文档]）</li>
+<li>为 MQTT climate 添加设备注册表（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19332">#19332</a>）（[climate.mqtt 文档]）</li>
+<li>升级 Pybotvac 以支持最新固件上的 D7（<a rel="external nofollow" target="_blank" href="https://github.com/dshokouhi">@dshokouhi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19463">#19463</a>）（[neato 文档]）</li>
+<li>添加 pyatmo 1.4 引入的 battery_percent，并解决未知变量警告。（<a rel="external nofollow" target="_blank" href="https://github.com/jensihnow">@jensihnow</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19309">#19309</a>）（[sensor.netatmo 文档]）</li>
+<li>添加 Mythic Beasts DNSAPI 组件（<a rel="external nofollow" target="_blank" href="https://github.com/thinkl33t">@thinkl33t</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18333">#18333</a>）（[mythicbeastsdns 文档]）（new-platform）</li>
+<li>将 ocr.png 重命名为 ssocr-(entity_name).png 以允许多个实例（<a rel="external nofollow" target="_blank" href="https://github.com/deftdawg">@deftdawg</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18634">#18634</a>）（[image_processing.seven_segments 文档]）（breaking change）</li>
+<li>将 pynetgear 更新到 0.5.2（<a rel="external nofollow" target="_blank" href="https://github.com/MatMaul">@MatMaul</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19490">#19490</a>）（[device_tracker 文档]）</li>
+<li>重新排序 config_entries.py 中的 FLOW 条目（<a rel="external nofollow" target="_blank" href="https://github.com/TomAFrench">@TomAFrench</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19475">#19475</a>）</li>
+<li>为 RainMachine 登录添加超时（<a rel="external nofollow" target="_blank" href="https://github.com/bachya">@bachya</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19476">#19476</a>）（[rainmachine 文档]）</li>
+<li>添加新的传感器平台以展示伊斯兰教祈祷时间（<a rel="external nofollow" target="_blank" href="https://github.com/uchagani">@uchagani</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19444">#19444</a>）（[sensor.islamic_prayer_times 文档]）（new-platform）</li>
+<li>添加原生 ESPHome Home Assistant 状态功能（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19429">#19429</a>）（[esphome 文档]）</li>
+<li>修复范围过滤器未知参数的精度（<a rel="external nofollow" target="_blank" href="https://github.com/timkoers">@timkoers</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19428">#19428</a>）（[sensor.filter 文档]）</li>
+<li>禁止从界面创建端口映射，添加来自组件的发现（<a rel="external nofollow" target="_blank" href="https://github.com/StevenLooman">@StevenLooman</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18565">#18565</a>）（[upnp 文档]）（[media_player.dlna_dmr 文档]）</li>
+<li>添加 Lutron Homeworks 组件（<a rel="external nofollow" target="_blank" href="https://github.com/dubnom">@dubnom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18311">#18311</a>）（[homeworks 文档]）（[binary_sensor.homeworks 文档]）（[light.homeworks 文档]）（new-platform）</li>
+<li>允许 scrape 传感器在初始设置失败时重试平台设置（<a rel="external nofollow" target="_blank" href="https://github.com/uchagani">@uchagani</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19498">#19498</a>）（[sensor.scrape 文档]）</li>
+<li>清理 RFLink 测试并添加两个测试（<a rel="external nofollow" target="_blank" href="https://github.com/javicalle">@javicalle</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19511">#19511</a>）</li>
+<li>添加 ZHA 电池传感器（<a rel="external nofollow" target="_blank" href="https://github.com/dmulcahey">@dmulcahey</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19363">#19363</a>）（[zha 文档]）（[sensor.zha 文档]）</li>
+<li>重启时恢复 zha 二进制传感器的状态。（<a rel="external nofollow" target="_blank" href="https://github.com/Adminiuga">@Adminiuga</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19314">#19314</a>）（[binary_sensor.zha 文档]）</li>
+<li>添加弃用警告（<a rel="external nofollow" target="_blank" href="https://github.com/ludeeus">@ludeeus</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19515">#19515</a>）（sensor.ruter 文档）</li>
+<li>将 yale smart alarm client 更新到 v0.1.6（<a rel="external nofollow" target="_blank" href="https://github.com/domwillcode">@domwillcode</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19495">#19495</a>）（[alarm_control_panel.yale_smart_alarm 文档]）</li>
+<li>为 Darksky 天气传感器添加日出和日落（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19492">#19492</a>）（[sensor.darksky 文档]）</li>
+<li>在 ZigBee zdo 设备通告时更新 ZHA 实体状态（<a rel="external nofollow" target="_blank" href="https://github.com/dmulcahey">@dmulcahey</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19208">#19208</a>）（[zha 文档]）</li>
+<li>通过移除内部定时器逻辑修复 fail2ban（<a rel="external nofollow" target="_blank" href="https://github.com/grea09">@grea09</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19456">#19456</a>）（[sensor.fail2ban 文档]）</li>
+<li>修复 Mill 连接问题（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19519">#19519</a>）（[climate.mill 文档]）</li>
+<li>为新款 Aqara 无线遥控开关添加长按（<a rel="external nofollow" target="_blank" href="https://github.com/ppanagiotis">@ppanagiotis</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19518">#19518</a>）（[binary_sensor.xiaomi_aqara 文档]）</li>
+<li>向 ZW098 变通方案添加更多 Z-Wave 灯泡（<a rel="external nofollow" target="_blank" href="https://github.com/loe">@loe</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19480">#19480</a>）（[light.zwave 文档]）</li>
+<li>在配置中实现 path 以修复部分用户的问题（<a rel="external nofollow" target="_blank" href="https://github.com/wcomartin">@wcomartin</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19491">#19491</a>）（[sensor.tautulli 文档]）</li>
+<li>添加 ZHA 占用传感器（<a rel="external nofollow" target="_blank" href="https://github.com/dmulcahey">@dmulcahey</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19365">#19365</a>）（[zha 文档]）（[binary_sensor.zha 文档]）</li>
+<li>默认使 ZHA 实体不被轮询（<a rel="external nofollow" target="_blank" href="https://github.com/Adminiuga">@Adminiuga</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19536">#19536</a>）</li>
+<li>Pywemo 版本升级（<a rel="external nofollow" target="_blank" href="https://github.com/sqldiablo">@sqldiablo</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19538">#19538</a>）</li>
+<li>支持 ZHA 灯光 turn_off 过渡（<a rel="external nofollow" target="_blank" href="https://github.com/Adminiuga">@Adminiuga</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19531">#19531</a>）（[light.zha 文档]）</li>
+<li>当上游出现故障时提高健壮性（<a rel="external nofollow" target="_blank" href="https://github.com/dgomes">@dgomes</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19493">#19493</a>）（[weather.ipma 文档]）</li>
+<li>将 ISY 二进制传感器子节点改为十六进制（<a rel="external nofollow" target="_blank" href="https://github.com/Steve9F">@Steve9F</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19471">#19471</a>）（[binary_sensor.isy994 文档]）</li>
+<li>更新以支持每台设备的查找 iPhone 声音。（<a rel="external nofollow" target="_blank" href="https://github.com/kdvlr">@kdvlr</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19535">#19535</a>）（[device_tracker 文档]）</li>
+<li>修复 ZHA 灯光中的问题（<a rel="external nofollow" target="_blank" href="https://github.com/dmulcahey">@dmulcahey</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19368">#19368</a>）（[light.zha 文档]）</li>
+<li>为 tellduslive 添加集线器和设备信息（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19180">#19180</a>）（<a href="/home-assistant/integrations/tellduslive/">tellduslive docs</a>）（<a href="/home-assistant/integrations/tellduslive">sensor.tellduslive docs</a>）</li>
+<li>在新 ZHA 设备加入时配置 ZHA 实体（<a rel="external nofollow" target="_blank" href="https://github.com/Adminiuga">@Adminiuga</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19470">#19470</a>）（<a href="/home-assistant/integrations/zha/">zha docs</a>）（<a href="/home-assistant/integrations/zha">binary_sensor.zha docs</a>）（<a href="/home-assistant/integrations/zha">fan.zha docs</a>）（<a href="/home-assistant/integrations/zha">light.zha docs</a>）（<a href="/home-assistant/integrations/zha">sensor.zha docs</a>）（<a href="/home-assistant/integrations/zha">switch.zha docs</a>）</li>
+<li>修复 MQTT 发现消息中空值的基础主题支持（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19501">#19501</a>）（<a href="/home-assistant/integrations/mqtt/">mqtt docs</a>）</li>
+<li>改进 MQTT 灯光发现的处理（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19436">#19436</a>）（<a href="/home-assistant/integrations/mqtt/">mqtt docs</a>）</li>
+<li>将 homekit controller 更新至 homekit==0.12.0（<a rel="external nofollow" target="_blank" href="https://github.com/Jc2k">@Jc2k</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19549">#19549</a>）（<a href="/home-assistant/integrations/homekit_controller/">homekit_controller docs</a>）（<a href="/home-assistant/integrations/homekit_controller">climate.homekit_controller docs</a>）（<a href="/home-assistant/integrations/homekit_controller">light.homekit_controller docs</a>）（<a href="/home-assistant/integrations/homekit_controller">switch.homekit_controller docs</a>）</li>
+<li>从 ZHA 应用控制器中移除全局变量（<a rel="external nofollow" target="_blank" href="https://github.com/dmulcahey">@dmulcahey</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19557">#19557</a>）（<a href="/home-assistant/integrations/zha/">zha docs</a>）</li>
+<li>改进 Lutron RadioRA2 支持，新增开关和场景（<a rel="external nofollow" target="_blank" href="https://github.com/cdheiser">@cdheiser</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18330">#18330</a>）（<a href="/home-assistant/integrations/lutron/">lutron docs</a>）（<a href="/home-assistant/integrations/lutron#scene">scene.lutron docs</a>）（<a href="/home-assistant/integrations/lutron">switch.lutron docs</a>）（新平台）</li>
+<li>清理 homematicip cloud（<a rel="external nofollow" target="_blank" href="https://github.com/sander76">@sander76</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19481">#19481</a>）（<a href="/home-assistant/integrations/homematicip_cloud/">homematicip_cloud docs</a>）</li>
+<li>添加 HomematicIP SMI55 设备（<a rel="external nofollow" target="_blank" href="https://github.com/mxworm">@mxworm</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19400">#19400</a>）（<a href="/home-assistant/integrations/homematicip_cloud/">binary_sensor.homematicip_cloud docs</a>）（<a href="/home-assistant/integrations/homematicip_cloud/">sensor.homematicip_cloud docs</a>）</li>
+<li>为 NX584 报警器添加触发状态支持。（<a rel="external nofollow" target="_blank" href="https://github.com/mreiling">@mreiling</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19524">#19524</a>）（<a href="/home-assistant/integrations/nx584">alarm_control_panel.nx584 docs</a>）</li>
+<li>为 homematicip cloud 添加全冲量测量开关（<a rel="external nofollow" target="_blank" href="https://github.com/sander76">@sander76</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19247">#19247</a>）（<a href="/home-assistant/integrations/homematicip_cloud/">switch.homematicip_cloud docs</a>）</li>
+<li>为蓝牙追踪器添加 device_id 配置选项（<a rel="external nofollow" target="_blank" href="https://github.com/imotov">@imotov</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18539">#18539</a>）（<a href="/home-assistant/integrations/device_tracker/">device_tracker docs</a>）</li>
+<li>entur 传感器支持线路白名单（<a rel="external nofollow" target="_blank" href="https://github.com/hfurubotten">@hfurubotten</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19539">#19539</a>）（<a href="/home-assistant/integrations/entur_public_transport">sensor.entur_public_transport docs</a>）</li>
+<li>将 pylaunches 依赖更新至 0.2.0（<a rel="external nofollow" target="_blank" href="https://github.com/DoloresHA">@DoloresHA</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19570">#19570</a>）（<a href="/home-assistant/integrations/launch_library">sensor.launch_library docs</a>）（重大变更）</li>
+<li>Pencom（<a rel="external nofollow" target="_blank" href="https://github.com/dubnom">@dubnom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19369">#19369</a>）（<a href="/home-assistant/integrations/pencom">switch.pencom docs</a>）（新平台）</li>
+<li>Tibber，改进服务器重连（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19574">#19574</a>）（<a href="/home-assistant/integrations/tibber/">tibber docs</a>）</li>
+<li>链接到 dicttoxml 过多 INFO 日志的问题（<a rel="external nofollow" target="_blank" href="https://github.com/scop">@scop</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19575">#19575</a>）（<a href="/home-assistant/integrations/huawei_lte/">huawei_lte docs</a>）</li>
+<li>添加新的 click_type “long_both”，以改进对新版小米无线墙壁开关（remote.b286acn01）的支持（<a rel="external nofollow" target="_blank" href="https://github.com/syssi">@syssi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19573">#19573</a>）（<a href="/home-assistant/integrations/binary_sensor.xiaomi_aqara/">binary_sensor.xiaomi_aqara docs</a>）</li>
+<li>清理剩余的 rflink 测试（<a rel="external nofollow" target="_blank" href="https://github.com/javicalle">@javicalle</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19551">#19551</a>）</li>
+<li>添加新的 click_type double_both，以改进对新版小米 aqara remote.b286acn01 双键开关的支持。（<a rel="external nofollow" target="_blank" href="https://github.com/tedsluis">@tedsluis</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19578">#19578</a>）（<a href="/home-assistant/integrations/binary_sensor.xiaomi_aqara/">binary_sensor.xiaomi_aqara docs</a>）</li>
+<li>将 sphinx-autodoc-typehints 升级至 1.6.0（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19579">#19579</a>）</li>
+<li>将 TwitterAPI 升级至 2.5.8（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19581">#19581</a>）（<a href="/home-assistant/integrations/notify/">notify docs</a>）</li>
+<li>将 pyowm 升级至 2.10.0（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19582">#19582</a>）（<a href="/home-assistant/integrations/openweathermap#sensor">sensor.openweathermap docs</a>）（<a href="/home-assistant/integrations/openweathermap#weather">weather.openweathermap docs</a>）</li>
+<li>将 keyring 升级至 17.1.0（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19583">#19583</a>）</li>
+<li>将 rpi-rf 升级至 0.9.7（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19394">#19394</a>）（<a href="/home-assistant/integrations/rpi_rf">switch.rpi_rf docs</a>）</li>
+<li>将 Sphinx 升级至 1.8.3（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19580">#19580</a>）</li>
+<li>修复 mpd 随机播放/随机状态（<a rel="external nofollow" target="_blank" href="https://github.com/apetrycki">@apetrycki</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19308">#19308</a>）（<a href="/home-assistant/integrations/mpd">media_player.mpd docs</a>）</li>
+<li>为 Splunk 组件添加 verify_ssl 选项（<a rel="external nofollow" target="_blank" href="https://github.com/FieldofClay">@FieldofClay</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19112">#19112</a>）（<a href="/home-assistant/integrations/splunk/">splunk docs</a>）</li>
+<li>更新 pymitv 依赖（<a rel="external nofollow" target="_blank" href="https://github.com/simse">@simse</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19601">#19601</a>）（<a href="/home-assistant/integrations/xiaomi_tv">media_player.xiaomi_tv docs</a>）</li>
+<li>更新 Yandex TTS 可用语音列表（<a rel="external nofollow" target="_blank" href="https://github.com/gipnokote">@gipnokote</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19603">#19603</a>）（<a href="/home-assistant/integrations/tts/">tts docs</a>）</li>
+<li>aioftp 版本提升（<a rel="external nofollow" target="_blank" href="https://github.com/ioangogo">@ioangogo</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19510">#19510</a>）（<a href="/home-assistant/integrations/yi">camera.yi docs</a>）</li>
+<li>不再截断 MQTT 灯光的亮度和 white_value（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19502">#19502</a>）（<a href="/home-assistant/integrations/light.mqtt/">light.mqtt docs</a>）</li>
+<li>改进 neato 显示警报的方式，并为持久化地图添加警报（<a rel="external nofollow" target="_blank" href="https://github.com/dshokouhi">@dshokouhi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19593">#19593</a>）（<a href="/home-assistant/integrations/neato/">neato docs</a>）（<a href="/home-assistant/integrations/neato#vacuum">vacuum.neato docs</a>）</li>
+<li>添加 AfterShip 包裹传感器（<a rel="external nofollow" target="_blank" href="https://github.com/maxandersen">@maxandersen</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18034">#18034</a>）（<a href="/home-assistant/integrations/aftership">sensor.aftership docs</a>）（新平台）</li>
+<li>将 aiohttp 升级至 3.5.1（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19584">#19584</a>）</li>
+<li>添加 Freebox 组件，包含传感器和设备追踪器（<a rel="external nofollow" target="_blank" href="https://github.com/SNoof85">@SNoof85</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18472">#18472</a>）（<a href="/home-assistant/integrations/device_tracker/">device_tracker docs</a>）（<a href="/home-assistant/integrations/freebox/">freebox docs</a>）（<a href="/home-assistant/integrations/freebox#sensor">sensor.freebox docs</a>）（重大变更）（新平台）</li>
+<li>将 huawei-lte-api 升级至 1.1.1（<a rel="external nofollow" target="_blank" href="https://github.com/scop">@scop</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19615">#19615</a>）（<a href="/home-assistant/integrations/huawei_lte/">huawei_lte docs</a>）</li>
+<li>Systemmonitor - 添加 device_class 属性（<a rel="external nofollow" target="_blank" href="https://github.com/ReneNulschDE">@ReneNulschDE</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19614">#19614</a>）（<a href="/home-assistant/integrations/systemmonitor">sensor.systemmonitor docs</a>）</li>
+<li>LCN 组件和灯光平台（<a rel="external nofollow" target="_blank" href="https://github.com/alengwenus">@alengwenus</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18621">#18621</a>）（<a href="/home-assistant/integrations/lcn/">lcn docs</a>）（<a href="/home-assistant/integrations/lcn#light">light.lcn docs</a>）（新平台）</li>
+<li>添加更多 neato 警报和错误（<a rel="external nofollow" target="_blank" href="https://github.com/dshokouhi">@dshokouhi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19608">#19608</a>）（<a href="/home-assistant/integrations/neato/">neato docs</a>）</li>
+<li>将 pyotgw 提升至 0.4b0（<a rel="external nofollow" target="_blank" href="https://github.com/mvn23">@mvn23</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19618">#19618</a>）（<a href="/home-assistant/integrations/opentherm_gw/">opentherm_gw docs</a>）</li>
+<li>修复 Odroid 上的 cpu_temp 问题（<a rel="external nofollow" target="_blank" href="https://github.com/gipnokote">@gipnokote</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19620">#19620</a>）（<a href="/home-assistant/integrations/glances">sensor.glances docs</a>）</li>
+<li>将 pyarlo 升级至 0.2.3（<a rel="external nofollow" target="_blank" href="https://github.com/tchellomello">@tchellomello</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19626">#19626</a>）（<a href="/home-assistant/integrations/arlo/">arlo docs</a>）</li>
+<li>升级至 async_upnp_client==0.13.8（<a rel="external nofollow" target="_blank" href="https://github.com/StevenLooman">@StevenLooman</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19634">#19634</a>）（<a href="/home-assistant/integrations/upnp/">upnp docs</a>）（<a href="/home-assistant/integrations/dlna_dmr">media_player.dlna_dmr docs</a>）</li>
+<li>回退”Bump pyotgw to 0.4b0 (#19618)”（<a rel="external nofollow" target="_blank" href="https://github.com/mvn23">@mvn23</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19635">#19635</a>）（<a href="/home-assistant/integrations/opentherm_gw/">opentherm_gw docs</a>）</li>
+<li>添加 STARTED、RESTARTED 和 PAUSED 事件（<a rel="external nofollow" target="_blank" href="https://github.com/mjrider">@mjrider</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19516">#19516</a>）（<a href="/home-assistant/integrations/timer/">timer docs</a>）</li>
+<li>修复 Vero 4K 上的 cpu_temp 问题（<a rel="external nofollow" target="_blank" href="https://github.com/mretegan">@mretegan</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19638">#19638</a>）（<a href="/home-assistant/integrations/glances">sensor.glances docs</a>）</li>
+<li>通过 defusedxml 使用 xml.etree（<a rel="external nofollow" target="_blank" href="https://github.com/scop">@scop</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19640">#19640</a>）（<a href="/home-assistant/integrations/ihc/">ihc docs</a>）（<a href="/home-assistant/integrations/namecheapdns/">namecheapdns docs</a>）（<a href="/home-assistant/integrations/ohmconnect">sensor.ohmconnect docs</a>）</li>
+<li>支持 knx 操作类型（<a rel="external nofollow" target="_blank" href="https://github.com/marvin-w">@marvin-w</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19546">#19546</a>）（<a href="/home-assistant/integrations/knx/">knx docs</a>）（<a href="/home-assistant/integrations/climate.knx/">climate.knx docs</a>）（重大变更）</li>
+<li>提升 Wemo 设置速度（<a rel="external nofollow" target="_blank" href="https://github.com/sqldiablo">@sqldiablo</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19563">#19563</a>）（<a href="/home-assistant/integrations/wemo/">wemo docs</a>）（<a href="/home-assistant/integrations/wemo">binary_sensor.wemo docs</a>）（<a href="/home-assistant/integrations/wemo">switch.wemo docs</a>）（重大变更）</li>
+<li>为 ZHA IAS 二进制传感器使用 async_configure（<a rel="external nofollow" target="_blank" href="https://github.com/Adminiuga">@Adminiuga</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19629">#19629</a>）（<a href="/home-assistant/integrations/zha">binary_sensor.zha docs</a>）</li>
+<li>仅在 ZHA 遥控实体中绑定集群（<a rel="external nofollow" target="_blank" href="https://github.com/dmulcahey">@dmulcahey</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19577">#19577</a>）（<a href="/home-assistant/integrations/zha/">zha docs</a>）（<a href="/home-assistant/integrations/zha">binary_sensor.zha docs</a>）</li>
+<li>添加 RaspyRFM 开关平台（<a rel="external nofollow" target="_blank" href="https://github.com/markusressel">@markusressel</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19130">#19130</a>）（<a href="/home-assistant/integrations/raspyrfm">switch.raspyrfm docs</a>）（新平台）</li>
+<li>为 remote.harmony 平台使用 aioharmony（<a rel="external nofollow" target="_blank" href="https://github.com/ehendrix23">@ehendrix23</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19595">#19595</a>）（<a href="/home-assistant/integrations/harmony">remote.harmony docs</a>）</li>
+<li>将 pyHik 库提升至 0.1.9，以改进设备支持。（<a rel="external nofollow" target="_blank" href="https://github.com/mezz64">@mezz64</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19656">#19656</a>）（<a href="/home-assistant/integrations/hikvision">binary_sensor.hikvision docs</a>）</li>
+<li>修复未设置 adsvar_brightness 参数时的 ADS 灯光问题（<a rel="external nofollow" target="_blank" href="https://github.com/carstenschroeder">@carstenschroeder</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19636">#19636</a>）（<a href="/home-assistant/integrations/ads#light">light.ads docs</a>）</li>
+<li>pytraccar 版本提升（<a rel="external nofollow" target="_blank" href="https://github.com/ludeeus">@ludeeus</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19659">#19659</a>）（<a href="/home-assistant/integrations/device_tracker/">device_tracker docs</a>）</li>
+<li>添加正则表达式校验，允许 Twilio 通知使用发件人 ID 代替电话号码（<a rel="external nofollow" target="_blank" href="https://github.com/psvanstrom">@psvanstrom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19644">#19644</a>）（<a href="/home-assistant/integrations/notify/">notify docs</a>）</li>
+<li>修复查询下一班都柏林巴士时的异常检查（<a rel="external nofollow" target="_blank" href="https://github.com/ttroy50">@ttroy50</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19663">#19663</a>）（<a href="/home-assistant/integrations/dublin_bus_transport">sensor.dublin_bus_transport docs</a>）</li>
+<li>修复 remote.harmony 中 got_connected 的错误（<a rel="external nofollow" target="_blank" href="https://github.com/ehendrix23">@ehendrix23</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19662">#19662</a>）（<a href="/home-assistant/integrations/harmony">remote.harmony docs</a>）</li>
+<li>修复 homekit_controller 配对回归问题（<a rel="external nofollow" target="_blank" href="https://github.com/Jc2k">@Jc2k</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19654">#19654</a>）（<a href="/home-assistant/integrations/homekit_controller/">homekit_controller docs</a>）</li>
+<li>添加 IDTECK 近距离感应卡组件（<a rel="external nofollow" target="_blank" href="https://github.com/dubnom">@dubnom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18309">#18309</a>）（<a href="/home-assistant/integrations/idteck_prox/">idteck_prox docs</a>）（新平台）</li>
+<li>修复 london_underground 问题（<a rel="external nofollow" target="_blank" href="https://github.com/robmarkcole">@robmarkcole</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19642">#19642</a>）（<a href="/home-assistant/integrations/london_underground">sensor.london_underground docs</a>）</li>
+<li>Luftdaten 堆栈跟踪（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19666">#19666</a>）（<a href="/home-assistant/integrations/luftdaten#sensor">sensor.luftdaten docs</a>）</li>
+<li>网络不可用时抑制堆栈跟踪（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19651">#19651</a>）</li>
+<li>提升 rflink 测试覆盖率（<a rel="external nofollow" target="_blank" href="https://github.com/javicalle">@javicalle</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19596">#19596</a>）</li>
+<li>为 MQTT 灯光组件添加 color_temp_command_template 支持（<a rel="external nofollow" target="_blank" href="https://github.com/dchesterton">@dchesterton</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19675">#19675</a>）（<a href="/home-assistant/integrations/light.mqtt/">light.mqtt docs</a>）</li>
+<li>使用 nessclient 添加 ness 报警控制面板（<a rel="external nofollow" target="_blank" href="https://github.com/nickw444">@nickw444</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18463">#18463</a>）（<a href="/home-assistant/integrations/ness_alarm/">ness_alarm docs</a>）（<a href="/home-assistant/integrations/ness_alarm">alarm_control_panel.ness_alarm docs</a>）（<a href="/home-assistant/integrations/ness_alarm">binary_sensor.ness_alarm docs</a>）（新平台）</li>
+<li>更新 pyhomematic 0.1.54 及若干小修复（<a rel="external nofollow" target="_blank" href="https://github.com/danielperna84">@danielperna84</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19667">#19667</a>）（<a href="/home-assistant/integrations/homematic/">homematic docs</a>）（<a href="/home-assistant/integrations/homematic">sensor.homematic docs</a>）</li>
+<li>Envisalink pgm（<a rel="external nofollow" target="_blank" href="https://github.com/Cinntax">@Cinntax</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19499">#19499</a>）（<a href="/home-assistant/integrations/envisalink/">envisalink docs</a>）</li>
+<li>将 pyotgw 提升至 0.4b1（<a rel="external nofollow" target="_blank" href="https://github.com/mvn23">@mvn23</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19715">#19715</a>）（<a href="/home-assistant/integrations/opentherm_gw/">opentherm_gw docs</a>）</li>
+<li>将 aioasuswrt 版本提升至 1.1.17（<a rel="external nofollow" target="_blank" href="https://github.com/kennedyshead">@kennedyshead</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19714">#19714</a>）（<a href="/home-assistant/integrations/asuswrt/">asuswrt docs</a>）</li>
+<li>为 BME680 添加温度校准功能（<a rel="external nofollow" target="_blank" href="https://github.com/ctborg">@ctborg</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19684">#19684</a>）（<a href="/home-assistant/integrations/bme680">sensor.bme680 docs</a>）</li>
+<li>在没有 awair 数据时不报错（<a rel="external nofollow" target="_blank" href="https://github.com/ahayworth">@ahayworth</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19708">#19708</a>）（<a href="/home-assistant/integrations/awair">sensor.awair docs</a>）</li>
+<li>修复 WeMo 在发现过程中设备类型映射错误的问题（<a rel="external nofollow" target="_blank" href="https://github.com/sqldiablo">@sqldiablo</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19691">#19691</a>）（<a href="/home-assistant/integrations/wemo/">wemo docs</a>）</li>
+<li>移除 bme680 中 temp_offset 的 os_lookup（<a rel="external nofollow" target="_blank" href="https://github.com/ctborg">@ctborg</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19733">#19733</a>）（<a href="/home-assistant/integrations/bme680">sensor.bme680 docs</a>）</li>
+<li>为 ADS 关闭过程添加异常处理（<a rel="external nofollow" target="_blank" href="https://github.com/carstenschroeder">@carstenschroeder</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19682">#19682</a>）（<a href="/home-assistant/integrations/ads/">ads docs</a>）</li>
+<li>在 camera.axis 和 camera.zoneminder 中过滤 urllib3.connectionpool 警告（<a rel="external nofollow" target="_blank" href="https://github.com/rohankapoorcom">@rohankapoorcom</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19641">#19641</a>）（<a href="/home-assistant/integrations/axis">camera.axis docs</a>）（<a href="/home-assistant/integrations/mjpeg">camera.mjpeg docs</a>）（<a href="/home-assistant/integrations/zoneminder#camera">camera.zoneminder docs</a>）</li>
+<li>主动式 Alexa ChangeReport 消息（<a rel="external nofollow" target="_blank" href="https://github.com/abmantis">@abmantis</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18114">#18114</a>）（<a href="/home-assistant/integrations/alexa/">alexa docs</a>）</li>
+<li>将 envisalink 组件移至 package 并添加 services.yaml（<a rel="external nofollow" target="_blank" href="https://github.com/Cinntax">@Cinntax</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19731">#19731</a>）（<a href="/home-assistant/integrations/envisalink/">envisalink docs</a>）</li>
+<li>为 mychevy 添加可选的国家参数（<a rel="external nofollow" target="_blank" href="https://github.com/sdague">@sdague</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19727">#19727</a>）（<a href="/home-assistant/integrations/mychevy/">mychevy docs</a>）</li>
+<li>升级 tibber 库（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19768">#19768</a>）（<a href="/home-assistant/integrations/tibber/">tibber docs</a>）</li>
+<li>将照度和勒克斯值四舍五入到一位小数（<a rel="external nofollow" target="_blank" href="https://github.com/bieniu">@bieniu</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19747">#19747</a>）（<a href="/home-assistant/integrations/sensor.xiaomi_aqara/">sensor.xiaomi_aqara docs</a>）</li>
+<li>添加 ESPHome 原生 API 发现（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19399">#19399</a>）（<a href="/home-assistant/integrations/esphome/">esphome docs</a>）（beta 修复）</li>
+<li>将空气污染物重命名为空气质量（<a rel="external nofollow" target="_blank" href="https://github.com/eliseomartelli">@eliseomartelli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19448">#19448</a>）（<a href="/home-assistant/integrations/air_quality/">air_quality docs</a>）（beta 修复）</li>
+<li>仅在指定时才为 configure_reporting 使用制造商 ID。（<a rel="external nofollow" target="_blank" href="https://github.com/Adminiuga">@Adminiuga</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19729">#19729</a>）（<a href="/home-assistant/integrations/zha/">zha docs</a>）（beta 修复）</li>
+<li>简化 data_key 以获得稳定的 unique_id，因为字典的顺序不会被保留（关闭：#13522）（<a rel="external nofollow" target="_blank" href="https://github.com/syssi">@syssi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19766">#19766</a>）（<a href="/home-assistant/integrations/cover.xiaomi_aqara/">cover.xiaomi_aqara docs</a>）（beta 修复）</li>
+<li>不对 unique id 进行 slugify 处理（<a rel="external nofollow" target="_blank" href="https://github.com/syssi">@syssi</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19770">#19770</a>）（<a href="/home-assistant/integrations/xiaomi_aqara/">xiaomi_aqara docs</a>）（beta 修复）</li>
+<li>修复一些 ESPHome 竞态条件（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19772">#19772</a>）（<a href="/home-assistant/integrations/esphome/">esphome docs</a>）（beta 修复）</li>
+<li>将 HAP-python 更新至 2.4.2（<a rel="external nofollow" target="_blank" href="https://github.com/cdce8p">@cdce8p</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19776">#19776</a>）（<a href="/home-assistant/integrations/homekit/">homekit docs</a>）（beta 修复）</li>
+<li>修复 Lutron RadioRA2 场景支持中的一个 bug（<a rel="external nofollow" target="_blank" href="https://github.com/cdheiser">@cdheiser</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19819">#19819</a>）（<a href="/home-assistant/integrations/lutron/">lutron docs</a>）（beta 修复）</li>
+<li>修复 #19814，Daikin 配置设置（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19823">#19823</a>）（<a href="/home-assistant/integrations/daikin/">daikin docs</a>）（beta 修复）</li>
+<li>提升 aioesphomeapi（<a rel="external nofollow" target="_blank" href="https://github.com/OttoWinter">@OttoWinter</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19838">#19838</a>）（beta 修复）</li>
+<li>解决 #17196、#18739 - Hue Beyond 灯具错误（<a rel="external nofollow" target="_blank" href="https://github.com/alistairg">@alistairg</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19874">#19874</a>）（<a href="/home-assistant/integrations/hue">light.hue docs</a>）（beta 修复）</li>
+<li>修复在发现多个 UPnP 设备时记录所用设备出错的问题（<a rel="external nofollow" target="_blank" href="https://github.com/StevenLooman">@StevenLooman</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19875">#19875</a>）（<a href="/home-assistant/integrations/upnp/">upnp docs</a>）（beta 修复）</li>
+<li>将 OZW 更新至 0.1.2（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19878">#19878</a>）（<a href="/home-assistant/integrations/zwave/">zwave docs</a>）（beta 修复）</li>
+<li>使用 legacy_api_password 时将用户分配给 websocket 连接（<a rel="external nofollow" target="_blank" href="https://github.com/FlorianLudwig">@FlorianLudwig</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/19797">#19797</a>）（<a href="/home-assistant/integrations/websocket_api/">websocket_api docs</a>）（beta 修复）</li>
+</ul>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2019/01/09/release-85/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2019%2F01%2F09%2Frelease-85%2F&text=0.85%EF%BC%9AESPHome%E3%80%81Plum+Lightpad%E3%80%81OpenSenseMap+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2019%2F01%2F09%2Frelease-85%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%96%B0%E5%B9%B3%E5%8F%B0">新平台</a></li>
+<li class="toc-entry toc-h2"><a href="#0851-%E7%89%88%E6%9C%AC---1-%E6%9C%88-11-%E6%97%A5">0.85.1 版本 - 1 月 11 日</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%A6%82%E6%9E%9C%E4%BD%A0%E9%9C%80%E8%A6%81%E5%B8%AE%E5%8A%A9">如果你需要帮助……</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8A%A5%E5%91%8A%E9%97%AE%E9%A2%98">报告问题</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%90%91%E5%90%8E%E4%B8%8D%E5%85%BC%E5%AE%B9%E7%9A%84%E5%8F%98%E6%9B%B4">向后不兼容的变更</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%B5%8B%E8%AF%95%E7%89%88%E4%BF%AE%E5%A4%8D">测试版修复</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%89%80%E6%9C%89%E5%8F%98%E6%9B%B4">所有变更</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

@@ -1,0 +1,52 @@
+blueprint:
+  name: 当设备进入地理围栏时执行操作
+  description: |
+    要求：
+      - Traccar Server 集成
+      - Traccar 中至少有一台由该集成追踪的设备
+      - 在 Traccar 中已配置地理围栏
+  domain: automation
+  author: ludeeus
+  homeassistant:
+    min_version: 2024.5.0
+  input:
+    devices:
+      name: 设备地理围栏
+      description: 保存你想要响应的地理围栏的 Traccar 传感器
+      selector:
+        entity:
+          multiple: true
+          filter:
+            integration: "traccar_server"
+            domain: "sensor"
+    geofence:
+      name: 地理围栏
+      description: 地理围栏的名称
+      selector:
+        text:
+
+    conditions:
+      name: 条件
+      description: |
+        你可能想添加到此自动化的额外条件
+        （例如：家中有人、电视已开启等）
+      default: []
+      selector:
+        condition:
+
+    actions:
+      name: 动作
+      description: |
+        当设备进入定义的地理围栏时你想要执行的操作
+        （例如：发送通知、打开灯光等）
+      default: []
+      selector:
+        action:
+
+trigger:
+  - platform: state
+    entity_id: !input devices
+    to: !input geofence
+condition: !input conditions
+action: !input actions
+mode: queued

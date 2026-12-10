@@ -1,0 +1,1 @@
+var e=matchMedia(`(prefers-reduced-motion: reduce)`);function t(t,{target:n=t,...r}={}){if(e.matches)return;t.classList.add(`is-armed`);let i=new IntersectionObserver(([e])=>{e.isIntersecting&&(t.classList.add(`is-revealed`),i.disconnect())},r);i.observe(n)}export{t as n,e as t};

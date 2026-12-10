@@ -1,0 +1,31 @@
+blueprint:
+  name: 当 Fresh-r CO2 过高时运行动作
+  description: 当 Fresh-r CO2 传感器超过所选阈值时运行动作。
+  domain: automation
+  input:
+    co2_sensor:
+      name: CO2 传感器
+      selector:
+        entity:
+          filter:
+            - integration: freshr
+              domain: sensor
+              device_class: carbon_dioxide
+    threshold:
+      name: CO2 阈值
+      default: 1000
+      selector:
+        number:
+          min: 400
+          max: 5000
+          step: 50
+          unit_of_measurement: ppm
+    actions:
+      name: 动作
+      selector:
+        action:
+triggers:
+  - trigger: numeric_state
+    entity_id: !input co2_sensor
+    above: !input threshold
+actions: !input actions

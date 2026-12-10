@@ -1,0 +1,1273 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts. Perfect to run on a...">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/posts/4/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Home Assistant">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/posts/4/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts. Perfect to run on a Raspberry Pi or a local server.">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Home Assistant">
+<meta name="twitter:description" content="Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts. Perfect to run on a Raspberry Pi or a local server.">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="  blog-index blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              
+<h1 class="title indent">博客</h1>
+
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/05/28/sensereo-joins-works-with-home-assistant/">Sensereo 加入 Works with Home Assistant</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/miranda-gb" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/miranda-gb?size=64" alt="Miranda Bishop">Miranda Bishop</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-05-28T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 28, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/works-with-home-assistant/">Works-with-Home-Assistant</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <img src="/home-assistant/images/blog/2026-05-sensereo/art.webp" alt="Sensereo joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<p>本月我们迎来 <a href="https://sensereo.com/" target="_blank" rel="noopener external nofollow">Sensereo</a> 加入 Works with Home Assistant 计划，仿佛已经<em>嗅到了空气中的变化</em> 🎉。作为环境传感领域的专家，Sensereo 将基于 Matter 的烟雾和一氧化碳（CO）报警器带入 Home Assistant 生态系统——这意味着有更多方式让您的家保持开放、安全和安心。</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/05/28/sensereo-joins-works-with-home-assistant/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/05/19/zunzunbee-joins-works-with-home-assistant/">zunzunbee 加入 Works with Home Assistant</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/miranda-gb" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/miranda-gb?size=64" alt="Miranda Bishop">Miranda Bishop</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-05-19T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 19, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/works-with-home-assistant/">Works-with-Home-Assistant</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <img src="/home-assistant/images/blog/2026-05-zunzunbee/art.webp" alt="zunzunbee joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<p>我们经常被问到是否在 Works with 计划中优先考虑”大型科技公司”，但我们一直明确表示，新兴公司与家喻户晓的品牌对我们的认证同样重要。初创企业是创新者，比起那些只受投资者摆布的品牌，它们更能把握社区需求的脉搏。</p>
+<p>这只是我们热烈欢迎 <a href="https://zunzunbee.com/" target="_blank" rel="noopener external nofollow">zunzunbee</a> 加入该计划的原因之一！今年一月的 CES 2026 上，他们凭借新产品 <a href="https://zunzunbee.com/product/slate-switch/" target="_blank" rel="noopener external nofollow">Slate Switch</a> 真正脱颖而出。这款电池供电的智能场景控制器可以直接吸附在现有开关上——如果你是租房，或者不想摆弄线路，那就再理想不过了。我们一直在寻找能让智能家居设置更轻松的设备，所以很高兴迎来 zunzunbee 的加入！</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/05/19/zunzunbee-joins-works-with-home-assistant/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/05/06/release-20265/">2026.5：我们现在同频了 📡</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/frenck" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/frenck?size=64" alt="Franck Nijhof">Franck Nijhof</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-05-06T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 6, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/core/">Core</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/release-notes/">Release-Notes</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p><lite-youtube videoid="g9F3mn2SYGg" videotitle="Home Assistant 2026.5 Release Party"></lite-youtube></p>
+<p>Home Assistant 2026.5！🎉</p>
+<p>这几周真是精彩纷呈！本月早些时候，我们在荷兰乌得勒支现场举办了 <a rel="external nofollow" target="_blank" href="https://www.youtube.com/watch?v=XyAL1to3Lm4">State of the Open Home 2026</a>。当天有相当大的一部分时间，都献给了我们深深在意的一件事：<strong>公开构建</strong>，以及从今往后我们要如何把这件事做得更进一步。💙</p>
+<p>公开构建不仅仅是把源代码放在 GitHub 上。它是把规划、决策和优先级排序都摆在所有人看得见、跟得上、能参与的地方。而”参与”并不意味着你必须写一行代码，甚至不必觉得自己懂技术。分享你使用 Home Assistant 的方式，告诉我们什么让你感到困扰、你希望有什么功能，为想法投票，在论坛或 Discord 上帮助其他用户，参与翻译、撰写文档，或者只是对路线图上的一项内容留下一条有见地的评论：这些 <em>全都</em> 算数，也 <em>全都</em> 在塑造这个项目的未来方向。🤝</p>
+<p>朝着这个方向迈出的重要一步也在本月上线了：<strong><a rel="external nofollow" target="_blank" href="https://github.com/orgs/OpenHomeFoundation/projects/8">我们的路线图现已公开</a></strong>。你可以去浏览它，看看我们正在做什么、接下来要做什么，以及（最重要的）对它发表评论、分享你的想法、帮助塑造它。我们在台上聊了所有这些，还有更多内容。所以如果你没能到现场，请<a rel="external nofollow" target="_blank" href="https://www.youtube.com/watch?v=XyAL1to3Lm4">去看录像</a>。它真的值得你花时间，也是我能给你的最好的邀请——来和我们一起构建开放之家。🗺️</p>
+<p>现在，来说说这个版本。我这个月的最爱可能有点出人意料，因为它位于这篇帖子的最末尾：<a href="/home-assistant/blog/2026/05/06/release-20265/#the-templating-documentation-youve-always-wanted">全面重写的模板文档</a>。我知道，我知道，“文档”听起来完全不像头条功能。但请听我说完：让 Home Assistant 更平易近人是今年我们最重要的使命之一，而极其出色的文档是其中很大的一部分。我们扩充了文档团队，并在这方面大力投入，而新的模板文档正是未来成果的第一口滋味。我为它的发展方向感到非常自豪。📚</p>
+<p>话虽如此，如果我说我对本版本落地的<a href="/home-assistant/blog/2026/05/06/release-20265/#radio-frequency-joins-infrared-as-a-first-class-citizen">射频（RF）支持</a>不 <em>超级</em> 兴奋，那我就是在撒谎。就像上个月的<a href="/home-assistant/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant">红外（IR）版本</a>一样，这把 <em>一大类</em> 设备原生地引入了 Home Assistant：百叶窗、车库门、吊扇、射频插座、门铃……应有尽有。当然，一直以来都有聪明的变通方法和自定义集成来桥接其中一些设备，但把它直接内置到平台中，彻底改变了游戏规则。围绕这一点有太多酷炫的东西在发生，而这仅仅是个开始。📡</p>
+<p>还有更多内容：为你的电池推出的全新<a href="/home-assistant/blog/2026/05/06/release-20265/#stay-on-top-of-your-batteries-with-the-new-maintenance-dashboard">维护仪表盘</a>、通过 ESPHome <a href="/home-assistant/blog/2026/05/06/release-20265/#serial-ports-over-the-network-with-esphome">经网络代理的串口</a>、媒体播放器的<a href="/home-assistant/blog/2026/05/06/release-20265/#new-tile-card-features-for-media-players">新磁贴卡片功能</a>、<a href="/home-assistant/blog/2026/05/06/release-20265/#automations-that-finally-understand-for-a-while">针对特定用途自动化触发器和条件的持续时间</a>、重新设计的<a href="/home-assistant/blog/2026/05/06/release-20265/#a-modern-more-info-dialog-for-vacuums-and-lawn-mowers">吸尘器和割草机更多信息对话框</a>、<a href="/home-assistant/blog/2026/05/06/release-20265/#smarter-code-editors-with-autocomplete">代码编辑器中的自动补全</a>，以及 12 个新集成！🚀</p>
+<p>祝您使用愉快！</p>
+<p>../Frenck</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/05/06/release-20265/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/05/05/bega-joins-works-with-home-assistant/">BEGA 加入 Works with Home Assistant</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/miranda-gb" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/miranda-gb?size=64" alt="Miranda Bishop">Miranda Bishop</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-05-05T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 5, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/works-with-home-assistant/">Works-with-Home-Assistant</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <img src="/home-assistant/images/blog/2026-05-bega/art.webp" alt="BEGA joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<p>如何让社区可用的 Works with Home Assistant 认证设备数量几乎翻倍？让 <a href="https://www.bega.com/en/" target="_blank" rel="noopener external nofollow">BEGA</a> 加入该计划！这家德国公司在建筑设计照明领域深耕超过 75 年，其产品树立了行业标准：如今，他们正把这份专业经验带入你的智能家居。</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/05/05/bega-joins-works-with-home-assistant/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/04/23/ubisys-joins-works-with-home-assistant/">ubisys 加入 Works with Home Assistant</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/miranda-gb" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/miranda-gb?size=64" alt="Miranda Bishop">Miranda Bishop</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-04-23T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> April 23, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/works-with-home-assistant/">Works-with-Home-Assistant</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <img src="/home-assistant/images/blog/2026-04-ubisys/art.webp" alt="ubisys joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<p>我们非常高兴地欢迎 <a href="https://www.ubisys.de/en/main-page/" target="_blank" rel="noopener external nofollow">ubisys</a> 加入 Works with Home Assistant！这家德国公司二十多年来一直专注于智能家居自动化，提供一系列 Zigbee 设备，帮助您对住宅进行改造升级。如果”改造”让您联想到牛油果绿浴室 🥑 和浮雕天花板，别担心——它只是指升级您现有的设施，而不是全部拆除重来。这对您的家和地球 🌍 都更好。</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/04/23/ubisys-joins-works-with-home-assistant/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/04/01/release-20264/">2026.4：红外从未缺席</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/frenck" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/frenck?size=64" alt="Franck Nijhof">Franck Nijhof</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-04-01T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> April 1, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/core/">Core</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/release-notes/">Release-Notes</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p><lite-youtube videoid="5B6VBQ9QyYg" videotitle="Home Assistant 2026.4 Release Party"></lite-youtube></p>
+<p>Home Assistant 2026.4！🎉</p>
+<p>说实话：当我第一次听到在 Home Assistant 中支持<a href="/home-assistant/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant">红外</a>的提议时，我并没有特别兴奋。红外？那可是老技术！但这恰恰就是重点所在。想想你家里_现在_有多少台电视、空调和其他电器，它们有红外接收器却完全没有智能功能。通过这个版本，所有这些设备都能迎来智能化的未来，作为真正可控制的设备出现在 Home Assistant 中。事实证明，老技术也能学会非常新的招数。📡</p>
+<p>我们的<a href="/home-assistant/blog/2026/04/01/release-20264/#purpose-specific-automation-triggers--conditions">面向特定用途的自动化触发器和条件</a>带着_一大堆_全新的触发器和条件回归了！这项工作目前可以通过 <a href="/home-assistant/blog/2025/12/03/release-202512/#home-assistant-labs">Home Assistant Labs</a> 使用，现在已接近功能完备。如果你还没有尝试过，请务必试一试；我非常期待你的反馈。🧠</p>
+<p>还有很多有趣的内容：<a href="/home-assistant/blog/2026/04/01/release-20264/#background-color-for-your-dashboard-sections">仪表盘分区的背景颜色</a>、<a href="/home-assistant/blog/2026/04/01/release-20264/#favorites-on-your-dashboard">仪表盘卡片上的收藏</a>、支持 PIN 码的完整 <a href="/home-assistant/blog/2026/04/01/release-20264/#matter-lock-manager">Matter 门锁管理</a>，而且你现在可以在 AI 驱动的 Assist 处理请求时<a href="/home-assistant/blog/2026/04/01/release-20264/#what-is-an-ai-powered-assist-thinking">看到它在想什么</a>。此外还有 14 个新集成！🚀</p>
+<p>哦！别忘了：<a target="_blank" href="https://sotoh.openhomefoundation.org/">State of the Open Home 2026</a> 将于 4 月 8 日在荷兰乌得勒支举行！来现场一起庆祝我们共同构建的一切。门票数量有限，<a target="_blank" href="https://sotoh.openhomefoundation.org/">抓紧抢购</a>！🎟️</p>
+<p>祝您使用愉快！</p>
+<p>../Frenck</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/04/01/release-20264/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/03/26/modernizing-encryption-of-home-assistant-backups/">Home Assistant 备份加密现代化</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/emontnemery" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/emontnemery?size=64" alt="Erik Montnémery">Erik Montnémery</a>
+      </span>
+    
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/agners" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/agners?size=64" alt="Stefan Agner">Stefan Agner</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-03-26T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> March 26, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/announcements/">Announcements</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <img src="/home-assistant/images/blog/2026-03-modernizing-encryption-of-home-assistant-backups/art.webp" alt="Modernizing encryption of Home Assistant backups" style="border: 0;box-shadow: none;">
+<p>备份是那些安静而强大的功能之一：正常工作时你不会注意到它，但当你需要它时，它就是一切。多年来，我们不断改进 Home Assistant 内置的备份格式，以确保其安全可靠，尤其是在备份到远程位置时。随着现代密码学的发展，我们需要构建一个与之匹配的系统。SecureTar v3 是一个专门构建的库，用于使用现代密码学以及更安全、更强大的默认设置来创建和读取受密码保护的 Home Assistant 备份。</p>
+<p>为了确保把这件事做好，我们委托领先的安全工程公司 <a href="https://trailofbits.com/" target="_blank" rel="noopener external nofollow">Trail of Bits</a> 对我们的工作进行了独立审计。他们的审查发现，SecureTar v3 在哈希和加密等核心安全算法方面遵循了一流的最佳实践。他们还指出了三个可以改进的方面，并在后续审查中确认这些问题已得到解决。此次审计由 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> 出资，以便我们能够投资于保护用户隐私、安全和控制权的改进。</p>
+<p>从 2026 年 4 月 1 日发布的 2026.4 版本开始，你的备份将自动使用这种新的加密方式。请注意，在此变更之后，旧备份仍然可以正常工作并可以被读取（参见下方的”建议的后续步骤”）。欲了解更多技术细节，请继续阅读……</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/03/26/modernizing-encryption-of-home-assistant-backups/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/03/24/heatit-joins-works-with-home-assistant/">Heatit 加入 Works with Home Assistant</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/miranda-gb" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/miranda-gb?size=64" alt="Miranda Bishop">Miranda Bishop</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-03-24T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> March 24, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/works-with-home-assistant/">Works-with-Home-Assistant</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <img src="/home-assistant/images/blog/2026-03-heatit/art.webp" style="border: 0;box-shadow: none;" alt="Heatit joins Works with Home Assistant">
+<p>我们非常高兴（嗯哼）以”Works with Home Assistant”的热烈欢迎迎接 <a href="https://heatit.com/" target="_blank" rel="noopener external nofollow">Heatit</a>！顾名思义，Heatit 的一切都是为了让您和您的家保持温暖。他们专注于智能气候和供暖控制，这或许与他们位于挪威有关——那里的冬季气温可能低至 -20°C 以下，能源管理是人们选择 <a href="/home-assistant/">Home Assistant</a> 的重要原因之一。</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/03/24/heatit-joins-works-with-home-assistant/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/03/04/release-20263/">2026.3：大扫除</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/frenck" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/frenck?size=64" alt="Franck Nijhof">Franck Nijhof</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-03-04T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> March 4, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/core/">Core</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/release-notes/">Release-Notes</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p><lite-youtube videoid="AQOzKdvO97s" videotitle="Home Assistant 2026.3 Release Party"></lite-youtube></p>
+<p>Home Assistant 2026.3！🎉</p>
+<p>上个月的版本非常庞大，而这个月则轻松惬意。我们从大功能上退后一步，全身心投入到一件同样重要的事情上：将来自社区的精彩贡献进行审查、打磨并合并。💚</p>
+<p>而我们的社区也确实交出了漂亮的答卷！这个版本包含大量新的 <span class="terminology">integrations<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span>、对已有集成的诸多值得关注的改进、海量的错误修复，以及一份相当不错的、成功攀登[集成质量分级]的集成名单。📈</p>
+<p>正是这样的版本真正展现了我们开源社区的力量。每一个贡献都很重要，而这个月比以往任何时候都更能体现这一点。感谢大家！🙏</p>
+<p>我这个月的最爱？自动化编辑器的改动：<a href="/home-assistant/blog/2026/03/04/release-20263/#continue-on-error-in-the-automation-editor">出错时继续</a> <em>终于</em> 登陆 UI 了。其实我几年前就写好了这个功能，但当时只能通过 YAML 使用。现在看到它进入可视化编辑器（让所有人都能使用），真是太棒了。正是这些小事情，在日常使用中带来了巨大的改变。🤩</p>
+<p>哦，差点忘了：你看过我们<a href="/home-assistant/blog/2026/02/19/open-home-foundation-merch-store-announcement/">全新的周边商店</a>吗？
+<a target="_blank" href="https://store.openhomefoundation.org/">Open Home Foundation 商店</a>
+已经上线！说实话：质量 <em>真的</em> 很棒。那件连帽衫舒服得离谱，我一直穿着它。快去看看吧！🏃</p>
+<p>另外，记得在日历上标记：<a target="_blank" href="https://sotoh.openhomefoundation.org/">State of the Open Home 2026</a>
+将于 4 月 8 日在荷兰乌得勒支举行！来现场加入我们，一起庆祝我们共同构建的一切，展望未来的方向，并有机会帮助塑造 Open Home 的未来。门票数量有限，<a target="_blank" href="https://sotoh.openhomefoundation.org/">抓紧抢购</a>！🎟️</p>
+<p>祝您使用愉快！</p>
+<p>../Frenck</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/03/04/release-20263/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2026/02/24/heiman-joins-works-with-home-assistant/">Heiman 加入 Works with Home Assistant</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/miranda-gb" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/miranda-gb?size=64" alt="Miranda Bishop">Miranda Bishop</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-02-24T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> February 24, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/works-with-home-assistant/">Works-with-Home-Assistant</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <img src="/home-assistant/images/blog/2026-02-heiman/art.webp" style="border: 0;box-shadow: none;" alt="Heiman joins Works with Home Assistant">
+<p>在精彩纷呈的 2025 年，我们迎来了 <a href="/home-assistant/blog/2025/12/09/wwha-2025-recap/">12 家新的 Works with Home Assistant 合作伙伴</a>加入该计划，现在是时候向今年加入我们的第一位合作伙伴说一声”Hei”了：<a href="https://www.heimantech.com" target="_blank" rel="noopener external nofollow">Heiman</a>。</p>
+<p>Heiman 成立于 2005 年，专注于智能家居安防设备，为该计划带来了一系列令人印象深刻的以安全为核心的传感器和警报器：包括首批获得认证的 Matter 一氧化碳报警器，以及面向国际市场设计的烟雾报警器。</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2026/02/24/heiman-joins-works-with-home-assistant/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+
+<div class="pagination">
+  
+    <a class="btn pull-left" href="/home-assistant/blog/posts/5">← 较早</a>
+  
+
+  
+  <a class="btn pull-right" href="/home-assistant/blog/posts/3">较新 →</a>
+  
+</div>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+
+
+<section class="recent-categories aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon>  最近分类</h2>
+  <ul class="divided">
+    
+      
+      <li><a href="/home-assistant/blog/categories/works-with-home-assistant/">Works with Home Assistant <span class="count">36</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/announcements/">Announcements <span class="count">106</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/core/">Core <span class="count">209</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/release-notes/">Release Notes <span class="count">234</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/community/">Community <span class="count">52</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/hardware/">Hardware <span class="count">8</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/cloud/">Cloud <span class="count">1</span></a></li>
+    
+    <li><a href="/home-assistant/blog/categories/announcements/">查看所有分类</a></li>
+  </ul>
+</section>
+
+  
+
+
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+
+  </body>
+</html>

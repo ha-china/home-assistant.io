@@ -1,0 +1,138 @@
+blueprint:
+  name: Lyngdorf 影院模式
+  description: >
+    当选定的信号源被选中、处理器处于开启状态、并且确实同时接收到视频和音频时，
+    将 Lyngdorf 处理器切换到选定的 RoomPerfect 声音模式。一旦上述任一条件不再成立，
+    立即返回另一个声音模式。由于它会等待检测到的信号，因此声音模式跟随的是屏幕上
+    实际播放的内容，而不仅仅是选择了哪个输入。
+  domain: automation
+  author: fishloa
+
+  input:
+    media_player_entity:
+      name: 媒体播放器
+      description: 要监视的 Lyngdorf 区域。
+      selector:
+        entity:
+          filter:
+            - integration: lyngdorf
+              domain: media_player
+    source_name:
+      name: 信号源
+      description: >
+        用于观看的信号源，以处理器上的名称为准，例如 Sky。
+      selector:
+        text:
+    video_information_entity:
+      name: 视频信息
+      description: 视频信息传感器，用于检测视频信号。
+      selector:
+        entity:
+          filter:
+            - integration: lyngdorf
+              domain: sensor
+    audio_information_entity:
+      name: 音频信息
+      description: 音频信息传感器，用于检测音频信号。
+      selector:
+        entity:
+          filter:
+            - integration: lyngdorf
+              domain: sensor
+    voicing_entity:
+      name: 声音模式
+      description: RoomPerfect 声音模式选择器。
+      selector:
+        entity:
+          filter:
+            - integration: lyngdorf
+              domain: select
+    voicing_active:
+      name: 观看时的声音模式
+      description: >
+        该信号源播放时要选择的声音模式，例如 Action+Movie。
+        它必须是声音模式选择器提供的选项之一。
+      selector:
+        text:
+    voicing_inactive:
+      name: 其他情况下的声音模式
+      description: >
+        其余时间要返回的声音模式，例如 Neutral。
+      selector:
+        text:
+    no_video_values:
+      name: 无视频
+      description: >
+        没有信号到达时视频信息传感器报告的内容。
+        如果传感器值包含其中任意一项即视为匹配。
+      default:
+        - No video
+      selector:
+        text:
+          multiple: true
+    no_audio_values:
+      name: 无音频
+      description: >
+        没有信号到达时音频信息传感器报告的内容。
+        如果传感器值包含其中任意一项即视为匹配。
+      default:
+        - No Information
+      selector:
+        text:
+          multiple: true
+
+mode: single
+
+triggers:
+  - trigger: state
+    entity_id: !input media_player_entity
+  - trigger: state
+    entity_id: !input video_information_entity
+  - trigger: state
+    entity_id: !input audio_information_entity
+
+variables:
+  media_player_entity: !input media_player_entity
+  source_name: !input source_name
+  video_information_entity: !input video_information_entity
+  audio_information_entity: !input audio_information_entity
+  voicing_entity: !input voicing_entity
+  voicing_active: !input voicing_active
+  voicing_inactive: !input voicing_inactive
+  no_video_values: !input no_video_values
+  no_audio_values: !input no_audio_values
+  video_state: "{{ states(video_information_entity) }}"
+  audio_state: "{{ states(audio_information_entity) }}"
+  has_video: >
+    {{ video_state not in ['unknown', 'unavailable']
+       and no_video_values | select('in', video_state) | list | count == 0 }}
+  has_audio: >
+    {{ audio_state not in ['unknown', 'unavailable']
+       and no_audio_values | select('in', audio_state) | list | count == 0 }}
+  watching: >
+    {{ states(media_player_entity) not in ['off', 'unknown', 'unavailable']
+       and state_attr(media_player_entity, 'source') == source_name
+       and has_video and has_audio }}
+
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ watching and states(voicing_entity) != voicing_active }}
+        sequence:
+          - action: select.select_option
+            target:
+              entity_id: !input voicing_entity
+            data:
+              option: !input voicing_active
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ not watching and states(voicing_entity) != voicing_inactive }}
+        sequence:
+          - action: select.select_option
+            target:
+              entity_id: !input voicing_entity
+            data:
+              option: !input voicing_inactive

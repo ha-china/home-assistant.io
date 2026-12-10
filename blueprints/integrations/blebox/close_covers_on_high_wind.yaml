@@ -1,0 +1,50 @@
+blueprint:
+  name: 风速过高时关闭窗帘
+  description: >
+    当 windSensor PRO 报告的风速超过设定阈值时，自动关闭 BleBox 窗帘，
+    保护您的百叶窗或遮阳篷免受损坏。
+  domain: automation
+  author: bkobus-bbx
+  input:
+    wind_speed_entity:
+      name: 风速传感器
+      description: >
+        选择要监控的 windSensor PRO 风速传感器实体。
+      selector:
+        entity:
+          filter:
+            - integration: blebox
+              domain: sensor
+              device_class: wind_speed
+
+    wind_speed_threshold:
+      name: 风速阈值
+      description: >
+        超过该风速时将关闭窗帘。请使用与风速传感器相同的单位。
+      default: 40
+      selector:
+        number:
+          min: 1
+          max: 200
+
+    cover_entity:
+      name: 窗帘
+      description: >
+        选择风速过高时要关闭的 BleBox 窗帘实体。
+      selector:
+        entity:
+          filter:
+            - integration: blebox
+              domain: cover
+
+mode: single
+
+trigger:
+  - trigger: numeric_state
+    entity_id: !input wind_speed_entity
+    above: !input wind_speed_threshold
+
+action:
+  - action: cover.close_cover
+    target:
+      entity_id: !input cover_entity

@@ -1,0 +1,1244 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Synology DSM - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="在 Home Assistant 中集成 Synology DSM 传感器的说明。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/synology_dsm/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Synology DSM">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/synology_dsm/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="在 Home Assistant 中集成 Synology DSM 传感器的说明。">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fsynology_dsm%2F">
+
+
+
+<meta property="og:image:installs" content="9%">
+
+
+<meta property="og:image:codeowners" content="@Quentame, @mib1185">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Synology DSM">
+<meta name="twitter:description" content="在 Home Assistant 中集成 Synology DSM 传感器的说明。">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fsynology_dsm%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8D%95%E7%8B%AC%E7%9A%84%E7%94%A8%E6%88%B7%E9%85%8D%E7%BD%AE">单独的用户配置</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%A4%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%88%96%E5%8F%8C%E5%9B%A0%E7%B4%A0%E8%AE%A4%E8%AF%81">两步验证或双因素认证</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%A4%87%E4%BB%BD%E4%BD%8D%E7%BD%AE">备份位置</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#cpu-%E5%88%A9%E7%94%A8%E7%8E%87%E4%BC%A0%E6%84%9F%E5%99%A8">CPU 利用率传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%86%85%E5%AD%98%E5%88%A9%E7%94%A8%E7%8E%87%E4%BC%A0%E6%84%9F%E5%99%A8">内存利用率传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%BD%91%E7%BB%9C%E4%BC%A0%E6%84%9F%E5%99%A8">网络传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%B8%B8%E8%A7%84%E4%BC%A0%E6%84%9F%E5%99%A8">常规传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A3%81%E7%9B%98%E4%BC%A0%E6%84%9F%E5%99%A8">磁盘传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%AD%98%E5%82%A8%E7%A9%BA%E9%97%B4%E4%BC%A0%E6%84%9F%E5%99%A8">存储空间传感器</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8">二进制传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%B8%B8%E8%A7%84%E4%BC%A0%E6%84%9F%E5%99%A8-1">常规传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A3%81%E7%9B%98%E4%BC%A0%E6%84%9F%E5%99%A8-1">磁盘传感器</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%BC%80%E5%85%B3">开关</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%91%84%E5%83%8F%E5%A4%B4">摄像头</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8C%89%E9%92%AE">按钮</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%87%8D%E5%90%AF">重启</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%85%B3%E6%9C%BA">关机</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E9%80%89%E6%8B%A9%E5%99%A8">选择器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%A3%8E%E6%89%87%E9%80%9F%E5%BA%A6%E6%A8%A1%E5%BC%8F">风扇速度模式</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E6%96%B0">更新</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#dsm-%E6%9B%B4%E6%96%B0">DSM 更新</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A5%97%E4%BB%B6%E6%9B%B4%E6%96%B0">套件更新</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%9D%A5%E6%BA%90">媒体来源</a></li>
+<li class="toc-entry toc-h2"><a href="#ups-%E6%94%AF%E6%8C%81">UPS 支持</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#transmission-failed%E9%94%99%E8%AF%AF">“Transmission failed”错误</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Synology DSM",
+            "item": "https://www.hasscn.top/home-assistant/integrations/synology_dsm/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        Synology DSM
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p><strong>Synology DSM</strong> <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 集成提供来自 <a rel="external nofollow" target="_blank" href="https://www.synology.com">Synology NAS</a>（<em>DSM 5.x 及更高版本</em>）的各种统计数据访问，以及来自 <a rel="external nofollow" target="_blank" href="https://www.synology.com/surveillance">Surveillance Station</a> 的摄像头，并允许您将 <a rel="external nofollow" target="_blank" href="https://www.synology.com/en-us/dsm/feature/file_sharing">File Station</a> 用作 <span class="terminology">backup<span class="terminology-tooltip">Home Assistant 内置了创建包含配置副本文件的功能。这可用于恢复您的 Home Assistant 以及迁移到新系统。备份功能适用于所有<a href="/home-assistant/installation/#about-installation-types">安装类型</a>。<a class="terminology-link" href="/home-assistant/common-tasks/general/backups/"> [Learn more]</a></span></span> 备份位置。</p>
+<h2>配置 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>要将 Synology DSM device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start?domain=synology_dsm" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/config_flow_start.svg"></a></p>
+<p>Synology DSM 可以被 Home Assistant 自动发现。如果发现了一个实例，
+它将显示为 <strong>已发现</strong>。然后您就可以立即进行设置。</p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span><iconify-icon inline icon="mdi:cursor-hand"></iconify-icon> Manual configuration steps</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<p>如果没有被自动发现，别担心！您可以设置一个
+手动集成条目：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><iconify-icon inline icon="mdi:devices"></iconify-icon> Settings &gt; Devices &amp; services</a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start?domain=synology_dsm" class="my" target="_blank"><iconify-icon inline icon="mdi:plus"></iconify-icon> Add Integration</a> 按钮。</p>
+</li>
+<li>
+<p>Search for <strong>Synology DSM</strong> and select it.</p>
+</li>
+<li>
+<p>Follow the instructions on screen to complete the setup.</p>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<div class="alert alert-warning">
+  <p class="alert-title"><iconify-icon inline icon="mdi:alert-outline"></iconify-icon> Warning</p>
+  <div class="alert-content">
+<p>此传感器会在您的 Synology NAS 处于休眠模式时将其唤醒。</p>
+<p>默认轮询间隔为 15 分钟。如有需要，您也可以<a href="/home-assistant/common-tasks/general/#defining-a-custom-polling-interval">定义自定义轮询间隔</a>。</p>
+<p>来自 <a rel="external nofollow" target="_blank" href="https://www.synology.com/en-us/surveillance">Surveillance Station</a> 的摄像头或家庭模式开关将每 30 秒获取一次。如果您不希望 NAS 被如此频繁地获取，请禁用这些实体。</p>
+  </div>
+</div>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p>当 SSDP 在同一子网上拥有两个或更多不同 IP 地址网卡的 NAS 上启用时，会发生采用循环。NAS 将被多次检测到并带有不同的 IP 地址，集成会采用“新”检测到的 IP，从而导致重新加载。要解决此问题，可以<a rel="external nofollow" href="https://kb.synology.com/en-id/DSM/help/DSM/AdminCenter/file_service_advanced_introduction?version=7" target="_blank">在 NAS 上停用 SSDP</a>，或使用网卡绑定，使只有一个 IP 地址存在。</p>
+  </div>
+</div>
+<h2>单独的用户配置 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>您必须授予该用户管理员权限，因为由于 Synology DSM API 的结构，此集成的基本功能需要这些权限。</p>
+  </div>
+</div>
+<p>在创建用户时，可以拒绝其访问所有位置和应用程序。这样，该用户将无法登录 Web 界面或查看 Synology NAS 上的任何文件。它仍然可以通过 API 读取利用率和存储信息。</p>
+<p>如果您想添加来自 <a rel="external nofollow" target="_blank" href="https://www.synology.com/surveillance">Surveillance Station</a> 的摄像头，该用户需要 <a rel="external nofollow" target="_blank" href="https://www.synology.com/surveillance">Surveillance Station</a> 的应用程序权限。</p>
+<p>如果您想使用来自 <a rel="external nofollow" target="_blank" href="https://www.synology.com/en-us/dsm/feature/file_sharing">File Station</a> 的共享文件夹作为 <span class="terminology">backup<span class="terminology-tooltip">Home Assistant 内置了创建包含配置副本文件的功能。这可用于恢复您的 Home Assistant 以及迁移到新系统。备份功能适用于所有<a href="/home-assistant/installation/#about-installation-types">安装类型</a>。<a class="terminology-link" href="/home-assistant/common-tasks/general/backups/"> [Learn more]</a></span></span> 备份位置，该用户需要 <a rel="external nofollow" target="_blank" href="https://www.synology.com/en-us/dsm/feature/file_sharing">File Station</a> 的应用程序权限，以及对特定<a rel="external nofollow" target="_blank" href="https://kb.synology.com/en-us/DSM/help/DSM/AdminCenter/file_share_desc">共享文件夹</a>的读/写权限。</p>
+<h3>两步验证或双因素认证 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<p>如果您在 <strong>Control Panel &gt; Security &gt; Account &gt; 2-Factor Authentication</strong> 下勾选了“Enforce 2-step verification for the following users”选项，则需要先为刚创建的用户配置两步验证/一次性密码（OTP），然后该用户的凭据才能在 Home Assistant 中使用。</p>
+<p>请确保先退出您的“普通”用户账户，然后使用专门为 Home Assistant 创建的单独用户登录。DSM 将引导您完成为该用户设置一次性密码的过程，之后您就可以在 Home Assistant 的前端配置界面中使用它。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>如果您拒绝了该用户访问所有位置和应用程序，那么在使用此单独用户登录时收到一条提示您无权访问 DSM 的消息是正常的。如上所述，您不需要访问 DSM，Home Assistant 仍然能够从您的 NAS 读取统计数据。</p>
+  </div>
+</div>
+<h2>备份位置 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>NAS 也可以用作 <span class="terminology">backup<span class="terminology-tooltip">Home Assistant 内置了创建包含配置副本文件的功能。这可用于恢复您的 Home Assistant 以及迁移到新系统。备份功能适用于所有<a href="/home-assistant/installation/#about-installation-types">安装类型</a>。<a class="terminology-link" href="/home-assistant/common-tasks/general/backups/"> [Learn more]</a></span></span> 备份位置，而无需将 NAS 作为网络驱动器添加到 Home Assistant（<em>这需要 DSM 6.0 及更高版本</em>）。为此，您需要为该用户设置正确的权限（<em>参见上文<a href="#separate-user-configuration">单独的用户配置</a></em>），之后，您就可以在集成选项中选择共享文件夹并定义一个相对路径作为备份位置（<a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a> &gt; <strong>Synology DSM</strong> &gt; <em>选择实例</em> &gt; <strong>Configure</strong>）</p>
+<p>配置备份位置后，如果您希望自动备份存储在 NAS 上，请<a href="/home-assistant/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups">将其启用为自动备份的位置</a>。</p>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p>不要手动删除或重命名 NAS 上备份路径中的文件。这可能导致备份无法再被读取或恢复。</p>
+  </div>
+</div>
+<h3>示例 <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<p>假设有一个名为 <code>HA Backup</code> 的共享文件夹，其中包含两个目录：<code>production_instance</code> 和 <code>test_instance</code>。</p>
+<h4>使用已存在的路径 <a class="title-link" name="-5" href="#-5"></a>
+</h4>
+<ol>
+<li>选择 <code>HA Backup</code> 作为共享文件夹。</li>
+<li>将 <code>production_instance</code> 定义为备份路径（<em>不带末尾斜杠</em>）。
+<ul>
+<li>
+<strong>结果</strong>：现有的 <code>production_instance</code> 将被用作备份位置。</li>
+</ul>
+</li>
+</ol>
+<h4>使用不存在的路径 <a class="title-link" name="-6" href="#-6"></a>
+</h4>
+<ol>
+<li>选择 <code>HA Backup</code> 作为共享文件夹。</li>
+<li>将 <code>cottage_instance</code> 定义为备份路径（<em>不带末尾斜杠</em>）。
+<ul>
+<li>
+<strong>结果</strong>：在第一次备份期间，将在共享文件夹 <code>HA Backup</code> 中创建一个新目录 <code>cottage_instance</code>。</li>
+</ul>
+</li>
+</ol>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p>备份路径中的子目录需要用常规斜杠 <code>/</code> 分隔。例如：<code>home-assistant/prod_instance</code>。</p>
+  </div>
+</div>
+<h2>传感器 <a class="title-link" name="-7" href="#-7"></a>
+</h2>
+<h3>CPU 利用率传感器 <a class="title-link" name="cpu-" href="#cpu-"></a>
+</h3>
+<p>报告 NAS 当前和综合 CPU 利用率的实体。有一些传感器报告按用户、系统和其他分类的当前 CPU 负载。默认情况下仅启用用户传感器。</p>
+<p>还有综合 CPU 负载传感器。这些传感器报告整个 NAS 的总 CPU 负载。可用作当前、1 分钟、5 分钟和 15 分钟负载传感器。默认情况下，1 分钟负载传感器被禁用。</p>
+<h3>内存利用率传感器 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>报告 NAS 当前和综合内存及交换分区利用率的实体。这些传感器包括已安装的总量、当前空闲量以及内存使用百分比。</p>
+<h3>网络传感器 <a class="title-link" name="-9" href="#-9"></a>
+</h3>
+<p>报告 NAS 当前网络传输速率的实体。上传和下载传感器均可用。</p>
+<h3>常规传感器 <a class="title-link" name="-10" href="#-10"></a>
+</h3>
+<p>报告 NAS 内部温度和运行时间的实体。运行时间传感器<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity">默认禁用</a>。</p>
+<h3>磁盘传感器 <a class="title-link" name="-11" href="#-11"></a>
+</h3>
+<p>报告 NAS 内每个驱动器的内部温度、状态（如 Synology DSM 中所示）和 SMART 状态的实体。SMART 状态传感器默认禁用。</p>
+<h3>存储空间传感器 <a class="title-link" name="-12" href="#-12"></a>
+</h3>
+<p>报告 NAS 内每个存储空间的状态、总大小（TB）、已用大小（TB）、存储空间使用百分比、平均磁盘温度和最高磁盘温度的实体。默认情况下，总大小和最高磁盘温度传感器被禁用。</p>
+<h2>二进制传感器 <a class="title-link" name="-13" href="#-13"></a>
+</h2>
+<h3>常规传感器 <a class="title-link" name="-14" href="#-14"></a>
+</h3>
+<p>报告 NAS 安全状态的实体。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>安全状态对应于 DSM Security Advisor 的分析结果。例如，<code>Update</code> 属性的 <code>outOfDate</code> 状态不仅反映已安装 DSM 版本的更新状态，还反映已安装 DSM 套件的状态。</p>
+  </div>
+</div>
+<h3>磁盘传感器 <a class="title-link" name="-15" href="#-15"></a>
+</h3>
+<p>与<a href="#disk-sensors">普通磁盘传感器</a>类似，有一些二进制传感器报告每个驱动器的状态。这些传感器报告驱动器是否超过了检测到的坏扇区的最大阈值，以及驱动器的剩余寿命是否低于阈值。</p>
+<h2>开关 <a class="title-link" name="-16" href="#-16"></a>
+</h2>
+<p>有一个开关可用于启用/禁用 <a rel="external nofollow" target="_blank" href="https://www.synology.com/surveillance">Surveillance Station</a> 的家庭模式。</p>
+<h2>摄像头 <a class="title-link" name="-17" href="#-17"></a>
+</h2>
+<p>对于在 <a rel="external nofollow" target="_blank" href="https://www.synology.com/surveillance">Surveillance Station</a> 中添加的每个摄像头，都会在 Home Assistant 中创建一个摄像头。</p>
+<h2>按钮 <a class="title-link" name="-18" href="#-18"></a>
+</h2>
+<h3>重启 <a class="title-link" name="-19" href="#-19"></a>
+</h3>
+<p>重启 NAS。</p>
+<h3>关机 <a class="title-link" name="-20" href="#-20"></a>
+</h3>
+<p>关闭 NAS。</p>
+<p>要通过自动化或脚本重启或关闭 NAS，请使用<a href="/home-assistant/actions/button.press/"><strong>按下按钮</strong></a>动作来定位按钮实体。</p>
+<h2>选择器 <a class="title-link" name="-21" href="#-21"></a>
+</h2>
+<h3>风扇速度模式 <a class="title-link" name="-22" href="#-22"></a>
+</h3>
+<ul>
+<li>
+<strong>风扇速度模式</strong>
+<ul>
+<li>
+<strong>描述</strong>：系统风扇速度的模式（如果您的 NAS 支持此功能）。</li>
+<li>
+<strong>选项</strong>：低功耗模式（<em>仅部分设备支持</em>）、静音模式、凉爽模式、全速模式。</li>
+</ul>
+</li>
+</ul>
+<h2>更新 <a class="title-link" name="-23" href="#-23"></a>
+</h2>
+<h3>DSM 更新 <a class="title-link" name="dsm-" href="#dsm-"></a>
+</h3>
+<p>显示已安装的 DSM 版本以及适用于您的 NAS 的最新可用版本的实体，并带有指向发行说明的链接。</p>
+<h3>套件更新 <a class="title-link" name="-24" href="#-24"></a>
+</h3>
+<p>为 NAS 上安装的每个套件创建一个实体，并以该套件命名，例如 <strong>Audio Station update</strong>。它显示已安装的版本以及套件中心中可用的最新版本。在可用的情况下，它包括发行说明以及指向 Synology 网站上完整发行说明的链接。套件中心未列出的套件不包含在内。对于您稍后安装的套件，会自动添加实体，而您卸载的套件的实体会变为不可用。</p>
+<p>如果 NAS 无法加载套件中心目录（例如没有互联网访问），或者该套件不在其中（例如来自其他来源的套件），则最新版本为未知。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>更新实体是只读的。不支持从 Home Assistant 安装更新，因此它们不会出现在 <strong>Settings</strong> &gt; <strong>Updates</strong> 下。您仍然可以在设备页面上看到它们，并在自动化中使用它们。</p>
+  </div>
+</div>
+<h2>媒体来源 <a class="title-link" name="-25" href="#-25"></a>
+</h2>
+<p>为您的 <a rel="external nofollow" target="_blank" href="https://www.synology.com/en-global/dsm/feature/photos">Synology Photos</a> 提供了一个媒体来源。</p>
+<p>媒体来源 URI 的形式为 <code>media-source://synology_dsm/&lt;unique_id&gt;/&lt;album_id&gt;/&lt;image&gt;</code>。</p>
+<p>此媒体浏览器支持多个 Synology Photos 实例。<code>&lt;unique_id&gt;</code> 是 NAS 的 Home Assistant ID（<em>通常是 NAS 的序列号</em>）。使用媒体浏览器时，将鼠标悬停在 NAS 名称上即可找到此 ID。它会显示简单名称后跟唯一 ID，例如：<code>192.168.0.100:5001 - 18C0PEN253705</code>。</p>
+<p>要找到 <code>&lt;album_id&gt;</code>，您需要进入照片实例中的相册，该 ID 将显示在 URL 中，例如：<code>https://192.168.0.100:5001/#/album/19</code>，其中 19 就是相册 ID。<code>&lt;album_id&gt;</code> 为 0 时将包含所有图片。</p>
+<p>出于性能原因，媒体浏览器中最多显示 1000 张图片。</p>
+<h2>UPS 支持 <a class="title-link" name="ups-" href="#ups-"></a>
+</h2>
+<p>此集成不直接支持连接到 NAS 的 UPS 系统，但可以通过 <a href="/home-assistant/integrations/nut">Network UPS Tools (NUT)</a> 集成来实现。您需要在 NAS 设置中启用 UPS 支持，如 Synology 官方 <a rel="external nofollow" target="_blank" href="https://kb.synology.com/en-me/DSM/help/DSM/AdminCenter/system_hardware_ups">UPS</a> 文档中所述，然后通过 NUT 集成将 NAS 作为 UPS 服务器进行集成。以下是一个大致的分步指南：</p>
+<ol>
+<li>在 NAS 设置中的 <strong>Control Panel</strong> &gt; <strong>Hardware &amp; Power</strong> &gt; <strong>UPS</strong> 下激活 <strong>Enable UPS support</strong>。</li>
+<li>激活 <strong>Enable network UPS server</strong>。</li>
+<li>选择 <strong>Permitted Synology NAS Devices</strong> 并添加您的 Home Assistant 实例的 IP 地址。</li>
+<li>设置 <a href="/home-assistant/integrations/nut">Network UPS Tools (NUT)</a> 集成。
+<ul>
+<li>
+<strong>Host</strong>：您的 NAS 的 IP 地址或主机名。</li>
+<li>
+<strong>Port</strong>：保持默认值（<em>3493</em>）。</li>
+<li>
+<strong>Username</strong> 和 <strong>Password</strong>：保持为空，因为 NAS 不支持 NUT 服务器的凭据。</li>
+</ul>
+</li>
+</ol>
+<h2>故障排除 <a class="title-link" name="-26" href="#-26"></a>
+</h2>
+<p>无论如何，在报告问题时，请启用<a href="/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics">调试日志</a>，重启集成，一旦问题再次出现，就停止调试日志（<em>调试日志文件将自动开始下载</em>）。此外，<em>如果仍然可能</em>，请同时下载<a href="/home-assistant/integrations/diagnostics">诊断</a>数据。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。</p>
+<h3>“Transmission failed”错误 <a class="title-link" name="transmission-failed" href="#transmission-failed"></a>
+</h3>
+<p>NAS 上可能会出现意外情况，导致“Transmission failed”错误。在大多数情况下，可以通过重启 NAS 来解决此错误。</p>
+<h2>移除集成 <a class="title-link" name="-27" href="#-27"></a>
+</h2>
+<h3>从 Home Assistant 中移除集成实例 <a class="title-link" name="-home-assistant-" href="#-home-assistant-"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+<p>如果您不再使用单独创建的用户（<em>参见上文<a href="#separate-user-configuration">单独的用户配置</a></em>），请在 NAS 上的 <strong>Control Panel</strong> &gt; <strong>User &amp; Group</strong> &gt; <strong>User</strong> 下将其删除。如果您想保留该用户主目录中的任何数据（<em>例如 Home Assistant 备份</em>），请不要忘记先进行备份。</p>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/synology_dsm.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Fsynology_dsm%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20synology_dsm" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+synology_dsm%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/synology_dsm//logo.png' srcset='https://brands.home-assistant.io/_/synology_dsm/logo@2x.png 2x' /><a href='https://my.home-assistant.io/redirect/config_flow_start?domain=synology_dsm' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/config_flow_start.svg' /></a></div>
+
+  <div class='section'>Synology DSM  device 于 Home Assistant 0.32 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          占活跃安装的 9%</a>。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:download-network-outline'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Local Polling。</a>
+    </div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/synology_dsm" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+synology_dsm%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+synology_dsm%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+        
+        
+
+          
+          <div class="section">
+            我们非常感谢以下目前维护此集成的贡献者：<br />
+          </div>
+          <div class="section"><a rel="external nofollow" href="https://github.com/Quentame" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/Quentame?size=96" alt="@Quentame"/> @Quentame</a><br /><a rel="external nofollow" href="https://github.com/mib1185" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/mib1185?size=96" alt="@mib1185"/> @mib1185</a><br /></div>
+        
+    
+  </div>
+</section>
+
+
+<section id="category-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> 分类</h2>
+        <p class="integration-categories-intro">Synology DSM 列在以下分类下：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/integrations/category/computers_network/'>
+              <iconify-icon icon='mdi:server-network'></iconify-icon>
+              <span>Computers & network</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/computers_network/nas_servers/'>
+                  <iconify-icon icon='mdi:nas'></iconify-icon>
+                  <span>NAS & servers</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href='/home-assistant/integrations/category/security_safety/'>
+              <iconify-icon icon='mdi:shield-home'></iconify-icon>
+              <span>Security & safety</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/security_safety/cameras/'>
+                  <iconify-icon icon='mdi:cctv'></iconify-icon>
+                  <span>Cameras</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section><section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接性</h2>
+        <p class="integration-categories-intro">Synology DSM 通过以下方式连接：</p>
+        <ul class="integration-categories">
+          <li>
+            <iconify-icon icon='mdi:lan'></iconify-icon>
+            <span>Local network</span>
+          </li>
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8D%95%E7%8B%AC%E7%9A%84%E7%94%A8%E6%88%B7%E9%85%8D%E7%BD%AE">单独的用户配置</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%A4%E6%AD%A5%E9%AA%8C%E8%AF%81%E6%88%96%E5%8F%8C%E5%9B%A0%E7%B4%A0%E8%AE%A4%E8%AF%81">两步验证或双因素认证</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%A4%87%E4%BB%BD%E4%BD%8D%E7%BD%AE">备份位置</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#cpu-%E5%88%A9%E7%94%A8%E7%8E%87%E4%BC%A0%E6%84%9F%E5%99%A8">CPU 利用率传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%86%85%E5%AD%98%E5%88%A9%E7%94%A8%E7%8E%87%E4%BC%A0%E6%84%9F%E5%99%A8">内存利用率传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%BD%91%E7%BB%9C%E4%BC%A0%E6%84%9F%E5%99%A8">网络传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%B8%B8%E8%A7%84%E4%BC%A0%E6%84%9F%E5%99%A8">常规传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A3%81%E7%9B%98%E4%BC%A0%E6%84%9F%E5%99%A8">磁盘传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%AD%98%E5%82%A8%E7%A9%BA%E9%97%B4%E4%BC%A0%E6%84%9F%E5%99%A8">存储空间传感器</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8">二进制传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%B8%B8%E8%A7%84%E4%BC%A0%E6%84%9F%E5%99%A8-1">常规传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A3%81%E7%9B%98%E4%BC%A0%E6%84%9F%E5%99%A8-1">磁盘传感器</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%BC%80%E5%85%B3">开关</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%91%84%E5%83%8F%E5%A4%B4">摄像头</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8C%89%E9%92%AE">按钮</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%87%8D%E5%90%AF">重启</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%85%B3%E6%9C%BA">关机</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E9%80%89%E6%8B%A9%E5%99%A8">选择器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%A3%8E%E6%89%87%E9%80%9F%E5%BA%A6%E6%A8%A1%E5%BC%8F">风扇速度模式</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E6%96%B0">更新</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#dsm-%E6%9B%B4%E6%96%B0">DSM 更新</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A5%97%E4%BB%B6%E6%9B%B4%E6%96%B0">套件更新</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%9D%A5%E6%BA%90">媒体来源</a></li>
+<li class="toc-entry toc-h2"><a href="#ups-%E6%94%AF%E6%8C%81">UPS 支持</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#transmission-failed%E9%94%99%E8%AF%AF">“Transmission failed”错误</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

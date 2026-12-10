@@ -1,0 +1,76 @@
+blueprint:
+  name: 基于 CO2 提升 Duco 通风
+  description: 当 CO2 过高时提升 Duco 风扇转速，并在 CO2 回落后恢复自动模式。
+  domain: automation
+  input:
+    co2_sensor:
+      name: CO2 传感器
+      selector:
+        entity:
+          filter:
+            - integration: duco
+              domain: sensor
+              device_class: carbon_dioxide
+    fan:
+      name: Duco 风扇
+      selector:
+        entity:
+          filter:
+            - integration: duco
+              domain: fan
+    high_threshold:
+      name: CO2 高阈值
+      default: 1000
+      selector:
+        number:
+          min: 400
+          max: 5000
+          step: 50
+          unit_of_measurement: ppm
+    low_threshold:
+      name: CO2 低阈值
+      default: 800
+      selector:
+        number:
+          min: 400
+          max: 5000
+          step: 50
+          unit_of_measurement: ppm
+    boost_percentage:
+      name: 提升风扇百分比
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+triggers:
+  - trigger: numeric_state
+    entity_id: !input co2_sensor
+    above: !input high_threshold
+    id: boost
+  - trigger: numeric_state
+    entity_id: !input co2_sensor
+    below: !input low_threshold
+    id: auto
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: boost
+        sequence:
+          - action: fan.set_percentage
+            target:
+              entity_id: !input fan
+            data:
+              percentage: !input boost_percentage
+      - conditions:
+          - condition: trigger
+            id: auto
+        sequence:
+          - action: fan.set_percentage
+            target:
+              entity_id: !input fan
+            data:
+              percentage: 0

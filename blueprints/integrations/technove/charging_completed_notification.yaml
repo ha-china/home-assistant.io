@@ -1,0 +1,37 @@
+blueprint:
+  name: TechnoVE 充电完成时通知
+  description: >
+    当您的电动汽车在 TechnoVE 充电站完成充电时，发送通知或执行自定义操作。
+  domain: automation
+  author: Moustachauve
+  homeassistant:
+    min_version: 2024.2.0
+
+  input:
+    status_sensor:
+      name: TechnoVE 状态传感器
+      description: 选择要监控的 TechnoVE 状态传感器实体。
+      selector:
+        entity:
+          filter:
+            - integration: technove
+              domain: sensor
+              device_class: enum
+
+    actions:
+      name: 操作
+      description: >
+        充电完成时要执行的操作（例如，发送通知）。
+      default: []
+      selector:
+        action:
+
+mode: single
+
+triggers:
+  - trigger: state
+    entity_id: !input status_sensor
+    from: plugged_charging
+    to: plugged_waiting
+
+actions: !input actions

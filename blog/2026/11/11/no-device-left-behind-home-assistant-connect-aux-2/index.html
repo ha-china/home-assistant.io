@@ -1,0 +1,894 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>不让任何设备掉队：Home Assistant Connect AUX-2 - Home Assistant</title>
+    <meta name="author" content="Shay Redmond">
+    <meta name="description" content="借助 Connect AUX-2 让你现有的设备变智能：这款智能家居多功能工具支持音频串流、串口控制、Bluetooth、PoE 等众多功能。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2026/11/11/no-device-left-behind-home-assistant-connect-aux-2/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="不让任何设备掉队：Home Assistant Connect AUX-2">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2026/11/11/no-device-left-behind-home-assistant-connect-aux-2/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="借助 Connect AUX-2 让你现有的设备变智能：这款智能家居多功能工具支持音频串流、串口控制、Bluetooth、PoE 等众多功能。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/art.webp">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="不让任何设备掉队：Home Assistant Connect AUX-2">
+<meta name="twitter:description" content="借助 Connect AUX-2 让你现有的设备变智能：这款智能家居多功能工具支持音频串流、串口控制、Bluetooth、PoE 等众多功能。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/art.webp">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~1 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Shay Redmond">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%AF%8F%E4%B8%AA%E6%8E%A5%E5%8F%A3%E9%83%BD%E6%9C%89%E5%85%B6%E7%94%A8%E9%80%94">每个接口都有其用途</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E9%9F%B3%E9%A2%91%E8%AE%BE%E5%A4%87%E5%8F%98%E6%99%BA%E8%83%BD%E4%BA%86">被遗忘的音频设备变智能了</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%B2%E5%8F%A3%E7%BB%99%E4%BD%A0%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%8E%A7%E5%88%B6%E6%9D%83">串口给你真正的控制权</a></li>
+<li class="toc-entry toc-h2"><a href="#z-wave-%E6%94%BE%E5%9C%A8%E6%9C%80%E4%BD%B3%E4%BD%8D%E7%BD%AE">Z-Wave 放在最佳位置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%BF%E6%8D%A2%E4%BD%A0%E7%9A%84%E8%93%9D%E7%89%99%E6%9E%A2%E7%BA%BD">替换你的蓝牙枢纽</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E6%8A%98%E8%85%BE%E8%80%8C%E7%94%9F">为折腾而生</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%93%A6%E5%AF%B9%E4%BA%86%E5%AE%83%E6%9C%89-poe">哦对了……它有 PoE</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E6%AF%8F%E4%B8%AA%E4%BA%BA%E8%80%8C%E6%89%93%E9%80%A0">为每个人而打造</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "不让任何设备掉队：Home Assistant Connect AUX-2",
+        "item": "https://www.hasscn.top/home-assistant/blog/2026/11/11/no-device-left-behind-home-assistant-connect-aux-2/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>不让任何设备掉队：Home Assistant Connect AUX-2</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/shayredmond" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/shayredmond?size=64" alt="Shay Redmond">Shay Redmond</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-11-11T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> November 11, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/announcements/">Announcements</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/hardware/">Hardware</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <p><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-audio.webp" alt="Home Assistant Connect AUX-2 on a desk next to an amplifier, a speaker, and a vinyl record" style="border: 0;box-shadow: none;"></p>
+  
+  <p>今天，Nabu Casa 正式推出 <a href="/home-assistant/connect/aux-2/">Home Assistant Connect AUX-2</a>，这是一个小盒子，能让你家中的那些”不太智能”的设备焕发新生。可以把它想象成智能家居的多功能工具：它可以串流音频、控制 RS-232 串口设备、连接 Z-Wave 适配器，同时还能充当蓝牙枢纽。<em>而且</em>应大家的热切要求 🥁，它还配备了以太网供电（PoE）🎉，不过你也可以使用 USB 供电和 Wi-Fi。</p>
+<p>Connect AUX-2 的核心就是让你的旧设备重获新生。例如，它的音频串流功能可以让你那台音质出色却被遗忘的 hi-fi 音响，与现代智能扬声器同步播放。而借助串口控制，你可以把那些老旧（但仍然能用）的太阳能或暖通设备接入你的自动化系统，从而降低能耗。</p>
+<p>AUX-2 不仅仅是让旧设备变得更好。很多<em>新</em>设备也能借此获得新技能。跳过电视上的间谍软件，把它屏蔽在互联网之外，改用 AUX-2 来控制它；或者把你的 Connect ZWA-2 放到家中信号最佳的位置，同时用 PoE 供电。</p>
+<p style="text-align: center;"><strong>Connect AUX-2 今日起在全球发售，售价 $69 / €59。</strong></p>
+<p>我是 Shay，<a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Nabu Casa</a> 的产品经理。你们可能知道我们是制造官方 Home Assistant 硬件并运营 <a href="https://www.nabucasa.com/link/" target="_blank" rel="noopener">Home Assistant Link</a> 的团队。作为 Open Home Foundation 的商业合作伙伴之一，我们的工作有助于资助其使命——让智能家居保持私密、可持续，并由<em>你</em>来塑造。选择权与可持续性是该基金会的三大核心原则中的两项，它们也正是 Connect AUX-2 的核心：你可以按照<em>自己的</em>方式运营你的家，充分利用你已有的技术。在这篇文章中，我们将介绍 AUX-2 的诞生过程、它能为你的智能家居解锁的所有酷炫功能，以及我们为何如此兴奋地把它分享给社区。</p>
+<p style="text-align: center;"><a href="/home-assistant/connect/aux-2/#buy" class="button" style="display: inline-block; padding: 18px 48px; border-radius: 100px; font-size: 1.5rem; background-color: #005ebe; color: #fff; text-transform: uppercase;">立即购买</a></p>
+<a name="read-more"></a>
+<h2>每个接口都有其用途 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>Connect AUX-2 最初源于一个简单得多的想法。去年十月我们展示了<a href="/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/">便携式 Z-Wave</a> 之后，最初的概念是一个紧凑的小盒子，让 Connect ZWA-2 或 ZBT-2 能够通过以太网供电运行。大约在同一时间，我们也在探索如何把串口设备接入 Home Assistant。由于 PoE 占了 Connect AUX-2 大部分硬件成本，增加额外的接口竟然出奇地便宜。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-features.webp" alt="Diagram of Connect AUX-2 showing its Bluetooth antenna, digital and analog audio jack, Grove port, two serial ports, and USB-A port">接口众多，可能性更多</p>
+<p>这催生了我们的第一个想法：<em>把串口和 USB 设计合并起来（毕竟那个缩写里的 S 本来就代表 serial 串口 😁）</em>。但为什么要止步于此呢？随着 <a href="https://www.music-assistant.io/" target="_blank" rel="noopener">Music Assistant</a> 和 <a href="https://www.sendspin-audio.com/" target="_blank" rel="noopener external nofollow">Sendspin</a> 迅速变得越来越强大，增加一个模拟/数字二合一音频接口也就顺理成章。经过更多迭代之后，我们又为第二个串口、一个 Grove 接口和升级版蓝牙天线找到了用武之地。最终，我们不得不划下界线……否则它可能永远无法真正上市。这也引出了它的名字：AUX 代表 Audio（音频）和 USB，X 代表串口（serial）……而且听起来也很酷 😎</p>
+<p>所以，虽然我们增加了很多接口，但每一个都是经过深思熟虑的：我们认真考虑了它们如何独立工作、如何协同配合，以及它们在家中能承担的各种任务。打造一个具备所有这些功能的产品，也支撑着一个更大的愿景——确保 <a href="https://www.openhomefoundation.org/blog/proxy-all-the-things-no-device-left-behind/" target="_blank" rel="noopener">没有任何设备被落下</a>。最可持续的设备就是你已经拥有的设备，我们相信你应该有权选择让你那台完好无损的设备变得智能，而不是被迫更换它。现在，你可以用 Connect AUX-2 把一台设备从报废堆里拯救出来，或者把它从某个糟糕的专有云中拉回来，重新<em>置于</em>你的掌控之下（如果你这么做了，请一定告诉我们！）。无论是功放、串口设备还是传感器——AUX-2 都有一个接口能把它接入你的智能系统。</p>
+<h2>被遗忘的音频设备变智能了 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>市面上有很多被忽视的音频设备，音质出色，而且在本地二手市场上能以极低的价格淘到。这类设备很多都带有光纤数字音频输入（一种通过光纤线缆以光的形式传输声音的接口）和串口控制端口（一种用于命令的双向连接）。通过同时连接两者，Connect AUX-2 可以轻松把这些经典设备变成足以媲美大多数智能扬声器的东西。</p>
+<p>光纤音频为设备带来纯净、无损的 CD 级音质。而串口则让你能够控制音量、音源和电源，甚至从待机状态也能控制。这还让你可以关掉某些音频设备上维护不善的智能功能——这些功能在联网待机时往往浪费大量电能。而 AUX-2 的功耗从不超过一两瓦 🤏</p>
+<p>AUX-2 的数模转换器（DAC）——也就是把数字音频转换成声音的芯片——比 Voice Preview Edition 中使用的那个有了不小的提升，让你可以把它插入几乎任何 AUX 接口 😁 它的数字输出是真正的明星，让你自托管的 FLAC 音乐库能够以完美的清晰度播放。它还能感知音频线是模拟还是数字的，并自动把播放切换到正确的输出。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-music-assistant.webp" alt="Music Assistant grouping Connect AUX-2 with two Apple HomePods and a WiiM Amp Pro">许多扬声器通过 AUX-2 同步播放</p>
+<p><a href="https://www.music-assistant.io/" target="_blank" rel="noopener">Music Assistant</a> 是让整套系统如虎添翼的关键。它支持市面上 <a href="https://www.music-assistant.io/music-providers/" target="_blank" rel="noopener">几乎所有的流媒体服务</a>，还支持本地文件，把它们整合成一个统一的曲库，并始终选择质量最好的文件在 AUX-2 上播放。如果你有一段时间没用过 Music Assistant 了，那么在过去几个月里它取得了巨大的进步。具体来说，它引入了新的 <a href="https://www.sendspin-audio.com/" target="_blank" rel="noopener external nofollow">Sendspin 协议</a>，现在可以跨智能扬声器品牌同步音频。这意味着你可以把多个 AUX-2 组合在一起同步播放音乐，或者把它们与 HomePod、Sonos 扬声器等配对使用。看来声音也能穿越围墙花园 🎶</p>
+<h2>串口给你真正的控制权 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>说实话，你不会仅仅因为某个应用很难用就去更换你的太阳能逆变器或崭新的电视。但我们可以替换掉那个应用，顺便把你的数据也拿回来。几十年来，串口一直藏在这类设备的背面，而专业控制系统多年来依赖的正是它。我们甚至找到了将它与 Modbus 配合使用的方法（更多内容请看我们的深度解析 👇）。</p>
+<p>Home Assistant 已经支持一份快速增长的串口设备列表，而且它们的设置和使用极其简单。由于自带两个接口，你可以同时控制两台设备。只需为你的串口设备准备合适的线缆，插入 AUX-2，然后在 Home Assistant 中添加对应的集成即可。有些设备需要先在其设置中开启串口控制，然后就大功告成了。所以，如果你受够了你的 LG 电视监听你的家，就把它从网络中断开，改用 <a href="/home-assistant/integrations/lg_tv_rs232/">LG TV 串口集成</a> 😏</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:serial-port"></iconify-icon> Serial technical deep dive</p>
+  <div class="alert-content">
+<p><em>这对串口开发者来说是有用的信息，但大多数人大概可以跳过这一段。</em></p>
+<p>首先，我们选择了 RS-232 标准，因为它在我们测试的设备上是最常见的接口，但我们也发现了连接 RS-485 设备的方法。具体来说，使用 USB 接口搭配一个 15 美元的 RS-485 适配器，你就可以轻松连接 Modbus 设备。有了这两种标准，大多数串口设备都可以连接。</p>
+<p>另一个选择是 3.5 mm 串口接口，让你可以用已有的音频线缆连接 AV 功放和电视。别担心，出厂时我们在 3.5 mm 串口上贴了贴纸，以免人们把它误当成音频接口（这大概不会造成问题……但最好还是别试 😬）。</p>
+<p>其他设备会使用 DB9、RJ11、mini-DIN 等等，不胜枚举。我们曾尝试在背面加入其他接口（特别是想塞进 DB9），但最终发现转换线缆是应对这种多样性的更好方案。测试中我们还注意到，有些线缆会交换 RX 和 TX 的功能，于是我们决定在底部增加拨动开关，让人们可以放心购买任何线缆，确信它能正常工作（无需拆开检查 ✂️）。</p>
+  </div>
+</div>
+<h2>Z-Wave 放在最佳位置 <a class="title-link" name="z-wave-" href="#z-wave-"></a>
+</h2>
+<p>我们的 Zigbee 和 Z-Wave 适配器是市面上最强大的产品之一，在覆盖范围、简便性和可靠性方面都处于领先地位。但有时你的 Home Assistant 系统位于地下室或厚墙之后，而我们的 Connect ZWA-2 和 ZBT-2 只能通过 USB 工作，这意味着你被束缚在那个不太理想的位置。Connect AUX-2 让这些适配器可以放置在家中任何有网络连接的地方。</p>
+<p><em><strong>需要注意的重要一点：</strong></em> 我们已经用这种方案测试 Z-Wave 好几个月了，效果非常好。Zigbee 仍然很新，所以我们目前没有在营销页面上宣传这项功能。它确实能用，但我们希望有更多人测试之后，再宣传它适合日常使用。所以，任何能够测试的人，请在评论中告诉我们你的体验。</p>
+<p>我们强烈建议通过有线连接使用这些设备，而 PoE 能带来非常简洁的部署方案。虽然也可以使用 Wi-Fi（我们对 Connect ZWA-2 的测试显示<a href="/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/#performance">延迟仅有轻微增加</a>），但仍然存在不稳定的可能，或者在 Zigbee 的情况下干扰会增加。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-zwa-2.webp" alt="Connect AUX-2 with a Connect ZWA-2 plugged into its USB port, using a single Ethernet cable for power and data">PoE 让你获得相当干净的双线缆方案。</p>
+<p>我们一直没能搞定的是 Thread 连接；它对延迟实在太敏感，无法通过网络连接可靠运行。理论上，可以把 Connect ZBT-2 和 AUX-2 组合起来，做成一个独立于 Home Assistant 系统运行的 OpenThread 边界路由器，但这需要对串口通信进行大规模重写，而这项工作甚至还没有开始。</p>
+<h2>替换你的蓝牙枢纽 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>各种智能家居设备都在使用蓝牙；有些甚至让人以为它们云端连接的枢纽是连接它们的唯一方式。事实上，蓝牙设备直接连接到 Home Assistant 时往往工作得更好。Connect AUX-2 是我们首款专门用于连接蓝牙设备的设备（在 Home Assistant 中称为<a href="/home-assistant/connectivity/bluetooth/#bluetooth-proxy-remote-adapter">蓝牙代理</a>）。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-bluetooth.webp" alt="Close-up of the Connect AUX-2 circuit board with its metal Bluetooth antenna on the right">右边那块金属是一根非常强大的天线。</p>
+<p>无需刷机或配置：当你把 AUX-2 添加到 Home Assistant 时，它就会开始发现你家中周围的蓝牙设备。它配备了一根优化过的天线，你可以在家中放置多个以改善蓝牙连接。此外，当你使用以太网时，它就不再需要在 Wi-Fi 和蓝牙之间共享同一根天线，确保天线专注于本职工作。</p>
+<h2>为折腾而生 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>和所有官方 Home Assistant 设备一样，我们把 Connect AUX-2 打造成一款可以随意折腾的设备。它完全解锁，随时可以尝试新固件。想把它变成专用的 Squeezelite 或 Snapcast 串流器？尽情发挥吧 🛠️</p>
+<p>AUX-2 上的 Grove 接口提供了一种无需拆机就能为设备添加传感器的简便方法。它支持 GPIO 和 I2C 传感器，可以通过 AUX-2 测量温度、湿度或光照等。这些读数随后会显示在 Home Assistant 中，你可以在仪表盘和自动化中使用它们。例如，如果你正在用 AUX-2 监控机架上的不间断电源（UPS）或配电单元（PDU），为什么不加一个温度传感器来关注它的散热呢？这一切只需一个 5 美元的传感器和一点 ESPHome 构建就能实现。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-bottom.webp" alt="The underside of Connect AUX-2 showing four Phillips head screws and the RS-232 TX/RX swap switches">这几颗螺丝是你与内部构造之间唯一的阻隔。</p>
+<p>一如既往，我们从不使用卡扣或胶水；只需四颗十字螺丝，你就可以把整台设备拆开。我们还会发布所有 PCB 和 3D 打印文件，为改装社区助力。</p>
+<h2>哦对了……它有 PoE <a class="title-link" name="-poe" href="#-poe"></a>
+</h2>
+<p>我们最近四款产品可能都跳过了以太网供电（PoE），但 AUX-2 是<em>四合一产品</em>……所以按我们的计算，我们现在 PoE 和非 PoE 设备正好各占一半 😉 开个玩笑，我们知道你们当中有多少人热爱 PoE，我们自己也是忠实粉丝。对于刚接触它的人来说，PoE 允许你用一根以太网线缆同时向设备传输电力<em>和</em>数据，这意味着你可以把它放在任何能布线的地方，而无需附近有电源插座。对于安装人员或 DIY 高手来说，它提供了极佳的灵活性，而我们觉得这款设备与它完美契合，因为你可以用 AUX-2 做一些非常高级的事情。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-poe.webp" alt="The back of Connect AUX-2 with a reset button, USB-C power port, and PoE Ethernet port">用 USB 或 PoE 供电，用以太网或 Wi-Fi 连接。</p>
+<p>我们为把它做对付出了大量努力：我们在各种硬件上测试了 PoE 接口，确保它工作可靠，即使面对挑剔的网络设备也是如此。所以我们学到了很多，并能把经验应用到未来的产品中。现在我们只需要确保市场需求足够大。</p>
+<h2>为每个人而打造 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p>Connect AUX-2 对每个人来说都有点用处，但如果它超出了你的需求，那也没关系。你可能只想为你的 Connect ZWA-2 提供 PoE，或者需要一个蓝牙枢纽的替代品。我们的硬件始终着眼于推动开发，今年串口功能突飞猛进、更多 Zigbee 适配器现在可以通过网络工作，这些都不是巧合。这些能力现在已经内置于 ESPHome 和 Home Assistant 中，所以你可以 DIY 一个适合自己的方案。</p>
+<p>正如我们常说的，购买我们的产品就是在为开发投资。这就是这个社区的力量：每个人都能从我们共同构建的东西中受益。而我们都有着同一个目标——充分利用家中已有的设备。所以，快到评论区告诉我们你用 AUX-2 做出了什么吧！</p>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2026/11/11/no-device-left-behind-home-assistant-connect-aux-2/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2026%2F11%2F11%2Fno-device-left-behind-home-assistant-connect-aux-2%2F&text=%E4%B8%8D%E8%AE%A9%E4%BB%BB%E4%BD%95%E8%AE%BE%E5%A4%87%E6%8E%89%E9%98%9F%EF%BC%9AHome+Assistant+Connect+AUX-2+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2026%2F11%2F11%2Fno-device-left-behind-home-assistant-connect-aux-2%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%AF%8F%E4%B8%AA%E6%8E%A5%E5%8F%A3%E9%83%BD%E6%9C%89%E5%85%B6%E7%94%A8%E9%80%94">每个接口都有其用途</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E9%9F%B3%E9%A2%91%E8%AE%BE%E5%A4%87%E5%8F%98%E6%99%BA%E8%83%BD%E4%BA%86">被遗忘的音频设备变智能了</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%B2%E5%8F%A3%E7%BB%99%E4%BD%A0%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%8E%A7%E5%88%B6%E6%9D%83">串口给你真正的控制权</a></li>
+<li class="toc-entry toc-h2"><a href="#z-wave-%E6%94%BE%E5%9C%A8%E6%9C%80%E4%BD%B3%E4%BD%8D%E7%BD%AE">Z-Wave 放在最佳位置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%BF%E6%8D%A2%E4%BD%A0%E7%9A%84%E8%93%9D%E7%89%99%E6%9E%A2%E7%BA%BD">替换你的蓝牙枢纽</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E6%8A%98%E8%85%BE%E8%80%8C%E7%94%9F">为折腾而生</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%93%A6%E5%AF%B9%E4%BA%86%E5%AE%83%E6%9C%89-poe">哦对了……它有 PoE</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E6%AF%8F%E4%B8%AA%E4%BA%BA%E8%80%8C%E6%89%93%E9%80%A0">为每个人而打造</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

@@ -1,0 +1,2007 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts. Perfect to run on a...">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/posts/24/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Home Assistant">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/posts/24/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts. Perfect to run on a Raspberry Pi or a local server.">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Home Assistant">
+<meta name="twitter:description" content="Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts. Perfect to run on a Raspberry Pi or a local server.">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="  blog-index blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              
+<h1 class="title indent">博客</h1>
+
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/06/18/community-highlights/">社区精选：第26期</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/klaasnicolaas" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/klaasnicolaas?size=64" alt="Klaas Schoute">Klaas Schoute</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-06-18T01:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> June 18, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/community/">Community</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p>第26期 Home Assistant 社区精选！我们的社区里出现了一些有趣的东西，我们认为值得分享。</p>
+<p>你想为下一期分享一些内容吗？
+了解<a href="/home-assistant/blog/2021/06/18/community-highlights/#got-a-tip-for-the-next-edition">如何分享</a>的信息。</p>
+<p>./Klaas <br>
+<em>Home Assistant Energy 实习生</em></p>
+<h2>为你的 ESPHome 项目充电 <a class="title-link" name="-esphome-" href="#-esphome-"></a>
+</h2>
+<hr>
+<div style="margin:0 auto; text-align:center; margin-bottom:15px">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/du38Oir_xp8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p>说到有趣的东西，你有没有看到 <a target="_blank" href="https://esphome.io">ESPHome</a> 带来了哪些酷炫的新功能？在<a href="/home-assistant/blog/2021/06/16/power-up-your-esp-projects/">这篇博客</a>中了解更多。</p>
+<h2>本周蓝图 <a class="title-link" name="" href="#"></a>
+</h2>
+<hr>
+<p><a href="https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fgist.github.com%2FDanielbook%2F7814e7eb32e880b2d7c3fb5ba8430f4f" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/blueprint_import.svg"></a></p>
+<p>本周的蓝图来自 <a href="https://community.home-assistant.io/u/danielbook">danielbook</a>，
+他创建了一个蓝图，可以根据运动和亮度传感器打开房间的灯光。你回家后就不会再摸黑了 😉 试试吧！在<a href="https://community.home-assistant.io/t/simple-motion-activation-blueprint-with-illuminance-taken-into-account/308735">社区论坛</a>上了解更多，或者点击 My 按钮将这个自动化安装到你的实例中！</p>
+<h2>Floor3D 卡片 <a class="title-link" name="floor3d-" href="#floor3d-"></a>
+</h2>
+<hr>
+<div style="margin:0 auto; text-align:center; margin-bottom:15px">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/M1zlIneB3e0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p>上次我们分享了一个<a href="/home-assistant/blog/2021/06/11/community-highlights/#floorplan-dashboard">带平面图的仪表盘</a>，这次是来自 <a rel="external nofollow" target="_blank" href="https://github.com/adizanni">adizanni</a> 的
+<a rel="external nofollow" target="_blank" href="https://github.com/adizanni/floor3d-card">floor3D 卡片</a>，
+你可以用它来开始制作自己的平面图。</p>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/adizanni/floor3d-card"><img style="border: 0;" src="https://gh-card.dev/repos/adizanni/floor3d-card.svg"></a></p>
+<h2>Lovelace 仪表盘 <a class="title-link" name="lovelace-" href="#lovelace-"></a>
+</h2>
+<hr>
+<p>本周我们又有了一个新的 Lovelace 仪表盘，带来必要的灵感 😄 这次是来自 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/user/suckfail/">suckfail</a> 的
+<a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant/comments/nzn9u9/current_ha_dashboard_updated/">仪表盘</a>，
+其中包含各种卡片。如果你想了解更多，请查看 Reddit 上的评论区。</p>
+<div style="margin:0 auto; text-align:center; margin-bottom:15px">
+    <iframe id="reddit-embed" src="https://www.redditmedia.com/r/homeassistant/comments/nzn9u9/current_ha_dashboard_updated/?ref_source=embed&amp;ref=share&amp;embed=true" sandbox="allow-scripts allow-same-origin allow-popups" style="border: none;" height="528" width="640" scrolling="no"></iframe>
+</div>
+<p>你也想让自己的仪表盘出现在社区精选中吗？把它发布到 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">Reddit</a> 上，也许我会为下一期挑选它。</p>
+<h2>家务追踪器 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<hr>
+<div style="margin:0 auto; text-align:center">
+    <a href="https://community.home-assistant.io/t/created-a-chore-tracker-with-points-system-in-home-assistant/316175" target="_blank">
+        <img src="/home-assistant/images/blog/2021-06-18-community-highlights/chores.png" alt="Preview of the chores tracker" style="border: 0;box-shadow: none;width:40%;margin-bottom:15px;">
+    </a>
+</div>
+<p>你是否厌倦了总是做那些家务，或者孩子们就是不想把洗碗机里的碗碟拿出来？用 <a href="https://community.home-assistant.io/u/djbrooks022">djbrooks022</a> 制作的
+<a href="https://community.home-assistant.io/t/created-a-chore-tracker-with-points-system-in-home-assistant/316175">家务追踪器</a> 让它变得更有趣，
+每完成一项家务你都可以赚取积分！</p>
+<p>想开始使用吗？那么在<a href="https://community.home-assistant.io/t/created-a-chore-tracker-with-points-system-in-home-assistant/316175">这里</a>找到所有信息。</p>
+<h2>有下一期的建议吗？ <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<hr>
+<p>你是否看到（或制作）了使用 Home Assistant 的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或有趣的东西？</p>
+<p><a href="/home-assistant/suggest-community-highlight">点击这里向我们发送你的社区精选建议</a>。</p>
+<p>另外，别忘了通过社交媒体与我们分享你的作品：</p>
+<ul>
+<li>发推！记得提及 <a rel="external nofollow" target="_blank" href="https://www.twitter.com/home_assistant">@home_assistant</a>
+</li>
+<li>在我们的 <a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/HomeAssistant">Facebook 群组</a>上分享</li>
+<li>发布到我们的 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">subreddit</a>
+</li>
+<li>在 Instagram 上标记 <a rel="external nofollow" target="_blank" href="https://www.instagram.com/homeassistant">@homeassistant</a>
+</li>
+<li>或者通过聊天，在 <a href="https://www.home-assistant.io/join-chat">#lounge at Discord</a> 给我们留言</li>
+</ul>
+<p>下期再见！</p>
+
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/06/16/power-up-your-esp-projects/">为你的 ESP8266 和 ESP32 项目赋能：基于浏览器的安装，并通过 Bluetooth LE 配置 Wi-Fi</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/balloob" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/balloob?size=64" alt="Paulus Schoutsen">Paulus Schoutsen</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-06-16T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> June 16, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/announcements/">Announcements</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p>ESP8266 和 ESP32 是中国公司乐鑫（Espressif）生产的微控制器。
+微控制器是处理器性能、内存和空间都很小的微型计算机，可以与传感器交互、发送红外指令以及完成许多其他事情。</p>
+<p>凭借 ESP 设备，乐鑫取得了令人瞩目的成就：它们的设备带有 Wi-Fi，兼容流行的 Arduino 微控制器代码，而且价格便宜。便宜到什么程度？从中国包邮 5 美元（<a rel="external nofollow" target="_blank" href="https://www.aliexpress.com/item/1005002354577296.html">AliExpress</a>），或者 <a rel="external nofollow" target="_blank" href="https://www.amazon.com/dp/B07QCP2451">Amazon</a> 上 15 美元两个。正因为如此便宜，它们成为了物联网产品中微控制器的事实标准，无论是制造商还是 DIY 领域的创作者都在使用。</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2021-06-power-up-your-esp-projects/quindor-drzzs-esp32-wled.png" alt="Quindor 和 DrZzs 在玩基于 ESP32、运行 WLED 的 QuinLED">
+  Quindor 和 DrZzs 在玩基于 ESP32、运行 WLED 的 QuinLED
+  （<a rel="external nofollow" href="https://www.youtube.com/watch?v=lXHQ5iTpCfg" target="_blank">YouTube</a>）
+</p>
+<p>微控制器只是计算机，没有软件就毫无用处。<a target="_blank" href="https://www.esphome.io">ESPHome</a>、<a rel="external nofollow" target="_blank" href="https://wled.me">WLED</a> 和
+<a rel="external nofollow" target="_blank" href="https://tasmota.github.io/docs/">Tasmota</a> 等开源软件让用户能够把 ESP8266 和 ESP32 设备变成强大的小机器，可以收集信息并控制设备。在你的家中，微控制器是眼睛和耳朵，而 Home Assistant 是大脑。</p>
+<p>但这些项目都有一个共同的问题：入门困难。我们发现了三个痛点：</p>
+<ol>
+<li>在微控制器上安装软件。</li>
+<li>将微控制器连接到你的无线网络。</li>
+<li>配置微控制器上的软件。</li>
+</ol>
+<p>这些痛点阻碍了创作者触达更广泛的受众。让本地家庭自动化取得成功是我们的使命，而这些项目及其解锁的所有可能性，都是其中重要的一部分。</p>
+<p><strong>今天，我们推出一些让微控制器使用起来更简单的功能。</strong></p>
+<h2>使用人人都懂的术语 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>我们将开始使用用户能理解的词汇，而不是把技术术语强加给他们。像_“固件”<em>和</em>“刷机”_这样的术语虽然准确，但对没有经验的用户来说弊大于利。它们会让用户还没开始就感到不安。</p>
+<p>因此，我们把 ESPHome 仪表盘中的_“上传固件”<em>改成了</em>“安装”_。我们也鼓励其他项目这样做。</p>
+<p>随着用户继续把玩微控制器，事情会变得更技术化。但这一改变可能正是让他们真正坚持下去的那一点点动力。</p>
+<h2>ESP Web Tools：通过浏览器在微控制器上安装项目 <a class="title-link" name="esp-web-tools" href="#esp-web-tools"></a>
+</h2>
+<p>我们创建了 <a rel="external nofollow" target="_blank" href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>。ESP Web Tools 让项目网站能够提供出色的入门体验，用户可以通过浏览器在微控制器上安装软件。用户只需将微控制器连接到电脑，然后点击网站上的安装按钮即可。ESP Web Tools 会自动为你的微控制器选择正确的构建版本并进行安装。</p>
+<p>这适用于 ESP8266 和 ESP32，以及这些设备的任何项目。这项技术由 Web Serial 驱动，这是一个用于串口通信的 Web 标准，已包含在 Google Chrome 和 Microsoft Edge 中。</p>
+<p>ESP Web Tools 已经被 <a rel="external nofollow" target="_blank" href="https://wled.me">WLED</a> 和 <a rel="external nofollow" target="_blank" href="https://github.com/letscontrolit/ESPEasy">ESPEasy</a> 采纳，作为其入门流程的一部分。</p>
+<div class="videoWrapper">
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/k88BS8zgWq0" frameborder="0" allowfullscreen></iframe>
+</div>
+<p><a rel="external nofollow" target="_blank" href="https://esphome.github.io/esp-web-tools/#add-website">了解如何将 ESP Web Tools 添加到你的网站</a></p>
+<p>如果你手头有 ESP32 或 ESP8266 设备，可以在这里直接试用：</p>
+<center style="margin-bottom: 25px">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script><esp-web-install-button manifest="https://esphome.github.io/esp-web-tools/static/firmware_build/manifest.json"></esp-web-install-button>
+</center>
+<p>ESP Web Tools 使用了来自 <a rel="external nofollow" target="_blank" href="https://www.adafruit.com">Adafruit</a> 的 <a rel="external nofollow" target="_blank" href="https://github.com/MakerMelissa">@MakerMelissa</a> 编写的<a rel="external nofollow" target="_blank" href="https://github.com/adafruit/Adafruit_WebSerial_ESPTool">代码</a>。我们目前依赖一个增强的分支（fork），它可以适应更广泛的使用场景，包括我们的场景。我们已提交了一个 pull request，希望将我们的更改贡献回上游。</p>
+<p><a rel="external nofollow" target="_blank" href="https://esphome.github.io/esp-web-tools/">ESP Web Tools 网站</a></p>
+<p><em>注意：我们不喜欢使用并非在所有浏览器中都可用、也无法通过其他方式提供的技术。但在这个案例中，利大于弊。我们希望 Firefox 和 WebKit 将来能增加对 Web Serial 的支持。</em></p>
+<h2>Improv Wi-Fi：通过低功耗蓝牙配置 Wi-Fi 凭据的开放标准 <a class="title-link" name="improv-wi-fi-wi-fi-" href="#improv-wi-fi-wi-fi-"></a>
+</h2>
+<p>我们创建了 <a rel="external nofollow" target="_blank" href="https://www.improv-wifi.com">Improv Wi-Fi</a>。Improv Wi-Fi 是一个免费开放的标准，任何人都可以使用它，为用户提供一种友好的方式将设备连接到无线网络。</p>
+<p class="img">
+<img src="/home-assistant/images/improv-logo.svg" alt="Improv Wi-Fi 标志" style="width: 100%">
+</p>
+<p>对于开源固件，让设备连接到无线网络有两种流行的方式。一种是设备自己建立一个无线网络，你需要用手机或笔记本电脑连接到它；另一种是用户在安装之前把网络和密码编译进固件。这两种方法都很困难且容易出错，用户体验很差。</p>
+<p>看看现成的产品，你会看到另一种方式：通过低功耗蓝牙（BLE）将 Wi-Fi 凭据发送到设备。BLE 允许用户在出现问题时立即获得反馈。这项技术被许多产品使用，但目前还没有可以免费实现的开放标准。Improv Wi-Fi 就是一个可以免费实现的开放标准。</p>
+<p>开源项目通常把控制界面作为网站托管在 ESP 设备上。Improv Wi-Fi 支持这种方式，配置完成后，用户可以被重定向到一个 URL 以完成入门流程。</p>
+<div class="videoWrapper">
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/AdCsX7Ni6Jc" frameborder="0" allowfullscreen></iframe>
+</div>
+<p>Improv Wi-Fi 现在就可以用于为运行 <a target="_blank" href="https://www.esphome.io">ESPHome</a> 的 ESP32 微控制器配置网络（ESP8266 设备不支持 BLE）。用户很快就能通过 Home Assistant 的 Android 和 iOS 应用使用 Improv Wi-Fi 服务来配置设备。所有这些实现都是开源的，可以用在你的项目中。</p>
+<p>Improv Wi-Fi 还以按钮的形式提供网页版本，可以添加到你的网站上。这让用户可以在任何支持 Web Bluetooth 的浏览器中配置和设置设备。</p>
+<p>如果你在上一节中使用过安装按钮，但还没有将它连接到无线网络，可以在这里完成该设备的入门配置：</p>
+<center style="margin-bottom: 25px">
+<script type="module" src="https://www.improv-wifi.com/sdk-js/launch-button.js"></script><improv-wifi-launch-button></improv-wifi-launch-button>
+</center>
+<p><a rel="external nofollow" target="_blank" href="https://www.improv-wifi.com">Improv Wi-Fi 网站</a></p>
+<h2>ESPHome 仪表盘：简化与精简 <a class="title-link" name="esphome-" href="#esphome-"></a>
+</h2>
+<p>使用 <a target="_blank" href="https://www.esphome.io">ESPHome</a> 时，用户不需要给微控制器编程，而是对它们进行配置。告诉 ESPHome 你的 ESP 设备的 3 号引脚上有一个温度传感器，ESPHome 就会在你的 ESP 设备上安装定制软件，使这些信息在 Home Assistant 中可用。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example ESPHome configuration</span>
+<span class="na">sensor</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">dht</span>
+    <span class="na">pin</span><span class="pi">:</span> <span class="s">D2</span>
+    <span class="na">temperature</span><span class="pi">:</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Living</span><span class="nv"> </span><span class="s">Room</span><span class="nv"> </span><span class="s">Temperature"</span>
+    <span class="na">humidity</span><span class="pi">:</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Living</span><span class="nv"> </span><span class="s">Room</span><span class="nv"> </span><span class="s">Humidity"</span>
+    <span class="na">update_interval</span><span class="pi">:</span> <span class="s">60s</span>
+</code></pre></div></div>
+<p class="img">
+<img src="/home-assistant/images/blog/2021-06-power-up-your-esp-projects/dht22.png" alt="上面的 ESPHome 示例在 Home Assistant 中的显示效果">
+</p>
+<p>ESPHome 仪表盘已更新，为新建配置提供了一个简化和精简的向导。现在你只需输入项目名称和 Wi-Fi 凭据，它就会通过浏览器将其安装到你的 ESP 设备上。之后的所有更新都将通过无线方式进行。</p>
+<div class="videoWrapper">
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/luE1hjCf3HI" frameborder="0" allowfullscreen></iframe>
+</div>
+<h2>ESPHome：拥抱项目 <a class="title-link" name="esphome" href="#esphome"></a>
+</h2>
+<p>我们希望让创作者能够轻松销售由 ESPHome 驱动、提供出色用户体验的产品。ESPHome 项目拥抱本地控制，并与 Home Assistant 完美集成，因此我们的用户每多买一个 ESPHome 产品，都是一次胜利。</p>
+<p>为了让产品安装后创作者和用户之间更容易保持联系，项目现在可以在其固件中添加项目标识符和版本（<a target="_blank" href="https://www.esphome.io/components/esphome.html#project-information">文档</a>）。在今天的版本中，这些信息将显示在设备信息、日志输出和 mDNS 发现信息中。</p>
+<p>我们的目标是通过显示项目标志、文档和问题页面的链接，并支持安装更新，将项目更紧密地集成到 ESPHome 仪表盘中。</p>
+<h2>我们为什么要构建这些 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>Home Assistant 的使命是让本地家庭自动化成为基于云的解决方案的可行替代方案，并让每个人都能使用。</p>
+<p>为了实现这一使命，我们成立了 Nabu Casa 公司。Nabu Casa 与社区一起开发 Home Assistant 和 ESPHome，其资金完全来自支持这一使命的人们。没有投资者，也没有贷款。</p>
+<p>如果你想为我们的工作提供资金支持，请订阅 <a target="_blank" href="https://www.nabucasa.com">Home Assistant Link</a>（前身为 Home Assistant Cloud）。</p>
+
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/06/11/community-highlights/">社区精选：第25期</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/klaasnicolaas" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/klaasnicolaas?size=64" alt="Klaas Schoute">Klaas Schoute</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-06-11T01:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> June 11, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/community/">Community</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p>Home Assistant 社区精选第 25 期！我们的社区里出现了一些有趣的东西，我们认为值得分享。</p>
+<p>另外，请留意下周三的 ESPHome 发布。我们将有一些很棒的公告！</p>
+<p>你想为下一期分享一些内容吗？
+有关<a href="/home-assistant/blog/2021/06/11/community-highlights/#got-a-tip-for-the-next-edition">如何分享</a>的信息。</p>
+<p>./Klaas <br>
+<em>Home Assistant 能源实习生</em></p>
+<h2>本周蓝图 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<hr>
+<p>有没有更多人在度假时会定时开关灯？</p>
+<p><a href="https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fcommunity.home-assistant.io%2Ft%2Fvacation-lighting-replay-historical-lighting%2F282435" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/blueprint_import.svg"></a></p>
+<p>本周的蓝图来自 <a href="https://community.home-assistant.io/u/timgiwo">timgiwo</a>，
+他创建了一个蓝图，可以重复你过去一周的灯光行为，让看起来像你仍然在家。试试吧！在<a href="https://community.home-assistant.io/t/vacation-lighting-replay-historical-lighting/282435">社区论坛</a>上了解更多信息，或点击 My 按钮将此自动化安装到你的实例中！</p>
+<h2>滑块按钮卡片 <a class="title-link" name="-6" href="#-6"></a>
+</h2>
+<hr>
+<div style="margin:0 auto; text-align:center">
+    <a rel="external nofollow" href="https://github.com/mattieha/slider-button-card" target="_blank">
+        <img src="/home-assistant/images/blog/2021-06-11-community-highlights/button.gif" alt="Preview of the button slider card" style="border: 0;box-shadow: none;width:90%;margin-bottom:15px;">
+    </a>
+</div>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/mattieha">Mattieha</a> 制作了一个<a rel="external nofollow" target="_blank" href="https://github.com/mattieha/slider-button-card">按钮卡片</a>，
+其中还包含一个滑块，例如，你可以切换灯的开关，同时还能用滑块立即调节亮度。对于想要保持仪表盘紧凑的人来说非常实用。</p>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/mattieha/slider-button-card"><img style="border: 0;" src="https://gh-card.dev/repos/mattieha/slider-button-card.svg"></a></p>
+<h2>平面图仪表盘 <a class="title-link" name="-7" href="#-7"></a>
+</h2>
+<hr>
+<p>本周我们又有了一个新的 Lovelace 仪表盘，带来必要的灵感 😄 这次是 <a rel="external nofollow" target="_blank" href="https://github.com/theone11">theone11</a>
+的<a rel="external nofollow" target="_blank" href="https://github.com/theone11/HomeAssistantConfig">仪表盘</a>，带有平面图，强烈建议去看看代码仓库，因为上面有很多说明。</p>
+<div style="margin:0 auto; text-align:center; margin-bottom:15px">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/o_AKHEyWXR0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p>你也想让自己的仪表盘出现在社区精选中吗？把它发布到 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">Reddit</a> 上，也许我会为下一期挑选它。</p>
+<h2>Ispindel <a class="title-link" name="ispindel" href="#ispindel"></a>
+</h2>
+<hr>
+<div style="margin:0 auto; text-align:center">
+    <a rel="external nofollow" href="https://github.com/alsFC/esphome-iSpindel" target="_blank">
+        <img src="/home-assistant/images/blog/2021-06-11-community-highlights/ispindel.png" alt="Preview of the ISpindel project" style="border: 0;box-shadow: none;width:90%;margin-bottom:15px;">
+    </a>
+</div>
+<p>在社区投稿中，我们发现了一个与 <a target="_blank" href="https://esphome.io">ESPHome</a> 配合使用的<a rel="external nofollow" target="_blank" href="https://github.com/alsFC/esphome-iSpindel">不错项目</a>，
+它是一个传感器，可以用来监测你自酿的啤酒，例如酒精百分比和温度。干杯，<a rel="external nofollow" target="_blank" href="https://github.com/alsFC">Alexander</a>！🍻</p>
+<h2>有下一期的建议吗？ <a class="title-link" name="-8" href="#-8"></a>
+</h2>
+<hr>
+<p>你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的东西？</p>
+<p><a href="/home-assistant/suggest-community-highlight">点击这里向我们发送你的社区精选建议</a>。</p>
+<p>另外，别忘了通过社交媒体与我们分享你的作品：</p>
+<ul>
+<li>发推！务必提及 <a rel="external nofollow" target="_blank" href="https://www.twitter.com/home_assistant">@home_assistant</a>
+</li>
+<li>在我们的 <a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/HomeAssistant">Facebook 群组</a>上分享</li>
+<li>发布到我们的 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">subreddit</a>
+</li>
+<li>在 Instagram 上标记 <a rel="external nofollow" target="_blank" href="https://www.instagram.com/homeassistant">@homeassistant</a>
+</li>
+<li>或者通过聊天，在 Discord 的 <a href="https://www.home-assistant.io/join-chat">#lounge</a> 给我们留言</li>
+</ul>
+<p>下期再见！</p>
+
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/">Home Assistant OS Release 6</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/agners" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/agners?size=64" alt="Stefan Agner">Stefan Agner</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-06-11T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> June 11, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/release-notes/">Release-Notes</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/operating-system/releases/tag/6.0">
+<img title="Home Assistant OS Release 6" alt="Home Assistant OS Release 6 Logo" src="/home-assistant/images/blog/2021-06-11-os6/social.png" style="border: 0;box-shadow: none;">
+</a>
+<p>Home Assistant OS 6.0 稳定版现已发布！</p>
+<p><strong>亮点</strong>：</p>
+<ul>
+<li>
+<p>OS Agent，实现操作系统与 Supervisor 更好的集成</p>
+</li>
+<li>
+<p>支持更多 Wi-Fi 和蓝牙设备</p>
+</li>
+<li>
+<p>更小的虚拟机磁盘镜像</p>
+</li>
+<li>
+<p>改进：通用 x86-64 系统支持</p>
+</li>
+</ul>
+<h2>目录 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<ul>
+<li>
+<a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#operating-system-changes">操作系统变更</a>
+<ul>
+<li><a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#os-agent">OS Agent</a></li>
+<li><a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#under-the-hood">底层变更</a></li>
+</ul>
+</li>
+<li>
+<a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#device-support">设备支持</a>
+<ul>
+<li><a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#raspberry-pi">Raspberry Pi</a></li>
+<li><a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#generic-x86-64">通用 x86-64</a></li>
+<li><a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#open-virtualization-appliance">Open Virtualization Appliance</a></li>
+<li><a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#additional-wifi-and-bluetooth-device-support">更多 Wi-Fi 和蓝牙设备支持</a></li>
+<li><a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#homematic-ip-support">Homematic IP 支持</a></li>
+<li><a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#google-coral-pcie-ai-accelerator-support">Google Coral PCIe AI 加速器支持</a></li>
+</ul>
+</li>
+<li><a href="/home-assistant/blog/2021/06/11/home-assistant-os-release-6/#other-changes">其他变更</a></li>
+</ul>
+<h2>操作系统变更 <a class="title-link" name="-10" href="#-10"></a>
+</h2>
+<h3>OS Agent <a class="title-link" name="os-agent" href="#os-agent"></a>
+</h3>
+<p>操作系统第 6 版带来了一个全新的、用 Go 编写的守护进程，名为 OS Agent。
+这使得 Supervisor 能够访问操作系统的更多方面。其中一个方面是
+将数据迁移到外部数据磁盘，或者清除数据以便无需重新安装即可重新开始。不过请注意，目前
+Supervisor 和前端中所需的逻辑仍在开发中。</p>
+<h3>底层变更 <a class="title-link" name="-11" href="#-11"></a>
+</h3>
+<p>在底层，操作系统已更新至最新的上游 Linux 5.10 内核
+以及 Buildroot 2021.02.1。最新的 Buildroot 版本带来了大量
+新软件版本以及错误和安全修复。一些获得更新的关键组件
+包括 systemd 247 和 Docker 容器引擎
+20.10.6。</p>
+<h3>其他变更 <a class="title-link" name="-12" href="#-12"></a>
+</h3>
+<ul>
+<li>操作系统在整个软件栈中使用的短名称已更名为
+“haos”。从用户角度来看变化不大，但会导致新的文件
+名称。</li>
+<li>Home Assistant CLI 现在在 tty1 上启动，而不是登录提示符。HA CLI 横幅会显示 IP 和其他设备信息，无需
+连接键盘登录。</li>
+<li>root 用户的默认 shell 现在是 Busybox ash。这使得可以通过 SSH 使用
+scp 及类似工具。</li>
+<li>系统启动现在会延迟，直到系统时间已与 NTP 服务器同步。这避免了在系统时间不准时与启用 SSL/TLS 的服务器之间的连接问题。实际上，延迟应该只有几
+秒钟。如果 NTP 服务器不可达（例如没有互联网连接），系统将在 90 秒后继续启动。</li>
+</ul>
+<h2>设备支持 <a class="title-link" name="-13" href="#-13"></a>
+</h2>
+<h3>Raspberry Pi <a class="title-link" name="raspberry-pi" href="#raspberry-pi"></a>
+</h3>
+<p>所有 Raspberry Pi 版本都已更新为使用来自 Raspberry Pi 团队的 Linux 内核 5.10，与 Raspberry Pi OS 相同。包含安全修复的
+CYW43455（Raspberry Pi 3 B+/4）最新蓝牙固件现已包含在 Raspberry
+Pi 镜像中。</p>
+<h3>通用 x86-64 <a class="title-link" name="-x86-64" href="#-x86-64"></a>
+</h3>
+<p>在 Home Assistant OS 6 中，板型/镜像”Intel NUC”已更名为”通用
+x86-64”。现有的”Intel NUC”安装将在更新时自动迁移到
+“通用 x86-64”镜像。</p>
+<p>早在 OS 5 时，“Intel NUC”镜像就已可用于大多数支持 UEFI 的 x86-64
+系统。此次更名正是为了强调这一事实。Home Assistant OS 欢迎通过添加驱动程序来扩展对其他 x86-64 平台的支持。不过，
+请记住我们无法接触到所有 x86-64 硬件，因此对
+设备的支持是尽力而为的。</p>
+<p>其他变更：</p>
+<ul>
+<li>
+<p>Intel IGC 网络驱动程序支持 Intel 网卡，例如某些较新 Intel NUC 设备上使用的 I225-LM/I225-V。</p>
+</li>
+<li>
+<p>Home Assistant OS 6 包含最新版本的 Barebox 引导加载程序 2021.05.0，
+它修复了从大于 2TB 的硬盘启动的问题。</p>
+</li>
+<li>
+<p>Thinkpad 设备的 ACPI 内核驱动程序已启用。</p>
+</li>
+</ul>
+<h3>Open Virtualization Appliance <a class="title-link" name="open-virtualization-appliance" href="#open-virtualization-appliance"></a>
+</h3>
+<p>虚拟磁盘镜像现在从稀疏文件构建，从而
+使实际磁盘镜像体积更小。磁盘镜像现在也以更常见的 zip 文件格式分发（qcow2 镜像除外，它们主要在
+Linux 上使用，仍采用 xz 压缩格式）。</p>
+<p>默认情况下，该镜像现在启用了串行控制台，这对于在无头主机系统上访问
+Home Assistant OS 非常有用。</p>
+<h3>更多 Wi-Fi 和蓝牙设备支持 <a class="title-link" name="-wi-fi-" href="#-wi-fi-"></a>
+</h3>
+<p>Ralink rt27xx/rt28xx/rt30xx 以及 Realtek 87xx/88xx 设备，现在
+在没有板载 Wi-Fi/蓝牙的板型上受支持。对于用于虚拟化环境的 OVA 镜像（使用硬件
+直通功能时）也是如此。对于 OVA 镜像，Intel 固件现在也包含在镜像中，因此 Intel Wi-Fi/蓝牙设备也可以在
+直通模式下使用。</p>
+<h3>Homematic IP 支持 <a class="title-link" name="homematic-ip-" href="#homematic-ip-"></a>
+</h3>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/jens-maus">@jens-maus</a> 为 RPI-RF-MOD 或 HM-MOD-RPI-PCB 设备贡献了 Homematic/Homematic IP 双栈支持的操作系统支持。结合
+<a rel="external nofollow" target="_blank" href="https://github.com/jens-maus/RaspberryMatic/wiki/Installation-HomeAssistant">RaspberryMatic CCU 附加组件</a>，
+可以在 Home Assistant 中提供 RaspberryMatic 的完整功能。</p>
+<h3>Google Coral PCIe AI 加速器支持 <a class="title-link" name="google-coral-pcie-ai-" href="#google-coral-pcie-ai-"></a>
+</h3>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/ryddler">@ryddler</a> 启用了 Google Coral PCIe TPU 设备的驱动程序。这使得可以在所有支持 PCIe 的板型上使用
+Google Coral Mini PCIe 加速器或 M.2 加速器。</p>
+<p>就这些了，各位！快去更新吧！</p>
+
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/06/04/community-highlights/">社区精选：第 24 期</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/klaasnicolaas" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/klaasnicolaas?size=64" alt="Klaas Schoute">Klaas Schoute</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-06-04T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> June 4, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/community/">Community</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p>第24期 Home Assistant 社区精选！我们的社区里出现了一些有趣的东西，我们认为值得分享。</p>
+<p>你想为下一期分享一些内容吗？
+请参阅<a href="/home-assistant/blog/2021/06/04/community-highlights/#got-a-tip-for-the-next-edition">如何分享</a>的信息。</p>
+<p>./Klaas <br>
+<em>Home Assistant Energy 实习生</em></p>
+<h2>本周蓝图 <a class="title-link" name="-14" href="#-14"></a>
+</h2>
+<hr>
+<p>我想这种情况对许多家长来说都很熟悉：你的孩子起床太早，而你希望让他们知道什么时候才是起床的合适时间。</p>
+<p><a href="https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fcommunity.home-assistant.io%2Ft%2Fsleep-trainer-for-children-using-input-datetime-and-an-rgb-light%2F292003" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/blueprint_import.svg"></a></p>
+<p>本周的蓝图来自 <a href="https://community.home-assistant.io/u/koosvanw">koosvanw</a>，他为上述情况创建了一个蓝图，该蓝图适用于可以变换颜色且亮度可调的灯。试试吧！在<a href="https://community.home-assistant.io/t/sleep-trainer-for-children-using-input-datetime-and-an-rgb-light/292003">社区论坛</a>上了解更多信息，或者只需点击 My 按钮，即可将此自动化安装到你的实例中！</p>
+<h2>Threedy 卡片 <a class="title-link" name="threedy-" href="#threedy-"></a>
+</h2>
+<hr>
+<div style="margin:0 auto; text-align:center">
+    <a rel="external nofollow" href="https://github.com/dangreco/threedy" target="_blank">
+        <img src="/home-assistant/images/blog/2021-06-04-community-highlights/threedy.png" alt="Preview of the threedy card" style="border: 0;box-shadow: none;width:70%;margin-bottom:15px;">
+    </a>
+</div>
+<p>你有一台 3D 打印机，但不太清楚如何在 Lovelace 仪表盘中以美观的方式展示它吗？那就试试 <a rel="external nofollow" target="_blank" href="https://github.com/dangreco">dangreco</a> 的这张卡片吧，它与 <a href="/home-assistant/integrations/octoprint">octoprint</a> 配合使用效果很好。</p>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/dangreco/threedy"><img style="border: 0;" src="https://gh-card.dev/repos/dangreco/threedy.svg"></a></p>
+<h2>ESPHome 气象站 <a class="title-link" name="esphome--1" href="#esphome--1"></a>
+</h2>
+<hr>
+<div style="margin:0 auto; text-align:center">
+    <a rel="external nofollow" href="https://github.com/hugokernel/esphome-weather-station" target="_blank">
+        <img src="/home-assistant/images/blog/2021-06-04-community-highlights/weather.jpg" alt="Preview of the ESPHome weather station" style="border: 0;box-shadow: none;width:90%;margin-bottom:15px;">
+    </a>
+</div>
+<p>你一直想在自家花园里搭建一个气象站吗？那就试试 <a rel="external nofollow" target="_blank" href="https://github.com/hugokernel">hugokernel</a> 的 ESPHome 版本吧，它相当全面，具有多种测量选项。</p>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/hugokernel/esphome-weather-station"><img style="border: 0;" src="https://gh-card.dev/repos/hugokernel/esphome-weather-station.svg"></a></p>
+<h2>车库指纹识别 <a class="title-link" name="-15" href="#-15"></a>
+</h2>
+<hr>
+<p>本周我们还在 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">subreddit</a> 页面上发现了一些很酷的分享。例如，你可以通过手机的地理围栏或 NFC 标签来打开车库门。但 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/user/Nhminer/">Nhminer</a> 尝试了另一种方式，即使用指纹传感器开门 😲</p>
+<iframe id="reddit-embed" src="https://www.redditmedia.com/r/homeassistant/comments/nraofm/made_a_fingerprint_sensor_for_my_garage/?ref_source=embed&amp;ref=share&amp;embed=true" sandbox="allow-scripts allow-same-origin allow-popups" style="border: none;" height="621" width="640" scrolling="no"></iframe>
+<p>想了解更多吗？那就也看看<a href="https://community.home-assistant.io/t/garage-fingerprint-sensor/312977">这个论坛主题</a>吧。</p>
+<h2>有下一期的建议吗？ <a class="title-link" name="-16" href="#-16"></a>
+</h2>
+<hr>
+<p>你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或有趣的东西？</p>
+<p><a href="/home-assistant/suggest-community-highlight">点击这里向我们发送你的社区精选建议</a>。</p>
+<p>另外，别忘了通过社交媒体与我们分享你的作品：</p>
+<ul>
+<li>发推分享！记得提及 <a rel="external nofollow" target="_blank" href="https://www.twitter.com/home_assistant">@home_assistant</a>
+</li>
+<li>在我们的 <a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/HomeAssistant">Facebook 群组</a>上分享</li>
+<li>发布到我们的 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">subreddit</a>
+</li>
+<li>在 Instagram 上标记 <a rel="external nofollow" target="_blank" href="https://www.instagram.com/homeassistant">@homeassistant</a>
+</li>
+<li>或者通过聊天，在 Discord 的 <a href="https://www.home-assistant.io/join-chat">#lounge</a> 给我们留言</li>
+</ul>
+<p>下期再见！</p>
+
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/06/02/release-20216/">2021.6：包罗万象</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/frenck" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/frenck?size=64" alt="Franck Nijhof">Franck Nijhof</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-06-02T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> June 2, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/core/">Core</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/release-notes/">Release-Notes</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p><a href="/home-assistant/integrations/#version/2021.6"><img src="/home-assistant/images/blog/2021-06/social.png" style="border: 0;box-shadow: none;"></a></p>
+<p>包罗万象。这可能是描述本次版本发布的最佳方式。这是一个内容丰富的版本，到处都有许多小的新功能！</p>
+<p>Sonos 得到了相当多的关爱，Hue 现在支持推送更新，用户界面有许多易用性改进，MQTT 增加了不少属性，主题现在可以支持模式……说真的，这个清单我可以一直列下去。</p>
+<p>所以，没有新的大型功能（下一版本可能正在酝酿一些东西……），但这是一个对每个人都有所帮助的不错版本。绝对值得浏览一下所有变更部分，看看你喜欢的集成有哪些更新。</p>
+<p>../Frenck</p>
+<ul>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#support-for-custom-dark-mode-themes">支持自定义深色模式主题</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#collapsed-attributes">折叠属性</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#time-format-settings">时间格式设置</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#disable-polling-updates-on-any-integration">禁用任意集成的轮询更新</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#network-integration">网络集成</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#other-noteworthy-changes">其他值得关注的变更</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#new-integrations">新集成</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#new-platforms">新平台</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#integrations-now-available-to-set-up-from-the-ui">现在可以从用户界面设置的集成</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#release-202161---june-3">Release 2021.6.1 - June 3</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#release-202162---june-4">Release 2021.6.2 - June 4</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#release-202163---june-7">Release 2021.6.3 - June 7</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#release-202164---june-11">Release 2021.6.4 - June 11</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#release-202165---june-15">Release 2021.6.5 - June 15</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#release-202166---june-20">Release 2021.6.6 - June 20</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#if-you-need-help">如果您需要帮助……</a></li>
+<li>
+<a href="/home-assistant/blog/2021/06/02/release-20216/#backward-incompatible-changes">不向后兼容的变更</a>
+<ul>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#integrations-that-removed-deprecated-yaml-import">移除了已弃用 YAML 导入的集成</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#integrations-that-deprecated-yaml-import">弃用了 YAML 导入的集成</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#other-breaking-changes">其他不向后兼容的变更</a></li>
+</ul>
+</li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#farewell-to-the-following">告别以下内容</a></li>
+<li><a href="/home-assistant/blog/2021/06/02/release-20216/#all-changes">所有变更</a></li>
+</ul>
+<h2>支持自定义深色模式主题 <a class="title-link" name="-17" href="#-17"></a>
+</h2>
+<p>以前，所有主题都自动使用我们的浅色主题作为构建基础。从今天起，主题也可以基于我们的默认深色主题了！</p>
+<p>不仅如此，<a rel="external nofollow" target="_blank" href="https://github.com/spacegaier">@spacegaier</a> 还增加了对在单个主题中同时支持深色和浅色模式的支持！这使得 Home Assistant 能够自动选择您自定义主题的深色或浅色模式。</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2021-06/themes.png" alt="Screenshot of a custom theme supporting both light &amp; dark mode">
+同时支持浅色和深色模式的自定义主题截图。
+</p>
+<p>如果您是主题开发者，可以在<a href="/home-assistant/integrations/frontend/#dark-mode-support">前端文档</a>中找到有关其工作原理的更多信息。</p>
+<p>哦，当然，您现有的所有主题仍将像以前一样正常工作。</p>
+<h2>折叠属性 <a class="title-link" name="-18" href="#-18"></a>
+</h2>
+<p>一些实体提供了相当多的属性，这些属性会显示在用户界面中。大多数时候，您并不需要它们，而且它们通常包含只会造成困惑或杂乱的技术数据。</p>
+<p>为了让”更多信息”实体对话框不那么杂乱，这些属性现在会折叠显示为一个条形，点击即可展开。</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2021-06/attributes.gif" alt="Screen recording of the collapsible entity attributes">
+可折叠实体属性的屏幕录制。
+</p>
+<h2>时间格式设置 <a class="title-link" name="-19" href="#-19"></a>
+</h2>
+<p>在之前的几个版本中，我们增加了选择 Home Assistant 显示数字时使用的数字格式的功能。太棒了！但是……时间格式呢？</p>
+<p>那个版本中这个问题被多次提出，许多人请求为时间格式添加同样的功能，例如，有人更喜欢 24 小时制。</p>
+<p>好了，您可以为此感谢 <a rel="external nofollow" target="_blank" href="https://github.com/spacegaier">@spacegaier</a>：</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2021-06/time-format.png" alt="Screenshot of new time format setting">
+新时间格式设置的截图。
+</p>
+<p>您可以在您的用户个人资料中找到这个新设置。</p>
+<p><a href="https://my.home-assistant.io/redirect/profile" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/profile.svg"></a></p>
+<h2>禁用任意集成的轮询更新 <a class="title-link" name="-20" href="#-20"></a>
+</h2>
+<p>对于许多集成来说，一个反复出现的功能请求是增加用于调整集成轮询间隔的控制。</p>
+<p>例如，如果某个集成的 API 需要付费，而您不需要太多更新，那么使用较慢的轮询间隔可以节省成本。</p>
+<p>另一个经常被提及的例子是电池供电的设备，或者您只想在白天轮询而不在夜间轮询的设备。</p>
+<p>本次版本，我们增加了通过集成系统选项禁用每个集成轮询的支持；适用于所有集成。</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2021-06/disable-polling.png" alt="Screenshot of the system options of an integration showing the disable polling option">
+集成系统选项的截图，显示了禁用轮询选项。
+</p>
+<p>等等？禁用轮询？！是的 :)</p>
+<p>关于更改轮询频率（也称为扫描间隔）有许多不同的请求，还有关于按计划轮询的请求，或者仅基于其他输入进行轮询（例如，由运动传感器触发）。</p>
+<p>因此，我们决定为您能想到的任何用例提供最大的灵活性。禁用轮询会让 Home Assistant 停止自动轮询。不过，您可以对那些实体使用
+<a href="/home-assistant/integrations/homeassistant/#service-homeassistantupdate_entity"><code>homeassistant.update_entity</code></a>
+服务来触发一次信息轮询。</p>
+<p>这意味着，一旦您禁用了某个集成的轮询，就可以创建自动化，并从那时起完全自定义何时轮询该集成。完全基于您自己的计划、条件或触发器。</p>
+<h2>网络集成 <a class="title-link" name="-21" href="#-21"></a>
+</h2>
+<p>本次版本增加了一个新的网络集成，由 <a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> 创建，用于帮助其他 Home Assistant 集成获取关于您网络的正确信息。</p>
+<p>它还为您提供了一个单一的位置来告诉 Home Assistant 您的网络信息。这是一个高级功能，因此只有在您的用户个人资料中启用了高级模式时才会显示。</p>
+<p>您可能不需要更改这些设置，默认情况下，Home Assistant 会自动检测正确的配置。但是，如果您有更复杂的网络配置，例如有多个网络适配器或 VLAN，您现在可以选择 Home Assistant 集成应使用的接口。</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2021-06/network.png" alt="Screenshot of new Home Assistant Network settings in the general configuration">
+常规配置中新 Home Assistant 网络设置的截图。
+</p>
+<p><a href="https://my.home-assistant.io/redirect/general" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/general.svg"></a></p>
+<p>请注意，这是一个需要由其他集成实现/使用的新功能。目前，并非所有集成都会遵循这些设置。</p>
+<h2>其他值得关注的变更 <a class="title-link" name="-22" href="#-22"></a>
+</h2>
+<p>本次版本还有更多精彩内容；以下是本次版本中其他一些值得关注的变更：</p>
+<ul>
+<li>Modbus 一直受到 <a rel="external nofollow" target="_blank" href="https://github.com/janiversen">@janiversen</a> 的大量关爱，向他致以热烈的感谢，感谢他在过去几周里持续改进它！</li>
+<li>Hue 集成现在支持推送更新！如果您使用该平台，响应速度将非常快。</li>
+<li>
+<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> 和 <a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> 一直在致力于替换 Home Assistant 中的日期/时间/时区处理。恰逢其时。</li>
+<li>所有集成的所有服务现在都更新了其服务调用的信息。这意味着所有服务调用现在都有一个漂亮的新界面。干得漂亮，<a rel="external nofollow" target="_blank" href="https://github.com/tkdrob">@tkdrob</a>！</li>
+<li>对新颜色模式的支持正在逐步扩展。本次版本中，Elgato、Z-Wave JS、KNX 和 MQTT 已添加支持。</li>
+<li>Sonos 得到了 <a rel="external nofollow" target="_blank" href="https://github.com/mountainsandcode">@mountainsandcode</a>、<a rel="external nofollow" target="_blank" href="https://github.com/AaronDavidSchneider">@AaronDavidSchneider</a> 和 <a rel="external nofollow" target="_blank" href="https://github.com/jjlawren">@jjlawren</a> 的关爱。大量的修复和改进，还增加了对控制硬件按钮状态以及控制 Sonos 闹钟的支持！</li>
+<li>
+<a href="https://my.home-assistant.io/redirect/developer_states" class="my" target="_blank">developer state tools</a> 现在在实体 ID 之外还显示实体的名称。列表的搜索/过滤现在支持通配符(<code>*</code>)。谢谢，<a rel="external nofollow" target="_blank" href="https://github.com/spacegaier">@spacegaier</a>！</li>
+<li>感谢 <a rel="external nofollow" target="_blank" href="https://github.com/PeteBa">@PeteBa</a>，现在有一个 <code>recorder.purge_entities</code> 服务，允许您从记录器数据库中清除指定实体的数据。</li>
+<li>Watson TTS 增加了许多可供选择的新语音，谢谢 <a rel="external nofollow" target="_blank" href="https://github.com/demikl">@demikl</a>！</li>
+<li>叮咚！<a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> 为 HomeKit Controller 集成增加了对门铃按钮的支持。</li>
+<li>BMW Connected Drive 现在提供一系列关于您上次行程的传感器。谢谢，<a rel="external nofollow" target="_blank" href="https://github.com/EddyK69">@EddyK69</a>！</li>
+<li>
+<a rel="external nofollow" target="_blank" href="https://github.com/emericklaw">@emericklaw</a> 增加了一个允许您复制场景的新功能！</li>
+<li>
+<a href="https://my.home-assistant.io">My Home Assistant</a> 现在支持链接到附加组件的 Ingress 界面！</li>
+<li>得益于 <a rel="external nofollow" target="_blank" href="https://github.com/jacekpaszkowski">@jacekpaszkowski</a>，灯光模板现在支持效果、过渡以及更多属性！</li>
+<li>VeSync 现在支持 Etekcity 灯泡，谢谢 <a rel="external nofollow" target="_blank" href="https://github.com/sdrapha">@sdrapha</a>。</li>
+<li>通用媒体播放器现在支持覆盖许多命令！感谢 <a rel="external nofollow" target="_blank" href="https://github.com/Drafteed">@Drafteed</a> 添加此功能！</li>
+<li>
+<a rel="external nofollow" target="_blank" href="https://github.com/mdz">@mdz</a> 继续扩展 SmartTub 集成，增加了更改过滤设置和暂停提醒的服务。</li>
+<li>Elgato 集成现在支持新的 Elgato LED 灯带。</li>
+<li>如果您使用 Oracle DB，<a rel="external nofollow" target="_blank" href="https://github.com/mciupak">@mciupak</a> 确保我们的记录器现在可以使用它。</li>
+<li>Z-Wave JS 集成现在在添加或重新访谈设备时会显示进度。谢谢，<a rel="external nofollow" target="_blank" href="https://github.com/cgarwood">@cgarwood</a>！</li>
+<li>Nexia 集成现在也支持控制 American Standard 恒温器，由 <a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> 添加。</li>
+<li>
+<a rel="external nofollow" target="_blank" href="https://github.com/Drafteed">@Drafteed</a> 增加了对 LG NetCast 电视换台的支持，谢谢！</li>
+<li>
+<a rel="external nofollow" target="_blank" href="https://github.com/mib1185">@mib1185</a> 确保了计数器和数字辅助元素的用户界面看起来很美观！</li>
+</ul>
+<h2>新集成 <a class="title-link" name="-23" href="#-23"></a>
+</h2>
+<p>我们欢迎本次版本中的以下新集成：</p>
+<ul>
+<li>
+<a href="/home-assistant/integrations/bosch_shc/">Bosch Smart Home Controller</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/tschamm">@tschamm</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/garages_amsterdam/">Garages Amsterdam</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/klaasnicolaas">@klaasnicolaas</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/kraken/">Kraken</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/eifinger">@eifinger</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/meteoclimatic/">Meteoclimatic</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/adrianmo">@adrianmo</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/nam/">Nettigo Air Monitor</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/bieniu">@bieniu</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/network/">Network configuration</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/sia/">SIA Alarm Systems</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/eavanvalkenburg">@eavanvalkenburg</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/syncthing/">Syncthing</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/zhulik">@zhulik</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/system_bridge/">System Bridge</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/timmo001">@timmo001</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/wallbox/">Wallbox</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/hesselonline">@hesselonline</a> 添加</li>
+</ul>
+<h2>新平台 <a class="title-link" name="-24" href="#-24"></a>
+</h2>
+<p>以下集成获得了对新平台的支持：</p>
+<ul>
+<li>
+<a href="/home-assistant/integrations/goalzero/">Goal Zero Yeti</a> 现在有了用于控制插座的开关，由 <a rel="external nofollow" target="_blank" href="https://github.com/tkdrob">@tkdrob</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/omnilogic/">OmniLogic</a> 增加了用于控制继电器和水泵的开关，由 <a rel="external nofollow" target="_blank" href="https://github.com/djtimca">@djtimca</a> 完成</li>
+<li>
+<a href="/home-assistant/integrations/mazda/">Mazda Connected Services</a> 现在可以控制锁，感谢 <a rel="external nofollow" target="_blank" href="https://github.com/bdr99">@bdr99</a>
+</li>
+<li>
+<a href="/home-assistant/integrations/fritz/">AVM FRITZ!Box Tools</a> 增加了指示连接状态的二进制传感器以及运行时间和外部 IP 的传感器。由 <a rel="external nofollow" target="_blank" href="https://github.com/chemelli74">@chemelli74</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/modbus/">Modbus</a> 现在支持灯光和风扇，由 <a rel="external nofollow" target="_blank" href="https://github.com/vzahradnik">@vzahradnik</a> 添加</li>
+<li>
+<a href="/home-assistant/integrations/sonos/">Sonos</a> 现在有了用于启用/禁用闹钟的开关，由 <a rel="external nofollow" target="_blank" href="https://github.com/AaronDavidSchneider">@AaronDavidSchneider</a> 添加</li>
+</ul>
+<h2>现在可以从用户界面设置的集成 <a class="title-link" name="-25" href="#-25"></a>
+</h2>
+<p>以下集成现在可以通过 Home Assistant 用户界面使用：</p>
+<ul>
+<li>
+<a href="/home-assistant/integrations/buienradar/">Buienradar</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/RobBie1221">@RobBie1221</a> 完成</li>
+<li>
+<a href="/home-assistant/integrations/growatt_server/">Growatt</a>，由 <a rel="external nofollow" target="_blank" href="https://github.com/indykoning">@indykoning</a> 完成</li>
+</ul>
+<h2>Release 2021.6.1 - June 3 <a class="title-link" name="release-202161---june-3" href="#release-202161---june-3"></a>
+</h2>
+<ul>
+<li>修复 AVM Fritz!Tools 设备跟踪器对最后活动的考虑（<a rel="external nofollow" target="_blank" href="https://github.com/mib1185">@mib1185</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51375">#51375</a>）（<a href="/home-assistant/integrations/fritz/">fritz docs</a>）</li>
+<li>在轮询时更好地处理 Sonos 连接问题（<a rel="external nofollow" target="_blank" href="https://github.com/jjlawren">@jjlawren</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51376">#51376</a>）（<a href="/home-assistant/integrations/sonos/">sonos docs</a>）</li>
+<li>修复 heatit 气候实体的无值错误（<a rel="external nofollow" target="_blank" href="https://github.com/raman325">@raman325</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51392">#51392</a>）（<a href="/home-assistant/integrations/zwave_js/">zwave_js docs</a>）</li>
+<li>修复 Tibber Pulse 设备名称和传感器更新（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51402">#51402</a>）（<a href="/home-assistant/integrations/tibber/">tibber docs</a>）</li>
+<li>修复购物清单”全部完成”服务名称（<a rel="external nofollow" target="_blank" href="https://github.com/spacegaier">@spacegaier</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51406">#51406</a>）（<a href="/home-assistant/integrations/shopping_list/">shopping_list docs</a>）</li>
+<li>将 aiohomekit 升级到 0.2.67（修复 #51391）（<a rel="external nofollow" target="_blank" href="https://github.com/Jc2k">@Jc2k</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51418">#51418</a>）（<a href="/home-assistant/integrations/homekit_controller/">homekit_controller docs</a>）</li>
+<li>将 zwave-js-server-python 升级到 0.26.1（<a rel="external nofollow" target="_blank" href="https://github.com/raman325">@raman325</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51425">#51425</a>）（<a href="/home-assistant/integrations/zwave_js/">zwave_js docs</a>）</li>
+<li>将前端更新到 20210603.0（<a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">@bramkragten</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51442">#51442</a>）（<a href="/home-assistant/integrations/frontend/">frontend docs</a>）</li>
+</ul>
+<h2>Release 2021.6.2 - June 4 <a class="title-link" name="release-202162---june-4" href="#release-202162---june-4"></a>
+</h2>
+<ul>
+<li>应用 modbus 间隔补丁的紧急修复版本（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51487">#51487</a>）（<a href="/home-assistant/integrations/modbus/">modbus docs</a>）</li>
+<li>更新到 iaqualink 0.3.90（<a rel="external nofollow" target="_blank" href="https://github.com/flz">@flz</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51452">#51452</a>）（<a href="/home-assistant/integrations/iaqualink/">iaqualink docs</a>）</li>
+<li>如果 isy.initialize 超时，稍后重试 isy994 设置（<a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51453">#51453</a>）（<a href="/home-assistant/integrations/isy994/">isy994 docs</a>）</li>
+<li>xknx 0.18.3（<a rel="external nofollow" target="_blank" href="https://github.com/farmio">@farmio</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51277">#51277</a>）（<a href="/home-assistant/integrations/knx/">knx docs</a>）</li>
+<li>将 xknx 更新到 0.18.4 版本（<a rel="external nofollow" target="_blank" href="https://github.com/farmio">@farmio</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51459">#51459</a>）（<a href="/home-assistant/integrations/knx/">knx docs</a>）</li>
+<li>将 aiolyric 升级到 1.0.7（<a rel="external nofollow" target="_blank" href="https://github.com/timmo001">@timmo001</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51473">#51473</a>）（<a href="/home-assistant/integrations/lyric/">lyric docs</a>）</li>
+<li>改进 SamsungTV 的日志记录（<a rel="external nofollow" target="_blank" href="https://github.com/chemelli74">@chemelli74</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51477">#51477</a>）（<a href="/home-assistant/integrations/samsungtv/">samsungtv docs</a>）</li>
+<li>将 elgato 升级到 2.1.1（<a rel="external nofollow" target="_blank" href="https://github.com/frenck">@frenck</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51483">#51483</a>）（<a href="/home-assistant/integrations/elgato/">elgato docs</a>）</li>
+<li>保护我们的用户代理（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51486">#51486</a>）</li>
+</ul>
+<h2>Release 2021.6.3 - June 7 <a class="title-link" name="release-202163---june-7" href="#release-202163---june-7"></a>
+</h2>
+<ul>
+<li>在 Broadlink 集成中使用单个任务 ping 所有设备（<a rel="external nofollow" target="_blank" href="https://github.com/felipediel">@felipediel</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51466">#51466</a>）（<a href="/home-assistant/integrations/broadlink/">broadlink docs</a>）</li>
+<li>修复 tod 二进制传感器中的循环（<a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51491">#51491</a>）（<a href="/home-assistant/integrations/tod/">tod docs</a>）</li>
+<li>AsusWRT 修复 info 中缺少 firmver 时的 keyerror（<a rel="external nofollow" target="_blank" href="https://github.com/timmo001">@timmo001</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51499">#51499</a>）（<a href="/home-assistant/integrations/asuswrt/">asuswrt docs</a>）</li>
+<li>处理 MSSQL 的 foreign_key 中缺失的选项（<a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51503">#51503</a>）（<a href="/home-assistant/integrations/recorder/">recorder docs</a>）</li>
+<li>修复缺失的 Tibber 电力生产（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51505">#51505</a>）（<a href="/home-assistant/integrations/tibber/">tibber docs</a>）</li>
+<li>将 garminconnect_aio 升级到 0.1.4（<a rel="external nofollow" target="_blank" href="https://github.com/cyberjunky">@cyberjunky</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51507">#51507</a>）（<a href="/home-assistant/integrations/garmin_connect/">garmin_connect docs</a>）</li>
+<li>将 pyialarm 升级到 1.8.1（<a rel="external nofollow" target="_blank" href="https://github.com/RyuzakiKK">@RyuzakiKK</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51519">#51519</a>）（<a href="/home-assistant/integrations/ialarm/">ialarm docs</a>）</li>
+<li>改进地理定位触发器中缺少地理位置区域时的日志消息（<a rel="external nofollow" target="_blank" href="https://github.com/exxamalte">@exxamalte</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51522">#51522</a>）（<a href="/home-assistant/integrations/geo_location/">geo_location docs</a>）</li>
+<li>确保 samsungtv SSDP 发现时始终设置主机（<a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51527">#51527</a>）（<a href="/home-assistant/integrations/samsungtv/">samsungtv docs</a>）</li>
+<li>将 aiorecollect 升级到 1.0.5（<a rel="external nofollow" target="_blank" href="https://github.com/bachya">@bachya</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51538">#51538</a>）（<a href="/home-assistant/integrations/recollect_waste/">recollect_waste docs</a>）</li>
+<li>修复 garmin_connect 配置流程中多账户创建的问题（<a rel="external nofollow" target="_blank" href="https://github.com/cyberjunky">@cyberjunky</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51542">#51542</a>）（<a href="/home-assistant/integrations/garmin_connect/">garmin_connect docs</a>）</li>
+<li>将 dwdwfsapi 升级到 1.0.4（<a rel="external nofollow" target="_blank" href="https://github.com/stephan192">@stephan192</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51556">#51556</a>）（<a href="/home-assistant/integrations/dwd_weather_warnings/">dwd_weather_warnings docs</a>）</li>
+<li>将 isy 设置超时增加到 60 秒（<a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51559">#51559</a>）（<a href="/home-assistant/integrations/isy994/">isy994 docs</a>）</li>
+<li>修复 Sonos 恢复调用（<a rel="external nofollow" target="_blank" href="https://github.com/jjlawren">@jjlawren</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51565">#51565</a>）（<a href="/home-assistant/integrations/sonos/">sonos docs</a>）</li>
+<li>将 builder 更新到 2021.06.2（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51582">#51582</a>）</li>
+<li>修复 MQTT 灯光中已弃用的 value_template（<a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">@emontnemery</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51587">#51587</a>）（<a href="/home-assistant/integrations/mqtt/">mqtt docs</a>）</li>
+</ul>
+<h2>Release 2021.6.4 - June 11 <a class="title-link" name="release-202164---june-11" href="#release-202164---june-11"></a>
+</h2>
+<ul>
+<li>修复 S1 固件上的 Sonos 电池传感器（<a rel="external nofollow" target="_blank" href="https://github.com/jjlawren">@jjlawren</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51585">#51585</a>）（<a href="/home-assistant/integrations/sonos/">sonos docs</a>）</li>
+<li>处理 Plex 剪辑缺失的 section ID（<a rel="external nofollow" target="_blank" href="https://github.com/jjlawren">@jjlawren</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51598">#51598</a>）（<a href="/home-assistant/integrations/plex/">plex docs</a>）</li>
+<li>降低 ovo_energy 的轮询频率，使其不再过于激进（<a rel="external nofollow" target="_blank" href="https://github.com/blastoise186">@blastoise186</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51613">#51613</a>）（<a href="/home-assistant/integrations/ovo_energy/">ovo_energy docs</a>）</li>
+<li>不配置由自定义组件创建的 Shelly 配置条目（<a rel="external nofollow" target="_blank" href="https://github.com/bieniu">@bieniu</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51616">#51616</a>）（<a href="/home-assistant/integrations/shelly/">shelly docs</a>）</li>
+<li>修复 Onvif 从设备获取 get_time_zone 的问题（<a rel="external nofollow" target="_blank" href="https://github.com/pszafer">@pszafer</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51620">#51620</a>）</li>
+<li>确保 samsungtv 在重新认证后重新加载（<a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51714">#51714</a>）（<a href="/home-assistant/integrations/samsungtv/">samsungtv docs</a>）</li>
+<li>修复 samsungtv 关闭时的竞态条件（<a rel="external nofollow" target="_blank" href="https://github.com/bdraco">@bdraco</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51716">#51716</a>）（<a href="/home-assistant/integrations/samsungtv/">samsungtv docs</a>）</li>
+</ul>
+<h2>2021.6.5 版本 - 6 月 15 日 <a class="title-link" name="202165----6--15-" href="#202165----6--15-"></a>
+</h2>
+<ul>
+<li>将 garminconnect_aio 替换为 garminconnect_ha（<a rel="external nofollow" target="_blank" href="https://github.com/cyberjunky">@cyberjunky</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51730">#51730</a>）（<a href="/home-assistant/integrations/garmin_connect/">garmin_connect docs</a>）</li>
+<li>升级 pydaikin，修复 airbase 问题（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51797">#51797</a>）（<a href="/home-assistant/integrations/daikin/">daikin docs</a>）</li>
+<li>添加版本为 0.13.3 的 httpcore（<a rel="external nofollow" target="_blank" href="https://github.com/ludeeus">@ludeeus</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51799">#51799</a>）</li>
+<li>将 pyialarm 升级到 1.9.0（<a rel="external nofollow" target="_blank" href="https://github.com/RyuzakiKK">@RyuzakiKK</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51804">#51804</a>）（<a href="/home-assistant/integrations/ialarm/">ialarm docs</a>）</li>
+</ul>
+<h2>2021.6.6 版本 - 6 月 20 日 <a class="title-link" name="202166----6--20-" href="#202166----6--20-"></a>
+</h2>
+<ul>
+<li>修复 whois 过期日期（<a rel="external nofollow" target="_blank" href="https://github.com/kantselovich">@kantselovich</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51868">#51868</a>）（<a href="/home-assistant/integrations/whois/">whois docs</a>）</li>
+<li>为 Omnilogic 开关添加 max_speed 和 min_speed 的默认值（<a rel="external nofollow" target="_blank" href="https://github.com/djtimca">@djtimca</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51889">#51889</a>）（<a href="/home-assistant/integrations/omnilogic/">omnilogic docs</a>）</li>
+<li>将 pyRFXtrx 升级到 0.27.0（<a rel="external nofollow" target="_blank" href="https://github.com/RobBie1221">@RobBie1221</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51911">#51911</a>）（<a href="/home-assistant/integrations/rfxtrx/">rfxtrx docs</a>）</li>
+<li>将 pydaikin 升级到 2.4.3（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/51926">#51926</a>）（<a href="/home-assistant/integrations/daikin/">daikin docs</a>）</li>
+<li>修复 AccuWeather 传感器更新（<a rel="external nofollow" target="_blank" href="https://github.com/bieniu">@bieniu</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/52031">#52031</a>）（<a href="/home-assistant/integrations/accuweather/">accuweather docs</a>）</li>
+<li>修复本地推送通知的重复订阅（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/52039">#52039</a>）（<a href="/home-assistant/integrations/mobile_app/">mobile_app docs</a>）</li>
+<li>捕获 Sonos 上意外的电池更新载荷（<a rel="external nofollow" target="_blank" href="https://github.com/jjlawren">@jjlawren</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/pull/52040">#52040</a>）（<a href="/home-assistant/integrations/sonos/">sonos docs</a>）</li>
+</ul>
+<h2>如果您需要帮助…… <a class="title-link" name="-26" href="#-26"></a>
+</h2>
+<p>……请随时使用我们非常活跃的<a href="https://community.home-assistant.io/">论坛</a>，或加入我们的<a rel="external nofollow" target="_blank" href="https://discord.gg/home-assistant">聊天</a>。</p>
+<p>遇到了本次版本引入的问题？请在我们的<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues">问题跟踪器</a>中报告。请确保填写问题模板中的所有字段。</p>
+
+    
+      <a class="btn pull-right" href="/home-assistant/blog/2021/06/02/release-20216/#read-more">Read on →</a>
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/05/28/community-highlights/">社区亮点：第 23 期</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/klaasnicolaas" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/klaasnicolaas?size=64" alt="Klaas Schoute">Klaas Schoute</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-05-28T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 28, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/community/">Community</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p>Home Assistant 社区精选第 23 期！我们的社区里出现了一些有趣的内容，我们认为值得与大家分享。</p>
+<p>你想为下一期分享一些内容吗？
+请参阅<a href="/home-assistant/blog/2021/05/28/community-highlights/#got-a-tip-for-the-next-edition">分享方法</a>。</p>
+<p>./Klaas <br>
+<em>Home Assistant Energy 实习生</em></p>
+<h2>本周蓝图 <a class="title-link" name="-27" href="#-27"></a>
+</h2>
+<hr>
+<p>本周的蓝图与药物有关。你可能会忘记服药，如果你创建一个自动化，每次都发送消息提醒你，会怎么样呢？<a href="https://community.home-assistant.io/u/mati24">Mati24</a> 为此制作了一个实用的蓝图，快来试试吧！</p>
+<p><a href="https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fcommunity.home-assistant.io%2Ft%2Fadvanced-medication-reminder%2F300137" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/blueprint_import.svg"></a></p>
+<p>欲了解更多信息，请访问<a href="https://community.home-assistant.io/t/advanced-medication-reminder/300137">社区论坛</a>，或者只需点击 My 按钮，即可将此自动化安装到你的实例中！</p>
+<h2>Swiper 卡片 <a class="title-link" name="swiper-" href="#swiper-"></a>
+</h2>
+<hr>
+<p>你的 Lovelace 仪表盘空间不够？那就试试由 <a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">bramkragten</a> 制作的 <a rel="external nofollow" target="_blank" href="https://github.com/bramkragten/swipe-card">swiper 卡片</a>，它让你可以在同一个卡片框架内轻松滑动浏览不同的卡片。</p>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/bramkragten/swipe-card"><img style="border: 0;" src="https://gh-card.dev/repos/bramkragten/swipe-card.svg"></a></p>
+<h2>Lovelace 仪表盘 <a class="title-link" name="lovelace--1" href="#lovelace--1"></a>
+</h2>
+<hr>
+<p>本周我们同样带来了一个新的 Lovelace 仪表盘，为你提供必要的灵感 😄
+这次是 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/user/DoIGotSkillz/">DoIGotSkillz</a> 的仪表盘，他是为平板电脑壁挂支架的使用而制作的。</p>
+<div style="margin:0 auto; text-align:center">
+    <a rel="external nofollow" href="https://www.reddit.com/r/homeassistant/comments/niyo5h/my_wall_mounted_dashboard/" target="_blank">
+        <img src="/home-assistant/images/blog/2021-05-28-community-highlights/dashboard.png" alt="preview of the Lovelace dashboard" style="border: 0;box-shadow: none;width:80%;margin-bottom:15px;">
+    </a>
+</div>
+<p>你也想让自己的仪表盘出现在社区精选中吗？把它发布到 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">Reddit</a> 上，也许我会为下一期挑选它。</p>
+<h2>Homegame <a class="title-link" name="homegame" href="#homegame"></a>
+</h2>
+<hr>
+<p>之前我们曾有一篇<a href="https://www.home-assistant.io/blog/2021/05/14/community-highlights/#mine-assistant">内容</a>介绍在 Minecraft 中切换实体，而这次又是一个游戏，不过是 2D 的。<a rel="external nofollow" target="_blank" href="https://github.com/svendroid">svendroid</a> 制作了一个概念验证游戏，你可以在浏览器中游玩，你还可以调整地图，让你自己的灯光实体与之配合工作。</p>
+<div style="margin:0 auto; text-align:center">
+    <img src="https://github.com/svendroid/homegame/blob/master/docs/demo_video.webp?raw=true" alt="Demo of the 2D game" style="border: 0;box-shadow: none;width:80%;margin-bottom:15px;">
+</div>
+<p>这是否也让你想起了过去的宝可梦老游戏呢？😅</p>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/svendroid/homegame"><img style="border: 0;" src="https://gh-card.dev/repos/svendroid/homegame.svg"></a></p>
+<h2>有下一期的建议吗？ <a class="title-link" name="-28" href="#-28"></a>
+</h2>
+<hr>
+<p>你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊艳、鼓舞人心、与众不同或搞笑的作品？</p>
+<p><a href="/home-assistant/suggest-community-highlight">点击此处向我们发送你的社区精选建议</a>。</p>
+<p>另外，别忘了通过社交媒体与我们分享你的作品：</p>
+<ul>
+<li>发推分享！记得提及 <a rel="external nofollow" target="_blank" href="https://www.twitter.com/home_assistant">@home_assistant</a>
+</li>
+<li>在我们的 <a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/HomeAssistant">Facebook 群组</a>上分享</li>
+<li>发布到我们的 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">subreddit</a>
+</li>
+<li>在 Instagram 上标记 <a rel="external nofollow" target="_blank" href="https://www.instagram.com/homeassistant">@homeassistant</a>
+</li>
+<li>或者通过聊天，在 <a href="https://www.home-assistant.io/join-chat">#lounge at Discord</a> 给我们留言</li>
+</ul>
+<p>下期再见！</p>
+
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/05/21/community-highlights/">社区亮点：第 22 期</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/klaasnicolaas" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/klaasnicolaas?size=64" alt="Klaas Schoute">Klaas Schoute</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-05-21T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 21, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/community/">Community</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p>Home Assistant 社区精选第 22 期！我们的社区里出现了一些有趣的内容，我们认为值得分享。</p>
+<p>想为下一期分享一些内容吗？
+请参阅<a href="/home-assistant/blog/2021/05/21/community-highlights/#got-a-tip-for-the-next-edition">如何分享</a>的信息。</p>
+<p>./Klaas <br>
+<em>Home Assistant Energy 实习生</em></p>
+<h2>本周蓝图 <a class="title-link" name="-29" href="#-29"></a>
+</h2>
+<hr>
+<p>你是那种总是忘记关门的人吗？</p>
+<p>那么本周我们为你准备了一个不错的蓝图！<a href="https://community.home-assistant.io/u/bastijs">BasTijs</a>
+制作了一个蓝图，可以通过文本转语音在屋内播报某扇门是开着的，并且只有当门重新关上后才会停止。</p>
+<p><a href="https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fcommunity.home-assistant.io%2Ft%2Fdoor-open-tts-announcer%2F266252" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/blueprint_import.svg"></a></p>
+<p>试试吧！在<a href="https://community.home-assistant.io/t/door-open-tts-announcer/266252">社区论坛</a>上了解更多信息，或者只需点击 My 按钮即可将此自动化安装到你的实例中！</p>
+<h2>太阳卡片 <a class="title-link" name="-30" href="#-30"></a>
+</h2>
+<hr>
+<div style="margin:0 auto; text-align:center">
+    <a rel="external nofollow" href="https://github.com/AitorDB/home-assistant-sun-card" target="_blank">
+        <img src="/home-assistant/images/blog/2021-05-21-community-highlights/sun-card.png" alt="preview of the sun card" style="border: 0;box-shadow: none;width:80%;margin-bottom:15px;">
+    </a>
+</div>
+<p>在我们的 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">Home Assistant reddit</a> 页面上，我们还发现了另一个不错的项目，即 <a rel="external nofollow" target="_blank" href="https://github.com/AitorDB">AitorDB</a> 的作品。他制作了一个 <a rel="external nofollow" target="_blank" href="https://github.com/AitorDB/home-assistant-sun-card">Lovelace 卡片</a>，可以显示太阳升起、到达最高点以及落下的位置。</p>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/AitorDB/home-assistant-sun-card"><img style="border: 0;" src="https://gh-card.dev/repos/AitorDB/home-assistant-sun-card.svg"></a></p>
+<h2>折叠卡片 <a class="title-link" name="-31" href="#-31"></a>
+</h2>
+<hr>
+<p>你的 Lovelace 仪表盘是否被卡片塞满了，想要腾出一些空间？那就试试 <a rel="external nofollow" target="_blank" href="https://github.com/RossMcMillan92">RossMcMillan92</a> 制作的卡片，它可以将整张卡片折叠起来，并以下拉菜单的形式重新出现。</p>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/RossMcMillan92/lovelace-collapsable-cards"><img style="border: 0;" src="https://gh-card.dev/repos/RossMcMillan92/lovelace-collapsable-cards.svg"></a></p>
+<h2>Hyperion - HA 桥接 <a class="title-link" name="hyperion---ha-" href="#hyperion---ha-"></a>
+</h2>
+<hr>
+<p>有些电视的背面装有 LED 灯，使电视的颜色能够延续到其背后的墙上，这也被称为 ambilight。如果你的电视没有配备此功能，你也可以通过 <a rel="external nofollow" target="_blank" href="https://hyperion-project.org">Hyperion 项目</a>自己动手实现。<a href="https://community.home-assistant.io/u/pimw">pimw</a>
+还在我们的<a href="https://community.home-assistant.io">社区论坛</a>上写了一篇<a href="https://community.home-assistant.io/t/instruction-hyperion-ha-bridge-home-assistant/307708">教程帖子</a>，介绍如何将该桥接连接到 Home Assistant。</p>
+<h2>有下一期的建议吗？ <a class="title-link" name="-32" href="#-32"></a>
+</h2>
+<hr>
+<p>你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的作品？</p>
+<p><a href="/home-assistant/suggest-community-highlight">点击这里向我们发送你的社区精选建议</a>。</p>
+<p>另外，别忘了通过社交媒体与我们分享你的作品：</p>
+<ul>
+<li>发推吧！记得提及 <a rel="external nofollow" target="_blank" href="https://www.twitter.com/home_assistant">@home_assistant</a>
+</li>
+<li>在我们的 <a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/HomeAssistant">Facebook 群组</a>上分享</li>
+<li>发布到我们的 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">subreddit</a>
+</li>
+<li>在 Instagram 上标记 <a rel="external nofollow" target="_blank" href="https://www.instagram.com/homeassistant">@homeassistant</a>
+</li>
+<li>或者通过聊天，在 <a href="https://www.home-assistant.io/join-chat">#lounge at Discord</a> 中给我们留言</li>
+</ul>
+<p>下期再见！</p>
+
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/05/14/community-highlights/">社区精选：第 21 期</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/klaasnicolaas" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/klaasnicolaas?size=64" alt="Klaas Schoute">Klaas Schoute</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-05-14T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 14, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/community/">Community</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p>Home Assistant 社区精选第 21 期！我们的社区里出现了一些有趣的东西，我们认为值得分享。</p>
+<p>你想为下一期分享一些内容吗？
+请参阅<a href="/home-assistant/blog/2021/05/14/community-highlights/#got-a-tip-for-the-next-edition">如何分享</a>的信息。</p>
+<p>./Klaas <br>
+<em>Home Assistant Energy 实习生</em></p>
+<h2>本周蓝图 <a class="title-link" name="-33" href="#-33"></a>
+</h2>
+<hr>
+<p>想象一下，你正在听音乐，突然接到一个电话，当然你首先想把音乐调小一点以便听清对方说话，如果我们用蓝图把这件事自动化会怎样！</p>
+<p>本周的蓝图来自 <a href="https://community.home-assistant.io/u/JackPoint">JackPoint</a>，当你接到电话且在家时，它会让你的媒体播放器静音。试试吧！在<a href="https://community.home-assistant.io/t/mute-media-player-when-on-phone-only-when-home/255221">社区论坛</a>上了解更多信息，或者点击 My 按钮将这个自动化安装到你的实例中！</p>
+<p><a href="https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fgist.github.com%2FJackPoint%2F2375dd5d15f0b4c52161207170c14f60" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/blueprint_import.svg"></a></p>
+<p>如果你不想让媒体播放器静音，而是想暂停或执行其他操作？可以在<a href="https://community.home-assistant.io/c/blueprints-exchange">蓝图交换区</a>找到更多变体！</p>
+<h2>汽车遥测 <a class="title-link" name="-34" href="#-34"></a>
+</h2>
+<hr>
+<p>在前几期中，我们展示过 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/user/Make_Itt_Work/">Make_Itt_Work</a> 的仪表盘，其中包含他汽车的遥测数据。当然问题是他是怎么做到的？！现在这个问题有了答案，一个包含所有细节的视频已经上线。</p>
+<div style="margin:0 auto; text-align:center">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/ZggbvMXGOxg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<h2>淋浴时长 <a class="title-link" name="-35" href="#-35"></a>
+</h2>
+<hr>
+<div style="margin:0 auto; text-align:center">
+    <a rel="external nofollow" href="https://github.com/farstreet/shower" target="_blank">
+        <img src="/home-assistant/images/blog/2021-05-14-community-highlights/shower.png" alt="Shower illustration" style="border: 0;box-shadow: none;width:60%;margin-bottom:15px;">
+    </a>
+</div>
+<p>我们已经谈了很多关于节约能源的内容，但高效用水同样重要。借助 <a rel="external nofollow" target="_blank" href="https://github.com/farstreet">farstreet</a> 的这个<a rel="external nofollow" target="_blank" href="https://github.com/farstreet/shower">项目</a>，它由一些硬件和一个自动化组成，你可以记录自己淋浴的时间，并通过 LED 灯指示你在水下待了多久。</p>
+<p>洗完澡了？然后你可以通过媒体播放器听到你的淋浴时长。</p>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/farstreet/shower"><img style="border: 0;" src="https://gh-card.dev/repos/farstreet/shower.svg"></a></p>
+<h2>我的世界助手 <a class="title-link" name="-36" href="#-36"></a>
+</h2>
+<hr>
+<p>这一项对 Minecraft 玩家来说尤其有趣，<a rel="external nofollow" target="_blank" href="https://gitlab.com/klikini">Andy</a> 成功地通过 Minecraft 中的红石块切换了 Home Assistant 中的一盏灯！在 Reddit 帖子中，你可以找到关于这个项目的更多信息，以及让你自己上手的代码。</p>
+<div style="margin:0 auto; text-align:center">
+    <iframe id="reddit-embed" src="https://www.redditmedia.com/r/homeassistant/comments/nb4p5v/mine_assistant/?ref_source=embed&amp;ref=share&amp;embed=true" sandbox="allow-scripts allow-same-origin allow-popups" style="border: none;" height="418" width="640" scrolling="no"></iframe>
+</div>
+<h2>有下一期的建议吗？ <a class="title-link" name="-37" href="#-37"></a>
+</h2>
+<hr>
+<p>你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的东西？</p>
+<p><a href="/home-assistant/suggest-community-highlight">点击这里向我们发送你的社区精选建议</a>。</p>
+<p>另外，别忘了通过社交媒体与我们分享你的作品：</p>
+<ul>
+<li>发推！记得提及 <a rel="external nofollow" target="_blank" href="https://www.twitter.com/home_assistant">@home_assistant</a>
+</li>
+<li>在我们的 <a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/HomeAssistant">Facebook 群组</a>上分享</li>
+<li>发布到我们的 <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant">subreddit</a>
+</li>
+<li>在 Instagram 上标记 <a rel="external nofollow" target="_blank" href="https://www.instagram.com/homeassistant">@homeassistant</a>
+</li>
+<li>或者通过聊天，在 <a href="https://www.home-assistant.io/join-chat">#lounge at Discord</a> 给我们留言</li>
+</ul>
+<p>下期再见！</p>
+
+    
+  </div>
+
+
+</article>
+<hr>
+
+<article class="listing">
+  <header>
+  
+
+  
+  <h1>
+    <a href="/home-assistant/blog/2021/05/12/integrations-api/">为什么 Home Assistant 没有面向集成的外部 API</a>
+  </h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/balloob" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/balloob?size=64" alt="Paulus Schoutsen">Paulus Schoutsen</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2021-05-12T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 12, 2021</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/public-service-announcement/">Public-Service-Announcement</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+  </div>
+  
+
+  
+</header>
+
+
+  <div class="entry-content clearfix">
+    
+    
+    <p>Home Assistant 是全球最大的家庭自动化平台，可与<a href="/home-assistant/integrations/">超过 1900 种不同的设备和服务</a>通信。Home Assistant 通过”集成”与它们协同工作。</p>
+<p>每个集成都在 Home Assistant 内部运行。它们将设备的数据转换为 Home Assistant 能够理解的数据，并将来自 Home Assistant 的命令转发回设备。为此，设备或服务需要具备应用程序编程接口（API）。</p>
+<p>设备或服务无法在没有集成的情况下通过 Home Assistant API 提供灯光、开关或其他设备类型。虽然可以伪造，但无法正常工作。出于互操作性的考虑，我们明确没有添加这一功能。</p>
+<p>如果 Home Assistant 提供这一选项，设备和服务将不再需要创建用于控制的 API——它们只需实现我们的即可。这会造成供应商锁定，将其他家庭自动化平台拒之门外，并损害开放的物联网生态系统。</p>
+<p>你应该能够不受任何限制地访问你设备上的数据。要求使用特定的应用程序才能获取你的数据并不是解决方案。</p>
+<p>我们的目标是打造一个所有智能设备都可以在本地管理的家。</p>
+<p>这一立场在短期内会让我们受损，因为我们获得的集成会更少。对制造商来说，创建 API 和 Home Assistant 集成需要更多工作。</p>
+<p>但从长远来看，用户将是赢家。具备本地 API 的设备在 10 年后仍能正常工作，也不会有人因为某些设备只能与 Home Assistant 配合使用而被供应商锁定所挟持。</p>
+<p><em>关于 Home Assistant API 的说明：Home Assistant 确实有<a href="https://developers.home-assistant.io/docs/api/websocket/">一个 API</a>，只是不面向集成。它允许你实时访问你的所有数据。我们还提供了一个<a href="https://data.home-assistant.io/">数据科学门户</a>，记录了如何查询存储在磁盘上的历史数据。</em></p>
+
+    
+  </div>
+
+
+</article>
+<hr>
+
+
+<div class="pagination">
+  
+    <a class="btn pull-left" href="/home-assistant/blog/posts/25">← 较早</a>
+  
+
+  
+  <a class="btn pull-right" href="/home-assistant/blog/posts/23">较新 →</a>
+  
+</div>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+
+
+<section class="recent-categories aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon>  最近分类</h2>
+  <ul class="divided">
+    
+      
+      <li><a href="/home-assistant/blog/categories/works-with-home-assistant/">Works with Home Assistant <span class="count">36</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/announcements/">Announcements <span class="count">106</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/core/">Core <span class="count">209</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/release-notes/">Release Notes <span class="count">234</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/community/">Community <span class="count">52</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/hardware/">Hardware <span class="count">8</span></a></li>
+    
+      
+      <li><a href="/home-assistant/blog/categories/cloud/">Cloud <span class="count">1</span></a></li>
+    
+    <li><a href="/home-assistant/blog/categories/announcements/">查看所有分类</a></li>
+  </ul>
+</section>
+
+  
+
+
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+
+  </body>
+</html>

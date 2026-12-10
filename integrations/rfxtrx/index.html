@@ -1,0 +1,1205 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>RFXCOM RFXtrx - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="将 RFXtrx 集成到 Home Assistant 的说明。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/rfxtrx/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="RFXCOM RFXtrx">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/rfxtrx/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="将 RFXtrx 集成到 Home Assistant 的说明。">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Frfxtrx%2F">
+
+
+
+<meta property="og:image:installs" content="3514">
+
+
+<meta property="og:image:codeowners" content="@danielhiversen, @elupus, @RobBie1221">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="RFXCOM RFXtrx">
+<meta name="twitter:description" content="将 RFXtrx 集成到 Home Assistant 的说明。">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Frfxtrx%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%B0%83%E8%AF%95%E6%97%A5%E5%BF%97">调试日志</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E5%8D%8F%E8%AE%AE">支持的协议</a></li>
+<li class="toc-entry toc-h2"><a href="#ser2net">ser2net</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E7%BD%AE%E9%80%89%E9%A1%B9">设置选项</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E6%B7%BB%E5%8A%A0">自动添加</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%80%9A%E8%BF%87%E4%BA%8B%E4%BB%B6%E4%BB%A3%E7%A0%81%E6%B7%BB%E5%8A%A0%E8%AE%BE%E5%A4%87">通过事件代码添加设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%8D%8F%E8%AE%AE">协议</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%85%8D%E7%BD%AE%E8%AE%BE%E5%A4%87%E9%80%89%E9%A1%B9">配置设备选项</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%99%BE%E5%8F%B6%E7%AA%97%E6%A8%A1%E5%BC%8F">百叶窗模式</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%88%A0%E9%99%A4%E8%AE%BE%E5%A4%87">删除设备</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6">事件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%9F%E6%88%90%E4%BB%A3%E7%A0%81">生成代码</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%85%B3arc">开关：ARC</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AFarc">灯：ARC</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AFlightwave-rf">灯：Lightwave RF</a></li>
+</ul>
+</li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "RFXCOM RFXtrx",
+            "item": "https://www.hasscn.top/home-assistant/integrations/rfxtrx/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        RFXCOM RFXtrx
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p><strong>RFXCOM RFXtrx</strong> <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 支持 <a rel="external nofollow" target="_blank" href="http://www.rfxcom.com">RFXCOM</a> 的 RFXtrx 设备，这些设备在 433.92 MHz 频率范围内通信。</p>
+<p>目前 Home Assistant 支持以下设备类型：</p>
+<ul>
+<li><a href="#covers">卷帘</a></li>
+<li><a href="#events">事件</a></li>
+<li><a href="#lights">灯</a></li>
+<li><a href="#switches">开关</a></li>
+<li><a href="#sensors">传感器</a></li>
+<li><a href="#binary-sensors">二进制传感器</a></li>
+<li><a href="#sirens">警报器</a></li>
+</ul>
+<h2>配置 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>要将 RFXCOM RFXtrx hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start?domain=rfxtrx" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/config_flow_start.svg"></a></p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span><iconify-icon inline icon="mdi:cursor-hand"></iconify-icon> Manual configuration steps</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><iconify-icon inline icon="mdi:devices"></iconify-icon> Settings &gt; Devices &amp; services</a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start?domain=rfxtrx" class="my" target="_blank"><iconify-icon inline icon="mdi:plus"></iconify-icon> Add Integration</a> 按钮。</p>
+</li>
+<li>
+<p>Search for <strong>RFXCOM RFXtrx</strong> and select it.</p>
+</li>
+<li>
+<p>Follow the instructions on screen to complete the setup.</p>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h2>调试日志 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>要从 RFXCOM 设备接收调试日志，请将以下几行添加到 <span class="terminology"><code>configuration.yaml</code><span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span>：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">logger</span><span class="pi">:</span>
+  <span class="na">default</span><span class="pi">:</span> <span class="s">warning</span>
+  <span class="na">logs</span><span class="pi">:</span>
+    <span class="na">homeassistant.components.rfxtrx</span><span class="pi">:</span> <span class="s">debug</span>
+    <span class="na">RFXtrx</span><span class="pi">:</span> <span class="s">debug</span>
+</code></pre></div></div>
+<p><strong>请注意</strong>：<code>RFXtrx</code> 区分大小写。</p>
+<h2>支持的协议 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>收发器初始设置时并未启用所有宣传的协议。也不建议启用所有协议。启用的协议越多，RFXcom 收发器的灵敏度就会显著下降。<strong>警告</strong>：启用 “BlindsT0” 协议将阻止接收任何其他协议。</p>
+<p>如果您的 433.92 MHz 产品没有出现在日志中，您可能需要启用其他协议。您可以使用 <a rel="external nofollow" target="_blank" href="http://www.rfxcom.com/epages/78165469.sf/en_GB/?ViewObjectPath=%2FShops%2F78165469%2FCategories%2FDownloads">RFXmgmr</a> 配置设备本身以启用所需的协议，或者您可以通过配置<a href="#protocols">协议</a>在 Home Assistant 中配置设备。</p>
+<h2>ser2net <a class="title-link" name="ser2net" href="#ser2net"></a>
+</h2>
+<p>您可以通过设置 ser2net 将设备托管在另一台计算机上，ser2net 的示例配置如下所示，然后在 Home Assistant 配置中使用主机/端口。</p>
+<p>ser2net 4.x.x 之前版本的配置示例（使用命令 <code>ser2net -v</code> 检查）：</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">50000:raw:0:/dev/ttyUSB0:38400 8DATABITS NONE 1STOPBIT
+</code></pre></div></div>
+<p>ser2net 4.x.x 的配置示例：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example /etc/ser2net.yaml for proxying USB/serial connections</span>
+<span class="na">connection</span><span class="pi">:</span> <span class="nl">&amp;rfxtrx</span>
+    <span class="na">accepter</span><span class="pi">:</span> <span class="s">tcp,5000</span>
+    <span class="na">enable</span><span class="pi">:</span> <span class="s">on</span>
+    <span class="na">options</span><span class="pi">:</span>
+      <span class="na">kickolduser</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="na">telnet-brk-on-sync</span><span class="pi">:</span> <span class="kc">true</span>
+    <span class="na">connector</span><span class="pi">:</span> <span class="s">serialdev,</span>
+              <span class="s">/dev/ttyUSB0,</span>
+              <span class="s">38400n81,local</span>
+</code></pre></div></div>
+<h2>设置选项 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>要配置 RFXtrx 集成的选项，请前往 <strong>设置</strong> &gt; <strong>设备与服务</strong>，并在 RFXtrx 卡片上选择 <strong>选项</strong>。</p>
+<img src="/home-assistant/images/integrations/rfxtrx/options.png">
+<h3>自动添加 <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<p>在选项菜单中，选择<em>启用自动添加</em>以启用自动添加检测到的设备。这是从物理设备检测二进制传感器、传感器或开关的最简单方法。启用自动添加后，新检测到的设备将被自动添加，可以通过点击 RFXtrx 集成卡片上的设备来找到它们。</p>
+<h4>卷帘 <a class="title-link" name="-5" href="#-5"></a>
+</h4>
+<p>RFXtrx 集成支持在 433.92 MHz 频率范围内通信的 Siemens/LightwaveRF 和 Somfy RTS 卷帘。</p>
+<h4>事件 <a class="title-link" name="-6" href="#-6"></a>
+</h4>
+<p>RFXtrx 集成将为控制灯的遥控器以及安防设备公开事件实体。</p>
+<h4>灯 <a class="title-link" name="-7" href="#-7"></a>
+</h4>
+<p>RFXtrx 集成支持在 433.92 MHz 频率范围内通信的灯。</p>
+<p>请确保触发一个调光命令，以便将开关检测为灯，否则它们将显示为开关。</p>
+<h4>开关 <a class="title-link" name="-8" href="#-8"></a>
+</h4>
+<p>RFXtrx 集成支持在 433.92 MHz 频率范围内通信的开关。</p>
+<h4>传感器 <a class="title-link" name="-9" href="#-9"></a>
+</h4>
+<p>RFXtrx 集成支持在 433.92 MHz 频率范围内通信的传感器。</p>
+<p>此外，一些开关和其他设备也会公开带有电池状态和信号电平的传感器实体。</p>
+<h4>二进制传感器 <a class="title-link" name="-10" href="#-10"></a>
+</h4>
+<p>RFXtrx 集成支持在 433.92 MHz 频率范围内通信的二进制传感器。RFXtrx 二进制传感器集成为它们提供支持。如今网上销售的许多廉价传感器都基于一种名为 <em>PT-2262</em> 的特定射频芯片。根据 RFXcom 盒子上运行的固件，其中一些可能在 X10 协议下被识别，但大多数是在 <em>Lighting4</em> 协议下被识别。RFXtrx 二进制传感器集成为它们提供了一些特殊选项，而其他 RFXtrx 协议也应该可以工作。</p>
+<h4>警报器 <a class="title-link" name="-11" href="#-11"></a>
+</h4>
+<p>RFXtrx 集成为少数几种安防系统和门铃提供警报器实体。该实体允许从 Home Assistant 触发门铃或警报器，并监控它们的状态。大多数门铃和安防系统需要配置关闭延迟才能正常工作，因为它们只在激活时发送信号。</p>
+<h3>通过事件代码添加设备 <a class="title-link" name="-12" href="#-12"></a>
+</h3>
+<p>要手动添加设备，请在选项窗口的<em>输入要添加的事件代码</em>字段中添加事件代码。</p>
+<p>有关如何生成事件代码，请参阅<a href="#generate-codes">生成代码</a>。</p>
+<h4>Somfy RTS <a class="title-link" name="somfy-rts" href="#somfy-rts"></a>
+</h4>
+<p>需要 <a rel="external nofollow" target="_blank" href="http://www.rfxcom.com/RFXtrx433E-USB-43392MHz-Transceiver/en">RFXtrx433e</a> 或更高版本（如 <a rel="external nofollow" target="_blank" href="http://www.rfxcom.com/epages/78165469.sf/en_GB/?ObjectPath=/Shops/78165469/Products/18103">RFXtrx433XL</a>）才能获得支持，但是，它不支持接收 Somfy RTS 协议——因此无法自动添加设备。相反，请在 <a rel="external nofollow" target="_blank" href="http://www.rfxcom.com/downloads.htm">rfxmngr</a> 工具中配置设备。记下分配的 ID 和单元代码（Unit Code），然后使用以下 id <code>071a0000[id][unit_code]</code> 将设备添加到配置中。例如，如果 id 是 <code>0a</code> <code>00</code> <code>01</code>，单元代码是 <code>01</code>，那么完整的 id 将是 <code>071a00000a000101</code>；如果您在 rfxmngr 中将 id/代码设置为单个数字，例如 id：<code>1</code> <code>02</code> <code>03</code>，单元代码：<code>1</code>，则需要在其前面添加 <code>0</code>，因此 <code>102031</code> 变为 <code>071a000001020301</code>。</p>
+<p>要添加设备，请在事件代码字段中输入未经修改的值，然后点击提交。</p>
+<h4>将开关事件转换为调光事件 <a class="title-link" name="-13" href="#-13"></a>
+</h4>
+<p>要将标准开关转换为灯，请使用 <a href="/home-assistant/integrations/light.switch/">Light Switch</a> 集成。</p>
+<p>要将开关转换为可调光灯，请确保事件包含调光命令。通常您可以通过更改一个字节来转换命令。</p>
+<img src="/home-assistant/images/integrations/rfxtrx/switch_light.png">
+<p>从开关的状态属性中复制事件代码，点击开关实体时它会显示在窗口底部。字节更改示例：</p>
+<p><em>ARC:</em><br>
+0b11000248bc0cfe09 <strong>01</strong> 0f70<br>
+0b11000248bc0cfe09 <strong>02</strong> 0f70</p>
+<p><em>LightwaveRF:</em><br>
+0a14000101f20302 <strong>01</strong> 0080<br>
+0a14000101f20302 <strong>10</strong> 0080</p>
+<p><em>Waveman:</em><br>
+710030e4102 <strong>01</strong> 50<br>
+710030e4102 <strong>02</strong> 50</p>
+<h3>协议 <a class="title-link" name="-14" href="#-14"></a>
+</h3>
+<p>当设备配置中未选择任何协议时，RFXtrx 设备将使用其非易失性存储器中启用的协议。您可以使用 <a rel="external nofollow" target="_blank" href="http://www.rfxcom.com/epages/78165469.sf/en_GB/?ViewObjectPath=%2FShops%2F78165469%2FCategories%2FDownloads">RFXmgmr</a> 进行设置。</p>
+<p>如果您在设备配置中选择了协议，则每次连接设备时都会启用这些协议。它们不会存储在 RFXtrx 设备的非易失性存储器中。</p>
+<p>某些协议（如 <code>undecoded</code>）无法在非易失性存储器中启用，必须在每次连接时启用。要启用这些协议，您必须使用设备配置而不是 RFXmgr。</p>
+<h3>配置设备选项 <a class="title-link" name="-15" href="#-15"></a>
+</h3>
+<p>要配置设备选项，请在<em>选择要配置的设备</em>列表中选择一个设备。按下<em>提交</em>后，将根据设备类型显示一个包含设备选项的窗口。</p>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p>如果设备不在列表中，请关闭选项窗口，然后确保设备发送命令，或通过事件代码手动重新添加设备。</p>
+  </div>
+</div>
+<h4>关闭延迟 <a class="title-link" name="-16" href="#-16"></a>
+</h4>
+<p>二进制传感器只有两种状态——“开”和“关”。许多门窗传感器会在门窗打开或关闭时发送信号。但是，根据其硬件或用途，某些传感器只能发出“开”状态信号：</p>
+<ul>
+<li>大多数运动传感器在每次检测到运动时都会发送信号。它们保持“开”状态几秒钟，然后回到休眠状态，准备发出其他运动事件信号。通常，它们在回到休眠状态时不会发送信号。</li>
+<li>有些门铃可能只在其拨动开关被按下时发送“开”信号，而在开关松开时不发送“关”信号。</li>
+</ul>
+<p>对于这些设备，请使用 <em>off_delay</em> 参数。它定义了一个延迟，之后设备将回到“关”状态。该“关”状态将由 Home Assistant 在内部触发，就像设备自己触发一样。如果运动传感器每 5 秒只能发送一次信号，请将 <em>off_delay</em> 参数设置为 <em>seconds: 5</em>。</p>
+<h3>百叶窗模式 <a class="title-link" name="-17" href="#-17"></a>
+</h3>
+<p>仅适用于 Somfy RTS 卷帘设备。启用百叶窗叶片的倾斜控制。</p>
+<p>控制叶片倾斜的百叶窗电机可以配置为两种模式之一——美式（短按上/下按钮打开/关闭百叶窗，长按控制倾斜角度）或欧式（短按上/下按钮控制倾斜角度，长按打开/关闭百叶窗）。您可以根据您的百叶窗选择以下设置之一：</p>
+<ul>
+<li>
+<strong>未知</strong> - 默认值，未启用倾斜控制。如果卷帘不是百叶窗，请保持此设置。</li>
+<li>
+<strong>US</strong> - 为美式倾斜模式的百叶窗启用倾斜控制。</li>
+<li>
+<strong>EU</strong> - 为欧式倾斜模式的百叶窗启用倾斜控制。</li>
+</ul>
+<h4>Lighting4 协议下 PT-2262 设备的选项 <a class="title-link" name="lighting4--pt-2262-" href="#lighting4--pt-2262-"></a>
+</h4>
+<p>当 PT-2262 设备使用 Lighting4 协议发送数据包时，无法自动从数据包中提取设备标识符和命令。每个设备都有自己的 id/命令长度组合，且字段长度不包含在数据中。发送 2 个不同命令的一个设备在 Home Assistant 中会被视为 2 个设备。对于这种情况，可以使用以下选项来规避该问题：</p>
+<ul>
+<li><strong>data_bits</strong></li>
+<li><strong>command_on</strong></li>
+<li><strong>command_off</strong></li>
+</ul>
+<p>让我们尝试使用 “automatic_add” 选项添加一个新的 PT-2262 传感器，并查看 Home Assistant 系统日志。</p>
+<p>让您的传感器第一次触发“开”状态。
+会出现一些消息：</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">INFO (Thread-6) [homeassistant.components.binary_sensor.rfxtrx] Added binary sensor 0913000022670e013970 (Device_id: 22670e Class: LightingDevice Sub: 0)
+</code></pre></div></div>
+<p>这里传感器的 id 是 <em>22670e</em>。</p>
+<p>现在让您的传感器触发“关”状态，并在 Home Assistant 日志中查找以下消息。您应该会看到您的设备在触发“关”状态时被检测为<em>新</em>设备：</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">INFO (Thread-6) [homeassistant.components.binary_sensor.rfxtrx] Added binary sensor 09130000226707013d70 (Device_id: 226707 Class: LightingDevice Sub: 0)
+</code></pre></div></div>
+<p>这里设备 id 是 <em>226707</em>，与几秒钟前“开”事件中的 <em>22670e</em> 几乎相似。</p>
+<p>从这两个值，您可以猜测设备的实际 id 是 <em>22670</em>，而 <em>e</em> 和 <em>7</em> 分别是“开”和“关”状态的命令。由于一个十六进制数字使用 4 位，我们可以得出结论，该设备使用 4 个数据位。</p>
+<p>所以，这里是二进制传感器的实际配置部分：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">data_bits</span><span class="pi">:</span> <span class="m">4</span>
+<span class="na">command_on</span><span class="pi">:</span> <span class="s">0xe</span>
+<span class="na">command_off</span><span class="pi">:</span> <span class="s">0x7</span>
+</code></pre></div></div>
+<p><em>automatic_add</em> 选项使 RFXtrx 二进制传感器集成为您计算并在 Home Assistant 日志中显示配置选项：</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">INFO (Thread-6) [homeassistant.components.rfxtrx] rfxtrx: found possible device 226707 for 22670e with the following configuration:
+data_bits=4
+command_on=0xe
+command_off=0x7
+INFO (Thread-6) [homeassistant.components.binary_sensor.rfxtrx] Found possible matching deviceid 22670e.
+</code></pre></div></div>
+<p>这种自动猜测大多数时候应该有效，但不能保证。您应该只在想要配置新设备时启用它，其他情况下请将其关闭。</p>
+<h4>替换设备 <a class="title-link" name="-18" href="#-18"></a>
+</h4>
+<p>一些电池供电的设备使用随机生成的 id 发送命令或数据。更换电池后，id 会改变。要使用该设备，需要通过自动添加或手动方式重新添加它。这将创建一个新设备。要转移旧设备的用户配置名称和实体 id，请在选项菜单的<em>选择要配置的设备</em>下选择旧设备。在设备选项菜单中，从<em>选择要替换的设备</em>菜单中选择新设备并按下<em>提交</em>。旧设备的名称和 id 将被转移到新设备，旧设备将被自动删除。</p>
+<h3>删除设备 <a class="title-link" name="-19" href="#-19"></a>
+</h3>
+<p>要从配置中删除设备，请在设备信息页面上选择删除按钮。</p>
+<h2>事件 <a class="title-link" name="-20" href="#-20"></a>
+</h2>
+<p>RFXtrx 集成在接收到来自 RFXtrx 设备的消息时将发出以下形式的事件。要使信号可用，必须在配置中为设备设置 <code>fire_event</code> 参数。</p>
+<p><em>来自 byron 门铃按钮的信号：</em></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">packet_type</span><span class="pi">:</span> <span class="m">22</span>
+<span class="na">sub_type</span><span class="pi">:</span> <span class="m">0</span>
+<span class="na">type_string</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Byron</span><span class="nv"> </span><span class="s">SX"</span>
+<span class="na">id_string</span><span class="pi">:</span> <span class="s2">"</span><span class="s">00:90"</span>
+<span class="na">data</span><span class="pi">:</span> <span class="s2">"</span><span class="s">0716000100900970"</span>
+<span class="na">values</span><span class="pi">:</span>
+  <span class="na">Sound</span><span class="pi">:</span> <span class="m">9</span>
+  <span class="na">Battery numeric</span><span class="pi">:</span> <span class="m">0</span>
+  <span class="na">Rssi numeric</span><span class="pi">:</span> <span class="m">7</span>
+</code></pre></div></div>
+<p><em>来自 Nexa 墙上插座开关的事件数据：</em></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">packet_type</span><span class="pi">:</span> <span class="m">16</span>
+<span class="na">sub_type</span><span class="pi">:</span> <span class="m">1</span>
+<span class="na">type_string</span><span class="pi">:</span> <span class="s1">'</span><span class="s">ARC'</span>
+<span class="s">id_string'</span><span class="err">:</span> <span class="s1">'</span><span class="s">C3'</span>
+<span class="na">data</span><span class="pi">:</span> <span class="s1">'</span><span class="s">0710010143030170'</span>
+<span class="s">values'</span><span class="err">:</span> 
+  <span class="na">Command</span><span class="pi">:</span> <span class="s2">"</span><span class="s">On"</span>
+  <span class="s">Rssi numeric'</span><span class="err">:</span> <span class="m">7</span>
+</code></pre></div></div>
+<p>您可以设置自动化来响应这些事件。在设置时，不要包含超出需要的字段。始终包含设备标识字段 <code>packet_type</code>、<code>sub_type</code> 和 <code>id_string</code>。</p>
+<p>例如，要在有人按下门铃时触发动作，您可以使用以下触发器设置自动化：</p>
+<p><em>自动化触发器：</em></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
+  <span class="na">event_type</span><span class="pi">:</span> <span class="s">rfxtrx_event</span>
+  <span class="na">event_data</span><span class="pi">:</span>
+    <span class="na">packet_type</span><span class="pi">:</span> <span class="m">22</span>
+    <span class="na">sub_type</span><span class="pi">:</span> <span class="m">0</span>
+    <span class="na">id_string</span><span class="pi">:</span> <span class="s2">"</span><span class="s">00:90"</span>
+    <span class="na">values</span><span class="pi">:</span>
+      <span class="na">Sound</span><span class="pi">:</span> <span class="m">9</span>
+</code></pre></div></div>
+<p><em>一个包含场景激活的更完整示例：</em></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">light</span><span class="pi">:</span>
+  <span class="na">platform</span><span class="pi">:</span> <span class="s">demo</span>
+
+<span class="na">scene</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">WelcomeScene</span>
+  <span class="na">entities</span><span class="pi">:</span>
+    <span class="na">light.bed_light</span><span class="pi">:</span> <span class="s">on</span>
+    <span class="na">light.ceiling_lights</span><span class="pi">:</span> <span class="s">off</span>
+
+<span class="na">automation</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Use</span><span class="nv"> </span><span class="s">doorbell</span><span class="nv"> </span><span class="s">button</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">trigger</span><span class="nv"> </span><span class="s">scene"</span>
+    <span class="na">triggers</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
+      <span class="na">event_type</span><span class="pi">:</span> <span class="s">rfxtrx_event</span>
+      <span class="na">event_data</span><span class="pi">:</span>
+        <span class="na">packet_type</span><span class="pi">:</span> <span class="m">22</span>
+        <span class="na">sub_type</span><span class="pi">:</span> <span class="m">0</span>
+        <span class="na">id_string</span><span class="pi">:</span> <span class="s2">"</span><span class="s">00:90"</span>
+        <span class="na">values</span><span class="pi">:</span>
+          <span class="na">Sound</span><span class="pi">:</span> <span class="m">9</span>
+    <span class="na">actions</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">scene.turn_on</span>
+        <span class="na">target</span><span class="pi">:</span>
+          <span class="na">entity_id</span><span class="pi">:</span> <span class="s">scene.welcomescene</span>
+</code></pre></div></div>
+<h2>动作列表 <a class="title-link" name="-21" href="#-21"></a>
+</h2>
+<p>RFXCOM RFXtrx <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 提供以下动作。下方每个链接都会打开一个专门的页面，其中包含示例、参数以及分步的 UI 操作指南。</p>
+<ul>
+<li>
+<a href="/home-assistant/actions/rfxtrx.send/">发送</a>（<code>rfxtrx.send</code>）
+通过 RFXtrx 设备以无线电方式发送原始事件。</li>
+</ul>
+<p>有关所有集成中全部动作的概览，请参阅<a href="/home-assistant/actions/">动作参考</a>。</p>
+<h2>生成代码 <a class="title-link" name="-22" href="#-22"></a>
+</h2>
+<p>如果您需要为开关和灯生成代码，可以使用模板（例如对 COCO 开关很有用）。</p>
+<ul>
+<li>前往：<a href="https://my.home-assistant.io/redirect/tools_template" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Template</strong></a>
+</li>
+<li>使用以下代码生成事件：</li>
+</ul>
+<h3>开关：ARC <a class="title-link" name="arc" href="#arc"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="s">0b11000{{ range(100,700) | random | int }}bc0cfe0{{ range(0,10) | random | int }}010f70</span>
+</code></pre></div></div>
+<h3>灯：ARC <a class="title-link" name="arc-1" href="#arc-1"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="s">0b11000{{ range(100,700) | random | int }}bc0cfe0{{ range(0,10) | random | int }}020f70</span>
+</code></pre></div></div>
+<h3>灯：Lightwave RF <a class="title-link" name="lightwave-rf" href="#lightwave-rf"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="s">0a14000{{ range(100,700) | random | int }}bc0cf{{ range(0,10) | random | int }}100f70</span>
+</code></pre></div></div>
+<ul>
+<li>使用此代码在选项菜单中添加一个新开关。</li>
+<li>启动您的 Home Assistant 并访问网站。</li>
+<li>在您的开关上启用学习模式（即按下学习按钮或将其插入墙壁插座）</li>
+<li>在 Home Assistant 界面中切换您的新开关</li>
+</ul>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/rfxtrx.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Frfxtrx%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20rfxtrx" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+rfxtrx%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/rfxtrx//logo.png' srcset='https://brands.home-assistant.io/_/rfxtrx/logo@2x.png 2x' /><a href='https://my.home-assistant.io/redirect/config_flow_start?domain=rfxtrx' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/config_flow_start.svg' /></a></div>
+
+  <div class='section'>RFXCOM RFXtrx  hub 于 Home Assistant pre 0.7 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          3514</a> 个活跃安装使用。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:upload-network-outline'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Local Push。</a>
+    </div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/rfxtrx" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+rfxtrx%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+rfxtrx%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+        
+        
+
+          
+          <div class="section">
+            我们非常感谢以下目前维护此集成的贡献者：<br />
+          </div>
+          <div class="section"><a rel="external nofollow" href="https://github.com/danielhiversen" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/danielhiversen?size=96" alt="@danielhiversen"/> @danielhiversen</a><br /><a rel="external nofollow" href="https://github.com/elupus" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/elupus?size=96" alt="@elupus"/> @elupus</a><br /><a rel="external nofollow" href="https://github.com/RobBie1221" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/RobBie1221?size=96" alt="@RobBie1221"/> @RobBie1221</a><br /></div>
+        
+    
+  </div>
+</section>
+
+
+<section id="category-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> 分类</h2>
+        <p class="integration-categories-intro">RFXCOM RFXtrx 列在以下分类下：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/integrations/category/hubs_protocols/'>
+              <iconify-icon icon='mdi:hub'></iconify-icon>
+              <span>Hubs & protocols</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/hubs_protocols/wireless_protocols/'>
+                  <iconify-icon icon='mdi:zigbee'></iconify-icon>
+                  <span>Wireless protocols</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section><section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接性</h2>
+        <p class="integration-categories-intro">RFXCOM RFXtrx 通过以下方式连接：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/connectivity/radio-frequency/'>
+              <iconify-icon icon='mdi:radio-tower'></iconify-icon>
+              <span>Radio frequency</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%B0%83%E8%AF%95%E6%97%A5%E5%BF%97">调试日志</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E5%8D%8F%E8%AE%AE">支持的协议</a></li>
+<li class="toc-entry toc-h2"><a href="#ser2net">ser2net</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E7%BD%AE%E9%80%89%E9%A1%B9">设置选项</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E6%B7%BB%E5%8A%A0">自动添加</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%80%9A%E8%BF%87%E4%BA%8B%E4%BB%B6%E4%BB%A3%E7%A0%81%E6%B7%BB%E5%8A%A0%E8%AE%BE%E5%A4%87">通过事件代码添加设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%8D%8F%E8%AE%AE">协议</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%85%8D%E7%BD%AE%E8%AE%BE%E5%A4%87%E9%80%89%E9%A1%B9">配置设备选项</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%99%BE%E5%8F%B6%E7%AA%97%E6%A8%A1%E5%BC%8F">百叶窗模式</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%88%A0%E9%99%A4%E8%AE%BE%E5%A4%87">删除设备</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6">事件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%9F%E6%88%90%E4%BB%A3%E7%A0%81">生成代码</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%85%B3arc">开关：ARC</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AFarc">灯：ARC</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AFlightwave-rf">灯：Lightwave RF</a></li>
+</ul>
+</li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

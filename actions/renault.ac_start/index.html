@@ -1,0 +1,1777 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>启动空调 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="启动 Renault 车辆的空调。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/actions/renault.ac_start/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="启动空调">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/actions/renault.ac_start/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="启动 Renault 车辆的空调。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="启动空调">
+<meta name="twitter:description" content="启动 Renault 车辆的空调。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section id="toc-bar-learn-more" class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:book-open-variant' title='Book open variant'></iconify-icon> 了解更多</h2>
+                    <ul class='divided'>
+                      <li><a  href='/home-assistant/docs/automation/action/'>自动化中的动作 </a></li>
+<li><a  href='/home-assistant/docs/script/'>脚本 </a></li>
+<li><a  href='/home-assistant/docs/automation/targets/'>目标 </a></li>
+<li><a  href='/home-assistant/docs/automation/testing/'>测试自动化 </a></li><li><a  href='/home-assistant/actions/'>所有动作 </a></li>
+
+                    </ul>
+                  </div>
+                </section>
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8E%E7%94%A8%E6%88%B7%E7%95%8C%E9%9D%A2%E4%BD%BF%E7%94%A8%E6%AD%A4%E5%8A%A8%E4%BD%9C">从用户界面使用此动作</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%95%8C%E9%9D%A2%E4%B8%AD%E7%9A%84%E9%80%89%E9%A1%B9">界面中的选项</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%9C%A8-yaml-%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%AD%A4%E5%8A%A8%E4%BD%9C">在 YAML 中使用此动作</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E4%B8%AD%E7%9A%84%E9%80%89%E9%A1%B9">YAML 中的选项</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%B2%E8%87%AA%E8%AF%95%E4%B8%80%E8%AF%95">亲自试一试</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8D%E7%84%B6%E5%8D%A1%E4%BD%8F%E4%BA%86">仍然卡住了？</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E5%8A%A8%E4%BD%9C">相关动作</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/actions/">Actions</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Actions",
+            "item": "https://www.hasscn.top/home-assistant/actions/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "启动空调",
+            "item": "https://www.hasscn.top/home-assistant/actions/renault.ac_start/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        启动空调
+      
+    </h1>
+  </header>
+  
+  
+  <p>使用此动作启动 Renault 车辆的空调，例如在出发前预热或预冷车厢。您可以立即启动，也可以安排在稍后的时间启动。</p>
+<p>空调控制可能需要有效的订阅，例如 <em>Pack EV Remote Control</em>，且并非所有车辆都支持。</p>
+<h2>从用户界面使用此动作 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>如果您更喜欢以可视化方式构建自动化和脚本，Home Assistant 会逐步引导您完成此动作。您选择目标对象，微调几个选项，然后保存。 无需 YAML 知识。</p>
+<p>要从自动化或脚本中启动空调：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Automations &amp; scenes</strong></a>。</li>
+<li>打开现有的自动化或脚本，或选择 <strong>Create automation</strong> &gt; <strong>Create new automation</strong>。</li>
+<li>如果您正在创建新的自动化，请在 <strong>When</strong> 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。</li>
+<li>在 <strong>Then do</strong> 部分，选择 <strong>Add action</strong>。</li>
+<li>搜索动作 <strong>Renault: Start A/C</strong> 并选择它。</li>
+<li>在 <strong>Vehicle</strong> 字段中选择车辆，并输入 <strong>Temperature</strong>。可选地，设置 <strong>When</strong> 来安排启动时间。</li>
+<li>选择 <strong>Save</strong>。</li>
+</ol>
+<h3>界面中的选项 <a class="title-link" name="-1" href="#-1"></a>
+</h3>
+<div class="config-vars basic">
+<div class="config-vars-item">
+  <div class="config-vars-label">
+    <span class="config-vars-label-name">Vehicle</span>
+    <a name="vehicle" class="title-link" href="#vehicle"></a>
+  </div>
+  <div class="config-vars-description-and-children">
+    <span class="config-vars-description"><p>要向其发送命令的 Renault 车辆。</p>
+</span>
+  </div>
+</div>
+<div class="config-vars-item">
+  <div class="config-vars-label">
+    <span class="config-vars-label-name">Temperature</span>
+    <a name="temperature" class="title-link" href="#temperature"></a>
+  </div>
+  <div class="config-vars-description-and-children">
+    <span class="config-vars-description"><p>目标空调温度，单位为摄氏度。介于 15 到 25 之间。</p>
+</span>
+  </div>
+</div>
+<div class="config-vars-item">
+  <div class="config-vars-label">
+    <span class="config-vars-label-name">When</span><span class="config-vars-required"> (<span class="false">Optional</span>)</span>
+    <a name="when" class="title-link" href="#when"></a>
+  </div>
+  <div class="config-vars-description-and-children">
+    <span class="config-vars-description"><p>空调启动的时间。默认为现在。</p>
+</span>
+  </div>
+</div>
+</div>
+<h2>在 YAML 中使用此动作 <a class="title-link" name="-yaml-" href="#-yaml-"></a>
+</h2>
+<p>如果你直接在 YAML 中工作，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了你在 YAML 中使用的字段名称、它们的类型，以及哪些是必需的。有关如何在 YAML 中构建自动化或脚本，请参阅 <a href="/home-assistant/docs/automation/yaml/">YAML 中的自动化</a> 和 <a href="/home-assistant/docs/script/">脚本</a>。</p>
+<p>在 YAML 中，此动作引用为 <code>renault.ac_start</code>。一个基本示例如下：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:play-circle-outline"></iconify-icon> <span class="terminology">Action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">action: renault.ac_start
+data:
+  vehicle: abcde1234567890abcde1234567890ab
+  temperature: 21</code></pre>
+  </div>
+</div>
+<h3>YAML 中的选项 <a class="title-link" name="yaml-" href="#yaml-"></a>
+</h3>
+<div class="config-vars">
+<div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> vehicle </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="vehicle" class="title-link" href="#vehicle"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>要向其发送命令的 Renault 车辆的 ID。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> temperature </span><span class="config-vars-type">float</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="temperature" class="title-link" href="#temperature"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>目标空调温度，单位为摄氏度。介于 15 到 25 之间。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> when </span><span class="config-vars-type">datetime</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="when" class="title-link" href="#when"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>空调启动的时间。默认为现在。</p>
+</span></div>
+</div>
+</div>
+</div>
+<p>此动作不支持目标。请通过 <strong>Vehicle</strong> 字段选择车辆。</p>
+<h2>亲自试一试 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>准备好测试了吗？打开 <a href="https://my.home-assistant.io/redirect/tools_actions" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Actions</strong></a>，搜索此动作，填写各字段，然后选择 <strong>执行动作</strong>。无需编写一行 YAML，即可看到您的实际 <span class="terminology">entities<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span> 上会发生什么。</p>
+<h2>仍然卡住了？ <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>要单独测试动作，可在自动化编辑器中使用 <strong>Run action</strong> 运行它，并查看它显示的消息。要查看自动化运行时该动作做了什么，请打开该次运行的追踪。详情请参阅<a href="/home-assistant/docs/automation/testing/">测试自动化</a>。有关常见问题及其解决方法，请参阅<a href="/home-assistant/docs/automation/troubleshooting/">自动化故障排除</a>。</p>
+<p>如果这些都没有帮助，Home Assistant 社区会很快提供帮助：加入 <a rel="external nofollow" target="_blank" href="https://discord.gg/home-assistant">Discord</a> 进行实时聊天，在<a href="https://community.home-assistant.io">社区论坛</a>上发布你正在调用的动作以及你期望发生的结果，或在<a rel="external nofollow" target="_blank" href="https://reddit.com/r/homeassistant">我们的 subreddit /r/homeassistant</a> 上分享。</p>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>像 ChatGPT 或 Claude 这样的 AI 助手也可以解释动作，或者当你用日常语言描述需求时，为你推荐合适的动作。</p>
+  </div>
+</div>
+<h2>相关动作 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>探索相关动作：</p>
+<ul>
+<li>
+<p><a href="/home-assistant/actions/renault.ac_cancel/">取消空调</a>：取消 Renault 车辆的空调。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/renault.ac_set_schedules/">更新空调时间表</a>：更新 Renault 车辆的空调时间表。</p>
+</li>
+</ul>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_actions/renault.ac_start.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Factions%2Frenault.ac_start%2F&amp;version=2026.12.1&amp;labels=current" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?utf8=%E2%9C%93&amp;q=%22%2Factions%2Frenault.ac_start%2F%22&amp;in=body" target="_blank" title="查看本页面已有的反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看已有反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+  <ul>
+    <li>
+      <iconify-icon inline icon='mdi:sign-direction' title='Sign direction'></iconify-icon> <a  href='/home-assistant/docs/automation/which-tool-to-use/'>使用哪种工具 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> <a  href='/home-assistant/docs/automation/basics/'>了解自动化 </a>
+      
+      <ul>
+        <li><a  href='/home-assistant/docs/automation/editor/'>自动化编辑器 </a></li>
+        <li>
+          <a  href='/home-assistant/docs/automation/trigger/'>触发器 </a>
+          <ul>
+            <li><a  href='/home-assistant/triggers/'>所有触发器 </a></li>
+          </ul>
+        </li>
+        <li>
+          <a  href='/home-assistant/docs/automation/condition/'>条件 </a>
+          <ul>
+            <li><a  href='/home-assistant/conditions/'>所有条件 </a></li>
+          </ul>
+        </li>
+        <li>
+          <a  href='/home-assistant/docs/automation/action/'>动作 </a>
+          <ul>
+            <li><a  href='/home-assistant/actions/'>所有动作 </a></li>
+            <li>
+              <a  href='/home-assistant/docs/automation/building-blocks/'>构建块 </a>
+              <ul>
+                <li><a  href='/home-assistant/building-blocks/'>所有构建块 </a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a  href='/home-assistant/docs/automation/targets/'>目标 </a></li>
+        <li><a  href='/home-assistant/docs/automation/durations/'>时长 </a></li>
+        <li><a  href='/home-assistant/docs/automation/how-automations-react-to-changes/'>自动化如何响应变化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/modes/'>自动化模式 </a></li>
+        <li><a  href='/home-assistant/docs/automation/yaml/'>YAML 中的自动化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/trigger-data/'>模板中的触发器数据 </a></li>
+        <li><a  href='/home-assistant/docs/automation/testing/'>测试自动化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/troubleshooting/'>自动化故障排除 </a></li>
+      </ul>
+      
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/scene/'>场景 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:script-text-play' title='Script text play'></iconify-icon> <a  href='/home-assistant/docs/script/'>脚本 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:palette-swatch' title='Palette swatch'></iconify-icon> <a  href='/home-assistant/docs/blueprint/'>蓝图 </a>
+      
+    </li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:play-circle-outline' title='Play circle outline'></iconify-icon> 动作：<code>renault.ac_start</code></h2><div class='section'>
+      <iconify-icon inline icon='mdi:puzzle-outline' title='Puzzle outline'></iconify-icon>&nbsp;集成：<a href='/home-assistant/integrations/renault/'>Renault</a>
+    </div><div class='section'>
+      <a href='https://my.home-assistant.io/redirect/tools_perform_action?service=renault.ac_start' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/tools_perform_action.svg' /></a>
+    </div></div>
+</section>
+<section class="aside-module grid__item one-whole lap-one-half">
+    <div class='section'>
+      <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:link-variant' title='Link variant'></iconify-icon> 相关动作</h2>
+      <ul class='divided'><li>
+            <a href="/home-assistant/actions/renault.ac_cancel/">取消空调</a>
+          </li><li>
+            <a href="/home-assistant/actions/renault.ac_set_schedules/">更新空调时间表</a>
+          </li></ul>
+    </div>
+  </section><section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:puzzle-outline' title='Puzzle outline'></iconify-icon> 集成</h2>
+    <ul class='divided'><li>
+          <a href='/home-assistant/actions/#abode'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Abode</a>
+        </li><li>
+          <a href='/home-assistant/actions/#abrp'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> A Better Routeplanner</a>
+        </li><li>
+          <a href='/home-assistant/actions/#adguard'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> AdGuard Home</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ads'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> ADS</a>
+        </li><li>
+          <a href='/home-assistant/actions/#advantage_air'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Advantage Air</a>
+        </li><li>
+          <a href='/home-assistant/actions/#aftership'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> AfterShip</a>
+        </li><li>
+          <a href='/home-assistant/actions/#agent_dvr'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Agent DVR</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ai_task'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> AI Task</a>
+        </li><li>
+          <a href='/home-assistant/actions/#alarm_control_panel'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Alarm control panel</a>
+        </li><li>
+          <a href='/home-assistant/actions/#alarmdecoder'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> AlarmDecoder</a>
+        </li><li>
+          <a href='/home-assistant/actions/#alert'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Alert</a>
+        </li><li>
+          <a href='/home-assistant/actions/#alexa_devices'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Alexa Devices</a>
+        </li><li>
+          <a href='/home-assistant/actions/#amberelectric'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Amber Electric</a>
+        </li><li>
+          <a href='/home-assistant/actions/#amcrest'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Amcrest</a>
+        </li><li>
+          <a href='/home-assistant/actions/#androidtv'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Android Debug Bridge</a>
+        </li><li>
+          <a href='/home-assistant/actions/#apple_tv'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Apple TV</a>
+        </li><li>
+          <a href='/home-assistant/actions/#assist_satellite'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Assist Satellite</a>
+        </li><li>
+          <a href='/home-assistant/actions/#automation'><iconify-icon inline icon='mdi:robot'></iconify-icon> 自动化</a>
+        </li><li>
+          <a href='/home-assistant/actions/#backup'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Backup</a>
+        </li><li>
+          <a href='/home-assistant/actions/#bang_olufsen'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Bang & Olufsen</a>
+        </li><li>
+          <a href='/home-assistant/actions/#bayesian'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Bayesian</a>
+        </li><li>
+          <a href='/home-assistant/actions/#besen'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Besen</a>
+        </li><li>
+          <a href='/home-assistant/actions/#blackbird'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Monoprice Blackbird Matrix Switch</a>
+        </li><li>
+          <a href='/home-assistant/actions/#blink'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Blink</a>
+        </li><li>
+          <a href='/home-assistant/actions/#blue_current'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Blue Current</a>
+        </li><li>
+          <a href='/home-assistant/actions/#bond'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Bond</a>
+        </li><li>
+          <a href='/home-assistant/actions/#bosch_alarm'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Bosch Alarm</a>
+        </li><li>
+          <a href='/home-assistant/actions/#bring'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Bring!</a>
+        </li><li>
+          <a href='/home-assistant/actions/#browser'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Browser</a>
+        </li><li>
+          <a href='/home-assistant/actions/#bsblan'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> BSB-LAN</a>
+        </li><li>
+          <a href='/home-assistant/actions/#built_in'><iconify-icon inline icon='simple-icons:homeassistant'></iconify-icon> 内置操作</a>
+        </li><li>
+          <a href='/home-assistant/actions/#button'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Button</a>
+        </li><li>
+          <a href='/home-assistant/actions/#calendar'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Calendar</a>
+        </li><li>
+          <a href='/home-assistant/actions/#camera'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Camera</a>
+        </li><li>
+          <a href='/home-assistant/actions/#cast'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Cast</a>
+        </li><li>
+          <a href='/home-assistant/actions/#channels'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Channels</a>
+        </li><li>
+          <a href='/home-assistant/actions/#climate'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Climate</a>
+        </li><li>
+          <a href='/home-assistant/actions/#cloud'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Home Assistant Link</a>
+        </li><li>
+          <a href='/home-assistant/actions/#collection_image'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Collection image</a>
+        </li><li>
+          <a href='/home-assistant/actions/#color_extractor'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> ColorExtractor</a>
+        </li><li>
+          <a href='/home-assistant/actions/#command_line'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Command line</a>
+        </li><li>
+          <a href='/home-assistant/actions/#conversation'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Conversation</a>
+        </li><li>
+          <a href='/home-assistant/actions/#counter'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Counter</a>
+        </li><li>
+          <a href='/home-assistant/actions/#cover'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Cover</a>
+        </li><li>
+          <a href='/home-assistant/actions/#daikin'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Daikin AC</a>
+        </li><li>
+          <a href='/home-assistant/actions/#date'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Date</a>
+        </li><li>
+          <a href='/home-assistant/actions/#datetime'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Date/Time</a>
+        </li><li>
+          <a href='/home-assistant/actions/#debugpy'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Remote Python Debugger</a>
+        </li><li>
+          <a href='/home-assistant/actions/#deconz'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> deCONZ</a>
+        </li><li>
+          <a href='/home-assistant/actions/#denonavr'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Denon AVR Network Receivers</a>
+        </li><li>
+          <a href='/home-assistant/actions/#derivative'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Derivative</a>
+        </li><li>
+          <a href='/home-assistant/actions/#downloader'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Downloader</a>
+        </li><li>
+          <a href='/home-assistant/actions/#duckdns'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Duck DNS</a>
+        </li><li>
+          <a href='/home-assistant/actions/#dynalite'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Philips Dynalite</a>
+        </li><li>
+          <a href='/home-assistant/actions/#easyenergy'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> easyEnergy</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ecobee'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> ecobee</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ecosmart'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> ecosmart</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ecovacs'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Ecovacs</a>
+        </li><li>
+          <a href='/home-assistant/actions/#elgato'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Elgato Light</a>
+        </li><li>
+          <a href='/home-assistant/actions/#elkm1'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Elk-M1 Control</a>
+        </li><li>
+          <a href='/home-assistant/actions/#energyzero'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> EnergyZero</a>
+        </li><li>
+          <a href='/home-assistant/actions/#environment_canada'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Environment Canada</a>
+        </li><li>
+          <a href='/home-assistant/actions/#envisalink'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Envisalink</a>
+        </li><li>
+          <a href='/home-assistant/actions/#eurotronic_cometblue'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Eurotronic Comet Blue</a>
+        </li><li>
+          <a href='/home-assistant/actions/#evohome'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Honeywell Total Connect Comfort (Europe)</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ezviz'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> EZVIZ</a>
+        </li><li>
+          <a href='/home-assistant/actions/#fan'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Fan</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ffmpeg'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> FFmpeg</a>
+        </li><li>
+          <a href='/home-assistant/actions/#file'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> File</a>
+        </li><li>
+          <a href='/home-assistant/actions/#filter'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Filter</a>
+        </li><li>
+          <a href='/home-assistant/actions/#flo'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Flo</a>
+        </li><li>
+          <a href='/home-assistant/actions/#flux_led'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Magic Home</a>
+        </li><li>
+          <a href='/home-assistant/actions/#foreca'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Foreca</a>
+        </li><li>
+          <a href='/home-assistant/actions/#forecast_solar'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Forecast.Solar</a>
+        </li><li>
+          <a href='/home-assistant/actions/#foscam'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Foscam</a>
+        </li><li>
+          <a href='/home-assistant/actions/#fritz'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> FRITZ!Box Tools</a>
+        </li><li>
+          <a href='/home-assistant/actions/#frontend'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Home Assistant frontend</a>
+        </li><li>
+          <a href='/home-assistant/actions/#fully_kiosk'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Fully Kiosk Browser</a>
+        </li><li>
+          <a href='/home-assistant/actions/#generic_thermostat'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Generic Thermostat</a>
+        </li><li>
+          <a href='/home-assistant/actions/#geniushub'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Genius Hub</a>
+        </li><li>
+          <a href='/home-assistant/actions/#geosphere_austria_warnings'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> GeoSphere Austria Warnings</a>
+        </li><li>
+          <a href='/home-assistant/actions/#google'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Calendar</a>
+        </li><li>
+          <a href='/home-assistant/actions/#google_assistant'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Home</a>
+        </li><li>
+          <a href='/home-assistant/actions/#google_assistant_sdk'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Assistant SDK</a>
+        </li><li>
+          <a href='/home-assistant/actions/#google_mail'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Mail</a>
+        </li><li>
+          <a href='/home-assistant/actions/#google_photos'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Photos</a>
+        </li><li>
+          <a href='/home-assistant/actions/#google_sheets'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Sheets</a>
+        </li><li>
+          <a href='/home-assistant/actions/#google_travel_time'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Maps Travel Time</a>
+        </li><li>
+          <a href='/home-assistant/actions/#google_weather'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Weather</a>
+        </li><li>
+          <a href='/home-assistant/actions/#green_planet_energy'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Green Planet Energy</a>
+        </li><li>
+          <a href='/home-assistant/actions/#group'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Group</a>
+        </li><li>
+          <a href='/home-assistant/actions/#growatt_server'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Growatt</a>
+        </li><li>
+          <a href='/home-assistant/actions/#guardian'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Elexa Guardian</a>
+        </li><li>
+          <a href='/home-assistant/actions/#habitica'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Habitica</a>
+        </li><li>
+          <a href='/home-assistant/actions/#harmony'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Logitech Harmony Hub</a>
+        </li><li>
+          <a href='/home-assistant/actions/#hassio'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Home Assistant Supervisor</a>
+        </li><li>
+          <a href='/home-assistant/actions/#hdmi_cec'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> HDMI-CEC</a>
+        </li><li>
+          <a href='/home-assistant/actions/#heos'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Denon HEOS</a>
+        </li><li>
+          <a href='/home-assistant/actions/#history_stats'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> History Stats</a>
+        </li><li>
+          <a href='/home-assistant/actions/#hive'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Hive</a>
+        </li><li>
+          <a href='/home-assistant/actions/#home_connect'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Home Connect</a>
+        </li><li>
+          <a href='/home-assistant/actions/#homeassistant'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Home Assistant Core Integration</a>
+        </li><li>
+          <a href='/home-assistant/actions/#homekit'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> HomeKit Bridge</a>
+        </li><li>
+          <a href='/home-assistant/actions/#homematic'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Homematic</a>
+        </li><li>
+          <a href='/home-assistant/actions/#homematicip_cloud'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> HomematicIP Cloud</a>
+        </li><li>
+          <a href='/home-assistant/actions/#homeworks'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Lutron Homeworks</a>
+        </li><li>
+          <a href='/home-assistant/actions/#honeywell'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Honeywell Total Connect Comfort (US)</a>
+        </li><li>
+          <a href='/home-assistant/actions/#html5'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> HTML5 Push Notifications</a>
+        </li><li>
+          <a href='/home-assistant/actions/#huawei_lte'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Huawei LTE</a>
+        </li><li>
+          <a href='/home-assistant/actions/#hue'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Philips Hue</a>
+        </li><li>
+          <a href='/home-assistant/actions/#humidifier'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Humidifier</a>
+        </li><li>
+          <a href='/home-assistant/actions/#husqvarna_automower'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Husqvarna Automower</a>
+        </li><li>
+          <a href='/home-assistant/actions/#hydrawise'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Hunter Hydrawise</a>
+        </li><li>
+          <a href='/home-assistant/actions/#icloud'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Apple iCloud</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ifttt'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> IFTTT</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ihc'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> IHC Controller</a>
+        </li><li>
+          <a href='/home-assistant/actions/#image'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Image</a>
+        </li><li>
+          <a href='/home-assistant/actions/#image_processing'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Image processing</a>
+        </li><li>
+          <a href='/home-assistant/actions/#imap'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> IMAP</a>
+        </li><li>
+          <a href='/home-assistant/actions/#immich'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Immich</a>
+        </li><li>
+          <a href='/home-assistant/actions/#indevolt'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Indevolt</a>
+        </li><li>
+          <a href='/home-assistant/actions/#input_boolean'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Input boolean</a>
+        </li><li>
+          <a href='/home-assistant/actions/#input_button'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Input button</a>
+        </li><li>
+          <a href='/home-assistant/actions/#input_datetime'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Input Datetime</a>
+        </li><li>
+          <a href='/home-assistant/actions/#input_number'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Input number</a>
+        </li><li>
+          <a href='/home-assistant/actions/#input_select'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Input select</a>
+        </li><li>
+          <a href='/home-assistant/actions/#input_text'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Input text</a>
+        </li><li>
+          <a href='/home-assistant/actions/#insteon'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Insteon</a>
+        </li><li>
+          <a href='/home-assistant/actions/#intent_script'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Intent Script</a>
+        </li><li>
+          <a href='/home-assistant/actions/#iperf3'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Iperf3</a>
+        </li><li>
+          <a href='/home-assistant/actions/#irm_kmi'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> IRM KMI Weather Belgium</a>
+        </li><li>
+          <a href='/home-assistant/actions/#isy994'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Universal Devices ISY/IoX</a>
+        </li><li>
+          <a href='/home-assistant/actions/#jellyfin'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Jellyfin</a>
+        </li><li>
+          <a href='/home-assistant/actions/#jewish_calendar'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Jewish Calendar</a>
+        </li><li>
+          <a href='/home-assistant/actions/#keba'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Keba Charging Station</a>
+        </li><li>
+          <a href='/home-assistant/actions/#kef'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> KEF</a>
+        </li><li>
+          <a href='/home-assistant/actions/#keymitt_ble'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Keymitt MicroBot Push</a>
+        </li><li>
+          <a href='/home-assistant/actions/#kiosker'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Kiosker</a>
+        </li><li>
+          <a href='/home-assistant/actions/#knx'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> KNX</a>
+        </li><li>
+          <a href='/home-assistant/actions/#kodi'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Kodi</a>
+        </li><li>
+          <a href='/home-assistant/actions/#lametric'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> LaMetric</a>
+        </li><li>
+          <a href='/home-assistant/actions/#lawn_mower'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Lawn mower</a>
+        </li><li>
+          <a href='/home-assistant/actions/#lcn'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> LCN</a>
+        </li><li>
+          <a href='/home-assistant/actions/#lifx'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> LIFX</a>
+        </li><li>
+          <a href='/home-assistant/actions/#light'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Light</a>
+        </li><li>
+          <a href='/home-assistant/actions/#linkplay'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> LinkPlay</a>
+        </li><li>
+          <a href='/home-assistant/actions/#litterrobot'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Whisker</a>
+        </li><li>
+          <a href='/home-assistant/actions/#local_file'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Local file</a>
+        </li><li>
+          <a href='/home-assistant/actions/#lock'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Lock</a>
+        </li><li>
+          <a href='/home-assistant/actions/#logbook'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Activity</a>
+        </li><li>
+          <a href='/home-assistant/actions/#logger'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Logger</a>
+        </li><li>
+          <a href='/home-assistant/actions/#lovelace'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> lovelace</a>
+        </li><li>
+          <a href='/home-assistant/actions/#mastodon'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Mastodon</a>
+        </li><li>
+          <a href='/home-assistant/actions/#matrix'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Matrix</a>
+        </li><li>
+          <a href='/home-assistant/actions/#matter'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Matter</a>
+        </li><li>
+          <a href='/home-assistant/actions/#mealie'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Mealie</a>
+        </li><li>
+          <a href='/home-assistant/actions/#media_extractor'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Media extractor</a>
+        </li><li>
+          <a href='/home-assistant/actions/#media_player'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Media player</a>
+        </li><li>
+          <a href='/home-assistant/actions/#melcloud'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> MELCloud</a>
+        </li><li>
+          <a href='/home-assistant/actions/#miele'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Miele</a>
+        </li><li>
+          <a href='/home-assistant/actions/#mijn_farmad_apotheek'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Mijn Farmad Apotheek</a>
+        </li><li>
+          <a href='/home-assistant/actions/#mill'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Mill</a>
+        </li><li>
+          <a href='/home-assistant/actions/#min_max'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Min/Max</a>
+        </li><li>
+          <a href='/home-assistant/actions/#minio'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Minio</a>
+        </li><li>
+          <a href='/home-assistant/actions/#modbus'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Modbus</a>
+        </li><li>
+          <a href='/home-assistant/actions/#modern_forms'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Modern Forms</a>
+        </li><li>
+          <a href='/home-assistant/actions/#monoprice'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Monoprice 6-Zone Amplifier</a>
+        </li><li>
+          <a href='/home-assistant/actions/#monzo'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Monzo</a>
+        </li><li>
+          <a href='/home-assistant/actions/#motion_blinds'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Motionblinds</a>
+        </li><li>
+          <a href='/home-assistant/actions/#motioneye'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> motionEye</a>
+        </li><li>
+          <a href='/home-assistant/actions/#mqtt'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> MQTT</a>
+        </li><li>
+          <a href='/home-assistant/actions/#music_assistant'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Music Assistant</a>
+        </li><li>
+          <a href='/home-assistant/actions/#myuplink'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> myUplink</a>
+        </li><li>
+          <a href='/home-assistant/actions/#neato'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Neato Botvac</a>
+        </li><li>
+          <a href='/home-assistant/actions/#neopool'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> NeoPool</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ness_alarm'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Ness Alarm</a>
+        </li><li>
+          <a href='/home-assistant/actions/#nest'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Google Nest</a>
+        </li><li>
+          <a href='/home-assistant/actions/#netatmo'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Netatmo</a>
+        </li><li>
+          <a href='/home-assistant/actions/#netgear_lte'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> NETGEAR LTE</a>
+        </li><li>
+          <a href='/home-assistant/actions/#nexia'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Nexia/American Standard/Trane</a>
+        </li><li>
+          <a href='/home-assistant/actions/#nfandroidtv'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Notifications for Android TV / Fire TV</a>
+        </li><li>
+          <a href='/home-assistant/actions/#nintendo_parental_controls'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Nintendo Switch parental controls</a>
+        </li><li>
+          <a href='/home-assistant/actions/#nordpool'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Nord Pool</a>
+        </li><li>
+          <a href='/home-assistant/actions/#notify'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Notifications</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ntfy'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> ntfy</a>
+        </li><li>
+          <a href='/home-assistant/actions/#nuki'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Nuki Bridge</a>
+        </li><li>
+          <a href='/home-assistant/actions/#number'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Number</a>
+        </li><li>
+          <a href='/home-assistant/actions/#nws'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> National Weather Service (NWS)</a>
+        </li><li>
+          <a href='/home-assistant/actions/#nx584'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> NX584</a>
+        </li><li>
+          <a href='/home-assistant/actions/#nzbget'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> NZBGet</a>
+        </li><li>
+          <a href='/home-assistant/actions/#octoprint'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> OctoPrint</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ohme'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Ohme</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ombi'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Ombi</a>
+        </li><li>
+          <a href='/home-assistant/actions/#omie'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> OMIE - Spain and Portugal electricity prices</a>
+        </li><li>
+          <a href='/home-assistant/actions/#onedrive'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> OneDrive</a>
+        </li><li>
+          <a href='/home-assistant/actions/#onkyo'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Onkyo</a>
+        </li><li>
+          <a href='/home-assistant/actions/#onvif'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> ONVIF</a>
+        </li><li>
+          <a href='/home-assistant/actions/#opendisplay'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> OpenDisplay</a>
+        </li><li>
+          <a href='/home-assistant/actions/#openevse'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> OpenEVSE</a>
+        </li><li>
+          <a href='/home-assistant/actions/#openhome'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Linn / OpenHome</a>
+        </li><li>
+          <a href='/home-assistant/actions/#opentherm_gw'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> OpenTherm Gateway</a>
+        </li><li>
+          <a href='/home-assistant/actions/#openweathermap'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> OpenWeatherMap</a>
+        </li><li>
+          <a href='/home-assistant/actions/#osoenergy'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> OSO Energy</a>
+        </li><li>
+          <a href='/home-assistant/actions/#overkiz'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Overkiz</a>
+        </li><li>
+          <a href='/home-assistant/actions/#overseerr'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Seerr</a>
+        </li><li>
+          <a href='/home-assistant/actions/#peblar'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Peblar</a>
+        </li><li>
+          <a href='/home-assistant/actions/#persistent_notification'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Persistent Notification</a>
+        </li><li>
+          <a href='/home-assistant/actions/#person'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Person</a>
+        </li><li>
+          <a href='/home-assistant/actions/#pi_hole'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Pi-hole</a>
+        </li><li>
+          <a href='/home-assistant/actions/#picnic'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Picnic</a>
+        </li><li>
+          <a href='/home-assistant/actions/#plex'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Plex Media Server</a>
+        </li><li>
+          <a href='/home-assistant/actions/#portainer'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Portainer</a>
+        </li><li>
+          <a href='/home-assistant/actions/#profiler'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Profiler</a>
+        </li><li>
+          <a href='/home-assistant/actions/#prosegur'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Prosegur Alarm</a>
+        </li><li>
+          <a href='/home-assistant/actions/#prowl'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Prowl</a>
+        </li><li>
+          <a href='/home-assistant/actions/#ps4'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Sony PlayStation 4</a>
+        </li><li>
+          <a href='/home-assistant/actions/#python_script'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Python Scripts</a>
+        </li><li>
+          <a href='/home-assistant/actions/#qbittorrent'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> qBittorrent</a>
+        </li><li>
+          <a href='/home-assistant/actions/#qvr_pro'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> QVR Pro</a>
+        </li><li>
+          <a href='/home-assistant/actions/#rachio'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Rachio</a>
+        </li><li>
+          <a href='/home-assistant/actions/#radarr'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Radarr</a>
+        </li><li>
+          <a href='/home-assistant/actions/#rainbird'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Rain Bird</a>
+        </li><li>
+          <a href='/home-assistant/actions/#rainmachine'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> RainMachine</a>
+        </li><li>
+          <a href='/home-assistant/actions/#recorder'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Recorder</a>
+        </li><li>
+          <a href='/home-assistant/actions/#remember_the_milk'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Remember The Milk</a>
+        </li><li>
+          <a href='/home-assistant/actions/#remote'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Remote</a>
+        </li><li class="active">
+          <a href='/home-assistant/actions/#renault'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Renault</a>
+        </li><li>
+          <a href='/home-assistant/actions/#renson'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Renson</a>
+        </li><li>
+          <a href='/home-assistant/actions/#reolink'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Reolink</a>
+        </li><li>
+          <a href='/home-assistant/actions/#rest'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> RESTful</a>
+        </li><li>
+          <a href='/home-assistant/actions/#rest_command'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> RESTful Command</a>
+        </li><li>
+          <a href='/home-assistant/actions/#rfxtrx'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> RFXCOM RFXtrx</a>
+        </li><li>
+          <a href='/home-assistant/actions/#risco'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Risco</a>
+        </li><li>
+          <a href='/home-assistant/actions/#roborock'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Roborock</a>
+        </li><li>
+          <a href='/home-assistant/actions/#roku'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Roku</a>
+        </li><li>
+          <a href='/home-assistant/actions/#roon'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> RoonLabs music player</a>
+        </li><li>
+          <a href='/home-assistant/actions/#route53'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> AWS Route53</a>
+        </li><li>
+          <a href='/home-assistant/actions/#saunum'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Saunum</a>
+        </li><li>
+          <a href='/home-assistant/actions/#scene'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Scenes</a>
+        </li><li>
+          <a href='/home-assistant/actions/#schedule'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Schedule</a>
+        </li><li>
+          <a href='/home-assistant/actions/#schlage'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Schlage</a>
+        </li><li>
+          <a href='/home-assistant/actions/#screenlogic'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Pentair ScreenLogic</a>
+        </li><li>
+          <a href='/home-assistant/actions/#script'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Scripts</a>
+        </li><li>
+          <a href='/home-assistant/actions/#select'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Select</a>
+        </li><li>
+          <a href='/home-assistant/actions/#sensibo'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Sensibo</a>
+        </li><li>
+          <a href='/home-assistant/actions/#seventeentrack'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> 17TRACK</a>
+        </li><li>
+          <a href='/home-assistant/actions/#sharkiq'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Shark IQ</a>
+        </li><li>
+          <a href='/home-assistant/actions/#shell_command'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Shell Command</a>
+        </li><li>
+          <a href='/home-assistant/actions/#shelly'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Shelly</a>
+        </li><li>
+          <a href='/home-assistant/actions/#shopping_list'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Shopping list</a>
+        </li><li>
+          <a href='/home-assistant/actions/#simplisafe'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> SimpliSafe</a>
+        </li><li>
+          <a href='/home-assistant/actions/#siren'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Siren</a>
+        </li><li>
+          <a href='/home-assistant/actions/#skoda'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Škoda</a>
+        </li><li>
+          <a href='/home-assistant/actions/#smarttub'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> SmartTub</a>
+        </li><li>
+          <a href='/home-assistant/actions/#smlight'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> SMLIGHT SLZB</a>
+        </li><li>
+          <a href='/home-assistant/actions/#smtp'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> SMTP</a>
+        </li><li>
+          <a href='/home-assistant/actions/#snapcast'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Snapcast</a>
+        </li><li>
+          <a href='/home-assistant/actions/#snooz'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Snooz</a>
+        </li><li>
+          <a href='/home-assistant/actions/#sofar'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Sofar</a>
+        </li><li>
+          <a href='/home-assistant/actions/#sonarr'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Sonarr</a>
+        </li><li>
+          <a href='/home-assistant/actions/#songpal'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Sony Songpal</a>
+        </li><li>
+          <a href='/home-assistant/actions/#sonos'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Sonos</a>
+        </li><li>
+          <a href='/home-assistant/actions/#soundtouch'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Bose SoundTouch</a>
+        </li><li>
+          <a href='/home-assistant/actions/#sql'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> SQL</a>
+        </li><li>
+          <a href='/home-assistant/actions/#squeezebox'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Squeezebox (Lyrion Music Server)</a>
+        </li><li>
+          <a href='/home-assistant/actions/#starline'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> StarLine</a>
+        </li><li>
+          <a href='/home-assistant/actions/#statistics'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Statistics</a>
+        </li><li>
+          <a href='/home-assistant/actions/#stookwijzer'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Stookwijzer</a>
+        </li><li>
+          <a href='/home-assistant/actions/#streamlabswater'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> StreamLabs</a>
+        </li><li>
+          <a href='/home-assistant/actions/#surepetcare'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Sure Petcare</a>
+        </li><li>
+          <a href='/home-assistant/actions/#swiss_public_transport'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Swiss public transport</a>
+        </li><li>
+          <a href='/home-assistant/actions/#switch'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Switch</a>
+        </li><li>
+          <a href='/home-assistant/actions/#switchbot'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> SwitchBot Bluetooth</a>
+        </li><li>
+          <a href='/home-assistant/actions/#switchbot_cloud'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> SwitchBot Cloud</a>
+        </li><li>
+          <a href='/home-assistant/actions/#switcher_kis'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Switcher</a>
+        </li><li>
+          <a href='/home-assistant/actions/#system_bridge'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> System Bridge</a>
+        </li><li>
+          <a href='/home-assistant/actions/#system_log'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> System Log</a>
+        </li><li>
+          <a href='/home-assistant/actions/#tado'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Tado</a>
+        </li><li>
+          <a href='/home-assistant/actions/#tankerkoenig'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Tankerkoenig</a>
+        </li><li>
+          <a href='/home-assistant/actions/#telegram_bot'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Telegram bot</a>
+        </li><li>
+          <a href='/home-assistant/actions/#template'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Template</a>
+        </li><li>
+          <a href='/home-assistant/actions/#tesla_fleet'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Tesla Fleet</a>
+        </li><li>
+          <a href='/home-assistant/actions/#teslemetry'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Teslemetry</a>
+        </li><li>
+          <a href='/home-assistant/actions/#text'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Text</a>
+        </li><li>
+          <a href='/home-assistant/actions/#tibber'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Tibber</a>
+        </li><li>
+          <a href='/home-assistant/actions/#time'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Time</a>
+        </li><li>
+          <a href='/home-assistant/actions/#timer'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Timer</a>
+        </li><li>
+          <a href='/home-assistant/actions/#timer_list'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Timer list</a>
+        </li><li>
+          <a href='/home-assistant/actions/#todo'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> To-do list</a>
+        </li><li>
+          <a href='/home-assistant/actions/#todoist'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Todoist</a>
+        </li><li>
+          <a href='/home-assistant/actions/#tomorrowio'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Tomorrow.io</a>
+        </li><li>
+          <a href='/home-assistant/actions/#totalconnect'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Total Connect</a>
+        </li><li>
+          <a href='/home-assistant/actions/#tplink'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> TP-Link Smart Home</a>
+        </li><li>
+          <a href='/home-assistant/actions/#tplink_omada'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> TP-Link Omada</a>
+        </li><li>
+          <a href='/home-assistant/actions/#transmission'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Transmission</a>
+        </li><li>
+          <a href='/home-assistant/actions/#trend'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Trend</a>
+        </li><li>
+          <a href='/home-assistant/actions/#tts'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Text-to-speech (TTS)</a>
+        </li><li>
+          <a href='/home-assistant/actions/#tuya'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Tuya</a>
+        </li><li>
+          <a href='/home-assistant/actions/#unifi'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> UniFi Network</a>
+        </li><li>
+          <a href='/home-assistant/actions/#unifi_access'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> UniFi Access</a>
+        </li><li>
+          <a href='/home-assistant/actions/#unifiprotect'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> UniFi Protect</a>
+        </li><li>
+          <a href='/home-assistant/actions/#universal'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Universal media player</a>
+        </li><li>
+          <a href='/home-assistant/actions/#upb'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Universal Powerline Bus (UPB)</a>
+        </li><li>
+          <a href='/home-assistant/actions/#update'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Update</a>
+        </li><li>
+          <a href='/home-assistant/actions/#utility_meter'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Utility Meter</a>
+        </li><li>
+          <a href='/home-assistant/actions/#vacuum'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Vacuum</a>
+        </li><li>
+          <a href='/home-assistant/actions/#vallox'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Vallox</a>
+        </li><li>
+          <a href='/home-assistant/actions/#valve'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Valve</a>
+        </li><li>
+          <a href='/home-assistant/actions/#velbus'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Velbus</a>
+        </li><li>
+          <a href='/home-assistant/actions/#verisure'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Verisure</a>
+        </li><li>
+          <a href='/home-assistant/actions/#vesync'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> VeSync</a>
+        </li><li>
+          <a href='/home-assistant/actions/#vicare'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Viessmann ViCare</a>
+        </li><li>
+          <a href='/home-assistant/actions/#vizio'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> VIZIO SmartCast</a>
+        </li><li>
+          <a href='/home-assistant/actions/#volvo'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Volvo</a>
+        </li><li>
+          <a href='/home-assistant/actions/#wake_on_lan'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Wake on LAN</a>
+        </li><li>
+          <a href='/home-assistant/actions/#water_heater'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Water heater</a>
+        </li><li>
+          <a href='/home-assistant/actions/#watts'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Watts Vision +</a>
+        </li><li>
+          <a href='/home-assistant/actions/#waze_travel_time'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Waze Travel Time</a>
+        </li><li>
+          <a href='/home-assistant/actions/#weather'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Weather</a>
+        </li><li>
+          <a href='/home-assistant/actions/#webdav'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> WebDAV</a>
+        </li><li>
+          <a href='/home-assistant/actions/#webostv'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> LG webOS TV</a>
+        </li><li>
+          <a href='/home-assistant/actions/#wemo'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Belkin WeMo</a>
+        </li><li>
+          <a href='/home-assistant/actions/#wilight'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> WiLight</a>
+        </li><li>
+          <a href='/home-assistant/actions/#wmspro'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> WMS WebControl pro</a>
+        </li><li>
+          <a href='/home-assistant/actions/#workday'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Workday</a>
+        </li><li>
+          <a href='/home-assistant/actions/#xiaomi_aqara'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Xiaomi Gateway (Aqara)</a>
+        </li><li>
+          <a href='/home-assistant/actions/#xiaomi_miio'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Xiaomi Home</a>
+        </li><li>
+          <a href='/home-assistant/actions/#yamaha'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Yamaha Network Receivers</a>
+        </li><li>
+          <a href='/home-assistant/actions/#yardian'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Yardian</a>
+        </li><li>
+          <a href='/home-assistant/actions/#yeelight'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Yeelight</a>
+        </li><li>
+          <a href='/home-assistant/actions/#yolink'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> YoLink</a>
+        </li><li>
+          <a href='/home-assistant/actions/#zha'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Zigbee Home Automation</a>
+        </li><li>
+          <a href='/home-assistant/actions/#zone'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Zone</a>
+        </li><li>
+          <a href='/home-assistant/actions/#zoneminder'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> ZoneMinder</a>
+        </li><li>
+          <a href='/home-assistant/actions/#zonneplan'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Zonneplan</a>
+        </li><li>
+          <a href='/home-assistant/actions/#zwave_js'><iconify-icon inline icon='mdi:puzzle-outline'></iconify-icon> Z-Wave</a>
+        </li></ul>
+  </div>
+</section>
+
+<section id="learn-more-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:book-open-variant' title='Book open variant'></iconify-icon> 了解更多</h2>
+        <ul class='divided'>
+          <li><a  href='/home-assistant/docs/automation/action/'>自动化中的动作 </a></li>
+<li><a  href='/home-assistant/docs/script/'>脚本 </a></li>
+<li><a  href='/home-assistant/docs/automation/targets/'>目标 </a></li>
+<li><a  href='/home-assistant/docs/automation/testing/'>测试自动化 </a></li><li><a  href='/home-assistant/actions/'>所有动作 </a></li>
+
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8E%E7%94%A8%E6%88%B7%E7%95%8C%E9%9D%A2%E4%BD%BF%E7%94%A8%E6%AD%A4%E5%8A%A8%E4%BD%9C">从用户界面使用此动作</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%95%8C%E9%9D%A2%E4%B8%AD%E7%9A%84%E9%80%89%E9%A1%B9">界面中的选项</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%9C%A8-yaml-%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%AD%A4%E5%8A%A8%E4%BD%9C">在 YAML 中使用此动作</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E4%B8%AD%E7%9A%84%E9%80%89%E9%A1%B9">YAML 中的选项</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%B2%E8%87%AA%E8%AF%95%E4%B8%80%E8%AF%95">亲自试一试</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8D%E7%84%B6%E5%8D%A1%E4%BD%8F%E4%BA%86">仍然卡住了？</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E5%8A%A8%E4%BD%9C">相关动作</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

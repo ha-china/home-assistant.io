@@ -1,0 +1,958 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>弃用 Core 和 Supervised 安装方式及 32 位系统 - Home Assistant</title>
+    <meta name="author" content="Franck Nijhof">
+    <meta name="description" content="此次弃用将有助于集中支持力量并简化开发流程。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="弃用 Core 和 Supervised 安装方式及 32 位系统">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="此次弃用将有助于集中支持力量并简化开发流程。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2025-05-deprecation/art.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+<meta name="twitter:creator" content="@frenck">
+<meta name="twitter:title" content="弃用 Core 和 Supervised 安装方式及 32 位系统">
+<meta name="twitter:description" content="此次弃用将有助于集中支持力量并简化开发流程。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2025-05-deprecation/art.png">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~1 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Franck Nijhof">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%BC%83%E7%94%A8%E5%92%8C%E4%B8%8D%E5%8F%97%E6%94%AF%E6%8C%81%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88">弃用和不受支持意味着什么</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%9A%E5%87%BA%E8%BF%99%E4%B8%AA%E5%86%B3%E5%AE%9A">我们为什么做出这个决定</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#core-%E5%92%8C-supervised">Core 和 Supervised</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%97%A7%E7%89%88-32-%E4%BD%8D%E6%9E%B6%E6%9E%84">旧版 32 位架构</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%82%A8%E7%9A%84%E5%8F%8D%E9%A6%88">您的反馈</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%A3%80%E6%9F%A5%E6%82%A8%E6%98%AF%E5%90%A6%E5%8F%97%E5%88%B0%E5%BD%B1%E5%93%8D">检查您是否受到影响</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%A6%82%E4%BD%95%E8%BF%81%E7%A7%BB">如何迁移</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "弃用 Core 和 Supervised 安装方式及 32 位系统",
+        "item": "https://www.hasscn.top/home-assistant/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>弃用 Core 和 Supervised 安装方式及 32 位系统</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/frenck" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/frenck?size=64" alt="Franck Nijhof">Franck Nijhof</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2025-05-22T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> May 22, 2025</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/public-service-announcement/">Public-Service-Announcement</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <img src="/home-assistant/images/blog/2025-05-deprecation/art.png" style="border: 0;box-shadow: none;" alt="Deprecating Core and Supervised installation methods, and 32-bit systems">
+<p>我们今天正式弃用两种安装方法和三种旧版 CPU 架构。我们一直努力让 Home Assistant 几乎能在任何设备上运行，但有时为了推动项目向前发展，我们必须做出艰难的决定。尽管这些变更只会影响一小部分 Home Assistant 用户，我们仍希望尽一切努力，让可能需要迁移的用户能够轻松完成迁移。</p>
+<p>从 Home Assistant 2025.6 开始，受影响的系统在更新后会显示一条通知，指出<strong>支持将于六个月后（2025.12 版本）终止</strong>，并建议<a href="#how-to-migrate">迁移到受支持的系统</a>。在这篇文章中，我们将深入探讨这些弃用背后的考量，以及就这些变更咨询社区后的发现。</p>
+<p>我们已弃用以下安装方法：</p>
+<ul>
+<li>
+<strong>Home Assistant Core</strong> 安装方法，即在 Python 环境中运行系统，请勿与 Container（例如在 Docker 中运行系统）混淆。</li>
+<li>
+<strong>Home Assistant Supervised</strong> 安装方法，即先运行自己的操作系统，然后在其上安装 Supervisor 及其他依赖组件。</li>
+</ul>
+<p>这些是高级安装方法，只有一小部分社区用户选择使用。如果您正在使用这些方法，可以继续使用（甚至可以继续更新系统），但六个月后，您将不再获得支持，其影响将在下一节中说明。在下一个版本（2025.6）发布后，我们的文档中将移除对这些安装方法的引用。今后，<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/operating-system">Home Assistant OS</a> 和 <a rel="external nofollow" target="_blank" href="https://hub.docker.com/r/homeassistant/home-assistant">Home Assistant Container</a> 将成为仅有的受支持安装方法。</p>
+<p>未来将只使用目前受支持的 64 位架构（aarch64 和 amd64）。以下旧架构将被弃用：</p>
+<ul>
+<li>
+<strong>i386</strong>（32 位 x86）是 Intel 和 AMD 在 2003 年之前主要使用的架构，但一些较晚的处理器仍在使用它（例如早期的 Intel Atom 型号）。</li>
+<li>
+<strong>armhf</strong>（32 位 ARM hard-float）曾被非常早期的单板计算机使用，最著名的是初代 Raspberry Pi。</li>
+<li>
+<strong>armv7</strong>（32 位 ARM）曾被许多早期单板计算机使用，最著名的是 Raspberry Pi 2。</li>
+</ul>
+<p>如果您是少数使用这些架构系统的用户之一，更新到 2025.6 后会收到一条通知，其中会说明如何迁移您的系统。六个月后，您的系统将不再受支持，也不再接收更新。</p>
+<p><a href="#check-if-youre-affected">查看我们的指南，确认您当前的 Home Assistant 安装是否受到影响。</a><a name="read-more"></a></p>
+<h2>弃用和不受支持意味着什么 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>简单来说，弃用是指您不再向用户推荐某个功能，因为您打算很快将其移除。由于我们今天弃用了 Core 和 Supervised 安装方法，这意味着我们现在正在努力从文档中移除所有对它们的引用。目标是引导新用户使用我们计划长期支持的安装方法，并劝阻使用那些正在被逐步淘汰的方法。</p>
+<p>尽管它们被弃用，我们承诺再支持六个月（直到 2025.12 版本），让现有用户有时间迁移到 Home Assistant OS 或 Container。在此期间，我们将确保这些安装类型在弃用期内正常运行。然而，六个月过后，这些方法将不再受支持，这意味着我们将不再接受问题报告。由于这些安装方法被用于 Home Assistant 的开发，从技术上讲仍然可以更新它们。我们仍然建议迁移到受支持的方法，但这由您自己决定。</p>
+<p>由于 i386、armhf 和 armv7 架构也已被弃用，我们目前正在从文档中移除对它们的引用。更重要的是，它们同样适用六个月的支持期。支持结束后（从 2025.12 版本起），我们将不再为这些平台构建或发布发行版或容器。这意味着六个月后，这些系统将不再有更新，如果用户遇到问题，也将无法再向 Home Assistant 维护者寻求支持。</p>
+<h2>我们为什么做出这个决定 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<h3>Core 和 Supervised <a class="title-link" name="core--supervised" href="#core--supervised"></a>
+</h3>
+<p class="img"><img src="/home-assistant/images/blog/2025-05-deprecation/analytics.png" alt="OS and Container represent the vast majority of installation methods">来自我们的 <a href="https://analytics.home-assistant.io/">选择性加入的分析数据</a></p>
+<p>Core 和 Supervised 安装方法不仅对用户来说安装和维护复杂——对 Home Assistant 团队来说支持起来也很有挑战。过去，在 Home Assistant 开发之外，运行这些安装方法有一些令人信服的理由，但对大多数人来说，这些理由正在消失。Home Assistant OS 功能强大，拥有丰富的附加组件生态系统，同时也很容易在虚拟机中运行。Container 的采用已成为主流，如今广泛可用，而且系统也拥有更多资源来运行它们。我们逐年看到 Core 和 Supervised 安装占比的下降（目前分别为 2.5% 和 3.3%）。</p>
+<p>由于 Core 和 Supervised 维护起来更复杂，它们产生的问题更多、也更难解决。这种复杂性给我们社区驱动的支持体系带来了不成比例的负担，而志愿者们在其中慷慨地贡献时间来帮助他人。这也占用了帮助绝大多数使用更易维护的安装方法的用户的时间。此外，新用户有时会被引导去运行 Core 或 Supervised，从而获得糟糕的体验，可能导致他们放弃这个自动化家居的最佳方式。通过将我们的支持和文档集中在 OS 和 Container 方法上，我们可以大幅改善新用户的上手体验，确保更顺利的起步。</p>
+<h3>旧版 32 位架构 <a class="title-link" name="-32-" href="#-32-"></a>
+</h3>
+<p>虽然 Home Assistant 非常精简，可以在较旧或低配置的硬件上良好运行，但我们正在弃用的架构确实处于精简程度较高的那一端。这或许解释了为什么使用率如此之低：i386 和 armhf 架构各占安装量的不到 0.5%，而 armv7 仅占 0.95%。使用 armv7 的 Home Assistant 系统中，超过一半的硬件能够运行 64 位操作系统，例如 Raspberry Pi 3 和 4。这些硬件实际上可以升级并迁移到受支持的 64 位版本的 Home Assistant 操作系统。</p>
+<p>更广泛的软硬件行业也已转向远离这些较旧的 32 位系统。大多数已采用 amd64 和 aarch64 等 64 位架构，而且我们看到越来越多的我们所依赖的项目不再支持这些 32 位架构。已经出现过多次因保留对这些架构的支持而阻碍新功能开发的情况。</p>
+<h2>您的反馈 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>对于任何重大变更，我们的目标是确保社区引导这一决策过程。当我们的维护者最初提出这些弃用建议时，我们与社区分享了这一计划（在我们的论坛、GitHub、Discord、Reddit 和其他社交渠道上），并借此收集反馈。这是一场建设性的、文明的讨论，我们了解到了一些有趣的情况，帮助我们推进了这一决定。</p>
+<p>首先，我们目前的措辞让社区感到困惑。Core 和 Supervisor 是 Home Assistant OS 的组件，但又与安装方法的名称相似——甚至相同——这对新用户来说不太清晰。我们还发现这些安装方法被以我们从未预料到的方式使用，而且有相当多的人已经在以自定义且不受支持的方式运行 Home Assistant，甚至没有意识到这是不受支持的。</p>
+<p>许多受影响的用户希望获得更好的迁移指导。相当多的人不知道我们已将备份和恢复功能扩展到所有安装方法，这大大简化了他们向新平台的过渡。</p>
+<h2>检查您是否受到影响 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p class="img"><img src="/home-assistant/images/blog/2025-05-deprecation/system-information.png" alt="what the system information dialog looks like">蓝色箭头显示您的安装类型，红色箭头显示架构。</p>
+<p>如果您不确定自己运行的是哪种<strong>安装方法</strong>：</p>
+<ul>
+<li>选择<a href="https://my.home-assistant.io/redirect/system_health/">此链接</a>，或者前往”<em><strong>设置 &gt; 系统 &gt; 修复</strong></em>”，选择右上角的三点菜单，然后选择”<em><strong>系统信息</strong></em>”。</li>
+<li>查看”安装类型”字段。如果您运行的是 Home Assistant OS 或 Container，那么您没有问题，因为安装方法的弃用不适用于您。</li>
+</ul>
+<p>在<a href="https://my.home-assistant.io/redirect/system_health/">同一个窗口</a>中，您还可以找到<strong>架构</strong>：</p>
+<ul>
+<li>“CPU 架构”字段会准确告诉您使用的是哪种架构。如果这里显示的是 aarch64 或 x86_64，那么您没有问题，因为架构的弃用不适用于您。</li>
+</ul>
+<h2>如何迁移 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p class="img"><img src="/home-assistant/images/blog/2025-05-deprecation/methods.png" alt="Installation methods and their functionality">绿色为保留，红色为弃用。</p>
+<p>如果您已经有一段时间没有迁移过 Home Assistant 系统了，那么过去几年已经有了很多改进。切换系统非常简单：<a href="/home-assistant/common-tasks/general/#backups">创建备份</a>、下载它，然后在新系统初始化期间<a href="/home-assistant/common-tasks/general/#restoring-a-backup">恢复</a>它（使用异地备份的 Home Assistant Link（前身为 Home Assistant Cloud）订阅者可以<a href="/home-assistant/blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup">仅凭密码</a>恢复）。现在每种 Home Assistant 安装方法都支持备份，而且无论架构差异如何，您都可以将任何方法的备份恢复到另一种方法上。在许多情况下，恢复成功后几乎不需要再做其他事情（<a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant/comments/1kdip17/are_you_kidding_me/">这让网上的折腾爱好者颇为失望</a>）。我们的文档中有一份完整的指南列表，介绍<a href="/home-assistant/installation/">如何在不同硬件上安装 Home Assistant</a>。</p>
+<p>在考虑迁移到其他安装方法之前，您始终可以选择保持现状。即使它不再受 Home Assistant 项目支持，也不意味着您不能像今天这样继续运行它。这个选择权在您手中。</p>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>当前使用</th>
+<th>迁移到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带附加组件的 Home Assistant</td>
+<td>Supervised</td>
+<td>Home Assistant OS</td>
+</tr>
+<tr>
+<td>不支持 Home Assistant OS 的系统</td>
+<td>Supervised</td>
+<td>Container（许多附加组件可以作为容器与 Home Assistant 一起运行）</td>
+</tr>
+<tr>
+<td>完全控制宿主系统</td>
+<td>Supervised</td>
+<td>在虚拟机中运行 Home Assistant OS，或使用 Container（与附加组件容器一起）</td>
+</tr>
+<tr>
+<td>轻量级方案</td>
+<td>Core</td>
+<td>Container</td>
+</tr>
+</tbody>
+</table>
+<p>对于 <strong>Home Assistant Core</strong> 用户，最接近的替代方案是 Home Assistant Container，它最常与 Docker 一起使用。如果您可以将一台设备专门用于 Home Assistant，推荐的安装方法是 Home Assistant OS，它提供类似家电的设置。</p>
+<p>对于 <strong>Home Assistant Supervised</strong> 用户，我们建议迁移到 Home Assistant OS——它支持 Supervised 所支持的一切，包括附加组件。如果您想对操作系统有更多控制，也可以在虚拟机中运行 Home Assistant OS，例如使用 Proxmox，或者改走 Home Assistant Container 路线。</p>
+<p>对于<strong>被弃用的架构</strong>，通常没有使用现有硬件的受支持迁移路径。因此，您需要寻找与 Home Assistant OS 或 Container 兼容的替代硬件。二手单板计算机和回收的小型办公主机是经济实惠且可持续的选择。在某些情况下，您的系统可能正在运行 32 位操作系统，但能够运行 64 位系统（Raspberry Pi 3 和 4 就是常见的例子，它们虽然能够运行 64 位，却常常运行 32 位操作系统）。在这种情况下，您需要安装一个支持 64 位的操作系统，并在该系统上恢复 Home Assistant。</p>
+<h2>常见问题 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<ul>
+<li>
+<p>“<em><strong>如果 Home Assistant Core 用于开发，并且是开发者文档的一部分，为什么不直接提供给最终用户？</strong></em>”<br>
+这不仅关乎技术上的可行性，还关乎在我们的论坛和聊天中帮助和支持人们解决他们的问题、故障和疑问。让这些选项对技术能力较弱的人开放会导致支持请求，而如果他们的初次体验很糟糕，也会给项目带来负面影响。用户可以自由地按照自己喜欢的方式继续运行他们的系统。</p>
+</li>
+<li>
+<p>“<em><strong>不再支持 Core 或 Supervised——我还能使用它们吗？</strong></em>”<br>
+即使不再受支持，您仍然可以使用它们。有许多用户以各种非官方方式运行 Home Assistant。这一变更只是意味着我们将从最终用户文档中移除它们，并且从官方角度不再推荐使用这些安装方法。</p>
+</li>
+<li>
+<p>“<em><strong>关于这些内容的开发者文档会保留吗？</strong></em>”<br>
+是的，会保留。关于在 Python 虚拟环境中直接运行 Home Assistant Core Python 应用的开发者文档将保留。这就是我们开发的方式。本提案只是关于移除最终用户文档和支持。</p>
+</li>
+<li>
+<p>“<em><strong>我可以开始维护这些安装方法吗？</strong></em>”<br>
+虽然维护这些方法需要投入精力，但社区可以自由地将文档和代码转移到新的独立项目中。我们的维护者将不再接受问题报告或提供最终用户文档，但这不应阻止任何对这些方法充满热情的人继续运行它们，或帮助他人这样做。</p>
+</li>
+<li>
+<p>“<em><strong>我可以复现你们提供的任何安装方式吗？</strong></em>”<br>
+当然可以！我们所有的流水线都是开源且透明的，您随时可以重新创建我们的任何流水线和发布产物，无论是自动化的还是手动的。</p>
+</li>
+<li>
+<p>“<em><strong>这是让 Home Assistant 走向闭源/专有/商业化的第一步吗？</strong></em>”<br>
+不，这是不可能的。Home Assistant 将永远保持开源。Home Assistant 由 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 拥有，这是一家经过审计和治理的瑞士非营利基金会，并且——根据法律——受其使命约束。这意味着它将永远是开源的，不能被买卖。</p>
+</li>
+</ul>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2025%2F05%2F22%2Fdeprecating-core-and-supervised-installation-methods-and-32-bit-systems%2F&text=%E5%BC%83%E7%94%A8+Core+%E5%92%8C+Supervised+%E5%AE%89%E8%A3%85%E6%96%B9%E5%BC%8F%E5%8F%8A+32+%E4%BD%8D%E7%B3%BB%E7%BB%9F+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2025%2F05%2F22%2Fdeprecating-core-and-supervised-installation-methods-and-32-bit-systems%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%BC%83%E7%94%A8%E5%92%8C%E4%B8%8D%E5%8F%97%E6%94%AF%E6%8C%81%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88">弃用和不受支持意味着什么</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%9A%E5%87%BA%E8%BF%99%E4%B8%AA%E5%86%B3%E5%AE%9A">我们为什么做出这个决定</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#core-%E5%92%8C-supervised">Core 和 Supervised</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%97%A7%E7%89%88-32-%E4%BD%8D%E6%9E%B6%E6%9E%84">旧版 32 位架构</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%82%A8%E7%9A%84%E5%8F%8D%E9%A6%88">您的反馈</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%A3%80%E6%9F%A5%E6%82%A8%E6%98%AF%E5%90%A6%E5%8F%97%E5%88%B0%E5%BD%B1%E5%93%8D">检查您是否受到影响</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%A6%82%E4%BD%95%E8%BF%81%E7%A7%BB">如何迁移</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

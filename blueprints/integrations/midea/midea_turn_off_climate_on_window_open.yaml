@@ -1,0 +1,85 @@
+blueprint:
+  name: 门窗打开时关闭 Midea 空调设备
+  description: >
+    当门窗打开时关闭 Midea 空调或热泵，待所有门窗关闭后再重新开启。
+    这样可以避免对正在通风的房间进行制热或制冷。
+  domain: automation
+  author: chemelli74
+  homeassistant:
+    min_version: 2026.8.0
+  input:
+    opening_sensor:
+      name: 门窗传感器
+      description: >
+        用于报告门窗是否打开的二进制传感器。您也可以选择一个组合了多个门窗的
+        二进制传感器组。
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+              device_class: window
+            - domain: binary_sensor
+              device_class: door
+    climate_target:
+      name: Midea 空调设备
+      description: 要控制的 Midea 空调实体。
+      selector:
+        entity:
+          filter:
+            - integration: midea
+              domain: climate
+    open_delay:
+      name: 打开延迟
+      description: >
+        门窗保持打开多长时间后关闭空调设备。
+      default: 30
+      selector:
+        number:
+          min: 0
+          max: 600
+          unit_of_measurement: seconds
+          mode: box
+    close_delay:
+      name: 关闭延迟
+      description: >
+        门窗保持关闭多长时间后重新开启空调设备。
+      default: 15
+      selector:
+        number:
+          min: 0
+          max: 600
+          unit_of_measurement: seconds
+          mode: box
+
+mode: restart
+
+triggers:
+  - trigger: state
+    entity_id: !input opening_sensor
+    to: "on"
+    for:
+      seconds: !input open_delay
+    id: opened
+  - trigger: state
+    entity_id: !input opening_sensor
+    to: "off"
+    for:
+      seconds: !input close_delay
+    id: closed
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: opened
+        sequence:
+          - action: climate.turn_off
+            target:
+              entity_id: !input climate_target
+      - conditions:
+          - condition: trigger
+            id: closed
+        sequence:
+          - action: climate.turn_on
+            target:
+              entity_id: !input climate_target

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Device-Tracking | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/device-tracking/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[iBeacons：如何追踪那些无法自我追踪的物品（第二部分）]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/05/26/ibeacons-how-to-track-things-that-cant-track-themselves-part-ii/"/>
+    <updated>2016-05-26T11:06:12+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/05/26/ibeacons-how-to-track-things-that-cant-track-themselves-part-ii</id>
+    <content type="html"><![CDATA[<p><em>本文作者是 Home Assistant 贡献者 <a href="https://github.com/pavoni">Greg Dowling</a>。</em></p>
+<p>在<a href="/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better">第 1 部分</a>中，我讨论了如何使用 iBeacons 改善存在检测。在第 2 部分中，我将介绍如何利用 iBeacons 追踪钥匙之类无法自我追踪的物品。</p>
+<h3>使用 iBeacons 追踪物品</h3>
+<p>在第一部分中，我提到 iBeacons 只会发出 <em>我在这里</em> 数据包，我们利用这一点在手机靠近固定信标（beacon）时触发更新。</p>
+<p>但信标不一定非要固定不动。</p>
+<p>你的手机大致知道自己所在的位置（基于移动基站、Wi-Fi 网络或 GPS）。如果手机看到 <em>我在这里</em> 消息，它就知道信标就在附近。</p>
+<p>如果手机能记住（或告知服务器）上次看到该 iBeacon 时自己所在的位置，那么它就知道该信标当时的位置。这样带来的结果就是，你可以追踪某个 iBeacon 曾经所在的位置——即使 iBeacon 本身并不具备任何追踪技术。</p>
+<p>因此，如果你把 iBeacon 挂在钥匙上或放在车里，就能追踪它们。</p>
+<p class='img'>
+  <img  width='200' src='/home-assistant/images/blog/2016-05-ibeacons/keys_with_beacon.jpg'>
+  这是我的钥匙——上面粘着一个 Estimote Nearable iBeacon。不好看但很有效！
+</p>
+<!--more-->
+<p>相比我在第 1 部分讨论的固定信标，设置 OwnTracks 和 HA 来追踪移动信标要更容易，因为你只需让 OwnTracks 知道你的 iBeacon，完全不需要配置 HA。</p>
+<div class="alert alert-warning">
+  <p class="alert-title"><iconify-icon inline icon='mdi:alert-outline'></iconify-icon> Warning</p>
+  <div class="alert-content">
+<p>OwnTracks 目前仅在 iOS 上支持移动信标。</p>
+  </div>
+</div>
+<p>信标的设置方式与我们在第 1 部分讨论的相同。唯一的区别是，不要用位置名称（例如 -drive）来命名区域，而要用你想追踪的设备名称（例如 -keys）。记住开头的”-”，它能让连接更可靠。</p>
+<p class='img'>
+  <img  width='200' src='/home-assistant/images/blog/2016-04-ibeacons/owntracks_beacon_setup.png'>
+</p>
+<p>添加 iBeacon 后，你应该能在 OwnTracks 的区域（region）界面上看到它。如果手机能接收到该信标的数据包，OwnTracks 会把相应区域标记为红色。</p>
+<p>因为你为该区域开启了 <em>共享</em>（Share），所以当 OwnTracks 看到该信标时，会向 HA 发送一条消息。如果 HA 之前没见过该信标，它会利用这条消息把信标添加为被追踪设备。因此，你应该会看到 HA 中出现一个名为 device_tracker.beacon_[name] 的新设备，其位置将是手机上次看到该信标时所认为的位置。</p>
+<p class='img'>
+  <img  width='200' src='/home-assistant/images/blog/2016-05-ibeacons/keys_device.png'>
+</p>
+<p>如果手机在仍处于信标范围内时移动，并向 HA 发送新位置，HA 就会更新该信标的位置。所以，如果你开车外出，就会看到手机和 <em>device_tracker.beacon_car</em> 一起移动。</p>
+<p>如果你停好车去购物，<em>device_tracker.beacon_car</em> 就会停止移动。</p>
+<p>基础追踪正常工作后，你可以使用自动化来实现一些操作，例如在车回家时打开大门</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">automation</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Open</span><span class="nv"> </span><span class="s">gate"</span>
+      <span class="na">trigger</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">state</span>
+          <span class="na">entity_id</span><span class="pi">:</span> <span class="s">device_tracker.beacon_car</span>
+          <span class="na">from</span><span class="pi">:</span> <span class="s2">"</span><span class="s">not_home"</span>
+          <span class="na">to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">home"</span>
+      <span class="na">condition</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+          <span class="na">entity_id</span><span class="pi">:</span> <span class="s">switch.gate</span>
+          <span class="na">state</span><span class="pi">:</span> <span class="s2">"</span><span class="s">off"</span>
+      <span class="na">action</span><span class="pi">:</span>
+          <span class="na">service</span><span class="pi">:</span> <span class="s">switch.turn_on</span>
+          <span class="na">target</span><span class="pi">:</span>
+            <span class="na">entity_id</span><span class="pi">:</span> <span class="s">switch.gate</span>
+</code></pre></div></div>
+<p>或者在你落下钥匙时提醒你</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">automation</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Forgotten</span><span class="nv"> </span><span class="s">keys"</span>
+    <span class="na">trigger</span><span class="pi">:</span>
+      <span class="na">platform</span><span class="pi">:</span> <span class="s">template</span>
+      <span class="na">value_template</span><span class="pi">:</span> <span class="s1">'</span><span class="s">{{</span><span class="nv"> </span><span class="s">states.device_tracker.greg_gregphone.state</span><span class="nv"> </span><span class="s">!=</span><span class="nv"> </span><span class="s">states.device_tracker.beacon_keys.state}}'</span>
+    <span class="na">condition</span><span class="pi">:</span>
+      <span class="na">condition</span><span class="pi">:</span> <span class="s">template</span>
+      <span class="na">value_template</span><span class="pi">:</span> <span class="s1">'</span><span class="s">{{</span><span class="nv"> </span><span class="s">states.device_tracker.greg_gregphone.state</span><span class="nv"> </span><span class="s">!=</span><span class="nv"> </span><span class="s">"home"</span><span class="nv"> </span><span class="s">}}'</span>
+    <span class="na">action</span><span class="pi">:</span>
+      <span class="na">service</span><span class="pi">:</span> <span class="s">script.turn_on</span>
+      <span class="na">target</span><span class="pi">:</span>
+        <span class="na">entity_id</span><span class="pi">:</span> <span class="s">script.send_key_alert</span>
+
+  <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Forgotten</span><span class="nv"> </span><span class="s">keys</span><span class="nv"> </span><span class="s">-</span><span class="nv"> </span><span class="s">cancel"</span>
+    <span class="na">trigger</span><span class="pi">:</span>
+      <span class="na">platform</span><span class="pi">:</span> <span class="s">template</span>
+      <span class="na">value_template</span><span class="pi">:</span> <span class="s1">'</span><span class="s">{{</span><span class="nv"> </span><span class="s">states.device_tracker.greg_gregphone.state</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">states.device_tracker.beacon_keys.state</span><span class="nv"> </span><span class="s">}}'</span>
+    <span class="na">condition</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+        <span class="na">entity_id</span><span class="pi">:</span> <span class="s">script.send_key_alert</span>
+        <span class="na">state</span><span class="pi">:</span> <span class="s2">"</span><span class="s">on"</span>
+    <span class="na">action</span><span class="pi">:</span>
+      <span class="na">service</span><span class="pi">:</span> <span class="s">script.turn_off</span>
+      <span class="na">target</span><span class="pi">:</span>
+        <span class="na">entity_id</span><span class="pi">:</span> <span class="s">script.send_key_alert</span>
+</code></pre></div></div>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">script</span><span class="pi">:</span>
+  <span class="na">send_key_alert</span><span class="pi">:</span>
+    <span class="na">sequence</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">delay</span><span class="pi">:</span>
+          <span class="na">minutes</span><span class="pi">:</span> <span class="m">2</span>
+      <span class="pi">-</span> <span class="na">service</span><span class="pi">:</span> <span class="s">notify.notify</span>
+        <span class="na">data</span><span class="pi">:</span>
+            <span class="na">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">You</span><span class="nv"> </span><span class="s">forgot</span><span class="nv"> </span><span class="s">your</span><span class="nv"> </span><span class="s">keys"</span>
+            <span class="na">target</span><span class="pi">:</span> <span class="s2">"</span><span class="s">device/gregs_iphone"</span>
+</code></pre></div></div>
+<p>（需要延迟有两个原因：-</p>
+<ol>
+<li>HA 更新信标和手机位置的时间略有不同——因此你不希望在两次更新之间的间隙触发自动化</li>
+<li>我发现信标（尤其是低功耗的 Estimote Nearables）可能会断开连接几秒钟，所以最好等一分钟左右再判断你是否落下了钥匙）</li>
+</ol>
+<h3>同时使用两种类型的 iBeacons</h3>
+<p>当然，你可以同时使用固定信标和移动信标。我希望开车到家时大门能自动打开——所以我在车里放了一个 iBeacon 来追踪车辆，并在车道（drive）上放了一个 iBeacon，以便我到达时触发位置更新。我最近在车道上一个防水盒里试验了一个高功率信标，它似乎能很好地检测到我到家。</p>
+<h3>购买信标</h3>
+<p>这并不是一份购买指南，我只是想提一下我一直在使用的 iBeacons。我认为任何 iBeacon 都应该能与 HA 和 OwnTracks 配合使用。你通常无法在当地电子产品商店买到信标——所以我只想简要介绍一下目前用过的两家供应商。</p>
+<p>我从一家名为 Blue Sense Networks 的公司购买了不少 iBeacons。我在英国的科技初创行业工作，所以部分原因是他们是一家本地初创公司，看起来值得支持。他们的产品、支持和软件似乎都不错。我用了他们的多款信标——从简单的 USB 加密狗到远距离信标。他们的所有产品都配有可更换电池（外部供电的 USB 设备则没有电池）——而且你可以使用他们的软件配置所有想要的参数。我曾遇到一个软件问题，支持团队在周末（！）回复了我——问题在两天后通过一次软件发布得到解决。</p>
+<p>所有信标似乎都没问题——而且远距离型号确实比其他信标的工作距离更远。</p>
+<p>我从一家名为 <a href="http://estimote.com/">Estimote</a> 的美国/波兰初创公司购买了一些其他信标，我认为他们更有名。我买了他们的一个包含 10 个 <em>nearables</em> 的开发者套装，这些设备除了作为 iBeacons 外，还会使用自己的协议发送其他数据（方向和运动）。如果你在开发自己的应用，这会很有趣，但对于 OwnTracks 和 HA 来说，它们只是普通信标。它们体积小且自带粘性——所以你可以把它们粘到东西上（比如你的钥匙）。你无法更改这些设备上的所有参数（UUID/Major/Minor 是固定的）——而且电池无法更换。我还弄坏了一个 Estimote 信标（我猜是电池没电了），那是我随身携带了几个月并摔了很多次之后发生的！另一方面，它们价格合理、体积小且防水！</p>
+<p>我主要把它们用作 <em>被追踪的设备</em>，而不是 <em>位置</em> 信标。Estimote 也销售一些稍大、配备可更换电池的 iBeacons。当我搞不清楚如何编辑他们信标的参数时，Estimote 支持团队回复迅速且很有帮助（尽管答案是 <em>目前还不能</em>）。</p>
+<p>较大的 Blue Sense Network 信标似乎比 Estimote 信标更善于保持连接——不过这也许是因为对于无法更换电池的 Estimote 信标，我不太愿意把功率调到最大并缩短发送数据包之间的间隔！</p>
+<h3>结论</h3>
+<p>正如我在<a href="/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better">第 1 部分</a>中所说，我发现 iBeacons 是改善存在检测的好方法。我还用它们追踪我的汽车和钥匙之类无法自我追踪的设备。</p>
+<p>我仍在试验，所以希望能用 iBeacons 做更多事情。我希望这也能鼓励你这样做。如果你这样做了，请分享你的经验。</p>
+<h3>备注</h3>
+<p>请参阅<a href="/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/#tips">第 1 部分末尾的备注</a>，了解文档相关信息。</p>
+]]></content>
+  </entry>
+  
+</feed>

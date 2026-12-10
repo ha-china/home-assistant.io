@@ -1,0 +1,912 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>iBeacons：让存在检测更好地工作（第 I 部分） - Home Assistant</title>
+    <meta name="author" content="Greg Dowling">
+    <meta name="description" content="一份分步指南，介绍如何通过集成 iBeacons 大幅改进你的存在检测。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="iBeacons：让存在检测更好地工作（第 I 部分）">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="一份分步指南，介绍如何通过集成 iBeacons 大幅改进你的存在检测。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+<meta name="twitter:creator" content="@pavoni240">
+<meta name="twitter:title" content="iBeacons：让存在检测更好地工作（第 I 部分）">
+<meta name="twitter:description" content="一份分步指南，介绍如何通过集成 iBeacons 大幅改进你的存在检测。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~1 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Greg Dowling">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8%E4%BF%A1%E6%A0%87%E6%94%B9%E8%BF%9B-owntracks-%E4%BD%8D%E7%BD%AE%E6%95%B0%E6%8D%AE">使用信标改进 OwnTracks 位置数据</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8">开始使用</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%B7%B7%E5%90%88%E4%BD%BF%E7%94%A8%E4%BF%A1%E6%A0%87%E5%92%8C-gps-%E4%BD%8D%E7%BD%AE">混合使用信标和 GPS 位置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%BB%93%E8%AE%BA">结论</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8F%90%E7%A4%BA">提示</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "iBeacons：让存在检测更好地工作（第 I 部分）",
+        "item": "https://www.hasscn.top/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>iBeacons：让存在检测更好地工作（第 I 部分）</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard"><iconify-icon inline icon="mdi:person" title="Person"></iconify-icon> Greg Dowling</span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2016-04-30T06:50:09+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> April 30, 2016</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/owntracks/">OwnTracks</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/presence-detection/">Presence-Detection</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/ibeacons/">iBeacons</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <p><em>本文作者是 Home Assistant 贡献者 <a rel="external nofollow" target="_blank" href="https://github.com/pavoni">Greg Dowling</a>。</em></p>
+<p>2013 年，Apple 推出了 iBeacons：一类蓝牙低功耗（LE）设备，会向附近的设备（包括大多数智能手机）广播其标识符。乍看之下，很难想象它们为何会有用。在这篇分为两部分的博客中，我将尝试解释它们为什么有用，以及如何将它们与 Home Assistant 配合使用。</p>
+<p>我开始使用 iBeacons 的原因是为了改进存在检测（我认为大多数人也是如此），所以这就是我在 <em>part 1</em> 中要讨论的内容。在 <em>part 2</em> 中，我将讨论如何使用 iBeacons 跟踪那些无法跟踪自己的设备。</p>
+<h3>使用信标改进 OwnTracks 位置数据 <a class="title-link" name="-owntracks-" href="#-owntracks-"></a>
+</h3>
+<p>当你在标准的 <em>major move</em> 模式下使用 OwnTracks 时（这种模式对手机电池友好），它有时无法在你希望的时候更新。就我而言，我发现它经常会在回家路上发送位置更新，但当我到家时却不更新。结果是 Home Assistant 会认为我离家 500 米远，并且要过很久才会注意到我已经到家。这也意味着，本应在我到家时开灯的自动化无法很好地工作！有几次我的手机位置在凌晨 2 点更新，并为我打开了灯。幸运的是，我的妻子非常有耐心！</p>
+<p>幸运的是，OwnTracks 支持 iBeacons，所以我可以使用它们让存在检测更可靠。当 OwnTracks 看到一个它能识别的信标时，它会发送更新。这意味着，如果你在前门放置一个信标，OwnTracks 会在你到家后几秒钟内看到它，并发送更新，说明它看到了这个 iBeacon。</p>
+<a name="read-more"></a>
+<h3>开始使用 <a class="title-link" name="" href="#"></a>
+</h3>
+<p>要做到这一点，你首先需要在 Home Assistant 中设置 <a href="/home-assistant/integrations/mqtt/#picking-a-broker">MQTT</a> 和 <a href="/home-assistant/integrations/owntracks">OwnTracks</a>，并确保 HA 能够跟踪你的手机。</p>
+<p>然后你必须 (A) 告诉 Home Assistant 信标位于何处，以及 (B) 告诉 OwnTracks 识别该信标。</p>
+<h4>A. 告诉 Home Assistant 你的信标位于何处 <a class="title-link" name="a--home-assistant-" href="#a--home-assistant-"></a>
+</h4>
+<p>你通过创建一个包含信标经度和纬度的地理位置区域（zone），来告诉 Home Assistant 固定位置。你还应该为该地理位置区域命名，这个名称在你设置 OwnTracks 时也会用到。例如，这个地理位置区域指定了我车道的位置。</p>
+<p><strong>示例 <code>configuration.yaml</code> 条目</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml">
+<span class="na">zone</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s1">'</span><span class="s">Drive'</span>
+      <span class="na">latitude</span><span class="pi">:</span> <span class="s">XXX</span>
+      <span class="na">longitude</span><span class="pi">:</span> <span class="s">YYY</span>
+      <span class="na">radius</span><span class="pi">:</span> <span class="m">100</span>
+</code></pre></div></div>
+<p>半径不会被信标代码使用，但会被 GPS 位置感知代码使用。我稍后会再谈到这一点。现在只需使用 50 或 100。</p>
+<p>创建地理位置区域后，你需要重启 HA。下一步是：</p>
+<h4>B. 告诉 OwnTracks 跟踪你的信标 <a class="title-link" name="b--owntracks-" href="#b--owntracks-"></a>
+</h4>
+<ol>
+<li>打开你手机上的 OwnTracks 应用</li>
+<li>点击屏幕底部的 <code>Regions</code> 菜单</li>
+<li>点击屏幕右上角的 <code>+</code> 符号</li>
+<li>为信标命名，例如 <code>-drive</code>（名称以 <code>-</code> 开头，原因见下文）</li>
+<li>将 Share 切换为 <code>On</code>
+</li>
+<li>跳过 <code>Circular Region</code> 部分</li>
+<li>输入你的信标的 <code>UUID</code>——这可能写在你的信标上——或者你可以从 iBeacon 设备随附的管理应用中复制它。它是一个很长的数字——所以如果可以复制，会更容易！</li>
+<li>输入你的 iBeacon 的 <code>Minor</code> 和 <code>Major</code> 编号——或将它们保留为 0，这会匹配所有具有该 <code>UUID</code> 的信标</li>
+</ol>
+<p class="img">
+  <img width="200" border="2" src="/home-assistant/images/blog/2016-04-ibeacons/owntracks_beacon_setup.png">
+</p>
+<p>添加 iBeacon 后，你应该能在 OwnTracks 的区域屏幕上看到它。如果你的手机能看到来自该信标的数据包，OwnTracks 会将相关区域变为红色。</p>
+<p class="img">
+  <img width="200" src="/home-assistant/images/blog/2016-04-ibeacons/owntracks_red_beacon.png">
+</p>
+<p>当 OwnTracks 看到该信标（并将区域变为红色）时，它还会向 HA 发送一个 MQTT 数据包，说明你已进入该区域。</p>
+<p>上述配置的结果将是：当你的手机看到该信标时，将 device.phone 的位置设置为 <code>Drive</code>（并将 GPS 位置设置为 XXX,YYY）。</p>
+<p>因此，通过上述步骤，你应该能够提高跟踪手机的可靠性，并及时向 HA 发送更新。我为我的家做了这个设置，现在当我步行到家之前，灯就会亮起。如果我开车到达，它们会在到达后几秒钟内亮起，在我走到前门之前。</p>
+<p>我还很高兴地说，我不再会在凌晨 2 点收到一个 <em>arrive home</em> 事件并因此开灯。我希望我已经让你相信 iBeacons 值得一试！</p>
+<h3>混合使用信标和 GPS 位置 <a class="title-link" name="-gps-" href="#-gps-"></a>
+</h3>
+<p>你可能会使用信标让你进入现有 GPS 地理位置区域的过程更可靠。默认情况下，信标或 GPS 位置都可以让你进入一个地理位置区域，而且 HA 有一些逻辑应该能让二者很好地协同工作（当你处于 iBeacon 地理位置区域时，它会忽略 GPS 更新）。</p>
+<p>不过，你也可以在 GPS 效果不佳的场景中使用信标。</p>
+<p>这可能是因为地理位置区域彼此太近——甚至相互重叠！例如，我的妻子在隔壁工作，而我无法通过 GPS 检测她是在家还是在办公室，因为精度不够高。不过，我可以使用两个信标来做到这一点。</p>
+<p>要让这种类型的存​​在检测工作，你需要在 Home Assistant 中通过将地理位置区域设为 <code>passive</code> 来关闭该区域的 GPS。这一点很重要，因为否则 HA 会在数据不足的情况下尝试在两个相距很近的地理位置区域之间做出判断。这效果并不好。</p>
+<p>被动地理位置区域只能通过 iBeacon 进入，因此 GPS 位置更新将始终选择另一个地理位置区域。</p>
+<p>我将我的 Home 地理位置区域设置为标准区域，将我的办公室地理位置区域设置为被动区域，因此可以通过 GPS 或信标以正常方式进入 home 地理位置区域。</p>
+<p><strong>示例 <code>configuration.yaml</code> 条目</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml">
+<span class="na">zone</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s1">'</span><span class="s">Office'</span>
+      <span class="na">latitude</span><span class="pi">:</span> <span class="s">XXX</span>
+      <span class="na">longitude</span><span class="pi">:</span> <span class="s">YYY</span>
+      <span class="na">radius</span><span class="pi">:</span> <span class="m">3</span>
+      <span class="na">passive</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+<p>你可以使用这种技术来尝试检测某人在哪个房间。这可能让你注意到某人是在客厅还是卧室——即使一个在另一个上方（尽管信标数据包确实会穿过墙壁和地板）。</p>
+<p>要让这一点发挥作用，你很可能需要试验信标信号强度，以尽量让信标接收范围与你想要跟踪的位置相匹配。如果你成功做到了，请告诉我（这在我家的开放式住宅中说不通）。</p>
+<h3>结论 <a class="title-link" name="-1" href="#-1"></a>
+</h3>
+<p>存在跟踪听起来很简单——而且它是家庭自动化的重要组成部分。尝试之后就会发现，要把存在检测做对有多么困难。我发现 iBeacons 提高了了解我所在位置的可靠性和及时性，我希望我也鼓励了你尝试它们。</p>
+<h3>提示 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<p>你可以 <a rel="external nofollow" target="_blank" href="http://owntracks.org/booklet/features/beacons/">在这里</a> 了解更多关于配置 OwnTracks 应用和信标的信息。</p>
+<p>关于配置 Home Assistant 使用信标的信息在 <a href="/home-assistant/integrations/owntracks">这里</a>。</p>
+<h4>连接与断开连接 <a class="title-link" name="-3" href="#-3"></a>
+</h4>
+<p>OwnTracks 会将以 <code>-</code> 开头的区域名称视为一种提示：在单个数据包丢失后，它不应断开连接。这会提高与信标保持连接的能力。</p>
+<p>然而，即使使用此功能，我也注意到你仍然可能会丢失连接（尽管这似乎因信标制造商和类型而异——我会在 <em>part 2</em> 中进一步讨论这一点）。这意味着最好考虑到你可能会在 HA 中看到错误的进入/离开事件。你可以通过更改信标发送数据包的频率以及提高信号强度来改善这一点（两者都会更快耗尽信标电池）。你通常可以在 iBeacon 制造商提供的应用中更改这些参数。你也可以找到一些高功率信标（这些对我来说效果很好）。</p>
+<p>在自动化中，你可以使用 <code>for:</code> 来避免在短暂断开连接期间触发，或使用带延迟的脚本。请继续关注 <em>part 2</em>，那里会有这方面的示例。</p>
+<h4>为同一地理位置区域使用多个信标 <a class="title-link" name="-4" href="#-4"></a>
+</h4>
+<p>iBeacons 有一个 <code>UUID</code>（对于同一制造商的信标，通常设置为相同的值），以及一个 <code>minor</code> 和一个 <code>major</code> 编号。如果你将两个信标设置为完全相同的详细信息，那么 OwnTracks 会认为多个信标位于同一位置。</p>
+<p>这意味着你可以在家中放置不止一个信标——连接到其中任何一个都会被 OwnTracks 和 HA 视为 <code>home</code>。这会减少断开连接的情况。</p>
+<p>你可以通过使用相同的 <code>UUID</code> 但不同的 <code>major</code> / <code>minor</code> 编号，并告诉 OwnTracks 不必关心某个特定区域的 <code>minor</code> / <code>major</code> 编号（将它们设为 0），来实现同样的效果。</p>
+<p><em>也请务必查看 <a href="/home-assistant/blog/2016/05/26/ibeacons-how-to-track-things-that-cant-track-themselves-part-ii/">第 II 部分</a>，我在其中介绍了如何使用 iBeacons 跟踪任何物体。</em></p>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2016%2F04%2F30%2Fibeacons-part-1-making-presence-detection-work-better%2F&text=iBeacons%EF%BC%9A%E8%AE%A9%E5%AD%98%E5%9C%A8%E6%A3%80%E6%B5%8B%E6%9B%B4%E5%A5%BD%E5%9C%B0%E5%B7%A5%E4%BD%9C%EF%BC%88%E7%AC%AC+I+%E9%83%A8%E5%88%86%EF%BC%89+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2016%2F04%2F30%2Fibeacons-part-1-making-presence-detection-work-better%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8%E4%BF%A1%E6%A0%87%E6%94%B9%E8%BF%9B-owntracks-%E4%BD%8D%E7%BD%AE%E6%95%B0%E6%8D%AE">使用信标改进 OwnTracks 位置数据</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8">开始使用</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%B7%B7%E5%90%88%E4%BD%BF%E7%94%A8%E4%BF%A1%E6%A0%87%E5%92%8C-gps-%E4%BD%8D%E7%BD%AE">混合使用信标和 GPS 位置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%BB%93%E8%AE%BA">结论</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8F%90%E7%A4%BA">提示</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

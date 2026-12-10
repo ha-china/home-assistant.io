@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: HAOS | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/haos/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[Home Assistant Yellow 在 HAOS 14 中获得 CM5 支持]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2024/11/27/home-assistant-yellow-gets-cm5-support/"/>
+    <updated>2024-11-27T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2024/11/27/home-assistant-yellow-gets-cm5-support</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2024-11-cm5/art.jpg' alt="Home Assistant Yellow in all its glory">
+
+我们在两年多前推出了 [Home Assistant Yellow](/home-assistant/yellow/)，其设计理念是能够随着用户的需求而成长并扩展其功能。需要更多存储空间？加装一块 NVMe 硬盘。需要通过 Thread 使用 Matter 而不是 Zigbee？更换固件即可。
+
+感谢 Raspberry Pi 向我们提供了早期样品，我们已经为 **Home Assistant Yellow 增加了对 Compute Module 5（CM5）的兼容性**，该支持将包含在 Home Assistant OS 14 中（同时还带来一些[其他硬件支持](#other-additions-to-haos-14)）。这为现有和未来的用户提供了一个在需要时获得更强性能的绝佳选择，但我们必须说明，对于大多数 Home Assistant 用户的需求来说，CM4 仍然绰绰有余。
+
+作为 Open Home Foundation 的一部分，我们为智能家居中的隐私、选择和可持续性而奋斗。Yellow 实现了这三点，而这次公告只会让可用的选择更多、长期可持续性更好。
+
+<!--more-->
+
+## 使用计算模块
+
+在设计 Yellow 时，为了让用户能够扩展设备的功能，我们选择了 Raspberry Pi 的 Compute Module 平台。它允许用户增加内存、添加 eMMC、内置蓝牙，甚至获得更快的速度 😉——而无需更换 Yellow——你只需要换一个新模块。这对产品在整个生命周期内的可维修性也非常有利。
+
+虽然它是为 Compute Module 4（CM4）设计的，但我们一直希望它能兼容未来的后继产品。在过去几个月里，我们一直在更新固件并测试早期硬件，事实证明它确实是兼容的。由于 CM5 上的一些变化，安装方法比在 CM4 上稍微复杂一些，详情见下文。
+
+## CM5 能带来什么
+
+我必须承认，把玩最新最强的硬件是很有趣的（同时也会为被替换下来的硬件找到新用途——旧的 Pi 产品是很好的 [Wyoming 卫星](https://github.com/rhasspy/wyoming-satellite)）。在大多数使用场景中，比如运行自动化或连接一个普通家庭规模的设备，大多数用户不会察觉 Green、CM4 或 CM5 之间有任何区别。
+
+对于某些高级用户的需求，CM5 可能会带来巨大的提升。一些 Pi 5 用户发现 ESPHome 编译时间有近 [3 倍的提升](https://www.youtube.com/watch?v=kaVND-M9pkA&t=415s)；在大型部署中，每台设备节省一两分钟真的会积少成多。CM5 相比 CM4 的另一个优势领域是，如果你完全在本地使用 [Assist](/home-assistant/voice_control/)，运行本地语音转文字处理时会表现更出色。
+
+## 在 CM5 上安装
+
+对于 Home Assistant Yellow，我们有两种方式将 Home Assistant OS 安装到计算模块上。一种非常简单快捷（使用 USB 2.0），另一种则更复杂（使用 rpiboot）。遗憾的是，由于 CM5 的固件差异，它无法从 USB 2.0 设备启动（不过设备启动后 USB 2.0 端口是可以正常工作的）。
+
+如果你已经有一台运行 Home Assistant OS 的 Yellow，升级到 CM5 可以直接替换，但在某些情况下可能会更复杂：
+
+- **带 NVMe 存储的 CM4 Lite（无 eMMC）**——更新到最新的 HAOS（14.0 或更高版本），关机，将 CM4 Lite 换成 CM5 Lite，就可以直接使用了。
+
+- **带 eMMC 的 CM4（无论你是否使用 NVMe）**——下载 Home Assistant 的备份，关闭系统，然后使用 [rpiboot](https://support.nabucasa.com/hc/en-us/articles/25485061432093-Reinstall-the-Home-Assistant-Operating-System-on-Raspberry-Pi-CM5)（较复杂的安装方法）在 CM5 上安装 Home Assistant OS。安装完成后恢复备份。
+
+- **搭载 CM5 的全新 Yellow**：你需要使用 [rpiboot](https://support.nabucasa.com/hc/en-us/articles/25606333033501-Home-Assistant-Yellow-Kit-with-CM5)（较复杂的安装方法）安装 Home Assistant。
+
+有关如何设置 Home Assistant Yellow 的完整详情，请[访问我们的文档](https://support.nabucasa.com/hc/en-us/categories/24734575925149-Home-Assistant-Yellow)。
+
+## CM4 依然出色
+
+如果你已经拥有、或正打算购买搭载 CM4 的 Home Assistant [Green](/home-assistant/green/) 或 [Yellow](/home-assistant/yellow/)，两者都完全够用。三分之一的 Home Assistant 用户仍在使用 Pi 4 级别的硬件。
+
+<img src='/home-assistant/images/blog/2024-11-cm5/analytics.png' style='border: 0;box-shadow: none;' alt="In our analytics Pi 4 class hardware is the most used SBC">
+
+事实上，根据我们的[自愿参与的分析数据](https://analytics.home-assistant.io/)，使用 Pi 3 硬件的人比使用 Pi 5 硬件的人还多（当然，Pi 5 自[今年 2 月](/home-assistant/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/)起才获得官方支持）。Home Assistant 持续推出能在所有硬件上提升速度的更新，最近就有[更快的备份](/home-assistant/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/#faster-backups)和[重启](/home-assistant/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast)。这让人们能够将硬件使用更长时间，而这正是我们的最终目标 🌎。
+
+CM4 不仅对大多数用户来说足够强大，而且还有很长的生命周期。Raspberry Pi 甚至确认他们将**[在 2034 年之前](https://www.raspberrypi.com/products/compute-module-4/?variant=raspberry-pi-cm4001000#:~:text=Obsolescence%20Statement)💪完全支持 CM4**，并会继续生产。
+
+## HAOS 14 的其他新增内容
+
+说到新支持的硬件，我们发布的 Home Assistant OS 14 不仅将支持 CM5，还将支持 Hailo-8 AI 加速器。这是 [Raspberry Pi AI Kit](https://www.raspberrypi.com/documentation/accessories/ai-kit.html) 中所使用的 AI 加速器，也是上个月[发布](https://www.raspberrypi.com/news/raspberry-pi-ai-hat/)的更强大的 Raspberry Pi AI HAT+ 所使用的加速器，后者专为 Raspberry Pi 5 设计。使用 Pi 5 的用户现在可以将 AI 处理任务（如物体或人员检测）卸载到这个高效的附加组件上。
+
+## 结语
+
+让我们无比自豪的是，时至今日，Home Assistant Yellow 仍然是高级用户的最佳选择之一。我们很期待看到用户如何利用 CM5，也很高兴看到 CM4 在长期支持下继续成为一个出色的选择。
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Home Assistant OS 12 发布：支持 Raspberry Pi 5 及更多，并更新 Supervisor]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/"/>
+    <updated>2024-02-26T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5</id>
+    <content type="html"><![CDATA[**TL;DR：** Home Assistant OS 12 增加了对 Raspberry Pi 5 和 ODROID-M1S 开发板的支持，Linux 内核更新至 6.6。此外，备份速度变得更快，附加组件现在可以标记自己不应被自动更新。
+
+<p><img src='/home-assistant/images/blog/2024-02-haos12/haos12.png' class='no-shadow' /></p>
+
+## Raspberry Pi 5
+
+随着 Home Assistant OS 12 的发布，我们正式宣布支持 Raspberry Pi 5！在过去的几个月里，许多 Home Assistant OS 用户对预览版本进行了大量测试，在经历了最初一些与 Raspberry Pi 5 特有更新机制相关的小问题之后，如今一切已经稳定可靠。由于目前三分之一的 Home Assistant 用户都使用 Raspberry Pi 开发板作为其专用的 Home Assistant 系统，我们相信这一支持会让许多用户非常高兴！
+
+与其他 Raspberry Pi 开发板相比，HAOS 不使用 U-Boot 作为额外的引导加载程序，而是利用 Raspberry Pi 内置的"tryboot"功能，在更新失败时自动回退到之前的版本。集成这一新的更新机制需要我们进行更长时间的测试。
+
+在我们的测试中，Raspberry Pi 5 更高的 CPU 主频（最高 2.4GHz）使 Home Assistant 的运行明显比之前的 Raspberry Pi 开发板更加流畅。此外，一块提供 NVMe SSD 支持的 Raspberry Pi HAT 可以让你为 Raspberry Pi 扩展快速、可靠且高性价比的存储。我们建议使用 SD 卡作为启动介质，并使用[数据磁盘功能](/home-assistant/common-tasks/os/#using-external-data-disk)将大部分 Home Assistant 安装内容转移到 NVMe 上。这很容易设置，并能保证可靠的启动。
+
+## ODROID-M1S
+
+Raspberry Pi 5 并不是本次版本支持的唯一新开发板。我们很高兴地宣布，得益于 Tim Lunn（darkxst）的社区贡献，韩国厂商 Hardkernel 的受支持 ODROID 设备家族进一步壮大，他为 ODROID-M1S 实现了开发板支持。ODROID-M1S 是 Hardkernel 最新的单板计算机，与 Home Assistant OS 10 中已添加支持的 ODROID-M1 类似。这块新开发板提供更纤巧的外形、板载 4 或 8 GB 内存，以及内置的 64 GB eMMC 存储。Home Assistant OS 既可以从 SD 卡启动，也可以按照[文档](https://github.com/home-assistant/operating-system/blob/dev/Documentation/boards/hardkernel/odroid-m1s.md)中描述的步骤将系统刷写到 eMMC 存储上。虽然该开发板也有用于固态硬盘的 NVMe 插槽，但它不支持作为启动设备。不过，与 Raspberry Pi 5 一样，它仍然可以用作数据磁盘。
+
+与它的大哥一样，ODROID-M1S 由四核 ARM Cortex-A55 驱动，但 ODROID-M1 搭载的 Rockchip RK3568 SoC（性能略强一些），而这块开发板采用的是 RK3566。一些好奇心较强的读者可能会注意到，这正是我们的 Home Assistant Green 上所使用的同一款处理器！虽然这两块开发板有诸多相似之处，但 Home Assistant Green 能为你提供开箱即用的无缝体验，让你在几分钟内完成智能家居的设置。不过 Home Assistant 也崇尚选择的自由，所以如果你更倾向于 DIY 方式，ODROID-M1S 或许正是适合你的选择。
+
+## Linux 6.6
+
+Home Assistant OS 12 现已搭载 Linux 内核 6.6！对于想在之前 6.1 内核所不支持的新硬件上运行 Home Assistant 的用户来说，这是个好消息。此次版本更新还让我们得以扩充受支持的 Wi-Fi 和蓝牙卡列表，包括你在新迷你 PC（Home Assistant OS 的热门平台）中可能见到的那些。在 Raspberry Pi（包括 Home Assistant Yellow 中的 CM4）上运行的用户可能会注意到，他们的内核版本仍然以 6.1 开头。这是因为我们使用的不是上游内核，而是由 Raspberry Pi 开发者维护的下游内核。不过该内核也已更新至最新的稳定版本，我们希望这能解决一些偶发的 bug。
+
+Home Assistant OS 坚持使用 LTS（长期支持）内核，这类内核通常每年发布一次——与我们用于 Home Assistant OS 的基础系统 Buildroot 一样。这一次，我们略微提前了一些，因为通常内核更新会与 Buildroot 版本升级同步进行。但别担心，Buildroot 的更新也即将到来，我们预计会在未来几周内即将发布的某个 Home Assistant OS 小版本中包含这一更新。这将为本年度 Home Assistant OS 的春季大扫除画上句号，我们也将再次专注于新功能和改进！
+
+## 更快的备份
+
+Home Assistant Supervisor 和 Core 内置的备份功能已变得快得多。得益于 bdraco 的贡献，备份功能借助一个名为 isal 的库获得了更快的压缩速度，该库为压缩和解压提供了优化的底层函数。更重要的是，备份功能现在避免了中间拷贝，使其在较慢的存储介质上速度提升尤为明显。如果你之前因为备份太慢而使用未压缩备份，那么现在是时候重新尝试压缩备份了！😀
+
+<p><img src='/home-assistant/images/blog/2024-02-haos12/supervisor-backup-speed-improvements.png' class='no-shadow' alt='Comparison of the speed of a 100MB backup on a Home Assistant Yellow, between Supervisor 2023.12.1 and 2024.02.0.' /></p>
+
+Home Assistant OS 用户的备份功能是 Supervisor 的一部分。在过去几周的版本发布中，你应该已经逐步收到了这些改进。在撰写本文时，你的安装应该已经运行在内置所有这些改进的 Home Assistant Supervisor 2024.02.0 上。
+
+## 更安全的附加组件自动更新
+
+最后同样重要的是，Supervisor 为附加组件提供了自动更新标志。然而，根据附加组件更新的性质，新版本可能需要用户干预，或包含破坏性变更。附加组件开发者现在可以选择阻止自动更新到此类版本。启用自动更新的用户可能会在自动更新已开启的情况下仍然看到更新通知。这意味着附加组件的作者决定此特定更新不应被自动更新，而应由用户手动批准。
+
+注意：我们一般不建议对附加组件使用自动更新，因为即使是安全的更新也可能干扰正常运行。例如，在自动更新像 Z-Wave JS 这样的附加组件期间，你的 Z-Wave 设备可能会在短时间内意外变为不可用。对于此类附加组件，更好的做法是每隔一段时间安排一些时间来维护你的 Home Assistant 系统，并批量更新你的附加组件。
+]]></content>
+  </entry>
+  
+</feed>

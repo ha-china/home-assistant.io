@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Public-Service-Announcement | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/public-service-announcement/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[弃用 Core 和 Supervised 安装方式及 32 位系统]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/"/>
+    <updated>2025-05-22T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2025-05-deprecation/art.png' style='border: 0;box-shadow: none;' alt="Deprecating Core and Supervised installation methods, and 32-bit systems">
+<p>我们今天正式弃用两种安装方法和三种旧版 CPU 架构。我们一直努力让 Home Assistant 几乎能在任何设备上运行，但有时为了推动项目向前发展，我们必须做出艰难的决定。尽管这些变更只会影响一小部分 Home Assistant 用户，我们仍希望尽一切努力，让可能需要迁移的用户能够轻松完成迁移。</p>
+<p>从 Home Assistant 2025.6 开始，受影响的系统在更新后会显示一条通知，指出<strong>支持将于六个月后（2025.12 版本）终止</strong>，并建议<a href="#how-to-migrate">迁移到受支持的系统</a>。在这篇文章中，我们将深入探讨这些弃用背后的考量，以及就这些变更咨询社区后的发现。</p>
+<p>我们已弃用以下安装方法：</p>
+<ul>
+<li><strong>Home Assistant Core</strong> 安装方法，即在 Python 环境中运行系统，请勿与 Container（例如在 Docker 中运行系统）混淆。</li>
+<li><strong>Home Assistant Supervised</strong> 安装方法，即先运行自己的操作系统，然后在其上安装 Supervisor 及其他依赖组件。</li>
+</ul>
+<p>这些是高级安装方法，只有一小部分社区用户选择使用。如果您正在使用这些方法，可以继续使用（甚至可以继续更新系统），但六个月后，您将不再获得支持，其影响将在下一节中说明。在下一个版本（2025.6）发布后，我们的文档中将移除对这些安装方法的引用。今后，<a href="https://github.com/home-assistant/operating-system">Home Assistant OS</a> 和 <a href="https://hub.docker.com/r/homeassistant/home-assistant">Home Assistant Container</a> 将成为仅有的受支持安装方法。</p>
+<p>未来将只使用目前受支持的 64 位架构（aarch64 和 amd64）。以下旧架构将被弃用：</p>
+<ul>
+<li><strong>i386</strong>（32 位 x86）是 Intel 和 AMD 在 2003 年之前主要使用的架构，但一些较晚的处理器仍在使用它（例如早期的 Intel Atom 型号）。</li>
+<li><strong>armhf</strong>（32 位 ARM hard-float）曾被非常早期的单板计算机使用，最著名的是初代 Raspberry Pi。</li>
+<li><strong>armv7</strong>（32 位 ARM）曾被许多早期单板计算机使用，最著名的是 Raspberry Pi 2。</li>
+</ul>
+<p>如果您是少数使用这些架构系统的用户之一，更新到 2025.6 后会收到一条通知，其中会说明如何迁移您的系统。六个月后，您的系统将不再受支持，也不再接收更新。</p>
+<p><a href="#check-if-youre-affected">查看我们的指南，确认您当前的 Home Assistant 安装是否受到影响。</a><!--more--></p>
+<h2>弃用和不受支持意味着什么</h2>
+<p>简单来说，弃用是指您不再向用户推荐某个功能，因为您打算很快将其移除。由于我们今天弃用了 Core 和 Supervised 安装方法，这意味着我们现在正在努力从文档中移除所有对它们的引用。目标是引导新用户使用我们计划长期支持的安装方法，并劝阻使用那些正在被逐步淘汰的方法。</p>
+<p>尽管它们被弃用，我们承诺再支持六个月（直到 2025.12 版本），让现有用户有时间迁移到 Home Assistant OS 或 Container。在此期间，我们将确保这些安装类型在弃用期内正常运行。然而，六个月过后，这些方法将不再受支持，这意味着我们将不再接受问题报告。由于这些安装方法被用于 Home Assistant 的开发，从技术上讲仍然可以更新它们。我们仍然建议迁移到受支持的方法，但这由您自己决定。</p>
+<p>由于 i386、armhf 和 armv7 架构也已被弃用，我们目前正在从文档中移除对它们的引用。更重要的是，它们同样适用六个月的支持期。支持结束后（从 2025.12 版本起），我们将不再为这些平台构建或发布发行版或容器。这意味着六个月后，这些系统将不再有更新，如果用户遇到问题，也将无法再向 Home Assistant 维护者寻求支持。</p>
+<h2>我们为什么做出这个决定</h2>
+<h3>Core 和 Supervised</h3>
+<p class='img'><img src='/home-assistant/images/blog/2025-05-deprecation/analytics.png' alt="OS and Container represent the vast majority of installation methods">来自我们的 <a href="https://analytics.home-assistant.io/">选择性加入的分析数据</a></p>
+<p>Core 和 Supervised 安装方法不仅对用户来说安装和维护复杂——对 Home Assistant 团队来说支持起来也很有挑战。过去，在 Home Assistant 开发之外，运行这些安装方法有一些令人信服的理由，但对大多数人来说，这些理由正在消失。Home Assistant OS 功能强大，拥有丰富的附加组件生态系统，同时也很容易在虚拟机中运行。Container 的采用已成为主流，如今广泛可用，而且系统也拥有更多资源来运行它们。我们逐年看到 Core 和 Supervised 安装占比的下降（目前分别为 2.5% 和 3.3%）。</p>
+<p>由于 Core 和 Supervised 维护起来更复杂，它们产生的问题更多、也更难解决。这种复杂性给我们社区驱动的支持体系带来了不成比例的负担，而志愿者们在其中慷慨地贡献时间来帮助他人。这也占用了帮助绝大多数使用更易维护的安装方法的用户的时间。此外，新用户有时会被引导去运行 Core 或 Supervised，从而获得糟糕的体验，可能导致他们放弃这个自动化家居的最佳方式。通过将我们的支持和文档集中在 OS 和 Container 方法上，我们可以大幅改善新用户的上手体验，确保更顺利的起步。</p>
+<h3>旧版 32 位架构</h3>
+<p>虽然 Home Assistant 非常精简，可以在较旧或低配置的硬件上良好运行，但我们正在弃用的架构确实处于精简程度较高的那一端。这或许解释了为什么使用率如此之低：i386 和 armhf 架构各占安装量的不到 0.5%，而 armv7 仅占 0.95%。使用 armv7 的 Home Assistant 系统中，超过一半的硬件能够运行 64 位操作系统，例如 Raspberry Pi 3 和 4。这些硬件实际上可以升级并迁移到受支持的 64 位版本的 Home Assistant 操作系统。</p>
+<p>更广泛的软硬件行业也已转向远离这些较旧的 32 位系统。大多数已采用 amd64 和 aarch64 等 64 位架构，而且我们看到越来越多的我们所依赖的项目不再支持这些 32 位架构。已经出现过多次因保留对这些架构的支持而阻碍新功能开发的情况。</p>
+<h2>您的反馈</h2>
+<p>对于任何重大变更，我们的目标是确保社区引导这一决策过程。当我们的维护者最初提出这些弃用建议时，我们与社区分享了这一计划（在我们的论坛、GitHub、Discord、Reddit 和其他社交渠道上），并借此收集反馈。这是一场建设性的、文明的讨论，我们了解到了一些有趣的情况，帮助我们推进了这一决定。</p>
+<p>首先，我们目前的措辞让社区感到困惑。Core 和 Supervisor 是 Home Assistant OS 的组件，但又与安装方法的名称相似——甚至相同——这对新用户来说不太清晰。我们还发现这些安装方法被以我们从未预料到的方式使用，而且有相当多的人已经在以自定义且不受支持的方式运行 Home Assistant，甚至没有意识到这是不受支持的。</p>
+<p>许多受影响的用户希望获得更好的迁移指导。相当多的人不知道我们已将备份和恢复功能扩展到所有安装方法，这大大简化了他们向新平台的过渡。</p>
+<h2>检查您是否受到影响</h2>
+<p class='img'><img src='/home-assistant/images/blog/2025-05-deprecation/system-information.png' alt="what the system information dialog looks like">蓝色箭头显示您的安装类型，红色箭头显示架构。</p>
+<p>如果您不确定自己运行的是哪种<strong>安装方法</strong>：</p>
+<ul>
+<li>选择<a href="https://my.home-assistant.io/redirect/system_health/">此链接</a>，或者前往”<em><strong>设置 &gt; 系统 &gt; 修复</strong></em>”，选择右上角的三点菜单，然后选择”<em><strong>系统信息</strong></em>”。</li>
+<li>查看”安装类型”字段。如果您运行的是 Home Assistant OS 或 Container，那么您没有问题，因为安装方法的弃用不适用于您。</li>
+</ul>
+<p>在<a href="https://my.home-assistant.io/redirect/system_health/">同一个窗口</a>中，您还可以找到<strong>架构</strong>：</p>
+<ul>
+<li>“CPU 架构”字段会准确告诉您使用的是哪种架构。如果这里显示的是 aarch64 或 x86_64，那么您没有问题，因为架构的弃用不适用于您。</li>
+</ul>
+<h2>如何迁移</h2>
+<p class='img'><img src='/home-assistant/images/blog/2025-05-deprecation/methods.png' alt="Installation methods and their functionality">绿色为保留，红色为弃用。</p>
+<p>如果您已经有一段时间没有迁移过 Home Assistant 系统了，那么过去几年已经有了很多改进。切换系统非常简单：<a href="/home-assistant/common-tasks/general/#backups">创建备份</a>、下载它，然后在新系统初始化期间<a href="/home-assistant/common-tasks/general/#restoring-a-backup">恢复</a>它（使用异地备份的 Home Assistant Link（前身为 Home Assistant Cloud）订阅者可以<a href="/home-assistant/blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup">仅凭密码</a>恢复）。现在每种 Home Assistant 安装方法都支持备份，而且无论架构差异如何，您都可以将任何方法的备份恢复到另一种方法上。在许多情况下，恢复成功后几乎不需要再做其他事情（<a href="https://www.reddit.com/r/homeassistant/comments/1kdip17/are_you_kidding_me/">这让网上的折腾爱好者颇为失望</a>）。我们的文档中有一份完整的指南列表，介绍<a href="/home-assistant/installation/">如何在不同硬件上安装 Home Assistant</a>。</p>
+<p>在考虑迁移到其他安装方法之前，您始终可以选择保持现状。即使它不再受 Home Assistant 项目支持，也不意味着您不能像今天这样继续运行它。这个选择权在您手中。</p>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>当前使用</th>
+<th>迁移到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带附加组件的 Home Assistant</td>
+<td>Supervised</td>
+<td>Home Assistant OS</td>
+</tr>
+<tr>
+<td>不支持 Home Assistant OS 的系统</td>
+<td>Supervised</td>
+<td>Container（许多附加组件可以作为容器与 Home Assistant 一起运行）</td>
+</tr>
+<tr>
+<td>完全控制宿主系统</td>
+<td>Supervised</td>
+<td>在虚拟机中运行 Home Assistant OS，或使用 Container（与附加组件容器一起）</td>
+</tr>
+<tr>
+<td>轻量级方案</td>
+<td>Core</td>
+<td>Container</td>
+</tr>
+</tbody>
+</table>
+<p>对于 <strong>Home Assistant Core</strong> 用户，最接近的替代方案是 Home Assistant Container，它最常与 Docker 一起使用。如果您可以将一台设备专门用于 Home Assistant，推荐的安装方法是 Home Assistant OS，它提供类似家电的设置。</p>
+<p>对于 <strong>Home Assistant Supervised</strong> 用户，我们建议迁移到 Home Assistant OS——它支持 Supervised 所支持的一切，包括附加组件。如果您想对操作系统有更多控制，也可以在虚拟机中运行 Home Assistant OS，例如使用 Proxmox，或者改走 Home Assistant Container 路线。</p>
+<p>对于<strong>被弃用的架构</strong>，通常没有使用现有硬件的受支持迁移路径。因此，您需要寻找与 Home Assistant OS 或 Container 兼容的替代硬件。二手单板计算机和回收的小型办公主机是经济实惠且可持续的选择。在某些情况下，您的系统可能正在运行 32 位操作系统，但能够运行 64 位系统（Raspberry Pi 3 和 4 就是常见的例子，它们虽然能够运行 64 位，却常常运行 32 位操作系统）。在这种情况下，您需要安装一个支持 64 位的操作系统，并在该系统上恢复 Home Assistant。</p>
+<h2>常见问题</h2>
+<ul>
+<li>
+<p>“<em><strong>如果 Home Assistant Core 用于开发，并且是开发者文档的一部分，为什么不直接提供给最终用户？</strong></em>”<br />
+这不仅关乎技术上的可行性，还关乎在我们的论坛和聊天中帮助和支持人们解决他们的问题、故障和疑问。让这些选项对技术能力较弱的人开放会导致支持请求，而如果他们的初次体验很糟糕，也会给项目带来负面影响。用户可以自由地按照自己喜欢的方式继续运行他们的系统。</p>
+</li>
+<li>
+<p>“<em><strong>不再支持 Core 或 Supervised——我还能使用它们吗？</strong></em>”<br />
+即使不再受支持，您仍然可以使用它们。有许多用户以各种非官方方式运行 Home Assistant。这一变更只是意味着我们将从最终用户文档中移除它们，并且从官方角度不再推荐使用这些安装方法。</p>
+</li>
+<li>
+<p>“<em><strong>关于这些内容的开发者文档会保留吗？</strong></em>”<br />
+是的，会保留。关于在 Python 虚拟环境中直接运行 Home Assistant Core Python 应用的开发者文档将保留。这就是我们开发的方式。本提案只是关于移除最终用户文档和支持。</p>
+</li>
+<li>
+<p>“<em><strong>我可以开始维护这些安装方法吗？</strong></em>”<br />
+虽然维护这些方法需要投入精力，但社区可以自由地将文档和代码转移到新的独立项目中。我们的维护者将不再接受问题报告或提供最终用户文档，但这不应阻止任何对这些方法充满热情的人继续运行它们，或帮助他人这样做。</p>
+</li>
+<li>
+<p>“<em><strong>我可以复现你们提供的任何安装方式吗？</strong></em>”<br />
+当然可以！我们所有的流水线都是开源且透明的，您随时可以重新创建我们的任何流水线和发布产物，无论是自动化的还是手动的。</p>
+</li>
+<li>
+<p>“<em><strong>这是让 Home Assistant 走向闭源/专有/商业化的第一步吗？</strong></em>”<br />
+不，这是不可能的。Home Assistant 将永远保持开源。Home Assistant 由 <a href="https://www.openhomefoundation.org/">Open Home Foundation</a> 拥有，这是一家经过审计和治理的瑞士非营利基金会，并且——根据法律——受其使命约束。这意味着它将永远是开源的，不能被买卖。</p>
+</li>
+</ul>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Home Assistant Connect ZBT-1 问题与更换]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2024/10/02/connect-zbt1-issue-and-replacement/"/>
+    <updated>2024-10-02T00:01:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2024/10/02/connect-zbt1-issue-and-replacement</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2024-10-zbt1-issue/art.jpg' alt="Home Assistant Connect ZBT-1 issue and replacement">
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon='mdi:information-outline'></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>更换计划现已启动，请联系您购买设备的零售商申请更换。更换计划仅涵盖 2024 年 10 月之前购买的 ZBT-1 品牌设备，不包括 SkyConnect 品牌设备（<a href="#do-i-have-a-zbt-1">通过此图示</a>确认您拥有的是哪种设备）。</p>
+  </div>
+</div>
+<p>我们发现 Home Assistant Connect ZBT-1 存在一个问题，影响了少数客户，原因似乎是首批生产批次中使用了有缺陷的部件，导致设备失效并完全无响应。我们希望确保每个人都能获得更换的 ZBT-1，并确保他们在未来很长时间内都能得到保障。</p>
+<p>尽管 Home Assistant SkyConnect 在内部设计与 ZBT-1 完全相同，但<strong>它不受影响</strong>。问题不在于设计，而是这一特定生产批次中使用的有缺陷的稳压器导致了此问题。当 ZBT-1 插入某些 USB-A 端口时，稳压器可能会失效，使设备完全变砖。我们在本次及之前的生产批次中都采用了高质量的制造和质量控制。我们正在进行调查，以查明这种情况是如何发生的，最重要的是，避免未来再次发生任何类似的事情。</p>
+<p>对于由此给您带来的不便，我们深表歉意。以下是我们调查的详细信息、设备受影响的情况以及更换计划。</p>
+<ul>
+<li><a href="#background">背景</a></li>
+<li><a href="#do-i-have-a-zbt-1">我拥有的是 ZBT-1 吗？</a></li>
+<li><a href="#pausing-sales">暂停销售</a></li>
+<li><a href="#replacement-program">更换计划</a></li>
+<li><a href="#conclusion">结语</a></li>
+</ul>
+<!--more-->
+<h2>背景</h2>
+<p>大约一个月前，有客户联系我们，反映我们最新（<a href="/home-assistant/blog/2024/06/13/zbt1-annoucement/">最近更名</a>）的 Home Assistant Connect ZBT-1 无法被检测到，并且外壳出现变形。随后又报告了几起类似问题，我们开始与受影响的少数用户进行沟通，让他们把设备寄给我们进行测试。</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-10-zbt1-issue/zbt1-issue.jpg' style='border: 0;box-shadow: none;' alt="ZBT-1 case deformation and faulty voltage regulator">红圈标出的是外壳上的变形，电路板上显示的是失效的芯片</p>
+<p>确实，设备完全无法工作，连接到任何设备上都无法被检测到。当我们打开它们时，发现稳压器已经损坏。虽然 SkyConnect 设备在长期使用后外壳也可能出现轻微变色，但这并不是故障的迹象，但上图中显示的外壳较深的变形表明 ZBT-1 已经过热并失效。我们所有的设备都通过了 CE 和 ROHS 认证，塑料外壳的设计也确保不会燃烧。这是该认证重要性的真实体现，也是我们采取这一步骤的原因。</p>
+<p>我们更换了测试设备上的稳压器，设备便恢复了工作。我们找到了罪魁祸首，但它为什么会失效呢？如前所述，SkyConnect 的内部设计和制造工艺实际上与 ZBT-1 完全相同，而市面上数以万计的 SkyConnect 设备中，我们没有收到任何此类故障的报告。生产批次中总会存在一些差异，而在这一批次中，所采购的稳压器出了问题——我们正在对此进行调查。</p>
+<p>我们花了几周时间才用自己的设备复现了这个问题。我们走过一些弯路，但最终发现该问题仅由某些设备触发，特别是某些台式电脑（在内部测试中，我们只发现一台台式电脑会导致此故障）。当设备仅连接到 Home Assistant Green、Raspberry Pi 甚至 Mac 时，我们没有观察到故障发生。如果您曾将 ZBT-1 插入其他设备，特别是台式电脑，而系统无法识别它，请检查它是否出现上图所示的变形。显然，我们希望您能够在任何硬件上使用该设备，即使这一生产批次中只有少数设备报告了问题，这对我们来说仍然是不可接受的。</p>
+<h2>我拥有的是 ZBT-1 吗？</h2>
+<img src='/home-assistant/images/blog/2024-10-zbt1-issue/skyconnect-zbt1.png' style='border: 0;box-shadow: none;' alt="SkyConnect (left) and ZBT-1 (right)">
+<p style="text-align: center; font-size: 0.9rem;">SkyConnect（左）和 ZBT-1（右）品牌设备，SkyConnect 不受此问题影响。</p>
+<h2>暂停销售</h2>
+<p>我们已要求经销商暂停销售并退回所有库存。在接下来的一个月里，您会看到”缺货”横幅，如果您想为故障设备获取更换设备，在生产恢复之前将无法实现。</p>
+<p>我们正在努力确保更换的 ZBT-1 在 11 月初发货。</p>
+<h2>更换计划</h2>
+<p>如果您购买了 Home Assistant Connect ZBT-1，我们正在制定更换计划。该计划将使 Nabu Casa 为经过验证的购买者免费提供更换设备，期限为 60 个月（5 年）。无论设备是否已失效，我们都会应要求提供更换。</p>
+<p>尽可能可持续地做事是我们的核心价值观，这也是我们提供如此长保障期的原因。我们希望让拥有正常工作的 ZBT-1、且在可预见的未来不打算在其他系统中使用该设备的用户，能够安心地继续使用它。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon='mdi:information-outline'></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>截至 2024 年 10 月，所有已生产的 ZBT-1 品牌设备均被认为存在此缺陷。您可以通过查看设备背面的白色标签上是否有”ZBT-1”来确认您的设备是否为 ZBT-1（<a href="#do-i-have-a-zbt-1">通过此图示</a>确认您拥有的是哪种设备）。无需测试您的设备是否受此缺陷影响。</p>
+  </div>
+</div>
+<p>如果设备正常工作，请将其保持插在正在使用的设备上，在需要更换之前无需担心。如果您需要或想要更换，请联系您购买设备的卖家，他们将安排退货流程和更换。更换设备预计在 11 月初到货，我们将优先处理设备无法正常工作的用户。</p>
+<h2>结语</h2>
+<p>对于给您带来的不便以及对智能家居造成的任何干扰，我们深表歉意。作为一个在家中也在使用 Zigbee 的人——许多智能设备都依赖它——我非常不希望它无法使用。</p>
+<p>更糟糕的事情可能会发生，但这次事件确实是一次沉重的打击。我们在 Nabu Casa 的所有工作都是为了资助 Home Assistant 的开发并支持开放之家（Open Home）。这样的问题会占用我们的时间，剥夺用户获得新功能和优秀体验的机会。最终，我们将把这次挫折当作一个机会，来证明我们坚守自己的价值观，并做正确的事情。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[禁用新登录页面功能]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2023/12/14/disabling-new-login-page-functionality/"/>
+    <updated>2023-12-14T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2023/12/14/disabling new login page functionality</id>
+    <content type="html"><![CDATA[<p>在<a href="https://www.home-assistant.io/blog/2023/12/06/release-202312/">2023.12 版本</a>中，我们为 Home Assistant 添加了重新设计的登录页面。它会检测您是否通过本地家庭网络访问 Home Assistant，如果是，则会呈现一个重新设计的登录体验，显示您的用户资料。如果您从家庭网络之外访问 Home Assistant，登录页面仍会像以前一样要求输入用户名和密码。</p>
+<p>我们听到了社区的担忧，即此功能可能会使您的 Home Assistant 实例面临来自本地网络内的用户枚举攻击。能够访问您本地网络的恶意行为者可以获取所有 Home Assistant 用户的名称和头像，并利用这些信息使攻击您的 Home Assistant 实例变得更容易。</p>
+<p>12 月 10 日有人就此提交了安全问题报告，我们已接受并发布了相应的 <a href="https://github.com/home-assistant/core/security/advisories/GHSA-jqpc-rc7g-vf83">GitHub 安全公告</a>，并在 12 月 14 日发布的 2023.12.3 补丁版本中禁用了重新设计的登录页面功能。</p>
+<p>在研究我们收到的反馈时，我们不安地发现，遇到新登录页面问题的用户往往使用了配置不当的反向代理。当反向代理配置不正确时，Home Assistant 将无法再区分来自本地家庭网络的流量和来自公共网络的流量。这些用户在从家庭网络之外访问 Home Assistant 时会看到重新设计的登录页面。</p>
+<p>为了提高这些用户的网络安全，我们正在研究如何利用 Home Assistant 检测更多配置不当的代理变体，并向用户告知相关情况。</p>
+<p>我们重新设计登录页面，是因为我们认为本地家庭网络属于您家中的隐私范围，是一个可以展示其中成员的可信环境。我们假设在本地网络上尝试登录的用户也是可信的，并允许查看其他用户资料，这与 Microsoft、Apple、Netflix 及其他公司在其产品中的假设类似。</p>
+<p>话虽如此，我们确实听到了您的声音，并认真对待您的反馈，以及配置不当的反向代理给用户带来的潜在安全风险。感谢您让我们注意到这个问题，并坦诚地表达您的担忧。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[移除 MyQ 集成]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2023/11/06/removal-of-myq-integration/"/>
+    <updated>2023-11-06T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2023/11/06/removal-of-myq-integration</id>
+    <content type="html"><![CDATA[<p><strong>简而言之：</strong> MyQ 集成将于 2023 年 12 月 6 日发布的 2023.12 版本中从 Home Assistant 中移除。MyQ 的所有者 Chamberlain Group 已发表公开声明，表示将继续阻止第三方应用（如 MyQ 集成）的访问。对于当前的 MyQ 用户，我们推荐 <a href="https://paulwieland.github.io/ratgdo/">ratgdo</a>，这是一种物理连接到您的 MyQ 车库门开启器并允许您在本地控制它的设备。</p>
+<p>如果您拥有 Chamberlain 或 Liftmaster 的车库门开启器，您可能对 MyQ 很熟悉。它是 Chamberlain Group 旗下的一个基于云的智能家居品牌，以其智能车库设备而闻名。MyQ 目前也是 Home Assistant 用户问题最多的集成之一。过去几个月里，MyQ 车库门开启器集成一直处于<a href="https://community.home-assistant.io/t/the-current-state-of-myq-from-the-codeowner/630623">不断修复</a>的状态——集成坏了、修好、然后又坏。这是 MyQ 采取行动阻止第三方访问的直接结果。</p>
+<!--more-->
+<p>上个月，Chamberlain Group 的 CTO Dan Phillips 就此事发表了<a href="https://chamberlaingroup.com/press/a-message-about-our-decision-to-prevent-unauthorized-usage-of-myq">声明</a>：</p>
+<blockquote>
+<p>Chamberlain Group 最近决定阻止通过第三方应用对我们 myQ 生态系统的未授权使用。做出这一决定是为了让我们能够继续为超过 1000 万的用户以及信任我们的授权合作伙伴提供最佳体验。我们理解这会影响一小部分用户，但最终这将提升 myQ 的性能和可靠性，使我们所有的用户受益。</p>
+</blockquote>
+<p>这个_“未授权使用”_似乎指的是 2017 年 2 月加入 Home Assistant 的 MyQ 集成。我们已通过多种方式联系 Chamberlain Group，希望能达成某种共识，但尚未收到官方回复。我们只能假设这意味着 Chamberlain Group 已做出决定，将强制客户只使用 MyQ 应用或其授权合作伙伴的应用。</p>
+<p>您可能会想，Home Assistant 能否成为授权合作伙伴。在他们的合作伙伴计划中，合作公司需要向 Chamberlain Group 付费，以获得让 MyQ 用户控制自己车库门的特权。我们愿意与 Chamberlain Group 合作，但由于 Home Assistant 是一个开源项目，我们无法支付合作费用。这不仅在经济上不可行，也违背了我们的价值观。MyQ 用户应该能够以任何他们想要的方式访问他们付费购买的设备以及他们拥有的数据，而不需要第三方支付额外费用。</p>
+<p>因此，引用 MyQ 集成的维护者 <a href="https://github.com/Lash-L">Lash-L</a> 的话：</p>
+<blockquote>
+<p>我们正在与 MyQ 玩一场猫捉老鼠的游戏，而现在看起来猫占了上风。</p>
+</blockquote>
+<p>一旦一家公司决定对其客户采取敌对态度，我们唯一能赢的方式就是完全不玩他们的游戏。不要购买以这种方式对待客户的公司提供的产品或服务。告诉您的朋友不要与以这种方式对待客户的公司打交道。购买可以在本地工作、不会因为管理层想要额外收入来源就停止运行的产品。</p>
+<p>由于 Chamberlain Group 持续阻止第三方访问，我们无法继续绕过他们的限制，因此 MyQ 集成将于 2023 年 12 月 6 日发布的 2023.12 版本中从 Home Assistant 中移除。我们对事态发展到这一步感到非常失望，并真诚希望 Chamberlain Group 愿意重新考虑其立场。如果 Chamberlain Group 能为了客户的利益与我们合作，我们非常乐意欢迎这个集成回归。</p>
+<p>就目前而言，如果您是 MyQ 用户，恐怕您就属于 Chamberlain Group 拒绝服务的”一小部分用户”。我们建议购买 <a href="https://paulwieland.github.io/ratgdo/">ratgdo</a>。</p>
+<p>Ratgdo 是一个完全本地化、基于 ESPHome 的解决方案，兼容 MyQ 的 security+ 协议，只需连接三根线即可安装在现有的 MyQ 系统上。它提供与 MyQ 相同的车库门控制功能，甚至还增加了 MyQ 所没有的功能，例如运动事件、控制灯光以及锁定有线遥控器。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[移除 Mazda Connected Services 集成]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2023/10/13/removal-of-mazda-connected-services-integration/"/>
+    <updated>2023-10-13T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2023/10/13/removal-of-mazda-connected-services-integration</id>
+    <content type="html"><![CDATA[<p>2023 年 10 月 11 日，我们获悉一位开源贡献者收到来自马自达北美运营公司（Mazda）的停止侵权函，涉及他编写的用于连接马自达服务的程序库。该程序库被 Home Assistant 集成 Mazda Connected Services 所使用，该集成同样由他维护。一封 <a href="https://github.com/github/dmca/blob/master/2023/10/2023-10-10-mazda.md">DMCA 通知</a>已被发送至 GitHub，要求移除所有代码及分叉的仓库。</p>
+<p>该贡献者已遵守停止侵权函的要求。该程序库已不再可用，Mazda Connected Services 集成也已在 2023 年 10 月 12 日发布的 Home Assistant 2023.10.2 补丁版本中从 Home Assistant 移除。</p>
+<p>Home Assistant 对马自达决定采取这一立场感到失望。同样令我们难过的是，马自达的第一反应不是联系我们和维护者，而是直接发送停止侵权函。</p>
+<p>我们邀请马自达就此事与我们交流。我们非常乐意就 Home Assistant 集成为马自达及其客户带来的潜力展开开放且富有建设性的讨论。我们真诚地相信，在让马自达车主探索自己数据的可能性方面，我们与马自达之间存在共同点。</p>
+<p>毕竟，其他汽车制造商确实看到了这种潜力。例如，Tesla 最近发布了<a href="https://developer.tesla.com/docs/fleet-api">官方 API 文档</a>以支持第三方应用。大众集团旗下的奥迪品牌已<a href="https://cariad.technology/de/en/news/stories/launch-application-store-for-volkswagen-group.html">在其车内推出了应用商店</a>，其中包含 Home Assistant 应用。我们希望马自达也能看到这种潜力。</p>
+]]></content>
+  </entry>
+  
+</feed>

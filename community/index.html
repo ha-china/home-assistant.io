@@ -1,0 +1,1123 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Home Assistant 社区 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="与创客、动手爱好者和智能家居爱好者交流并分享想法。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/community/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Home Assistant 社区">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/community/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="与创客、动手爱好者和智能家居爱好者交流并分享想法。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/community/og.jpeg">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Home Assistant 社区">
+<meta name="twitter:description" content="与创客、动手爱好者和智能家居爱好者交流并分享想法。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/community/og.jpeg">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  id="landingpage" class="   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          
+
+          
+          
+
+          
+          <div class="grid__item one-whole">
+          
+
+            
+              <article class="page">
+  
+  
+
+
+<div class="content"><script type="module" src="https://cdn.jsdelivr.net/gh/inorganik/countUp.js@2.9.0/dist/countUp.umd.js" integrity="sha384-cZn+k4IHBZGsuT+b6toxynBSqLie8V/r2I1Zd6sKhpMw730McyK/W8zU4zOYEmb2" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/home-assistant/stylesheets/homeassistant/pages/community/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css" integrity="sha384-IKK988kZjVpx+y4Iqax/6yU7EVQx/sHewAKb/iqDCb9tCtgy25bGk5ZINDla9rgv" crossorigin="anonymous" />
+<script type="module">
+  import {DSAP} from "/home-assistant/javascripts/dsap.es.js";
+  window.dsap = new DSAP();
+</script>
+
+
+<main id="page-community">
+  <div class="container-full">
+    <svg style="display: none;">
+    <defs>
+        <symbol id="luma" viewBox="0 0 12 12">
+            <path d="M12 6C8.6871 6 6 3.3129 6 0C6 3.3129 3.3129 6 0 6C3.3129 6 6 8.6871 6 12C6 8.6871 8.6871 6 12 6Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="community-day" viewBox="0 0 249 249">
+            <path
+                d="M124.5 186.75C124.5 221.13 96.6297 249 62.25 249C62.25 214.62 90.1203 186.75 124.5 186.75ZM124.5 186.75C158.88 186.75 186.75 214.62 186.75 249C152.37 249 124.5 221.13 124.5 186.75ZM62.25 124.5C62.25 158.88 34.3797 186.75 0 186.75C0 152.37 27.8703 124.5 62.25 124.5ZM186.75 124.5C221.13 124.5 249 152.37 249 186.75C214.62 186.75 186.75 158.88 186.75 124.5ZM124.5 93.375C141.69 93.375 155.625 107.31 155.625 124.5C155.625 141.69 141.69 155.625 124.5 155.625C107.31 155.625 93.375 141.69 93.375 124.5C93.375 107.31 107.31 93.375 124.5 93.375ZM0 62.25C34.3797 62.25 62.25 90.1203 62.25 124.5C27.8703 124.5 0 96.6297 0 62.25ZM249 62.25C249 96.6297 221.13 124.5 186.75 124.5C186.75 90.1203 214.62 62.25 249 62.25ZM62.25 0C96.6297 0 124.5 27.8703 124.5 62.25C90.1203 62.25 62.25 34.3797 62.25 0ZM186.75 0C186.75 34.3797 158.88 62.25 124.5 62.25C124.5 27.8703 152.37 0 186.75 0Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="arrow-small" viewBox="0 0 14 14">
+            <path
+                d="M13.1687 6.33775C13.1171 6.20488 13.0398 6.08349 12.9411 5.98054L7.52219 0.568337C7.42114 0.467412 7.30117 0.387354 7.16915 0.332733C7.03712 0.278113 6.89561 0.25 6.7527 0.25C6.46409 0.25 6.1873 0.364509 5.98322 0.568337C5.88216 0.669262 5.80201 0.789078 5.74732 0.920943C5.69263 1.05281 5.66448 1.19414 5.66448 1.33687C5.66448 1.62513 5.77913 1.90158 5.98322 2.1054L9.5597 5.66664C9.5597 5.66664 1.62122 5.66664 1.33378 5.66664C1.04635 5.66664 0.770682 5.78068 0.567433 5.98368C0.364184 6.18667 0.25 6.462 0.25 6.74908C0.25 7.03616 0.364184 7.31148 0.567433 7.51448C0.770682 7.71748 1.04635 7.83152 1.33378 7.83152H9.5597L5.98322 11.3928C5.88163 11.4934 5.80101 11.6131 5.74598 11.745C5.69096 11.8769 5.66263 12.0184 5.66263 12.1613C5.66263 12.3042 5.69096 12.4457 5.74598 12.5776C5.80101 12.7095 5.88163 12.8292 5.98322 12.9298C6.08397 13.0313 6.20383 13.1118 6.3359 13.1668C6.46797 13.2217 6.60963 13.25 6.7527 13.25C6.89577 13.25 7.03743 13.2217 7.1695 13.1668C7.30157 13.1118 7.42144 13.0313 7.52219 12.9298L12.9411 7.51761C13.0398 7.41467 13.1171 7.29328 13.1687 7.16041C13.2771 6.89687 13.2771 6.60128 13.1687 6.33775Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="creator" viewBox="0 0 12 13">
+            <path
+                d="M6 11.315C5.67 11.315 5.3875 11.195 5.1525 10.955C4.9175 10.715 4.8 10.43 4.8 10.1C4.8 9.77 4.9175 9.4875 5.1525 9.2525C5.3875 9.0175 5.67 8.9 6 8.9L6.36 8.555C6.44 8.475 6.5325 8.4125 6.6375 8.3675C6.7425 8.3225 6.85 8.3 6.96 8.3C7.19 8.3 7.3875 8.385 7.5525 8.555C7.7175 8.725 7.8 8.925 7.8 9.155V9.41C7.8 9.61 7.865 9.775 7.995 9.905C8.125 10.035 8.29 10.1 8.49 10.1C8.64 10.1 8.775 10.055 8.895 9.965C9.015 9.875 9.1 9.76 9.15 9.62L9.33 9.125C9.42 8.885 9.565 8.6875 9.765 8.5325C9.965 8.3775 10.195 8.3 10.455 8.3C10.565 8.02 10.6525 7.73 10.7175 7.43C10.7825 7.13 10.815 6.82 10.815 6.5C10.815 5.61 10.5925 4.7975 10.1475 4.0625C9.7025 3.3275 9.12 2.75 8.4 2.33V2.9C8.4 3.23 8.2825 3.5125 8.0475 3.7475C7.8125 3.9825 7.53 4.1 7.2 4.1H6.6V5.3C6.6 5.47 6.5425 5.6125 6.4275 5.7275C6.3125 5.8425 6.17 5.9 6 5.9H5.4V6.92C5.4 7.14 5.325 7.325 5.175 7.475C5.025 7.625 4.84 7.7 4.62 7.7C4.48 7.7 4.3525 7.67 4.2375 7.61C4.1225 7.55 4.03 7.465 3.96 7.355L3 5.9H2.4V6.5C2.4 6.81 2.295 7.075 2.085 7.295C1.875 7.515 1.625 7.645 1.335 7.685C1.595 8.725 2.1575 9.59 3.0225 10.28C3.8875 10.97 4.88 11.315 6 11.315ZM7.2 7.7C7.03 7.7 6.8875 7.6425 6.7725 7.5275C6.6575 7.4125 6.6 7.27 6.6 7.1C6.6 6.93 6.6575 6.7875 6.7725 6.6725C6.8875 6.5575 7.03 6.5 7.2 6.5H7.8C7.97 6.5 8.1125 6.5575 8.2275 6.6725C8.3425 6.7875 8.4 6.93 8.4 7.1C8.4 7.27 8.3425 7.4125 8.2275 7.5275C8.1125 7.6425 7.97 7.7 7.8 7.7H7.2ZM8.595 5.9C8.395 5.9 8.2375 5.8225 8.1225 5.6675C8.0075 5.5125 7.98 5.34 8.04 5.15L8.265 4.49C8.305 4.37 8.375 4.275 8.475 4.205C8.575 4.135 8.685 4.1 8.805 4.1C9.005 4.1 9.1625 4.1775 9.2775 4.3325C9.3925 4.4875 9.42 4.66 9.36 4.85L9.135 5.51C9.095 5.63 9.025 5.725 8.925 5.795C8.825 5.865 8.715 5.9 8.595 5.9ZM6 12.5C5.17 12.5 4.39 12.3425 3.66 12.0275C2.93 11.7125 2.295 11.285 1.755 10.745C1.215 10.205 0.7875 9.57 0.4725 8.84C0.1575 8.11 0 7.33 0 6.5C0 5.67 0.1575 4.89 0.4725 4.16C0.7875 3.43 1.215 2.795 1.755 2.255C2.295 1.715 2.93 1.2875 3.66 0.9725C4.39 0.6575 5.17 0.5 6 0.5C6.83 0.5 7.61 0.6575 8.34 0.9725C9.07 1.2875 9.705 1.715 10.245 2.255C10.785 2.795 11.2125 3.43 11.5275 4.16C11.8425 4.89 12 5.67 12 6.5C12 7.33 11.8425 8.11 11.5275 8.84C11.2125 9.57 10.785 10.205 10.245 10.745C9.705 11.285 9.07 11.7125 8.34 12.0275C7.61 12.3425 6.83 12.5 6 12.5Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="docs" viewBox="0 0 10 13">
+            <path
+                d="M1.25 12.5C0.90625 12.5 0.611979 12.3825 0.367188 12.1475C0.122396 11.9125 0 11.63 0 11.3V1.7C0 1.37 0.122396 1.0875 0.367188 0.8525C0.611979 0.6175 0.90625 0.5 1.25 0.5H8.75C9.09375 0.5 9.38802 0.6175 9.63281 0.8525C9.8776 1.0875 10 1.37 10 1.7V11.3C10 11.63 9.8776 11.9125 9.63281 12.1475C9.38802 12.3825 9.09375 12.5 8.75 12.5H1.25ZM1.25 11.3H8.75V1.7H7.5V5.9L5.9375 5L4.375 5.9V1.7H1.25V11.3Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="download" viewBox="0 0 12 13">
+            <path
+                d="M6 9.5L2.25 5.75L3.3 4.6625L5.25 6.6125V0.5H6.75V6.6125L8.7 4.6625L9.75 5.75L6 9.5ZM1.5 12.5C1.0875 12.5 0.734375 12.3531 0.440625 12.0594C0.146875 11.7656 0 11.4125 0 11V8.75H1.5V11H10.5V8.75H12V11C12 11.4125 11.8531 11.7656 11.5594 12.0594C11.2656 12.3531 10.9125 12.5 10.5 12.5H1.5Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="forum" viewBox="0 0 13 13">
+            <path
+                d="M3.9 7.8H9.1V7.4425C9.1 6.96583 8.86167 6.58125 8.385 6.28875C7.90833 5.99625 7.28 5.85 6.5 5.85C5.72 5.85 5.09167 5.99625 4.615 6.28875C4.13833 6.58125 3.9 6.96583 3.9 7.4425V7.8ZM6.5 5.2C6.8575 5.2 7.16354 5.07271 7.41813 4.81812C7.67271 4.56354 7.8 4.2575 7.8 3.9C7.8 3.5425 7.67271 3.23646 7.41813 2.98187C7.16354 2.72729 6.8575 2.6 6.5 2.6C6.1425 2.6 5.83646 2.72729 5.58188 2.98187C5.32729 3.23646 5.2 3.5425 5.2 3.9C5.2 4.2575 5.32729 4.56354 5.58188 4.81812C5.83646 5.07271 6.1425 5.2 6.5 5.2ZM0 13V1.3C0 0.9425 0.127292 0.636458 0.381875 0.381875C0.636458 0.127292 0.9425 0 1.3 0H11.7C12.0575 0 12.3635 0.127292 12.6181 0.381875C12.8727 0.636458 13 0.9425 13 1.3V9.1C13 9.4575 12.8727 9.76354 12.6181 10.0181C12.3635 10.2727 12.0575 10.4 11.7 10.4H2.6L0 13ZM2.0475 9.1H11.7V1.3H1.3V9.83125L2.0475 9.1Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="youtube" viewBox="0 0 13 11">
+            <path
+                d="M12.7282 2.37091C12.5784 1.81123 12.1385 1.3714 11.5788 1.22158C10.5655 0.949768 6.49998 0.949768 6.49998 0.949768C6.49998 0.949768 2.43455 0.949768 1.42114 1.22158C0.86146 1.3714 0.421633 1.81123 0.271814 2.37091C8.13641e-08 3.38432 0 5.49998 0 5.49998C0 5.49998 8.13641e-08 7.61565 0.271814 8.62907C0.421633 9.18875 0.86146 9.62857 1.42114 9.77836C2.43455 10.0502 6.49998 10.0502 6.49998 10.0502C6.49998 10.0502 10.5655 10.0502 11.5788 9.77836C12.1385 9.62857 12.5784 9.18875 12.7282 8.62907C13 7.61565 13 5.49998 13 5.49998C13 5.49998 12.9989 3.38432 12.7282 2.37091Z"
+                fill="currentColor" />
+            <path d="M5.19873 7.44973L8.57608 5.49997L5.19873 3.55017V7.44973Z" fill="white" />
+        </symbol>
+        <symbol id="reddit" viewBox="0 0 14 13">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M9.0825 8.39774C8.55925 8.39774 8.11956 7.96523 8.11956 7.43193C8.11956 6.89864 8.55925 6.45184 9.0825 6.45184C9.60575 6.45184 10.0301 6.89864 10.0301 7.43193C10.0301 7.96523 9.60575 8.39774 9.0825 8.39774ZM9.30474 10.2723C8.81737 10.7686 8.06575 11.0098 7.007 11.0098C7.00481 11.0098 7.00218 11.0094 6.99955 11.0094C6.99737 11.0094 6.99476 11.0098 6.99213 11.0098C5.93338 11.0098 5.18219 10.7686 4.69526 10.2723C4.54563 10.1198 4.54563 9.87322 4.69526 9.72117C4.84444 9.56912 5.08638 9.56912 5.23601 9.72117C5.57201 10.0636 6.14644 10.2304 6.99213 10.2304C6.99476 10.2304 6.99737 10.2308 6.99955 10.2308C7.00218 10.2308 7.00481 10.2304 7.007 10.2304C7.85268 10.2304 8.42755 10.0636 8.76399 9.72117C8.91362 9.56868 9.15556 9.56912 9.30474 9.72117C9.45393 9.87367 9.45393 10.1203 9.30474 10.2723ZM3.96988 7.43193C3.96988 6.89909 4.40869 6.45184 4.93151 6.45184C5.45476 6.45184 5.87912 6.89909 5.87912 7.43193C5.87912 7.96523 5.45476 8.39774 4.93151 8.39774C4.40869 8.39774 3.96988 7.96523 3.96988 7.43193ZM11.6655 1.27943C12.0199 1.27943 12.3082 1.57328 12.3082 1.93401C12.3082 2.29519 12.0199 2.58903 11.6655 2.58903C11.3111 2.58903 11.0228 2.29519 11.0228 1.93401C11.0228 1.57328 11.3111 1.27943 11.6655 1.27943ZM14 6.37113C14 5.42538 13.2453 4.65622 12.3174 4.65622C11.9158 4.65622 11.5469 4.80068 11.2573 5.04102C10.2314 4.38376 8.92938 3.98781 7.53375 3.90399L8.26175 1.55811L10.2624 2.03834C10.3149 2.78076 10.9239 3.36846 11.6655 3.36846C12.4412 3.36846 13.0725 2.72503 13.0725 1.93401C13.0725 1.14343 12.4412 0.5 11.6655 0.5C11.123 0.5 10.6514 0.814797 10.4164 1.27452L8.09156 0.716705C7.89687 0.669886 7.7 0.784043 7.63962 0.978455L6.73575 3.89016C5.23206 3.92762 3.81851 4.32491 2.71732 5.02051C2.43163 4.79265 2.07243 4.65622 1.68262 4.65622C0.754682 4.65622 0 5.42538 0 6.37113C0 6.9557 0.288749 7.47251 0.728437 7.78196C0.710062 7.91796 0.700434 8.05485 0.700434 8.19352C0.700434 9.3756 1.37462 10.4752 2.59874 11.2894C3.77212 12.0701 5.32526 12.5 6.97157 12.5C8.61788 12.5 10.171 12.0701 11.3444 11.2894C12.5685 10.4752 13.2427 9.3756 13.2427 8.19352C13.2427 8.06734 13.2344 7.94203 13.2191 7.81763C13.6881 7.51308 14 6.97844 14 6.37113Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="facebook" viewBox="0 0 13 13">
+            <path
+                d="M13 6.49999C13 2.91015 10.0898 0 6.5 0C2.91015 0 0 2.91015 0 6.49999C0 9.54835 2.09859 12.1061 4.92976 12.8086V8.48628H3.5894V6.49999H4.92976V5.64409C4.92976 3.43171 5.93096 2.40627 8.103 2.40627C8.51479 2.40627 9.22535 2.487 9.51603 2.56775V4.36836C9.3626 4.35221 9.09615 4.34412 8.76509 4.34412C7.69928 4.34412 7.28746 4.74785 7.28746 5.79752V6.49999H9.4106L9.04587 8.48628H7.28746V12.9524C10.5059 12.5636 13 9.82325 13 6.49999Z"
+                fill="white" />
+            <path
+                d="M9.04587 8.48628L9.4106 6.49999H7.28746V5.79752C7.28746 4.74785 7.69928 4.34412 8.76509 4.34412C9.09615 4.34412 9.3626 4.35221 9.51603 4.36836V2.56775C9.22535 2.487 8.51479 2.40627 8.103 2.40627C5.93096 2.40627 4.92976 3.43171 4.92976 5.64409V6.49999H3.5894V8.48628H4.92976V12.8086C5.43267 12.9333 5.95851 13 6.49999 13C6.76659 13 7.02928 12.9835 7.28746 12.9524V8.48628H9.04587Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="discord" viewBox="0 0 13 11" fill="none">
+            <path
+d="M11.0122 1.3375C10.1707 0.94625 9.27094 0.661907 8.33024 0.5C8.21471 0.707559 8.07973 0.986731 7.98668 1.20881C6.98669 1.05937 5.99589 1.05937 5.01429 1.20881C4.92125 0.986731 4.78322 0.707559 4.66665 0.5C3.72494 0.661907 2.82412 0.947295 1.9826 1.33957C0.285265 3.88835 -0.174856 6.37382 0.0552048 8.82399C1.18097 9.6594 2.27197 10.1669 3.34456 10.499C3.60939 10.1368 3.84558 9.75177 4.04905 9.346C3.66153 9.19968 3.29037 9.01911 2.93966 8.80947C3.03271 8.74098 3.12371 8.66937 3.21164 8.59568C5.35069 9.58988 7.67482 9.58988 9.78831 8.59568C9.87727 8.66937 9.96827 8.74098 10.0603 8.80947C9.70855 9.02013 9.33637 9.2007 8.94885 9.34705C9.15232 9.75177 9.3875 10.1378 9.65334 10.5C10.727 10.1679 11.819 9.66045 12.9447 8.82399C13.2147 5.98361 12.4836 3.52097 11.0122 1.3375ZM4.34047 7.31716C3.69835 7.31716 3.17176 6.72147 3.17176 5.99606C3.17176 5.27066 3.6871 4.67394 4.34047 4.67394C4.99385 4.67394 5.52043 5.26961 5.50918 5.99606C5.5102 6.72147 4.99385 7.31716 4.34047 7.31716ZM8.65948 7.31716C8.01736 7.31716 7.49077 6.72147 7.49077 5.99606C7.49077 5.27066 8.0061 4.67394 8.65948 4.67394C9.31285 4.67394 9.83944 5.26961 9.8282 5.99606C9.8282 6.72147 9.31285 7.31716 8.65948 7.31716Z"
+                fill="currentColor" />
+        </symbol>
+        <symbol id="community" viewBox="0 0 80 80" fill="none">
+            <path d="M39.9998 50.9266C46.0344 50.9266 50.9264 46.0346 50.9264 40C50.9264 33.9654 46.0344 29.0734 39.9998 29.0734C33.9652 29.0734 29.0732 33.9654 29.0732 40C29.0732 46.0346 33.9652 50.9266 39.9998 50.9266Z" fill="#002332"/>
+            <path d="M61.8691 79.2138C49.8034 79.2138 40.016 69.4264 40.016 57.3606C52.0817 57.3606 61.8691 67.148 61.8691 79.2138Z" fill="#002332"/>
+            <path d="M40.0002 57.3445C40.0002 69.4103 30.2128 79.1977 18.147 79.1977C18.147 67.1319 27.9344 57.3445 40.0002 57.3445Z" fill="#002332"/>
+            <path d="M0.802246 61.8532C0.802246 49.7874 10.5896 40 22.6554 40C22.6554 52.0658 12.868 61.8532 0.802246 61.8532Z" stroke="#16F3BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22.6553 40C10.5895 40 0.802085 30.2126 0.802085 18.1468C12.8679 18.1468 22.6553 27.9342 22.6553 40Z" stroke="#16F3BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M57.3447 40.016C69.4105 40.016 79.1979 49.8034 79.1979 61.8692C67.1321 61.8692 57.3447 52.0818 57.3447 40.016Z" stroke="#16F3BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M79.2139 18.1468C79.2139 30.2126 69.4265 40 57.3607 40C57.3607 27.9342 67.1481 18.1468 79.2139 18.1468Z" stroke="#16F3BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40.016 22.6555C40.016 10.5897 49.8034 0.802268 61.8691 0.802268C61.8691 12.8681 52.0657 22.6555 40.016 22.6555Z" stroke="#16F3BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.147 0.802246C30.2128 0.802246 40.0002 10.5897 40.0002 22.6554C27.9344 22.6554 18.147 12.868 18.147 0.802246Z" stroke="#16F3BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+    </defs>
+</svg>
+
+    <section id="nav">
+    <div class="nav-pills">
+        <a href="#community" class="nav-pill">Home Assistant 社区</a>
+        <a href="#join" class="nav-pill">加入</a>
+        <a href="#meetups" class="nav-pill">聚会</a>
+        <a href="#newsletter" class="nav-pill">新闻通讯</a>
+        <a href="#faq" class="nav-pill">常见问题</a>
+    </div>
+</section>
+
+    <section id="hero">
+    <div class="container" id="community">
+        <div class="content">
+            <h1>Home Assistant 社区</h1>
+            <p>与创客、动手达人和智能家居爱好者交流。分享想法、提出问题，探索让您的家更智能、更私密、真正属于您的方法。</p>
+            <div class="buttons-container">
+                <a href="#map" class="button secondary">
+                    <div class="icon">
+                        <svg>
+                            <use href="#luma" />
+                        </svg>
+                    </div>
+                    查找您附近的聚会
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="global">
+    <div class="container">
+        <div class="content">
+            <div class="content-inner">
+                <h2>一个日益壮大的全球社区</h2>
+                <p>无论您身在世界的哪个角落，社区都随时准备分享知识与创意。</p>
+            </div>
+            <div class="stats" data-dsap>
+                <div class="stat">
+                    <div class="stat-value">
+                        +<span data-value="90"></span>
+                    </div>
+                    <div class="stat-label">
+                        全球活动与聚会
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">
+                        +<span data-value="200"></span>
+                    </div>
+                    <div class="stat-label">
+                        每月贡献者
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">
+                        +<span data-value="430000"></span>
+                    </div>
+                    <div class="stat-label">
+                        活跃社区成员
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="photos-wrapper">
+            <div class="photos" data-dsap>
+                <figure class="photo large">
+                    <img src="/home-assistant/images/community/utrecht.webp"
+                        alt="一群人在酒吧里聚会 - 荷兰乌得勒支" />
+                    <figcaption>2025 社区日 - 乌得勒支</figcaption>
+                </figure>
+                <figure class="photo medium">
+                    <img src="/home-assistant/images/community/berlin.webp"
+                        alt="6 个人站在一家酒吧前 - 德国柏林" />
+                    <figcaption>社区聚会 - 2025 柏林 IFA</figcaption>
+                </figure>
+                <figure class="photo small">
+                    <img src="/home-assistant/images/community/columbus.webp"
+                        alt="几个人围坐在桌旁演示 ESP32 硬件 - 俄亥俄州哥伦布" />
+                    <figcaption>2025 社区日 - 哥伦布</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const stats = document.querySelectorAll("#global .stat-value span[data-value]");
+                    stats.forEach((stat) => {
+                        let demo = new countUp.CountUp(stat, stat.getAttribute("data-value"));
+                        if (!demo.error) {
+                            demo.start();
+                        } else {
+                            console.error(demo.error);
+                        }
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        const statsElement = document.querySelector("#global .stats");
+        if (statsElement) {
+            observer.observe(statsElement);
+        }
+    });
+</script>
+
+    <section id="join">
+    <div class="container">
+        <h2>
+            <span class="h1">加入</span>
+            <span class="big">社区</span>
+        </h2>
+        <p>
+            我们充满活力的社区非常活跃，而且超级友好。
+            我们乐于交流，分享我们对家庭自动化的热情。
+        </p>
+        <div class="buttons">
+            <a href="https://creators.home-assistant.io/" class="button" target="_blank" rel="noreferrer">
+                <div class="icon">
+                    <svg>
+                        <use href="#creator" />
+                    </svg>
+                </div>
+                创作者网络
+            </a>
+            <a href="https://community.home-assistant.io/" class="button" target="_blank" rel="noreferrer">
+                <div class="icon">
+                    <svg>
+                        <use href="#forum" />
+                    </svg>
+                </div>
+                论坛
+            </a>
+            <a href="https://www.home-assistant.io/join-chat" class="button" target="_blank" rel="noreferrer">
+                <div class="icon">
+                    <svg>
+                        <use href="#discord" />
+                    </svg>
+                </div>
+                Discord
+            </a>
+            <a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant/" class="button">
+                <div class="icon">
+                    <svg>
+                        <use href="#reddit" />
+                    </svg>
+                </div>
+                Reddit
+            </a>
+            <a rel="external nofollow" target="_blank" href="https://www.facebook.com/homeassistantio" class="button">
+                <div class="icon">
+                    <svg>
+                        <use href="#facebook" />
+                    </svg>
+                </div>
+                Facebook
+            </a>
+        </div>
+        <div class="avatars" data-dsap data-dsap-scroll>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+        </div>
+    </div>
+</section>
+
+<script>
+    let owners = ["2Fake","50ButtonsEach","930913","ANMalko","AaronDavidSchneider","AjinkyaGokhale","AlCalzone","AmGarera","AndyTempel","Aohzan","Augar","AustinBrunkhorst","Beat-YT","BookCatKid","Bre77","BrzezowskiGC","CFenner","Cereal2nd","ChandlerSystems","ChrisMandich","Claeysson","CoMPaTech","Corbeno","Crocmagnon","DAB-LABS","DCSBL","DaAwesomeP","DaanVervacke","Danielhiversen","Darsstar","Daryn-L","DavidMStraub","DavidMagyarics","DeerMaximum","DieEneSchrodinger","Diegorro98","Djelibeybi","Dr-Blank","Drafteed","DurgNomis-drol","DylanGore","EReaso","EetuPelkonen","El1t3Mult1pl3x0r","ElCruncharino","Eloston","Emilv2","EnjoyingM","Epyes","Ernst79","FezVrasta","Foscam-wangzhengyu","G-Two","Galorhallen","GenericStudent","Gigatrappeur","Guy293","HarlemSquirrel","HarvsG","Herbertmt978","HongBryan","IAMMETER","INDEVOLT","IceBotYT","Imeon-Energy","Imou-OpenPlatform","Invader444","JPHutchins","JagadishDhanamjayam","JakeBosh","JamieMagee","JaspervRijbroek","Jawar19","Jc2k","JeffLIrion","JeffResc","JensTimmerman","JeromeHXP","JohNan","Jordi1990","JrtPec","JulienTant","Julius2342","KJonline","Kane610","Kinachi249","L-I-Am","LG-ThinQ-Integration","LaStrada","Lash-L","LennP","Linkplay2020","LoSk-p","Lorenzo-Gasparini","LouisChrist","LukasQ","MTrab","MandusBorjesson","ManneW","Marcello17","MarkGodwin","Markus98","MartinHjelmare","MartinaeyNL","MatsNL","MatthewFlamm","MatthiasLohr","MattieGit","MichaelMKKelly","Michsior14","Miggets7","MisterCommand","Molier","MoonDevLT","Moustachauve","MrHarcombe","NiccoFink","Nihvel","Noltari","Olen","OnFreund","PaarthShah","ParemTech-Inc","PaulAnnekov","Petro31","PhilRW","Phunkafizer","PoltoS","Przemko92","Qbus-iot","Quentame","RaHehl","Rendili","RenierM26","RobBie1221","Robbie1221","RunC0deRun","RyuzakiKK","Sab44","Sander0542","SanderBakkumCuriousInc","SanderBlom","SeraphicRav","ShadowBr0ther","Sholofly","Shulyaka","Shutgun","Sibgatulin","SierraNL","Snuffy2","SonnenladenGmbH","Sotolotl","StefanIacobLivisi","StefanSchoof","SteveEasley","SteveGilvarry","StevenLooman","Swamp-Ig","TN-1","Taraman17","TheJulianJES","Tho85","ThomDietrich","Thomas55555","ThyMYthOS","TimoPtr","TomVSB","Tommatheussen","Tuya","UgaitzEtxebarria","VIKTORVAV99","VandeurenGlenn","Vaskivskyi","Velleman","Wernes-vogels","XiaoLing-git","XthingsJacobs","YarmoM","YogevBokobza","Z-Wave-Me","ab3lson","abmantis","adam-the-hero","adamkrol93","adminiuga","adrianmo","aeon-matrix","aerialls","afaucogney","afgarcia86","agners","ahayworth","airalab","airgradienthq","akx","albertogeniola","alemuro","alengwenus","alex-romanenko","alexandrecuer","alexyao2015","alistair23","allenporter","ammmze","andijakl","andre-richter","andrew-codechimp","andrewsayre","andrey-git","andylockran","angelnu","anonym-tsk","anrijs","antondalgren","apt-itude","ardaseremet","arturpragacz","aryanhasgithub","aschmitz","ashionky","astrandb","asymworks","atmurray","austinmroczek","autinerd","avee87","azogue","bachya","balake","balloob","bannhead","baqs","barryvdh","basnijholt","bazwilliams","bbayszczak","bbernhard","bbx-a","bdr99","bdraco","bendavid","bendikrb","benleb","bestycame","bieniu","bigbimbs","bigmoby","bkobus-bbx","bm1549","boazca","bollewolle","boralyl","borpin","bouwew","bradleyseanf","brefra","brianegge","briglx","bsholy","bsmappee","c00w","caronc","catsmanac","cdheiser","cdnninja","cereal2nd","cgarwood","cgtobi","chamberlain2007","chemelli74","chiro79","chishm","chpego","chriscla","chrodriguez","cisasteelersfan","clssn","cmroche","cnico","codesalatdev","connorgallopo","corneyl","corrreia","cottsay","cpfair","crevetor","crhan","ctalkington","curious-florian","currentoor","cyberjunky","cyr-ius","dan-r","danaues","daniel-bergmann-00","daniel-simpson","danielhiversen","danielsmyers","dannerph","danzel","darkrain-nl","davet2001","davidrecordon","dbuezas","dcramer","deakolights","dennisschroer","dermotduffy","devbis","devender-verma-ww","devinslick","dgomes","dieselrabbit","disforw","djtimca","dknowles2","dl2080","dmulcahey","dontinelli","dotvav","dougiteixeira","dr1rrb","drsound","dshokouhi","dsypniewski","dunnmj","dvdinth","dvx76","eavanvalkenburg","ebaschiera","echoromeo","eclair4151","edenhaus","edurenye","ehendrix23","eifinger","einarhauks","ejpenney","elad-bar","elafargue","elax46","electrolux-oss","elmurato","elupus","emlove","emma-sg","emontnemery","engrbm87","epdevlab","epenet","erwindouna","esciara","esev","eseverson","etsinko","eulemitkeule","explicatis","exxamalte","fabaff","farmio","fbradyirl","fdebrus","felipecrs","felipediel","felixblang","felixschndr","filcole","finder39","firstof9","fishloa","flabbamann","flacjacket","fletcherau","flip-dots","flowolf","fluss","flz","foxel","fphammerle","fredericvl","fredrike","freeDom-","freekode","frenck","frogman85978","fronzbot","frwickst","fucm","functionpointer","funkybunch","fvgarrel","fwestenberg","g4bri3lDev","gabe565","gagebenne","garbled1","geoffreylagaisse","getuhoo","gjohansson-ST","gjong","gleeuwen","glenndehaan","glodenox","gnumpi","googanhiem","gornekich","grahamwetzler","gresrun","gtdiehl","guillempages","gwww","h3ss","haemishkyd","hahn-th","hanwg","heindrichpaul","hesselonline","hfurubotten","hunterjm","hyralex","hyvatti-foreca","icemanch","ihsan-cielo","ikalnyi","iloveicedgreentea","imhotep","imicknl","imstevenxyz","indevolt-y","inytar","iprak","iskramis","ispysoftware","issacg","iulianmac","ivanlh","j-a-n","jaapp","jackjpowell","jafar-atili","jakemartin-icl","jameshilliard","jamesonuk","jamesridgway","jaminh","jasaw","javicalle","javitonino","jb101010-2","jbouwh","jcalbert","jcisio","jdejaegh","jdelaney72","jeeftor","jeroenterheerdt","jerome-pouiller","jerrybboy","jesserockz","jfroy","jgatto1","jhollowe","jimmyd-be","jjlawren","jjprz","jkeljo","jnimmo","jnsgruk","johannes-exp","johanzander","johnonolan","jonathanrobichaud4","joncar","jonhsady","joostlek","joshs85","joshsmonta","jpbede","jpelgrom","jpettitt","jrester","jrieger","jschlyter","jterrace","jtodorova23","jukrebs","jyavenard","kaareseras","kamiyo","karlbeecken","karwosts","kayloehmann","kbickar","kbx81","kclif9","keithle888","kellerza","kennedyshead","killer0071234","kimfrellsen","kingy444","klaasnicolaas","knyar","konikvranik","konsulten","krhtzoa","krismolendyke","kroimon","kruton","ktnrg45","kvanzuijlen","lackas","lanrat","larssont","laurence-presland","lawfulchaos","lawtancool","lazdavila","lazytarget","lektrico","lellky","leofig-rj","lewei50","lexpostma","lhgravendeel","lindsaymarkward","liudger","lmaertin","loebi-ch","luan-nvg","luar123","ludeeus","lufton","luismalves","luuuis","lymanepp","madpilot","mag1024","majuss","mampfes","manzanotti","maorcc","marcelveldt","marciogranzotto","marcodutto","maretodoric","markhannon","markperdue","markruys","marvin-w","masterkoppa","mastermc0","matrixd2","matrozov","mawoka-myblock","mback2k","mcisk","mdegat01","mdluhosch","mdz","meichthys","mettolen","mezz64","mfugate1","mhuiskes","miaucl","mib1185","micha91","michaelarnauts","michaeldavie","michaelheyman","microBeesTech","mik-laj","mikeodr","mikewoudenberg","mikey0000","milanmeu","misialq","miwyf","mj23000","mjj4791","mkeesey","mkmer","mkrawcz1","mletenay","mnordseth","moryoav","mosandlt","mrpasztoradam","ms264556","mtandersson","mudasar-cielo","murtas","music-assistant","mvn23","mwegrzynek","my-pv","mzdrale","nabbi","nasWebio","natekspencer","neggert","nexblue-maintainer","nickw444","nielstron","nikolairahimi","niracler","noahhusby","noambav","noamokman","ntilley905","nzapponi","oblogic7","ocalvo","ochlocracy","ol-iver","ollo69","oncleben31","ooii","osohotwateriot","oyvindwe","pajzo","pantherale0","paoloantinori","papajojo","patrickhilker","patrickvorgers","pattyland","pavoni","pawlizio","paxprz","pestevez","peteS-UK","peterager","petschni","pfrazer","pglab-electronics","piitaya","piotrbulinski","pjanuario","planbnet","poshy163","postlund","prairieapps","prana-dev-official","pree","prystupa","pschmitt","pssc","pszafer","ptarjan","ptcryan","puddly","pvizeli","qiz-li","quebulm","rabbit-air","rajlaud","raman325","rappenze","ratsept","real-tintin","reinder83","rfleming71","rfverbruggen","richardpolzer","ricohageman","rikroe","rishatik92","rjones-gentex","rklomp","robbiet480","roberty99","robmarkcole","rodripf","rohankapoorcom","rohit0407org","rokam","rolfberkenbosch","ronaldvdmeer","rrooggiieerr","runningman84","rvmey","rytilahti","s1eedz","sairon","samsinnamon","sanjay900","sapuseven","sarabveer","sarahseidman","saty9","sbesh91","sbidy","scop","scottg489","sdague","sdb9696","sebirdman","sergeymaysak","shaiu","shapournemati-iotty","shbatm","shenxn","shirok1","shmuelzon","shred86","simontegelid","simse","skipperro","sli-cka","slovdahl","smartcircuits","solarmanpv","sorgfresser","sorted-bits","spdevpro","splinter98","spycle","squishykid","ssaenger","ssi-spyro","sslivins","sstallion","ssyrell","starkillerOG","stefano055415","stegm","stephan192","stx","suaveolent","svasek","swails","swcloudgenie","swetoast","swistakm","synesthesiam","syssi","tdfountain","teharris1","tengfeili-qingping","thecode","thegardenmonkey","theobld-ww","thibmaek","thomasddn","thomaskistler","thrawnarn","thulrus","ties","timlaing","timmo001","tjhorner","tkdrob","tkislan","tklecka","tl-sl","tnj","tofuSCHNITZEL","tomasbedrich","tomaszsluszniak","tombrien","tomer-w","tr4nt0r","troelde","tronikos","truetug","tschamm","tstabrawa","tsvi","ttroy50","typhoon2099","ualex73","ucodery","uvjustin","vanbalken","vangorra","vanstinator","vigonotion","viiru-","vincegio","vincentwolsink","vinnyfuria","vividboarder","vpathuis","w1ll1am23","webdjoe","wilburCForce","wildekek","wittypluck","wlcrs","wollew","wonderslug","wtxu-gs","xE1H","xLarry","xeniter","xirt","yozik04","yuxincs","z0mbieprocess","zachdeibert","zerzhang","zhulik","ziv1234","zlinoliver","zweckj","zxdavb"];
+    owners = owners.sort(() => Math.random() - 0.5);
+    let lastIndex = -1;
+
+    let avatarDivs = document.querySelectorAll('#join .avatars .avatar');
+    avatarDivs.forEach((div, index) => {
+        let img = document.createElement('img');
+        div.appendChild(img);
+        if (index < owners.length) {
+            let owner = owners[index];
+            div.querySelector('img').src = `https://github.com/${owner}.png`;
+            div.title = owner;
+        }
+    });
+
+    setInterval(() => {
+        let index = Math.floor(Math.random() * avatarDivs.length);
+        if (index === lastIndex) {
+            index = (index + 1) % avatarDivs.length;
+        }
+        lastIndex = index;
+        let ownerIndex = Math.floor(Math.random() * owners.length);
+        let owner = owners[ownerIndex];
+        avatarDivs[index].classList.add('hide');
+
+        setTimeout(() => {
+            avatarDivs[index].querySelector('img').src = `https://github.com/${owner}.png`;
+            avatarDivs[index].title = owner;
+        }, 500);
+        
+        setTimeout(() => {
+            avatarDivs[index].classList.remove('hide');
+        }, 1000);
+    }, 2000);
+</script>
+
+    <section id="meetups">
+    <div class="container">
+        <div class="content">
+            <svg>
+                <use href="#community" />
+            </svg>
+            <h2 class="h1">社区聚会</h2>
+            <p>Home Assistant 社区定期举办免费聚会，您可以与其他爱好者畅聊智能家居的方方面面。聚会在世界各地举行，快来找到离您最近的活动并立即报名吧！</p>
+            <div class="buttons-container">
+                <a href="https://luma.com/homeassistant" class="button secondary" target="_blank" rel="noopener external nofollow">
+                    <div class="icon">
+                        <svg>
+                            <use href="#luma" />
+                        </svg>
+                    </div>
+                    查找活动
+                </a>
+            </div>
+        </div>
+
+        <div class="guide">
+            <h3>您的城市不在列表中？</h3>
+            <p>是时候自己动手，创建您自己的聚会了。</p>
+            <div class="steps">
+                <div class="step">使用 Luma 创建一个账户，然后前往我们的 Home Assistant Meetups
+                    页面，选择 Submit Event > Create New Event（该按钮位于右侧日历上方）。</div>
+                <div class="step">将我们制作的邀请图设置为活动图片。创建自己的活动时，请务必填写活动名称、时区、日期、时间、活动地点、人数上限和主持人。</div>
+                <div class="step">按照清单逐项确认后，点击 Create Event，然后到 Discord 上的 Home Assistant 聚会主题帖或社区论坛的 Social
+                    版块告诉大家吧！</div>
+            </div>
+            <div class="buttons">
+                <a href="https://www.openhomefoundation.org/assets/documents/community-meetups-playbook-07-sep-2026.pdf" class="button"
+                    target="_blank" rel="noopener">
+                    <div class="icon">
+                        <svg>
+                            <use href="#docs" />
+                        </svg>
+                    </div>
+                    主办方费用指南
+                </a>
+                <button type="button" class="button" data-asset-generator-open>
+                    <div class="icon">
+                        <svg>
+                            <use href="#download" />
+                        </svg>
+                    </div>
+                    图形素材
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+    
+
+
+<section id="map">
+    <div class="container">
+        <div class="header">
+            <h3 class="h3">查找您附近的聚会</h3>
+            
+            <p class="intro">Home Assistant 聚会非常适合结识当地社区成员并互相学习——但那些使用 Open Home Foundation 其他项目（例如 ESPHome 和 Music Assistant）的用户怎么办呢？这正是 Community Day 的用武之地！今年，我们将首次在 11 月 7 日星期六把整个 Open Home Foundation 社区聚集在一起。组织者正在世界各地的城市筹备聚会，无论您喜欢哪个项目，都欢迎所有人参加。</p>
+            <p class="intro">我们的交互式地图可以帮助您一目了然地了解各类活动：使用筛选器可以查看所有活动、仅 Home Assistant 聚会，或仅 Community Day 活动。然后选择一个标记即可查看详情并在 Luma 上报名。</p>
+            
+        </div>
+
+        
+        <fieldset class="map-filter" data-map-filter>
+            <legend>在地图上显示</legend>
+            <label class="map-filter-option">
+                <input type="radio" name="map-filter" value="all" checked />
+                <span class="map-filter-pill">所有活动</span>
+            </label>
+            <label class="map-filter-option">
+                <input type="radio" name="map-filter" value="home-assistant-meetups" />
+                <span class="map-filter-pill"><span class="map-filter-dot home-assistant-meetups"></span>Home Assistant 聚会</span>
+            </label>
+            <label class="map-filter-option">
+                <input type="radio" name="map-filter" value="ohf-community-day" />
+                <span class="map-filter-pill"><span class="map-filter-dot ohf-community-day"></span>Community Day 2026</span>
+            </label>
+        </fieldset>
+
+        <div id="meetup-map" class="map is-loading" role="region" aria-label="Home Assistant 社区聚会和 Community Day 活动地图"></div>
+        <script type="application/json" id="meetup-map-events">[{"calendar":"home-assistant-meetups","summary":"Home Assistant Meetup - Carpi","start":"2026-12-12T08:30:00.000Z","address":["TERMINAL - Terre d’Argine Innovation Lab","Carpi, Italy"],"url":"https://luma.com/yjfnms6a","latitude":44.7823205,"longitude":10.8755809},{"calendar":"home-assistant-meetups","summary":"Home Assistant Community Meetup Peshawar","start":"2027-01-02T09:00:00.000Z","address":["Peshawar","Peshawar, Pakistan"],"url":"https://luma.com/mtmgcsec","latitude":34.008337399999995,"longitude":71.5188619},{"calendar":"home-assistant-meetups","summary":"Meet the Home Assistant team | CES Las Vegas 2027","start":"2027-01-07T04:00:00.000Z","address":["Rockhouse, 3355 Las Vegas Blvd S, Suite 3200, Las Vegas, NV 89109 (inside Grand Canal Shoppes at The Venetian)"],"url":"https://luma.com/bm6twcfq","latitude":null,"longitude":null},{"calendar":"home-assistant-meetups","summary":"Orlando Home Assistant Meetup: Get-Together & Gear Swap","start":"2027-01-09T14:00:00.000Z","address":["Stardust Video & Coffee","Orlando, FL","United States"],"url":"https://luma.com/qpe49nll","latitude":28.5684649,"longitude":-81.34653519999999},{"calendar":"home-assistant-meetups","summary":"Home Assistant Community Meetup - Tauranga","start":"2027-01-26T04:30:00.000Z","address":["148 Durham Street","Tauranga, New Zealand"],"url":"https://luma.com/0nai7yth","latitude":-37.6865534,"longitude":176.1672112},{"calendar":"home-assistant-meetups","summary":"Utrecht Ecosystem Hackathon 2027","start":"2027-02-17T08:00:00.000Z","address":["Space to Create","Floor Niveau 1, inside Utrecht Centraal station","Utrecht, Netherlands"],"url":"https://luma.com/dyn4h76l","latitude":52.0898586,"longitude":5.1122157999999995},{"calendar":"home-assistant-meetups","summary":"Home Assistant Meetup Köln","start":"2027-02-18T17:00:00.000Z","address":["REWE Digital GmbH","Köln, Germany"],"url":"https://luma.com/zwaacbp1","latitude":50.964571,"longitude":7.0144514}]</script>
+        
+
+        <div class="buttons-container">
+            <a href="https://luma.com/homeassistant" class="button secondary" target="_blank" rel="noopener external nofollow">
+                <div class="icon">
+                    <svg>
+                        <use href="#luma" />
+                    </svg>
+                </div>
+                Luma 上的 Home Assistant 聚会
+            </a>
+            <a href="https://luma.com/communityday2026" class="button secondary" target="_blank" rel="noopener external nofollow">
+                <div class="icon">
+                    <svg>
+                        <use href="#community-day" />
+                    </svg>
+                </div>
+                Luma 上的 Community Day 2026
+            </a>
+        </div>
+    </div>
+</section>
+
+    
+
+<section id="newsletter">
+    <div class="container">
+        <div class="editions" data-dsap>
+            
+            <div class="edition">
+                <img src="https://newsletter.openhomefoundation.org/content/images/size/w960/2026/09/OHF_Newsletter2609_1200x630.png" alt="Thirteen years of Home Assistant: Leading the way back home" loading="lazy" decoding="async" />
+            </div>
+            
+            <div class="edition">
+                <img src="https://newsletter.openhomefoundation.org/content/images/size/w960/2026/10/OHF_Newsletter2610_1200x630.png" alt="How to take back your voice" loading="lazy" decoding="async" />
+            </div>
+            
+            <div class="edition">
+                <img src="https://newsletter.openhomefoundation.org/content/images/size/w960/2026/11/OHF_Newsletter2611_1200x630.png" alt="Choice shouldn’t end when tech connects" loading="lazy" decoding="async" />
+            </div>
+            
+        </div>
+        <div class="content">
+            <h2>订阅新闻通讯</h2>
+            <p class="small">想象一个以隐私、选择和可持续性为核心的智能家居：开放之家（Open Home）。了解 Home Assistant、ESPHome 和 Music Assistant 等项目如何让这一愿景成为现实。</p>
+            <div class="buttons">
+                <a href="https://newsletter.openhomefoundation.org/#/portal/signup" class="button secondary" target="_blank" rel="noopener">
+                    立即订阅
+                </a>
+                <a target="_blank" href="https://newsletter.openhomefoundation.org/" class="button hollow">
+                    阅读我们的最新文章
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    // Fade each cover in once it has loaded, so it doesn't pop in over its
+    // placeholder. Only covers that are still loading get the placeholder;
+    // cached ones, and all covers when JavaScript is unavailable, show as is.
+    document.querySelectorAll("#newsletter .edition img").forEach((img) => {
+        if (img.complete) {
+            return;
+        }
+        const edition = img.closest(".edition");
+        const reveal = () => edition.classList.remove("is-loading");
+        edition.classList.add("is-loading");
+        img.addEventListener("load", reveal, { once: true });
+        img.addEventListener("error", reveal, { once: true });
+    });
+</script>
+
+    <section id="faq">
+    <div class="container">
+        <h2>有问题吗？</h2>
+        <div class="accordion">
+            <div class="accordion-items">
+                
+                <div class="accordion-item">
+                    <input type="checkbox" class="accordion-item-checkbox" id="我在哪里可以获得支持" />
+                    <div class="accordion-item-heading">
+                        <label for="我在哪里可以获得支持" class="accordion-item-heading-label">
+                            <div class="accordion-item-heading-title">
+                                我在哪里可以获得支持？
+                            </div>
+                            <div class="accordion-item-heading-icon">
+                                <div class="button-more">
+                                    <div class="plus"></div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="accordion-item-content-animation-wrapper">
+                        <div class="accordion-item-content-animation">
+                            <div class="accordion-item-content-transform-wrapper">
+                                <div class="accordion-item-content">
+                                    Home Assistant 软件（以及其他 Open Home Foundation 项目）的支持由社区成员提供，他们自愿抽出时间来帮助 fellow hobbyists。提供支持最活跃的社区是我们的<a href="https://community.home-assistant.io/">社区论坛</a>和<a rel="external nofollow" target="_blank" href="https://discord.com/invite/home-assistant">Discord 服务器</a>。请务必遵守关于在何处以及如何发布支持请求的规则。也可以在<a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/HomeAssistant/">Facebook 群组</a>和<a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeassistant/">Reddit</a> 上寻求支持。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <input type="checkbox" class="accordion-item-checkbox" id="我如何为项目做出贡献" />
+                    <div class="accordion-item-heading">
+                        <label for="我如何为项目做出贡献" class="accordion-item-heading-label">
+                            <div class="accordion-item-heading-title">
+                                我如何为项目做出贡献？
+                            </div>
+                            <div class="accordion-item-heading-icon">
+                                <div class="button-more">
+                                    <div class="plus"></div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="accordion-item-content-animation-wrapper">
+                        <div class="accordion-item-content-animation">
+                            <div class="accordion-item-content-transform-wrapper">
+                                <div class="accordion-item-content">
+                                    <p>无论你的经验如何，都有很多方式可以参与并为 Home Assistant 做出贡献！如果你具备开发技能，请<a href="https://contributors.home-assistant.io/start/pull-requests/#before-you-open-it">从这里开始</a>，它会向你展示如何创建 PR，然后查看我们详尽的<a href="https://contributors.home-assistant.io/core/">核心文档</a>，以帮助你熟悉我们的架构。在那里你会找到如何加入我们 Discord 服务器中 Developers 类别的说明，这可以让你直接与其他开发者交流。</p><p>如果你熟悉如何使用 Home Assistant，请不要犹豫，加入我们的一个（或多个）社区平台来分享这些知识。如果你不是开发者，这是做出贡献的好方法。此外，假设你是一名设计师并且对 Home Assistant 充满热情，那么我们希望你查看我们的<a href="https://contributors.home-assistant.io/core/">Discord 中的 Developers 类别</a>（按照步骤加入开发服务器，并选择我想贡献设计技能！）。</p><p>如果你无法付出时间，你也可以在经济上支持基金会，它会资助充满热情的人全职从事 Home Assistant 的工作。订阅 <a href="https://www.home-assistant.io/link/">Home Assistant Link</a> 或购买我们官方授权的 Home Assistant 硬件，可支持此项目以及<a target="_blank" href="https://www.openhomefoundation.org/projects/">许多其他项目</a>的开发。在不久的将来，我们希望重新推出我们的周边商店，社区成员可以在那里购买周边商品来支持基金会。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <input type="checkbox" class="accordion-item-checkbox" id="我在哪里可以找到地区社区" />
+                    <div class="accordion-item-heading">
+                        <label for="我在哪里可以找到地区社区" class="accordion-item-heading-label">
+                            <div class="accordion-item-heading-title">
+                                我在哪里可以找到地区社区？
+                            </div>
+                            <div class="accordion-item-heading-icon">
+                                <div class="button-more">
+                                    <div class="plus"></div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="accordion-item-content-animation-wrapper">
+                        <div class="accordion-item-content-animation">
+                            <div class="accordion-item-content-transform-wrapper">
+                                <div class="accordion-item-content">
+                                    <p>这不是地区社区的完整列表，只是我们所了解的社区。你的社区不在其中？请告诉我们！</p><ul><li><a rel="external nofollow" target="_blank" href="https://forum.hacf.fr/">Home Assistant Communauté Francophone</a></li><li><a rel="external nofollow" target="_blank" href="https://discord.com/invite/6PWva4TYXz">Community Smart Home</a>（德语 Discord 服务器）以及<a rel="external nofollow" target="_blank" href="https://community-smarthome.com/">他们的论坛</a></li><li><a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/HomeAssistantNL/">Home Assistant [DUTCH]</a>（私密 FB 群组）</li><li><a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/594073248777064">Home Assistant Enthusiasts - South Africa</a>（私密 FB 群组）</li><li><a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/homeassistantau">Home Assistant AU & NZ</a>（澳大利亚和新西兰 - 公开 FB 群组）</li><li><a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/homeassistant.island/">Home Assistant Ísland</a>（冰岛 - 私密 FB 群组）</li><li><a rel="external nofollow" target="_blank" href="https://forum.cpha.pt/">Comunidade de Home Assistant para utilizadores de língua Portuguesa Forum</a> 以及他们的<a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/cpha.pt/about">公开 FB 群组</a></li><li><a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/680252689011262/">Home Assistant Norge</a>（挪威 - 私密 FB 群组）</li><li><a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/1861751637305484/">Home Assistant Chile</a>（公开 FB 群组）</li><li><a rel="external nofollow" target="_blank" href="https://t.me/HomeAssistantBsAs">阿根廷 Telegram 群组</a></li><li><a rel="external nofollow" target="_blank" href="https://www.facebook.com/homeassistantarabic">Home Assistant Arabic - <span dir="rtl" lang="ar">عربي</span></a>（Facebook 主页）</li><li><a rel="external nofollow" target="_blank" href="https://community.smarthome.org.ua/">Smart Home in Ukrainian forums</a></li><li><a rel="external nofollow" target="_blank" href="https://www.facebook.com/groups/homeassistantjapan">Home Assistant Japan</a>（FB 群组 - 使用英语和日语）</li><li><a rel="external nofollow" target="_blank" href="https://line.me/ti/g2/n5c3Z3etXuXGK0__pN3jh8AGzCHYnBAUyzd4VA">Home Assistant Japan LINE OpenChat</a>（日语）</li></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <input type="checkbox" class="accordion-item-checkbox" id="社区主办者能否报销与其聚会相关的费用" />
+                    <div class="accordion-item-heading">
+                        <label for="社区主办者能否报销与其聚会相关的费用" class="accordion-item-heading-label">
+                            <div class="accordion-item-heading-title">
+                                社区主办者能否报销与其聚会相关的费用？
+                            </div>
+                            <div class="accordion-item-heading-icon">
+                                <div class="button-more">
+                                    <div class="plus"></div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="accordion-item-content-animation-wrapper">
+                        <div class="accordion-item-content-animation">
+                            <div class="accordion-item-content-transform-wrapper">
+                                <div class="accordion-item-content">
+                                    可以！社区是 Home Assistant 的基础，我们希望帮助确保与其他智能家居爱好者见面是一次无压力的体验。Open Home Foundation 将报销主办者与举办聚会相关的某些费用。查看我们的<a target="_blank" href="https://www.openhomefoundation.org/assets/documents/community-meetups-playbook-07-sep-2026.pdf">社区聚会手册</a>了解更多信息。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <input type="checkbox" class="accordion-item-checkbox" id="我对这个页面有建议" />
+                    <div class="accordion-item-heading">
+                        <label for="我对这个页面有建议" class="accordion-item-heading-label">
+                            <div class="accordion-item-heading-title">
+                                我对这个页面有建议！
+                            </div>
+                            <div class="accordion-item-heading-icon">
+                                <div class="button-more">
+                                    <div class="plus"></div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="accordion-item-content-animation-wrapper">
+                        <div class="accordion-item-content-animation">
+                            <div class="accordion-item-content-transform-wrapper">
+                                <div class="accordion-item-content">
+                                    太好了！请通过发送电子邮件至 <a href="mailto:community@openhomefoundation.org">community@openhomefoundation.org</a> 告知 Missy，我们会对此加以考虑。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js" integrity="sha384-TqJpQ0URK8MzCC4s3ekivmwQmVfay3oiXhBt/Vl5nViiMrO7+rdFTc5VKDeUuto8" crossorigin="anonymous"></script>
+<script src="/home-assistant/javascripts/community/find-a-meetup.js"></script>
+
+<dialog id="asset-generator" class="asset-generator" data-asset-generator-dialog
+    data-asset-generator-version="39ca82534f770c35a01b17b3c8b5495bcf3c0f958fe37c5767da15fb23c8ce43" aria-label="创建聚会图形">
+    <button type="button" class="asset-generator-close" data-asset-generator-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+    </button>
+
+    <div class="asset-generator-body">
+        <div class="asset-generator-panel">
+            <h2 class="asset-generator-eyebrow">内容</h2>
+
+            <div data-ag-controls></div>
+
+            <div class="asset-generator-actions">
+                <button type="button" class="button secondary" data-ag-download>下载 PNG</button>
+                <span class="asset-generator-status" data-ag-status role="status"></span>
+            </div>
+        </div>
+
+        <div class="asset-generator-preview">
+            <h2 class="asset-generator-eyebrow">预览</h2>
+
+            <div class="asset-generator-canvas">
+                <p class="asset-generator-loading" data-asset-generator-loading>正在加载生成器…</p>
+                <div class="asset-generator-scaler" data-ag-scaler>
+                    <div class="asset-generator-stage" data-ag-stage></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+<script type="module" src="/home-assistant/javascripts/community/asset-generator/modal.js?ac204d8f431f388ca906f063fe28dcde"></script>
+
+</div>
+<div class="spacer"></div><div class="spacer"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const href = this.getAttribute('href');
+          if (href === "#") {
+            return;
+          }
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+            });
+          }
+      });
+  });
+  if (document.documentElement.clientWidth < 480) {
+    document.querySelector(".page-content").addEventListener(
+      "scroll",
+      function (e) {
+        const header = document.querySelector(".site-header");
+        if (e.currentTarget.scrollTop > 180) {
+          header.style.backgroundColor = "#ffffff";
+        } else {
+          header.style.backgroundColor = "#ffffff66";
+        }
+      },
+      { passive: true, capture: true }
+    );
+  }
+</script>
+
+
+  
+
+
+
+  
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+        </div>
+      </div>
+
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+
+  </body>
+</html>

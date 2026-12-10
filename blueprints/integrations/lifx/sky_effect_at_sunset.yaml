@@ -1,0 +1,66 @@
+blueprint:
+  name: 日落时启动 LIFX Sky 效果
+  description: >
+    当太阳落山时，在 LIFX 矩阵灯（如 Ceiling、Mirror、Luna 或 Tube）上启动 Sky 效果。
+
+    该效果会一直运行，直到您将其停止。使用 LIFX **停止效果** 操作可让灯具恢复正常控制。
+  domain: automation
+  author: Djelibeybi
+  homeassistant:
+    min_version: 2024.10.0
+
+  input:
+    lifx_lights:
+      name: LIFX 灯
+      description: >
+        运行 Sky 效果的灯具。只有运行固件 4.0 或更高版本的 LIFX 矩阵灯才支持此效果，
+        例如 Ceiling、Mirror、Luna、Tube 和 E26 Candle Color。
+      selector:
+        target:
+          entity:
+            - integration: lifx
+              domain: light
+
+    sky_type:
+      name: 天空类型
+      description: 要呈现的天空动画样式。
+      default: Sunset
+      selector:
+        select:
+          options:
+            - Clouds
+            - Sunrise
+            - Sunset
+
+    speed:
+      name: 速度
+      description: >
+        对于 Sunrise 和 Sunset 天空类型，指效果完成所需的时间。对于 Clouds 天空类型，
+        指云朵在灯具上移动的速度。
+      default: 120
+      selector:
+        number:
+          min: 1
+          max: 3600
+          unit_of_measurement: seconds
+          mode: box
+
+    sunset_offset:
+      name: 日落偏移
+      description: >
+        日落后等待多长时间再启动效果。使用负值（例如 -00:30:00）可在日落之前启动效果。
+      default: "00:00:00"
+      selector:
+        text:
+
+triggers:
+  - trigger: sun
+    event: sunset
+    offset: !input sunset_offset
+
+actions:
+  - action: lifx.effect_sky
+    target: !input lifx_lights
+    data:
+      sky_type: !input sky_type
+      speed: !input speed

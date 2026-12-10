@@ -1,0 +1,1344 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>使用状态 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="在模板中读取状态、属性和实体信息。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/docs/templating/states/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="使用状态">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/docs/templating/states/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="在模板中读取状态、属性和实体信息。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="使用状态">
+<meta name="twitter:description" content="在模板中读取状态、属性和实体信息。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "使用状态",
+  "description": "在模板中读取状态、属性和实体信息。",
+  "url": "https://www.home-assistant.io/docs/templating/states/",
+  "inLanguage": "en",
+  "articleSection": "Templating",
+  "about": {
+      "@type": "SoftwareApplication",
+      "name": "Home Assistant",
+      "applicationCategory": "HomeAutomationApplication"
+    },
+  "publisher": {
+      "@type": "Organization",
+      "name": "Home Assistant",
+      "url": "https://www.home-assistant.io/"
+    }
+}
+</script>
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a class="active" href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%A6%96%E5%85%88%E5%8E%BB%E7%9C%8B%E7%9C%8B%E4%BD%A0%E7%9A%84%E7%8A%B6%E6%80%81">首先，去看看你的状态</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AF%BB%E5%8F%96%E7%8A%B6%E6%80%81">读取状态</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%AF%8F%E4%B8%AA%E7%8A%B6%E6%80%81%E9%83%BD%E6%98%AF%E6%96%87%E6%9C%AC">每个状态都是文本</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%8A%B6%E6%80%81%E6%9C%89-255-%E4%B8%AA%E5%AD%97%E7%AC%A6%E7%9A%84%E9%99%90%E5%88%B6">状态有 255 个字符的限制</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BD%93%E5%AE%9E%E4%BD%93%E7%BC%BA%E5%A4%B1%E6%88%96%E4%B8%8D%E5%8F%AF%E7%94%A8%E6%97%B6">当实体缺失或不可用时</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%AF%BB%E5%8F%96%E5%B1%9E%E6%80%A7">读取属性</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AF%BB%E5%8F%96%E7%8A%B6%E6%80%81%E5%AF%B9%E8%B1%A1">读取状态对象</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%A3%80%E6%9F%A5%E7%8A%B6%E6%80%81">检查状态</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%8E%B7%E5%8F%96%E5%AE%9E%E4%BD%93%E5%88%97%E8%A1%A8">获取实体列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%A8%A1%E6%9D%BF%E6%9B%B4%E6%96%B0%E7%9A%84%E9%A2%91%E7%8E%87">模板更新的频率</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8C%89%E5%8C%BA%E5%9F%9F%E8%AE%BE%E5%A4%87%E6%A0%87%E7%AD%BE%E6%88%96%E6%A5%BC%E5%B1%82%E6%9F%A5%E6%89%BE%E5%AE%9E%E4%BD%93">按区域、设备、标签或楼层查找实体</a></li>
+<li class="toc-entry toc-h2"><a href="#this-%E5%8F%98%E9%87%8F%E5%9C%A8%E6%A8%A1%E6%9D%BF%E5%AE%9E%E4%BD%93%E4%B8%AD">this 变量（在模板实体中）</a></li>
+<li class="toc-entry toc-h2"><a href="#trigger-%E5%8F%98%E9%87%8F%E5%9C%A8%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%AD">trigger 变量（在自动化中）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%90%8E%E7%BB%AD%E6%AD%A5%E9%AA%A4">后续步骤</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/docs/">Documentation</a>
+          
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/docs/templating/">Templating</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Documentation",
+            "item": "https://www.hasscn.top/home-assistant/docs/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Templating",
+            "item": "https://www.hasscn.top/home-assistant/docs/templating/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "使用状态",
+            "item": "https://www.hasscn.top/home-assistant/docs/templating/states/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        使用状态
+      
+    </h1>
+  </header>
+  
+  
+  <p>Home Assistant 将你家中的一切都作为一组<span class="terminology">entities<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>（entities）来进行跟踪。每个实体都有一个<strong>状态</strong>（state，即其当前值），通常还有几个<strong>属性</strong>（attributes，即关于它的额外细节）。当你编写模板时，几乎总是在从一个或多个实体读取状态或属性。</p>
+<p>本页介绍如何在模板中获取这些信息。</p>
+<h2>首先，去看看你的状态 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>在编写任何一行模板之前，先花五分钟看看<a href="https://my.home-assistant.io/redirect/tools_states" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>状态</strong></a>页面。Home Assistant 在这里显示它所知道的每一个实体、其当前状态以及所有属性。</p>
+<p>例如，你的室外温度传感器可能会显示如下内容：</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">Entity:     sensor.outdoor_temperature
+State:      22.5
+Attributes:
+  unit_of_measurement: °C
+  device_class: temperature
+  friendly_name: Outdoor temperature
+</code></pre></div></div>
+<p>这一个实体包含：</p>
+<ul>
+<li>一个<strong>实体 ID</strong>（<code>sensor.outdoor_temperature</code>）。这是你用来查找它的名称。</li>
+<li>一个<strong>状态</strong>（<code>22.5</code>）。这是实体的主要值。</li>
+<li>几个<strong>属性</strong>（计量单位、设备类型、友好名称）。这些是伴随状态的额外信息。</li>
+</ul>
+<p>当你编写 <code>{{ states('sensor.outdoor_temperature') }}</code> 时，Home Assistant 会查找那个确切的实体 ID 并返回其状态。就是这么直接。</p>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>在编写模板时，请在单独的浏览器标签页中保持<a href="https://my.home-assistant.io/redirect/tools_states" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>状态</strong></a>页面打开。你可以搜索实体，确切查看它们的状态和属性，并确保实体 ID 拼写正确。这是你能养成的最有用的调试习惯。</p>
+  </div>
+</div>
+<h2>读取状态 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p><a href="/home-assistant/template-functions/states/"><code>states</code></a> 函数返回实体的当前状态。你将实体 ID 作为文本传给它。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">The kitchen light is {{ states('light.kitchen') }}.</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>The kitchen light is on.</code></pre>
+  </div>
+</div>
+<h3>每个状态都是文本 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<p>这里有一个几乎每个人都会至少踩一次的坑。**Home Assistant 将每个实体的状态都存储为文本。**即使传感器看起来在给你一个数字，<code>states()</code> 返回的也是一段文本。所以 <code>states('sensor.outdoor_temperature')</code> 返回的是文本 <code>'22.5'</code>，而不是数字 <code>22.5</code>。</p>
+<p>为什么这很重要？因为你无法用文本进行数学运算，而且将文本与数字比较会产生令人意外的结果。例如，<code>'6' &lt; '10'</code> 是 <code>False</code>（文本按字母顺序排序，所以 <code>'6'</code> 排在 <code>'1'</code> 之后）。如果你直接进行数学运算，会得到错误或错误的结果。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{{ states('sensor.outdoor_temperature') | float(0) + 5 }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>27.5</code></pre>
+  </div>
+</div>
+<p><code>| float(0)</code> 部分将文本转换为数字。<code>0</code> 是一个回退值：如果转换失败（也许传感器离线了），模板会使用 <code>0</code> 而不是崩溃。</p>
+<p>**经验法则：**每当你要对传感器状态进行数学运算或数字比较时，先加上 <code>| float(0)</code> 或 <code>| int(0)</code>。这不是可选项，这就是模板的工作方式。</p>
+<h3>状态有 255 个字符的限制 <a class="title-link" name="-255-" href="#-255-"></a>
+</h3>
+<p>存储在实体状态中的文本最多只能有 255 个字符。Home Assistant 强制执行此限制，以便状态能够放入数据库和仪表盘中。如果你的模板传感器需要生成更长的内容（比如一个名称列表、一个格式化的表格或一段长文字），请将其存储在属性中。属性没有同样的限制。</p>
+<h3>当实体缺失或不可用时 <a class="title-link" name="-3" href="#-3"></a>
+</h3>
+<p>Home Assistant 有两个特殊的状态值用于处理出错的情况：</p>
+<ul>
+<li>
+<strong><code>unknown</code></strong> 表示实体存在，但 Home Assistant 目前不知道它的值。</li>
+<li>
+<strong><code>unavailable</code></strong> 表示实体完全无法访问。可能是设备离线，或者某个集成（integration）加载失败。</li>
+</ul>
+<p>如果你请求一个根本不存在的实体，也会得到文本 <code>unknown</code>。</p>
+<p>依赖实时值的模板应该优雅地处理这些情况。添加数字回退值（<code>| float(0)</code>）可以解决大多数数学问题。对于判断逻辑，请使用 <a href="/home-assistant/template-functions/has_value/"><code>has_value</code></a>（下文介绍）。</p>
+<h2>读取属性 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>属性携带关于实体的额外细节。灯具有亮度和颜色的属性。天气实体有预报数据的属性。媒体播放器有当前曲目的属性。</p>
+<p>要读取属性，请使用 <a href="/home-assistant/template-functions/state_attr/"><code>state_attr</code></a>：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">The kitchen light is at {{ state_attr('light.kitchen', 'brightness') }}.</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>The kitchen light is at 192.</code></pre>
+  </div>
+</div>
+<p>与状态一样，如果实体不存在或属性未设置，你将得不到任何内容（<code>none</code>）。对于数学运算，请添加回退值：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{{ state_attr('light.kitchen', 'brightness') | int(0) }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>192</code></pre>
+  </div>
+</div>
+<p>你可以通过查看<a href="https://my.home-assistant.io/redirect/tools_states" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>状态</strong></a>页面来找到实体的属性名称。</p>
+<h2>读取状态对象 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p><a href="/home-assistant/template-functions/states/"><code>states</code></a> 只返回文本形式的状态。要读取关于实体的更多信息，请使用其状态对象：<code>states.</code> 后跟实体 ID，例如 <code>states.sensor.outdoor_temperature</code>。</p>
+<p>状态对象具有以下属性：</p>
+<ul>
+<li>
+<code>state</code>: The state, as text.</li>
+<li>
+<code>state_with_unit</code>: The state followed by its unit, such as <code>22.5 °C</code>. For sensors, the value is rounded the way Home Assistant shows it. Only available in templates.</li>
+<li>
+<code>attributes</code>: The attributes, such as <code>attributes.brightness</code>.</li>
+<li>
+<code>name</code>: The full name of the entity. By default, it includes the device name if the entity belongs to a device. To get only the entity name, use <a href="/home-assistant/template-functions/entity_name/"><code>entity_name</code></a>. For an entity without a <a href="/home-assistant/faq/unique_id/">unique ID</a>, <code>entity_name</code> returns the same value as <code>name</code>.</li>
+<li>
+<code>entity_id</code>, <code>domain</code>, and <code>object_id</code>: The entity ID, and its two parts. For <code>sensor.outdoor_temperature</code>, the domain is <code>sensor</code> and the object ID is <code>outdoor_temperature</code>.</li>
+<li>
+<code>last_changed</code>, <code>last_updated</code>, and <code>last_reported</code>: When the state last changed, when the state or attributes last changed, and when the entity last reported its state. All three are in UTC.</li>
+<li>
+<code>context</code>: The <a href="/home-assistant/docs/configuration/state_object/#context">context</a> of the state, which tells you what caused the change.</li>
+</ul>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">It is {{ states.sensor.outdoor_temperature.state_with_unit }} outside.</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>It is 22.5 °C outside.</code></pre>
+  </div>
+</div>
+<p>如果实体不存在，状态对象为 <code>none</code>。读取其某个属性会得到空结果，但进一步读取，例如 <code>.attributes.unit_of_measurement</code>，会导致错误。请先检查是否为 <code>none</code>，例如，<code class="language-template">{% if states.sensor.outdoor_temperature is not none %}</code>。如果只需要读取状态或属性，<code>states()</code> 和 <code>state_attr()</code> 更安全。有关所有细节，请参阅<a href="/home-assistant/docs/configuration/state_object/#state-object">状态对象</a>。</p>
+<h2>检查状态 <a class="title-link" name="-6" href="#-6"></a>
+</h2>
+<p>你可以使用 <code>==</code> 比较状态，但有一个专门的函数更简洁，并且能毫无意外地处理缺失的实体：<a href="/home-assistant/template-functions/is_state/"><code>is_state</code></a>。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{{ is_state('light.kitchen', 'on') }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>True</code></pre>
+  </div>
+</div>
+<p>这读起来很自然：“<code>light.kitchen</code> 的状态是否等于 <code>on</code>？”。答案是 <code>True</code> 或 <code>False</code>。</p>
+<p>对于属性也有一个对应的函数 <a href="/home-assistant/template-functions/is_state_attr/"><code>is_state_attr</code></a>：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{{ is_state_attr('media_player.living_room', 'source', 'Spotify') }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>True</code></pre>
+  </div>
+</div>
+<p>而 <a href="/home-assistant/template-functions/has_value/"><code>has_value</code></a> 检查实体是否具有可用的状态（不是 <code>unknown</code> 或 <code>unavailable</code>）：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{% if has_value('sensor.outdoor_temperature') %}
+  It is {{ states('sensor.outdoor_temperature') }}°C outside.
+{% else %}
+  The outdoor sensor is unavailable.
+{% endif %}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>It is 22.5°C outside.</code></pre>
+  </div>
+</div>
+<p>每当你想在仪表盘或通知中显示友好的消息而不是“unavailable”时，都可以使用 <a href="/home-assistant/template-functions/has_value/"><code>has_value</code></a>。</p>
+<h2>获取实体列表 <a class="title-link" name="-7" href="#-7"></a>
+</h2>
+<p><code>states.domain</code> 返回该<span class="terminology">domain<span class="terminology-tooltip">Home Assistant 中的每个集成都有一个唯一标识符：域名（domain）。它通常显示为实体 ID 的第一部分（点号之前）。</span></span>（domain，即实体 ID 的第一部分，如 <code>light.</code> 或 <code>sensor.</code>）中的每个实体。这就是你对实体组进行计数、过滤和遍历的方式。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">There are {{ states.light | count }} lights in total.</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>There are 12 lights in total.</code></pre>
+  </div>
+</div>
+<p>将其与 <a href="/home-assistant/template-functions/selectattr/"><code>selectattr</code></a> 结合使用，可以将列表过滤为你关心的内容。<a href="/home-assistant/template-functions/selectattr/"><code>selectattr</code></a> 可以读作“选择此属性等于此值的实体”：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">Lights that are on:
+{% for light in states.light | selectattr('state', 'eq', 'on') %}
+  - {{ light.name }}
+{% endfor %}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>Lights that are on:
+  - Kitchen
+  - Hallway
+  - Desk</code></pre>
+  </div>
+</div>
+<h2>模板更新的频率 <a class="title-link" name="-8" href="#-8"></a>
+</h2>
+<p>自动更新的模板，例如<a href="/home-assistant/integrations/template/">模板实体</a>或 Markdown 卡片中的模板，会在其使用的实体发生更改时重新渲染。为了保持轻量，Home Assistant 限制了使用许多实体的模板重新渲染的频率：</p>
+<ul>
+<li>遍历所有状态的模板，例如 <code>states | selectattr('state', 'eq', 'unavailable') | list | count</code>，最多每分钟重新渲染一次。仅对所有实体计数的模板，例如 <code>states | count</code>，不受限制。它只在添加或删除实体时重新渲染。</li>
+<li>遍历某个域中所有实体的模板，例如 <code>states.light</code>，最多每秒重新渲染一次。</li>
+<li>对模板中直接提到的实体的更改，例如 <code>states('sensor.outdoor_temperature')</code> 中的实体，总是会让模板立即重新渲染。</li>
+</ul>
+<p>有关详细信息，以及如何使用触发器（trigger）避免此限制，请参阅<a href="/home-assistant/integrations/template/#rate-limiting-updates">更新速率限制</a>。</p>
+<h2>按区域、设备、标签或楼层查找实体 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<p>Home Assistant 提供了一系列函数，用于按你的组织方式查找分组的实体：</p>
+<ul>
+<li>
+<a href="/home-assistant/template-functions/area_entities/"><code>area_entities</code></a> 返回某个<span class="terminology">area<span class="terminology-tooltip">Home Assistant 中的区域是设备和实体的<a href="/home-assistant/docs/organizing/">逻辑分组</a>，代表您家中的一个房间或空间，例如客厅、厨房或车库。<a class="terminology-link" href="/home-assistant/docs/organizing/areas/"> [Learn more]</a></span></span>（area）中的每个实体。</li>
+<li>
+<a href="/home-assistant/template-functions/device_entities/"><code>device_entities</code></a> 返回与某个<span class="terminology">device<span class="terminology-tooltip">设备是一种模型，表示包含实体的物理或逻辑单元。</span></span>（device）关联的每个实体。</li>
+<li>
+<a href="/home-assistant/template-functions/label_entities/"><code>label_entities</code></a> 返回带有给定<span class="terminology">label<span class="terminology-tooltip">Home Assistant 中的标签允许<a href="/home-assistant/docs/organizing/">分组</a>元素，而不受其物理位置或类型的限制。标签可以分配给区域、设备、实体、自动化、场景、脚本和辅助元素。标签可以在自动化和脚本中用作动作的目标。标签还可用于过滤数据。<a class="terminology-link" href="/home-assistant/docs/organizing/labels/"> [Learn more]</a></span></span>（label）的每个实体。</li>
+<li>
+<a href="/home-assistant/template-functions/floor_entities/"><code>floor_entities</code></a> 返回某个<span class="terminology">floor<span class="terminology-tooltip">Home Assistant 中的楼层是对区域的<a href="/home-assistant/docs/organizing/">逻辑分组</a>，用于对应你家中的实际楼层。设备与实体不分配给楼层，而是分配给区域。楼层可以在自动化和脚本中用作动作的目标。例如，在你上床睡觉时关闭楼下所有灯。<a class="terminology-link" href="/home-assistant/docs/organizing/floors/"> [Learn more]</a></span></span>（floor）上的每个实体。</li>
+<li>
+<a href="/home-assistant/template-functions/integration_entities/"><code>integration_entities</code></a> 返回由给定<span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span>（integration）创建的每个实体。</li>
+</ul>
+<p>每个函数都有对应的反向函数（例如，<a href="/home-assistant/template-functions/area_devices/"><code>area_devices</code></a> 列出某个区域中的设备）。请在参考文档中浏览<a href="/home-assistant/template-functions/areas/">区域</a>、<a href="/home-assistant/template-functions/devices/">设备</a>、<a href="/home-assistant/template-functions/floors/">楼层</a>和<a href="/home-assistant/template-functions/labels/">标签</a>类别以查看完整集合。</p>
+<p>下面是如何列出卧室中已打开的灯：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">Bedroom lights on:
+{% for entity in area_entities('bedroom') %}
+  {% if entity.startswith('light.') and is_state(entity, 'on') %}
+    - {{ state_attr(entity, 'friendly_name') }}
+  {% endif %}
+{% endfor %}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>Bedroom lights on:
+  - Bedroom ceiling
+  - Bedside lamp</code></pre>
+  </div>
+</div>
+<h2>
+<code>this</code> 变量（在模板实体中） <a class="title-link" name="this-" href="#this-"></a>
+</h2>
+<p>当你编写定义<a href="/home-assistant/integrations/template/">模板实体</a>的模板时，<code>this</code> 指的是实体本身。当实体需要读取自身的状态或属性而不想硬编码其实体 ID 时，这很有用。例如，下面的传感器在室外传感器不可用时保持其上一个值：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">template:
+  - sensor:
+      - name: "Outdoor temperature (last known)"
+        unit_of_measurement: "°C"
+        state: &gt;
+          {% if has_value('sensor.outdoor_temperature') %}
+            {{ states('sensor.outdoor_temperature') }}
+          {% else %}
+            {{ this.state | float(none) }}
+          {% endif %}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>22.5 (the last value, while the outdoor sensor is unavailable)</code></pre>
+  </div>
+</div>
+<p>该传感器有单位，因此其状态必须是数字。在它获得值之前，<code>this.state</code> 是 <code>unknown</code>，因此 <a href="/home-assistant/template-functions/float/"><code>float(none)</code></a> 会将其转换为 <code>none</code>。</p>
+<p>读取自身实体的模板会在该实体更改时重新渲染。如果模板每次都更改该值，例如一个给自己的状态加一的计数器，它会不断自我更新。Home Assistant 会检测到这种循环，停止它，并记录一条“Template loop detected”警告。要计数某些内容，请改用<a href="/home-assistant/integrations/counter/">计数器（counter）</a>辅助元素。</p>
+<p><code>this</code> 仅在 Home Assistant 知道模板属于哪个实体的情况下才存在。这意味着模板实体和某些自动化上下文中可用，但在<a href="https://my.home-assistant.io/redirect/tools_template" class="my" target="_blank"><strong>设置</strong> &gt; <strong>工具</strong> &gt; <strong>模板</strong></a>中的<strong>模板编辑器</strong>中不可用。</p>
+<h2>
+<code>trigger</code> 变量（在自动化中） <a class="title-link" name="trigger-" href="#trigger-"></a>
+</h2>
+<p>当自动化运行时，它会接收一个 <code>trigger</code> 变量，其中包含导致其运行的原因的详细信息。具体字段取决于<span class="terminology">trigger<span class="terminology-tooltip">触发器是自动化的一个组成部分，当特定事件发生时使自动化启动，例如，日落时、门打开时，或按钮被按下时。<a class="terminology-link" href="/home-assistant/docs/automation/trigger/"> [Learn more]</a></span></span>（trigger）类型；<a href="/home-assistant/docs/automation/trigger-data/">自动化触发器变量</a>页面列出了所有这些字段。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">triggers:
+  - trigger: state
+    entity_id: binary_sensor.front_door
+    to: "on"
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      message: &gt;
+        {{ trigger.to_state.name }} was opened at
+        {{ as_local(trigger.to_state.last_changed).strftime('%H:%M') }}.</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>Front door was opened at 14:32.</code></pre>
+  </div>
+</div>
+<p><code>last_changed</code> 是 UTC 时间，因此示例在格式化之前使用 <a href="/home-assistant/template-functions/as_local/"><code>as_local</code></a> 将其转换为你本地的时区。</p>
+<h2>后续步骤 <a class="title-link" name="-10" href="#-10"></a>
+</h2>
+<ul>
+<li>结合这些工具的现成示例位于<a href="/home-assistant/docs/templating/patterns/">常见模板模式</a>页面。</li>
+<li>状态和实体函数的完整列表在<a href="/home-assistant/template-functions/">模板函数参考</a>中。</li>
+<li>当模板没有给你预期的结果时，请参阅<a href="/home-assistant/docs/templating/debugging/">调试模板</a>。</li>
+</ul>
+
+
+  
+
+<div class="text related-topics">
+  <h2>相关主题<a class="title-link" href="#related-topics" name="related-topics"></a>
+</h2>
+  <ul>
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/docs/templating/types/" class="topic">
+        类型与转换
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/states/" class="topic">
+        `states` 函数
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/state_attr/" class="topic">
+        `state_attr` 函数
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/is_state/" class="topic">
+        `is_state` 函数
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/has_value/" class="topic">
+        `has_value` 函数
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/#state" class="topic">
+        所有状态函数
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/#entity" class="topic">
+        所有实体函数
+      </a>
+    </li>
+    </ul>
+</div>
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_docs/templating/states.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fdocs%2Ftemplating%2Fstates%2F&amp;version=2026.12.1&amp;labels=current" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?utf8=%E2%9C%93&amp;q=%22%2Fdocs%2Ftemplating%2Fstates%2F%22&amp;in=body" target="_blank" title="查看本页面已有的反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看已有反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+  <ul>
+    <li><a  href='/home-assistant/docs/templating/introduction/'>简介 </a></li>
+    <li><a  href='/home-assistant/docs/templating/where-to-use/'>在哪里使用模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/syntax/'>模板语法 </a></li>
+    <li><a  href='/home-assistant/docs/templating/loops-and-conditions/'>循环和条件 </a></li>
+    <li><a  href='/home-assistant/docs/templating/yaml/'>YAML 中的模板 </a></li>
+    <li><a class='active' href='/home-assistant/docs/templating/states/'>使用状态 </a></li>
+    <li><a  href='/home-assistant/docs/templating/types/'>类型和转换 </a></li>
+    <li><a  href='/home-assistant/docs/templating/dates-and-times/'>日期和时间 </a></li>
+    <li><a  href='/home-assistant/docs/templating/python-methods/'>Python 方法 </a></li>
+    <li><a  href='/home-assistant/docs/templating/patterns/'>常见模式 </a></li>
+    <li><a  href='/home-assistant/docs/templating/limited-templates/'>受限模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/debugging/'>调试模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/errors/'>模板错误故障排除 </a></li>
+    <li><a  href='/home-assistant/docs/templating/custom-templates/'>自定义模板和宏 </a></li>
+    <li><a  href='/home-assistant/docs/templating/tutorial-battery-alerts/'>教程：低电量警报 </a></li>
+    <li><a  href='/home-assistant/docs/templating/tutorial-average-temperature/'>教程：平均温度 </a></li>
+    <li><a  href='/home-assistant/template-functions/'>模板函数参考 </a></li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%A6%96%E5%85%88%E5%8E%BB%E7%9C%8B%E7%9C%8B%E4%BD%A0%E7%9A%84%E7%8A%B6%E6%80%81">首先，去看看你的状态</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AF%BB%E5%8F%96%E7%8A%B6%E6%80%81">读取状态</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%AF%8F%E4%B8%AA%E7%8A%B6%E6%80%81%E9%83%BD%E6%98%AF%E6%96%87%E6%9C%AC">每个状态都是文本</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%8A%B6%E6%80%81%E6%9C%89-255-%E4%B8%AA%E5%AD%97%E7%AC%A6%E7%9A%84%E9%99%90%E5%88%B6">状态有 255 个字符的限制</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BD%93%E5%AE%9E%E4%BD%93%E7%BC%BA%E5%A4%B1%E6%88%96%E4%B8%8D%E5%8F%AF%E7%94%A8%E6%97%B6">当实体缺失或不可用时</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%AF%BB%E5%8F%96%E5%B1%9E%E6%80%A7">读取属性</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AF%BB%E5%8F%96%E7%8A%B6%E6%80%81%E5%AF%B9%E8%B1%A1">读取状态对象</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%A3%80%E6%9F%A5%E7%8A%B6%E6%80%81">检查状态</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%8E%B7%E5%8F%96%E5%AE%9E%E4%BD%93%E5%88%97%E8%A1%A8">获取实体列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%A8%A1%E6%9D%BF%E6%9B%B4%E6%96%B0%E7%9A%84%E9%A2%91%E7%8E%87">模板更新的频率</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8C%89%E5%8C%BA%E5%9F%9F%E8%AE%BE%E5%A4%87%E6%A0%87%E7%AD%BE%E6%88%96%E6%A5%BC%E5%B1%82%E6%9F%A5%E6%89%BE%E5%AE%9E%E4%BD%93">按区域、设备、标签或楼层查找实体</a></li>
+<li class="toc-entry toc-h2"><a href="#this-%E5%8F%98%E9%87%8F%E5%9C%A8%E6%A8%A1%E6%9D%BF%E5%AE%9E%E4%BD%93%E4%B8%AD">this 变量（在模板实体中）</a></li>
+<li class="toc-entry toc-h2"><a href="#trigger-%E5%8F%98%E9%87%8F%E5%9C%A8%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%AD">trigger 变量（在自动化中）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%90%8E%E7%BB%AD%E6%AD%A5%E9%AA%A4">后续步骤</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

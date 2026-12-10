@@ -1,0 +1,72 @@
+blueprint:
+  name: 投屏 Dall-E 生成的图片
+  description: |
+    使用语音生成图片并显示在屏幕上。
+    要求：
+      - 已配置 OpenAI Conversation
+      - 一个支持 Cast 的媒体播放器
+  domain: automation
+  author: JLo
+  homeassistant:
+    min_version: 2023.7.99
+  input:
+    assist_command:
+      name: Assist 命令
+      description: |
+        用于生成图片的 Assist 命令。
+        你可以修改整个句子以匹配你的风格和语言。
+        **警告** 你**必须**包含 `{prompt}`，以便将该变量传递给 OpenAI。
+      default: "Show me a picture of {prompt}"
+      selector:
+        text:
+    open_ai_generation_size:
+      name: 图片尺寸（像素）
+      description: "注意：图片越大，生成所需的时间越长"
+      default: "512"
+      selector:
+        select:
+          options:
+            - "256"
+            - "512"
+            - "1024"
+    open_ai_config_entry:
+      name: OpenAI 配置
+      description: 用于生成图片的 OpenAI 配置条目
+      selector:
+        config_entry:
+          integration: "openai_conversation"
+    media_player:
+      name: 媒体播放器
+      description: 用于显示图片的媒体播放器
+      selector:
+        entity:
+          filter:
+            integration: "cast"
+            domain: "media_player"
+    additional_conditions:
+      name: 附加条件
+      description: |
+        你可能想添加到此自动化的额外条件
+        （例如：家中有人、电视已开启等）
+      default: []
+      selector:
+        condition:
+
+trigger:
+  - platform: conversation
+    command: !input assist_command
+condition: !input additional_conditions
+action:
+  - service: openai_conversation.generate_image
+    data:
+      size: !input open_ai_generation_size
+      config_entry: !input open_ai_config_entry
+      prompt: "{{trigger.slots.prompt}}"
+    response_variable: generated_image
+  - service: media_player.play_media
+    data:
+      media_content_type: image/jpeg
+      media_content_id: "{{generated_image.url}}"
+    target:
+      entity_id: !input media_player
+mode: single

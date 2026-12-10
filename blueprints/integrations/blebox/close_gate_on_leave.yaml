@@ -1,0 +1,29 @@
+blueprint:
+  name: 离家时关闭大门
+  description: >
+    当最后一个人离开家时，自动关闭 BleBox gateBox 或 rollerGate 遮盖实体。
+  domain: automation
+  author: bkobus-bbx
+
+  input:
+    cover_entity:
+      name: 大门
+      description: >
+        选择当所有人离开家时要关闭的 gateBox 或 rollerGate 遮盖实体。
+      selector:
+        entity:
+          filter:
+            - integration: blebox
+              domain: cover
+
+mode: single
+
+trigger:
+  - trigger: state
+    entity_id: zone.home
+    to: "0"
+
+action:
+  - action: cover.close_cover
+    target:
+      entity_id: !input cover_entity

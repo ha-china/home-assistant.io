@@ -1,0 +1,40 @@
+blueprint:
+  name: UniFi Access 门铃通知
+  description: >
+    当有人按响 UniFi Access 门铃时，向你的手机发送通知。
+  domain: automation
+  author: RaHehl
+  homeassistant:
+    min_version: 2026.7.0
+
+  input:
+    doorbell_entity:
+      name: 门铃
+      description: >
+        要监控的 UniFi Access 门铃事件实体。
+      selector:
+        entity:
+          filter:
+            - integration: unifi_access
+              domain: event
+              device_class: doorbell
+
+    actions:
+      name: 动作
+      description: >
+        门铃响时要执行的动作（例如，发送通知或打开灯）。
+      default: []
+      selector:
+        action:
+
+triggers:
+  - trigger: event.received
+    target:
+      entity_id: !input doorbell_entity
+    options:
+      event_type:
+        - ring
+
+actions: !input actions
+
+mode: single

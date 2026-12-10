@@ -1,0 +1,933 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Zooz 加入 Works with Home Assistant - Home Assistant</title>
+    <meta name="author" content="Miranda Bishop">
+    <meta name="description" content="Z-Wave 设备种类丰富，部分设备在特定地区支持 Long-Range，为你的智能家居带来大量全新选择。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2025/07/15/zooz-joins-works-with-home-assistant/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Zooz 加入 Works with Home Assistant">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2025/07/15/zooz-joins-works-with-home-assistant/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="Z-Wave 设备种类丰富，部分设备在特定地区支持 Long-Range，为你的智能家居带来大量全新选择。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2025-07-zooz/art.jpg">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Zooz 加入 Works with Home Assistant">
+<meta name="twitter:description" content="Z-Wave 设备种类丰富，部分设备在特定地区支持 Long-Range，为你的智能家居带来大量全新选择。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2025-07-zooz/art.jpg">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~1 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Miranda Bishop">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#zooz-%E6%B7%B1%E8%80%95%E7%BB%86%E4%BD%9C">Zooz 深耕细作</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9C%89-zooz-%E6%89%8D%E8%A1%8C">有 Zooz 才行</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E5%A4%87">设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%A2%91%E7%8E%87%E4%B8%8E%E5%9B%BA%E4%BB%B6">频率与固件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Zooz 加入 Works with Home Assistant",
+        "item": "https://www.hasscn.top/home-assistant/blog/2025/07/15/zooz-joins-works-with-home-assistant/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>Zooz 加入 Works with Home Assistant</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/miranda-gb" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/miranda-gb?size=64" alt="Miranda Bishop">Miranda Bishop</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2025-07-15T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> July 15, 2025</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/works-with-home-assistant/">Works-with-Home-Assistant</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <img src="/home-assistant/images/blog/2025-07-zooz/art.jpg" style="border: 0;box-shadow: none;" alt="Zooz joins Works with Home Assistant">
+<p>我们的 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a> 计划再次扩展，这次我们很高兴地宣布 Zooz 加入了我们！我们测试了许多不同类型的新设备，确保它们能在 Home Assistant 中提供最佳体验。除了智能家居的经典必备产品外，它们还带来了一些非常出色的防水保护设备，帮助守护您的家园。</p>
+<p>这些将是一段时间以来首批加入该计划的认证 <a href="/home-assistant/integrations/zwave_js/">Z-Wave</a> 设备，也是 Home Assistant 社区和 Zooz 对这一智能家居协议所展望的激动人心未来的一部分。<a name="read-more"></a></p>
+<h2>Zooz 深耕细作 <a class="title-link" name="zooz-" href="#zooz-"></a>
+</h2>
+<p>Zooz 起初并不是制造商，而是智能设备的零售商。他们对客户支持如此专注，以至于很快意识到自己可以比市场上现有的制造商做得更好，于是转而打造自己的产品。他们专注于 Z-Wave，看重其互操作性和安全性，并为这些设备提供易于理解的安装指南。他们的网站上还有丰富的知识库，以及响应非常迅速的支持团队。</p>
+<p>作为 Z-Wave 专家，他们是 Z-Wave Alliance 的成员（<a href="/home-assistant/blog/2024/09/24/we-are-joining-the-z-wave-alliance-board/">Paulus 也是该组织的成员</a>，代表开源社区发声）。虽然 Zooz 总部位于美国，但他们的许多产品在全球范围内都有销售。</p>
+<h2>有 Zooz 才行 <a class="title-link" name="-zooz-" href="#-zooz-"></a>
+</h2>
+<p>Zooz 真心融入了 Home Assistant 社区。他们的品牌与合作伙伴支持副总裁 Agnes 最近做客 Home Assistant 播客，与团队分享了他们的创业历程。她还参加了我们在布鲁克林举办的社区日（Community Day）活动，该活动由我们自己的产品负责人 <a rel="external nofollow" target="_blank" href="https://github.com/madelena">Madelena</a> 主持。看到制造商走出公司、与我们的社区成员建立联系，真是令人欣喜。</p>
+<p><lite-youtube videoid="dobq10nGoS0" videotitle="The evolution of Zooz with Agnes Lorenz | Home Assistant Podcast"></lite-youtube></p>
+<div class="alert">
+    <p>"十多年来，Zooz 一直为智能家居社区提供高质量的硬件，而我们最大的收获是：深思熟虑的集成对客户至关重要。我们认识到我们的设备是生态系统的一部分，这正是我们如此兴奋能与 Home Assistant 合作的原因——我们非常尊重这个致力于让产品无缝协同工作的平台。我尤其欣赏 Home Assistant 对 Z-Wave Long Range 的快速支持，以及借助 Home Assistant Green 等硬件，在全新系统上设置 Z-Wave 是多么简单。我们期待与 Home Assistant 社区建立联系，共同学习，并根据你们的反馈打造新设备。"</p>
+<em style="text-align: right; display: block;">- Zooz 品牌与合作伙伴支持副总裁 Agnes Lorenz。</em>
+</div>
+<h2>设备 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>如果您还不知道，Works with Home Assistant 与其他认证计划的不同之处在于，产品会经过严格的内部测试，确保开箱即用、无缝运行。加入的任何公司还承诺提供长期支持和固件更新，同时在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 运营，<a href="/home-assistant/cloud/">Home Assistant Link</a>（前身为 Home Assistant Cloud）订阅者的支持为这项工作提供了资金。</p>
+<p>Zooz 有大批设备获得了认证，这是我们为一次计划发布所认证过的设备数量最多的一次之一。感谢基金会团队和 Zooz，为我们的社区带来了如此丰富多样的新设备。</p>
+<ul class="wwha-device-list">
+<li>
+<a href="https://www.getzooz.com/zooz-zac36-titan-water-valve-actuator/" target="_blank" rel="noopener external nofollow">Zooz Titan Water Valve Actuator</a> (ZAC36, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen04-smart-plug/" target="_blank" rel="noopener external nofollow">Zooz Smart Plug</a> (ZEN04, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen05-outdoor-smart-plug/" target="_blank" rel="noopener external nofollow">Zooz Outdoor Plug</a> (ZEN05, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen16-multirelay/" target="_blank" rel="noopener external nofollow">Zooz MultiRelay</a> (ZEN16, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen30-double-switch/" target="_blank" rel="noopener external nofollow">Zooz Double Switch</a> (ZEN30, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen32-scene-controller/" target="_blank" rel="noopener external nofollow">Zooz Scene Controller</a> (ZEN32, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen34-remote-switch/" target="_blank" rel="noopener external nofollow">Zooz Remote Switch</a> (ZEN34, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen51-dry-contact-relay/" target="_blank" rel="noopener external nofollow">Zooz Dry Contact Relay</a> (ZEN51, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen52-double-relay/" target="_blank" rel="noopener external nofollow">Zooz Double Relay</a> (ZEN52, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen71-on-off-switch/" target="_blank" rel="noopener external nofollow">Zooz On Off Switch</a> (ZEN71, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen72-dimmer/" target="_blank" rel="noopener external nofollow">Zooz Dimmer</a> (ZEN72, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen74-s2-toggle-dimmer/" target="_blank" rel="noopener external nofollow">Zooz Toggle Dimmer</a> (ZEN74, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen76-s2-700-series-switch/" target="_blank" rel="noopener external nofollow">Zooz S2 OnOff Switch</a> (ZEN76, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen77-s2-dimmer/" target="_blank" rel="noopener external nofollow">Zooz S2 Dimmer</a> (ZEN77, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zse11-q-sensor/" target="_blank" rel="noopener external nofollow">Zooz Q Sensor</a> (ZSE11, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zse18-s2-motion-sensor/" target="_blank" rel="noopener external nofollow">Zooz Motion Sensor</a> (ZSE18, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zse42-water-leak-xs-sensor/" target="_blank" rel="noopener external nofollow">Zooz Water Leak XS Sensor</a> (ZSE42, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zse43-tilt-shock-xs-sensor/" target="_blank" rel="noopener external nofollow">Zooz Tilt Shock XS Sensor</a> (ZSE43, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zse44-temperature-humidity-xs-sensor/" target="_blank" rel="noopener external nofollow">Zooz Temp Humidity XS Sensor</a> (ZSE44, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen15-power-switch/" target="_blank" rel="noopener external nofollow">Zooz Power Switch</a> (ZEN15, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen73-s2-toggle-switch/" target="_blank" rel="noopener external nofollow">Zooz S2 Toggle Switch</a> (ZEN73, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zen75-heavy-duty-wall-switch/" target="_blank" rel="noopener external nofollow">Zooz Heavy Duty Wall Switch</a> (ZEN75, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zse70-outdoor-motion-sensor/" target="_blank" rel="noopener external nofollow">Zooz Outdoor Motion Sensor</a> (ZSE70, Europe, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zen56-rgbw-dimmer/" target="_blank" rel="noopener external nofollow">Zooz RGBW Dimmer</a> (ZEN56, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zen78-high-power-relay/" target="_blank" rel="noopener external nofollow">Zooz Long Range High Power Relay</a> (ZEN78, USA, Canada, Mexico)</li>
+<li>
+<a href="https://www.getzooz.com/zooz-zen20-power-strip/" target="_blank" rel="noopener external nofollow">Zooz Power Strip</a> (ZEN20, USA, Canada, Mexico)</li>
+</ul>
+<h2>频率与固件 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>如果您位于北美，所有新设备都将标配 Z-Wave Long Range（ZWLR）。如果您位于其他地区，例如欧洲，Long Range 暂时还不会启用。原因是，尽管 Z-Wave Long Range 协议在北美已经推出一段时间，但由于认证耗时较长，直到 2025 年 4 月才在欧洲发布。Zooz 的北美 700 系列和欧洲 800 系列 Z-Wave 的好处在于，ZWLR 可以通过无线（OTA）固件更新启用，因此希望每个人都能很快参与到 Z-Wave Long Range 的变革中来。请密切关注即将公布的一个不算太神秘的 Home Assistant Z-Wave 硬件消息……</p>
+<p>Z-Wave Long Range 开启了全新的可能性，让智能家居更加灵活。也许您有一个很大的后院，或者一个形状狭长、其他协议难以充分覆盖的住宅。又或者您的设备距离太远，其他协议无法企及。一个常见的例子是，当您车道尽头的邮箱被打开或关闭时，希望收到通知。</p>
+<p>许多认证设备可以在户外使用，或者可以购买配件使其防水。说点个人经历：大约一年前，恶劣天气过后，我们的车库发生了漏水。其他协议无法覆盖到那么远，我们无法收到任何通知。我迫不及待地想要一种简单的方式，能在更远的距离上收到通知，避免那些令人头疼的清理工作。</p>
+<p>在社交媒体或我们的论坛上读到智能家居设备及时发挥作用、化险为夷的故事总是令人欣慰，比如收到那条至关重要的通知，或者用 Zooz 的阀门执行器切断供水。</p>
+<p><lite-youtube videoid="7k8Vm-CVhmg" videotitle="Video of the valve actuator"></lite-youtube></p>
+<p>与我们支持的其他开放标准一样，Z-Wave 在本地运行，上面列出的所有设备都可以在本地工作，无需任何额外的云连接或应用程序。请记住，如果您还需要远程访问，以确保外出时不会错过任何关键通知，一个简单的设置方法是订阅 <a href="/home-assistant/cloud/">Home Assistant Link</a>。这不仅可以帮助您远程监控您的智能家居，还能支持 Home Assistant 的开发。</p>
+<h2>常见问题 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p><strong>问：如果我有一个未列在”Works with Home Assistant”下的设备，这是否意味着它不受支持？</strong></p>
+<p>答：不！这只意味着它尚未经过我们团队的测试计划，或者不符合该计划的要求。它可能运行得非常好，只是会在稍后加入测试计划，或者它可能通过我们目前在该计划中不测试的其他连接类型工作。</p>
+<p><strong>问：那么，Works with 计划的意义是什么？</strong></p>
+<p>答：它突出展示了我们确认能与 Home Assistant 良好协作的设备，以及那些为持续支持这些设备做出长期承诺的品牌。认证协议规定，设备必须在 Home Assistant 中具备预期的功能，在无需云端的情况下本地运行，并且长期保持如此。</p>
+<p><strong>问：这些设备是如何测试的？</strong></p>
+<p>答：此列表中的所有设备均使用标准的 HA Green Hub 和我们的 Z-Wave 集成进行测试。如果您使用的是其他集线器集成也没有问题，但我们针对这些进行测试，因为它们是我们团队在生态系统内进行认证的最有效方式。</p>
+<p><strong>问：你们会向该计划添加更多 Zooz 设备吗？</strong></p>
+<p>答：当然会！我们非常高兴能与 Zooz 团队建立紧密的合作关系，共同推进即将发布的产品，或添加此处尚未列出的更多产品。</p>
+
+  
+    <div class="wwha-footer-mobile">
+      <section class="wwha-blurb aside-module grid__item one-whole">
+  <h2 class="h1 title epsilon no_toc">
+<iconify-icon inline icon="mdi:information-outline" title="Information outline"></iconify-icon> 什么是 Works with Home Assistant？ <a class="title-link" name="-works-with-home-assistant" href="#-works-with-home-assistant"></a>
+</h2>
+  <p>Works with Home Assistant 计划随着新合作伙伴的加入而不断发展。要了解最新动态，请<a href="/home-assistant/blog/categories/works-with-home-assistant/">关注此博客</a>，并查看我们的<a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener external nofollow">认证设备列表</a>，了解达标的产品！</p>
+</section>
+
+    </div>
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2025/07/15/zooz-joins-works-with-home-assistant/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2025%2F07%2F15%2Fzooz-joins-works-with-home-assistant%2F&text=Zooz+%E5%8A%A0%E5%85%A5+Works+with+Home+Assistant+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2025%2F07%2F15%2Fzooz-joins-works-with-home-assistant%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+        <div class="wwha-sidebar-desktop">
+          <section class="wwha-blurb aside-module grid__item one-whole">
+  <h2 class="h1 title epsilon no_toc"><iconify-icon inline icon='mdi:information-outline' title='Information outline'></iconify-icon> 什么是 Works with Home Assistant？</h2>
+  <p>Works with Home Assistant 计划随着新合作伙伴的加入而不断发展。要了解最新动态，请<a href="/home-assistant/blog/categories/works-with-home-assistant/">关注此博客</a>，并查看我们的<a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener external nofollow">认证设备列表</a>，了解达标的产品！</p>
+</section>
+
+        </div>
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#zooz-%E6%B7%B1%E8%80%95%E7%BB%86%E4%BD%9C">Zooz 深耕细作</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9C%89-zooz-%E6%89%8D%E8%A1%8C">有 Zooz 才行</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E5%A4%87">设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%A2%91%E7%8E%87%E4%B8%8E%E5%9B%BA%E4%BB%B6">频率与固件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

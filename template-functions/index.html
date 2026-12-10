@@ -1,0 +1,2890 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>模板函数 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="Home Assistant 中所有可用模板函数、过滤器和测试的参考。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/template-functions/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="模板函数">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/template-functions/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="Home Assistant 中所有可用模板函数、过滤器和测试的参考。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="模板函数">
+<meta name="twitter:description" content="Home Assistant 中所有可用模板函数、过滤器和测试的参考。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#area"> 区域</a></li>
+<li class="toc-entry toc-h3"><a href="#collection"> 集合</a></li>
+<li class="toc-entry toc-h3"><a href="#comparison"> 比较</a></li>
+<li class="toc-entry toc-h3"><a href="#datetime"> 日期与时间</a></li>
+<li class="toc-entry toc-h3"><a href="#device"> 设备</a></li>
+<li class="toc-entry toc-h3"><a href="#encoding"> 编码</a></li>
+<li class="toc-entry toc-h3"><a href="#entity"> 实体</a></li>
+<li class="toc-entry toc-h3"><a href="#floor"> 楼层</a></li>
+<li class="toc-entry toc-h3"><a href="#functional"> 函数式</a></li>
+<li class="toc-entry toc-h3"><a href="#label"> 标签</a></li>
+<li class="toc-entry toc-h3"><a href="#math"> 数学</a></li>
+<li class="toc-entry toc-h3"><a href="#regex"> 正则表达式</a></li>
+<li class="toc-entry toc-h3"><a href="#repairs"> 修复</a></li>
+<li class="toc-entry toc-h3"><a href="#state"> 状态</a></li>
+<li class="toc-entry toc-h3"><a href="#strings"> 字符串</a></li>
+<li class="toc-entry toc-h3"><a href="#type"> 类型转换</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+    <h1 class="title indent">
+      
+        模板函数
+      
+    </h1>
+  </header>
+  
+  
+  <p>
+  Home Assistant 通过许多自定义函数、过滤器和测试扩展了 <a rel="external nofollow" target="_blank" href="https://jinja.palletsprojects.com/en/latest/templates/">Jinja2 模板引擎</a>。每一项都有自己独立的页面，其中包含详细的描述、参数和实用示例。
+</p>
+<p>
+  初次接触模板？请从<a href="/home-assistant/docs/templating/">模板文档</a>开始学习基础知识。
+</p>
+
+<div class="grid">
+  <div class="grid__item six-sixths lap-one-whole palm-one-whole">
+    <div class="component-search">
+      <form onsubmit="event.preventDefault(); return false">
+        <input type="text" name="search" id="search" class="search text-input" placeholder="搜索模板函数..." autofocus>
+      </form>
+    </div>
+  </div>
+
+  <div class="grid__item six-sixths lap-one-whole palm-one-whole">
+    <div id="tf-container">
+<div class="tf-category" data-category="area">
+          <h3 id="area">
+<iconify-icon inline icon="mdi:map-marker-radius"></iconify-icon> 区域 <a class="title-link" name="" href="#"></a>
+</h3>
+<p>这些模板函数让您可以操作在 Home Assistant 中设置的区域。查询哪些实体或设备属于某个区域，获取区域名称和 ID，并构建可一次性对整个房间进行操作的自动化。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="area_devices 获取区域中的设备：area_devices" data-desc="返回与给定区域关联的设备 id 列表。">
+              <a href="/home-assistant/template-functions/area_devices/">
+                <span class="tf-title">获取区域中的设备：area_devices</span>
+                <code class="tf-fn">area_devices</code>
+              </a>
+              <span class="tf-desc">返回与给定区域关联的设备 ID 列表。</span>
+            </li>
+<li class="tf-item" data-title="area_entities 获取区域中的实体：area_entities" data-desc="返回与给定区域关联的实体 id 列表。">
+              <a href="/home-assistant/template-functions/area_entities/">
+                <span class="tf-title">获取区域中的实体：area_entities</span>
+                <code class="tf-fn">area_entities</code>
+              </a>
+              <span class="tf-desc">返回与给定区域关联的实体 ID 列表。</span>
+            </li>
+<li class="tf-item" data-title="area_id 获取区域 id：area_id" data-desc="返回给定区域名称、实体 id 或设备 id 的区域 id。">
+              <a href="/home-assistant/template-functions/area_id/">
+                <span class="tf-title">获取区域 ID：area_id</span>
+                <code class="tf-fn">area_id</code>
+              </a>
+              <span class="tf-desc">返回给定区域名称、实体 ID 或设备 ID 的区域 ID。</span>
+            </li>
+<li class="tf-item" data-title="area_name 获取区域名称：area_name" data-desc="根据区域 id、实体 id 或设备 id 返回区域名称。">
+              <a href="/home-assistant/template-functions/area_name/">
+                <span class="tf-title">获取区域名称：area_name</span>
+                <code class="tf-fn">area_name</code>
+              </a>
+              <span class="tf-desc">根据区域 ID、实体 ID 或设备 ID 返回区域名称。</span>
+            </li>
+<li class="tf-item" data-title="areas 获取所有区域：areas" data-desc="返回你的 home assistant 实例中所有区域 id 的列表。">
+              <a href="/home-assistant/template-functions/areas/">
+                <span class="tf-title">获取所有区域：areas</span>
+                <code class="tf-fn">areas</code>
+              </a>
+              <span class="tf-desc">返回你的 Home Assistant 实例中所有区域 ID 的列表。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="collection">
+          <h3 id="collection">
+<iconify-icon inline icon="mdi:format-list-group"></iconify-icon> 集合 <a class="title-link" name="-1" href="#-1"></a>
+</h3>
+<p>这些模板函数帮助您处理数据集合：列表、集合、字典和 JSON。使用它们来合并、过滤、排序和重塑来自实体、API 响应和传入消息的数据。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="attr 获取对象属性：attr" data-desc="当属性名来自变量时，从对象中读取该属性。">
+              <a href="/home-assistant/template-functions/attr/">
+                <span class="tf-title">获取对象属性：attr</span>
+                <code class="tf-fn">attr</code>
+              </a>
+              <span class="tf-desc">当属性名来自变量时，从对象中读取该属性。</span>
+            </li>
+<li class="tf-item" data-title="batch 将列表拆分为批次：batch" data-desc="将列表拆分为指定大小的较小批次。">
+              <a href="/home-assistant/template-functions/batch/">
+                <span class="tf-title">将列表拆分为批次：batch</span>
+                <code class="tf-fn">batch</code>
+              </a>
+              <span class="tf-desc">将列表拆分为指定大小的较小批次。</span>
+            </li>
+<li class="tf-item" data-title="combine 合并字典：combine" data-desc="将多个字典合并为一个。">
+              <a href="/home-assistant/template-functions/combine/">
+                <span class="tf-title">合并字典：combine</span>
+                <code class="tf-fn">combine</code>
+              </a>
+              <span class="tf-desc">将多个字典合并为一个。</span>
+            </li>
+<li class="tf-item" data-title="dictsort 对字典排序：dictsort" data-desc="按字典的键或值对字典排序，返回键/值对列表。">
+              <a href="/home-assistant/template-functions/dictsort/">
+                <span class="tf-title">对字典排序：dictsort</span>
+                <code class="tf-fn">dictsort</code>
+              </a>
+              <span class="tf-desc">按字典的键或值对字典排序，返回键/值对列表。</span>
+            </li>
+<li class="tf-item" data-title="difference 集合差集：difference" data-desc="返回在第一个列表中但不在第二个列表中的项（集合差集）。">
+              <a href="/home-assistant/template-functions/difference/">
+                <span class="tf-title">集合差集：difference</span>
+                <code class="tf-fn">difference</code>
+              </a>
+              <span class="tf-desc">返回在第一个列表中但不在第二个列表中的项（集合差集）。</span>
+            </li>
+<li class="tf-item" data-title="first 获取第一项：first" data-desc="返回列表的第一项或字符串的第一个字符。">
+              <a href="/home-assistant/template-functions/first/">
+                <span class="tf-title">获取第一项：first</span>
+                <code class="tf-fn">first</code>
+              </a>
+              <span class="tf-desc">返回列表的第一项或字符串的第一个字符。</span>
+            </li>
+<li class="tf-item" data-title="flatten 展平嵌套列表：flatten" data-desc="将嵌套列表展平为单个扁平列表。">
+              <a href="/home-assistant/template-functions/flatten/">
+                <span class="tf-title">展平嵌套列表：flatten</span>
+                <code class="tf-fn">flatten</code>
+              </a>
+              <span class="tf-desc">将嵌套列表展平为单个扁平列表。</span>
+            </li>
+<li class="tf-item" data-title="from_json 解析 json 字符串：from_json" data-desc="将 json 字符串解析为 python 对象。">
+              <a href="/home-assistant/template-functions/from_json/">
+                <span class="tf-title">解析 JSON 字符串：from_json</span>
+                <code class="tf-fn">from_json</code>
+              </a>
+              <span class="tf-desc">将 JSON 字符串解析为 Python 对象。</span>
+            </li>
+<li class="tf-item" data-title="groupby 按属性对项目分组：groupby" data-desc="按共同属性对项目列表进行分组，生成 (grouper, list) 对的列表。">
+              <a href="/home-assistant/template-functions/groupby/">
+                <span class="tf-title">按属性对项目分组：groupby</span>
+                <code class="tf-fn">groupby</code>
+              </a>
+              <span class="tf-desc">按共同属性对项目列表进行分组，生成 (grouper, list) 对的列表。</span>
+            </li>
+<li class="tf-item" data-title="intersect 集合交集：intersect" data-desc="返回两个列表中共同的项（集合交集）。">
+              <a href="/home-assistant/template-functions/intersect/">
+                <span class="tf-title">集合交集：intersect</span>
+                <code class="tf-fn">intersect</code>
+              </a>
+              <span class="tf-desc">返回两个列表中共同的项（集合交集）。</span>
+            </li>
+<li class="tf-item" data-title="items 获取字典键/值对：items" data-desc="以元组列表的形式返回字典中的键/值对。">
+              <a href="/home-assistant/template-functions/items/">
+                <span class="tf-title">获取字典键/值对：items</span>
+                <code class="tf-fn">items</code>
+              </a>
+              <span class="tf-desc">以元组列表的形式返回字典中的键/值对。</span>
+            </li>
+<li class="tf-item" data-title="last 获取最后一项：last" data-desc="返回列表的最后一项或字符串的最后一个字符。">
+              <a href="/home-assistant/template-functions/last/">
+                <span class="tf-title">获取最后一项：last</span>
+                <code class="tf-fn">last</code>
+              </a>
+              <span class="tf-desc">返回列表的最后一项或字符串的最后一个字符。</span>
+            </li>
+<li class="tf-item" data-title="length 获取集合的长度：length count" data-desc="返回列表中的项数、字符串中的字符数或字典中的键数。也可以使用 count。">
+              <a href="/home-assistant/template-functions/length/">
+                <span class="tf-title">获取集合的长度：length</span>
+                <code class="tf-fn">length</code>
+              </a>
+              <span class="tf-desc">返回列表中的项数、字符串中的字符数或字典中的键数。也可以使用 count。</span>
+            </li>
+<li class="tf-item" data-title="map 转换列表项：map" data-desc="对列表中的每个项目应用过滤器，或从每个项目中提取属性。">
+              <a href="/home-assistant/template-functions/map/">
+                <span class="tf-title">转换列表项：map</span>
+                <code class="tf-fn">map</code>
+              </a>
+              <span class="tf-desc">对列表中的每个项目应用过滤器，或从每个项目中提取属性。</span>
+            </li>
+<li class="tf-item" data-title="merge_response 合并动作响应：merge_response" data-desc="将动作响应字典合并为一个扁平列表。">
+              <a href="/home-assistant/template-functions/merge_response/">
+                <span class="tf-title">合并动作响应：merge_response</span>
+                <code class="tf-fn">merge_response</code>
+              </a>
+              <span class="tf-desc">将动作响应字典合并为一个扁平列表。</span>
+            </li>
+<li class="tf-item" data-title="reject 按测试移除条目：reject" data-desc="过滤列表，移除通过给定测试的条目。与 select 相反。">
+              <a href="/home-assistant/template-functions/reject/">
+                <span class="tf-title">按测试移除条目：reject</span>
+                <code class="tf-fn">reject</code>
+              </a>
+              <span class="tf-desc">过滤列表，移除通过给定测试的条目。与 select 相反。</span>
+            </li>
+<li class="tf-item" data-title="rejectattr 按属性测试移除条目：rejectattr" data-desc="过滤一个列表，移除指定属性通过测试的条目。selectattr 的反向操作。">
+              <a href="/home-assistant/template-functions/rejectattr/">
+                <span class="tf-title">按属性测试移除条目：rejectattr</span>
+                <code class="tf-fn">rejectattr</code>
+              </a>
+              <span class="tf-desc">过滤一个列表，移除指定属性通过测试的条目。selectattr 的反向操作。</span>
+            </li>
+<li class="tf-item" data-title="reverse 反转列表或字符串：reverse" data-desc="反转列表中条目的顺序或字符串中字符的顺序。">
+              <a href="/home-assistant/template-functions/reverse/">
+                <span class="tf-title">反转列表或字符串：reverse</span>
+                <code class="tf-fn">reverse</code>
+              </a>
+              <span class="tf-desc">反转列表中条目的顺序或字符串中字符的顺序。</span>
+            </li>
+<li class="tf-item" data-title="select 按测试筛选条目：select" data-desc="筛选列表，仅保留通过给定测试的条目。">
+              <a href="/home-assistant/template-functions/select/">
+                <span class="tf-title">按测试筛选条目：select</span>
+                <code class="tf-fn">select</code>
+              </a>
+              <span class="tf-desc">筛选列表，仅保留通过给定测试的条目。</span>
+            </li>
+<li class="tf-item" data-title="selectattr 按属性筛选条目的测试：selectattr" data-desc="筛选列表，仅保留指定属性通过测试的条目。">
+              <a href="/home-assistant/template-functions/selectattr/">
+                <span class="tf-title">按属性筛选条目的测试：selectattr</span>
+                <code class="tf-fn">selectattr</code>
+              </a>
+              <span class="tf-desc">筛选列表，仅保留指定属性通过测试的条目。</span>
+            </li>
+<li class="tf-item" data-title="set 转换为集合：set" data-desc="将可迭代对象转换为集合，去除重复值。">
+              <a href="/home-assistant/template-functions/set/">
+                <span class="tf-title">转换为集合：set</span>
+                <code class="tf-fn">set</code>
+              </a>
+              <span class="tf-desc">将可迭代对象转换为集合，去除重复值。</span>
+            </li>
+<li class="tf-item" data-title="shuffle 随机打乱列表：shuffle" data-desc="随机打乱列表中的项目顺序。">
+              <a href="/home-assistant/template-functions/shuffle/">
+                <span class="tf-title">随机打乱列表：shuffle</span>
+                <code class="tf-fn">shuffle</code>
+              </a>
+              <span class="tf-desc">随机打乱列表中的项目顺序。</span>
+            </li>
+<li class="tf-item" data-title="slice 将列表切分为子列表：slice" data-desc="将一个列表切分为指定数量的、大小大致相等的子列表。">
+              <a href="/home-assistant/template-functions/slice/">
+                <span class="tf-title">将列表切分为子列表：slice</span>
+                <code class="tf-fn">slice</code>
+              </a>
+              <span class="tf-desc">将一个列表切分为指定数量的、大小大致相等的子列表。</span>
+            </li>
+<li class="tf-item" data-title="sort 排序列表：sort" data-desc="对列表中的项目进行排序，支持基于属性的排序和反向排序。">
+              <a href="/home-assistant/template-functions/sort/">
+                <span class="tf-title">排序列表：sort</span>
+                <code class="tf-fn">sort</code>
+              </a>
+              <span class="tf-desc">对列表中的项目进行排序，支持基于属性的排序和反向排序。</span>
+            </li>
+<li class="tf-item" data-title="sum 对列表中的值求和：sum" data-desc="对列表中的所有值求和，支持可选的属性提取和起始值。">
+              <a href="/home-assistant/template-functions/sum/">
+                <span class="tf-title">对列表中的值求和：sum</span>
+                <code class="tf-fn">sum</code>
+              </a>
+              <span class="tf-desc">对列表中的所有值求和，支持可选的属性提取和起始值。</span>
+            </li>
+<li class="tf-item" data-title="symmetric_difference 求对称差集：symmetric_difference" data-desc="返回仅在其中一个列表中出现的项目。">
+              <a href="/home-assistant/template-functions/symmetric_difference/">
+                <span class="tf-title">求对称差集：symmetric_difference</span>
+                <code class="tf-fn">symmetric_difference</code>
+              </a>
+              <span class="tf-desc">返回仅在其中一个列表中出现的项目。</span>
+            </li>
+<li class="tf-item" data-title="to_json 序列化为 json：to_json" data-desc="将一个值序列化为 json 字符串。">
+              <a href="/home-assistant/template-functions/to_json/">
+                <span class="tf-title">序列化为 JSON：to_json</span>
+                <code class="tf-fn">to_json</code>
+              </a>
+              <span class="tf-desc">将一个值序列化为 JSON 字符串。</span>
+            </li>
+<li class="tf-item" data-title="tuple 转换为元组：tuple" data-desc="将可迭代对象转换为元组。">
+              <a href="/home-assistant/template-functions/tuple/">
+                <span class="tf-title">转换为元组：tuple</span>
+                <code class="tf-fn">tuple</code>
+              </a>
+              <span class="tf-desc">将可迭代对象转换为元组。</span>
+            </li>
+<li class="tf-item" data-title="union 集合并集：union" data-desc="返回两个列表中所有不重复的条目（集合并集）。">
+              <a href="/home-assistant/template-functions/union/">
+                <span class="tf-title">集合并集：union</span>
+                <code class="tf-fn">union</code>
+              </a>
+              <span class="tf-desc">返回两个列表中所有不重复的条目（集合并集）。</span>
+            </li>
+<li class="tf-item" data-title="unique 移除重复值：unique" data-desc="从列表中移除重复值，仅保留唯一项。">
+              <a href="/home-assistant/template-functions/unique/">
+                <span class="tf-title">移除重复值：unique</span>
+                <code class="tf-fn">unique</code>
+              </a>
+              <span class="tf-desc">从列表中移除重复值，仅保留唯一项。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="comparison">
+          <h3 id="comparison">
+<iconify-icon inline icon="mdi:compare-horizontal"></iconify-icon> 比较 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<p>这些模板测试让您可以在模板中比较值。在 if 条件和过滤器中使用它们来检查相等性、顺序或成员关系。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="eq 测试相等：eq equalto ==" data-desc="测试两个值是否相等。也称为 equalto 或 ==。">
+              <a href="/home-assistant/template-functions/eq/">
+                <span class="tf-title">测试相等：eq</span>
+                <code class="tf-fn">eq</code>
+              </a>
+              <span class="tf-desc">测试两个值是否相等。也称为 equalto 或 ==。</span>
+            </li>
+<li class="tf-item" data-title="ge 测试大于或等于：ge &gt;=" data-desc="测试一个值是否大于或等于另一个值。也称为 &gt;=。">
+              <a href="/home-assistant/template-functions/ge/">
+                <span class="tf-title">测试大于或等于：ge</span>
+                <code class="tf-fn">ge</code>
+              </a>
+              <span class="tf-desc">测试一个值是否大于或等于另一个值。也称为 &gt;=。</span>
+            </li>
+<li class="tf-item" data-title="gt 大于测试：gt greaterthan &gt;" data-desc="测试一个值是否大于另一个值。也称为 greaterthan 或 &gt;。">
+              <a href="/home-assistant/template-functions/gt/">
+                <span class="tf-title">大于测试：gt</span>
+                <code class="tf-fn">gt</code>
+              </a>
+              <span class="tf-desc">测试一个值是否大于另一个值。也称为 greaterthan 或 &gt;。</span>
+            </li>
+<li class="tf-item" data-title="le 小于或等于测试：le &lt;=" data-desc="测试一个值是否小于或等于另一个值。也称为 &lt;=。">
+              <a href="/home-assistant/template-functions/le/">
+                <span class="tf-title">小于或等于测试：le</span>
+                <code class="tf-fn">le</code>
+              </a>
+              <span class="tf-desc">测试一个值是否小于或等于另一个值。也称为 &lt;=。</span>
+            </li>
+<li class="tf-item" data-title="lt 小于测试：lt lessthan &lt;" data-desc="测试一个值是否小于另一个值。也称为 lessthan 或 &lt;。">
+              <a href="/home-assistant/template-functions/lt/">
+                <span class="tf-title">小于测试：lt</span>
+                <code class="tf-fn">lt</code>
+              </a>
+              <span class="tf-desc">测试一个值是否小于另一个值。也称为 lessthan 或 &lt;。</span>
+            </li>
+<li class="tf-item" data-title="ne 测试不等于：ne !=" data-desc="测试两个值是否不相等。也称为 !=。">
+              <a href="/home-assistant/template-functions/ne/">
+                <span class="tf-title">测试不等于：ne</span>
+                <code class="tf-fn">ne</code>
+              </a>
+              <span class="tf-desc">测试两个值是否不相等。也称为 !=。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="datetime">
+          <h3 id="datetime">
+<iconify-icon inline icon="mdi:clock-outline"></iconify-icon> 日期与时间 <a class="title-link" name="-3" href="#-3"></a>
+</h3>
+<p>这些模板函数帮助您处理日期、时间和时长。使用它们获取当前时间、格式化时间戳以便显示、计算某件事发生在多久之前，或在不同时间表示之间进行转换。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="as_datetime 转换为日期时间：as_datetime" data-desc="将字符串或时间戳转换为日期时间对象。">
+              <a href="/home-assistant/template-functions/as_datetime/">
+                <span class="tf-title">转换为日期时间：as_datetime</span>
+                <code class="tf-fn">as_datetime</code>
+              </a>
+              <span class="tf-desc">将字符串或时间戳转换为日期时间对象。</span>
+            </li>
+<li class="tf-item" data-title="as_local 转换为本地时区：as_local" data-desc="将 datetime 对象转换到您的本地时区。">
+              <a href="/home-assistant/template-functions/as_local/">
+                <span class="tf-title">转换为本地时区：as_local</span>
+                <code class="tf-fn">as_local</code>
+              </a>
+              <span class="tf-desc">将 datetime 对象转换到您的本地时区。</span>
+            </li>
+<li class="tf-item" data-title="as_timedelta 解析持续时间字符串：as_timedelta" data-desc="将 iso 8601 持续时间字符串解析为 timedelta 对象。">
+              <a href="/home-assistant/template-functions/as_timedelta/">
+                <span class="tf-title">解析持续时间字符串：as_timedelta</span>
+                <code class="tf-fn">as_timedelta</code>
+              </a>
+              <span class="tf-desc">将 ISO 8601 持续时间字符串解析为 timedelta 对象。</span>
+            </li>
+<li class="tf-item" data-title="as_timestamp 转换为 unix 时间戳：as_timestamp" data-desc="将日期时间对象或字符串转换为 unix 时间戳。">
+              <a href="/home-assistant/template-functions/as_timestamp/">
+                <span class="tf-title">转换为 UNIX 时间戳：as_timestamp</span>
+                <code class="tf-fn">as_timestamp</code>
+              </a>
+              <span class="tf-desc">将日期时间对象或字符串转换为 UNIX 时间戳。</span>
+            </li>
+<li class="tf-item" data-title="datetime 测试是否为 datetime：datetime" data-desc="测试一个值是否为 datetime。">
+              <a href="/home-assistant/template-functions/datetime_test/">
+                <span class="tf-title">测试是否为 datetime：datetime</span>
+                <code class="tf-fn">datetime</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为 datetime。</span>
+            </li>
+<li class="tf-item" data-title="now 当前本地日期和时间：now" data-desc="返回您所在本地时区的当前日期和时间。">
+              <a href="/home-assistant/template-functions/now/">
+                <span class="tf-title">当前本地日期和时间：now</span>
+                <code class="tf-fn">now</code>
+              </a>
+              <span class="tf-desc">返回您所在本地时区的当前日期和时间。</span>
+            </li>
+<li class="tf-item" data-title="relative_time 相对时间（已弃用）：relative_time" data-desc="返回一个人类可读的字符串，描述某个日期时间距今多久。">
+              <a href="/home-assistant/template-functions/relative_time/">
+                <span class="tf-title">相对时间（已弃用）：relative_time</span>
+                <code class="tf-fn">relative_time</code>
+              </a>
+              <span class="tf-desc">返回一个人类可读的字符串，描述某个日期时间距今多久。</span>
+            </li>
+<li class="tf-item" data-title="strptime 解析时间字符串：strptime" data-desc="按指定格式将时间字符串解析为 datetime 对象。">
+              <a href="/home-assistant/template-functions/strptime/">
+                <span class="tf-title">解析时间字符串：strptime</span>
+                <code class="tf-fn">strptime</code>
+              </a>
+              <span class="tf-desc">按指定格式将时间字符串解析为 datetime 对象。</span>
+            </li>
+<li class="tf-item" data-title="time_since 人类可读的时间间隔：time_since" data-desc="返回一个人类可读的字符串，描述自某个日期时间以来经过了多少时间。">
+              <a href="/home-assistant/template-functions/time_since/">
+                <span class="tf-title">人类可读的时间间隔：time_since</span>
+                <code class="tf-fn">time_since</code>
+              </a>
+              <span class="tf-desc">返回一个人类可读的字符串，描述自某个日期时间以来经过了多少时间。</span>
+            </li>
+<li class="tf-item" data-title="time_until 人类可读的剩余时间：time_until" data-desc="返回一个人类可读的字符串，描述距离某个日期时间还剩多少时间。">
+              <a href="/home-assistant/template-functions/time_until/">
+                <span class="tf-title">人类可读的剩余时间：time_until</span>
+                <code class="tf-fn">time_until</code>
+              </a>
+              <span class="tf-desc">返回一个人类可读的字符串，描述距离某个日期时间还剩多少时间。</span>
+            </li>
+<li class="tf-item" data-title="timedelta 创建时间长度：timedelta" data-desc="根据数值时间组件创建 timedelta 对象。">
+              <a href="/home-assistant/template-functions/timedelta/">
+                <span class="tf-title">创建时间长度：timedelta</span>
+                <code class="tf-fn">timedelta</code>
+              </a>
+              <span class="tf-desc">根据数值时间组件创建 timedelta 对象。</span>
+            </li>
+<li class="tf-item" data-title="timedelta_string 人类可读的时长：timedelta_string" data-desc="返回 timedelta 时长的人类可读字符串表示。">
+              <a href="/home-assistant/template-functions/timedelta_string/">
+                <span class="tf-title">人类可读的时长：timedelta_string</span>
+                <code class="tf-fn">timedelta_string</code>
+              </a>
+              <span class="tf-desc">返回 timedelta 时长的人类可读字符串表示。</span>
+            </li>
+<li class="tf-item" data-title="timestamp_custom 使用自定义格式格式化时间戳：timestamp_custom" data-desc="使用自定义格式将 unix 时间戳格式化为字符串。">
+              <a href="/home-assistant/template-functions/timestamp_custom/">
+                <span class="tf-title">使用自定义格式格式化时间戳：timestamp_custom</span>
+                <code class="tf-fn">timestamp_custom</code>
+              </a>
+              <span class="tf-desc">使用自定义格式将 UNIX 时间戳格式化为字符串。</span>
+            </li>
+<li class="tf-item" data-title="timestamp_local 将时间戳格式化为本地时间：timestamp_local" data-desc="将 unix 时间戳格式化为本地日期时间字符串。">
+              <a href="/home-assistant/template-functions/timestamp_local/">
+                <span class="tf-title">将时间戳格式化为本地时间：timestamp_local</span>
+                <code class="tf-fn">timestamp_local</code>
+              </a>
+              <span class="tf-desc">将 UNIX 时间戳格式化为本地日期时间字符串。</span>
+            </li>
+<li class="tf-item" data-title="timestamp_utc 将时间戳格式化为 utc 时间：timestamp_utc" data-desc="将 unix 时间戳格式化为 utc 日期时间字符串。">
+              <a href="/home-assistant/template-functions/timestamp_utc/">
+                <span class="tf-title">将时间戳格式化为 UTC 时间：timestamp_utc</span>
+                <code class="tf-fn">timestamp_utc</code>
+              </a>
+              <span class="tf-desc">将 UNIX 时间戳格式化为 UTC 日期时间字符串。</span>
+            </li>
+<li class="tf-item" data-title="today_at 在指定时间：today_at" data-desc="返回今天的日期与指定时间的组合。">
+              <a href="/home-assistant/template-functions/today_at/">
+                <span class="tf-title">在指定时间：today_at</span>
+                <code class="tf-fn">today_at</code>
+              </a>
+              <span class="tf-desc">返回今天的日期与指定时间的组合。</span>
+            </li>
+<li class="tf-item" data-title="utcnow 当前 utc 日期和时间：utcnow" data-desc="返回当前的 utc 日期和时间。">
+              <a href="/home-assistant/template-functions/utcnow/">
+                <span class="tf-title">当前 UTC 日期和时间：utcnow</span>
+                <code class="tf-fn">utcnow</code>
+              </a>
+              <span class="tf-desc">返回当前的 UTC 日期和时间。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="device">
+          <h3 id="device">
+<iconify-icon inline icon="mdi:devices"></iconify-icon> 设备 <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<p>这些模板函数让您可以操作 Home Assistant 中的设备。查询设备名称、ID、属性，并查找哪些实体属于某个设备。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="device_attr 获取设备属性：device_attr" data-desc="返回设备中特定属性的值。">
+              <a href="/home-assistant/template-functions/device_attr/">
+                <span class="tf-title">获取设备属性：device_attr</span>
+                <code class="tf-fn">device_attr</code>
+              </a>
+              <span class="tf-desc">返回设备中特定属性的值。</span>
+            </li>
+<li class="tf-item" data-title="device_entities 获取设备的实体：device_entities" data-desc="返回与给定设备关联的实体 id 列表。">
+              <a href="/home-assistant/template-functions/device_entities/">
+                <span class="tf-title">获取设备的实体：device_entities</span>
+                <code class="tf-fn">device_entities</code>
+              </a>
+              <span class="tf-desc">返回与给定设备关联的实体 ID 列表。</span>
+            </li>
+<li class="tf-item" data-title="device_id 获取设备 id：device_id" data-desc="返回给定实体 id 或设备名称对应的设备 id。">
+              <a href="/home-assistant/template-functions/device_id/">
+                <span class="tf-title">获取设备 ID：device_id</span>
+                <code class="tf-fn">device_id</code>
+              </a>
+              <span class="tf-desc">返回给定实体 ID 或设备名称对应的设备 ID。</span>
+            </li>
+<li class="tf-item" data-title="device_name 获取设备名称：device_name" data-desc="根据设备 id 或实体 id 返回设备名称。">
+              <a href="/home-assistant/template-functions/device_name/">
+                <span class="tf-title">获取设备名称：device_name</span>
+                <code class="tf-fn">device_name</code>
+              </a>
+              <span class="tf-desc">根据设备 ID 或实体 ID 返回设备名称。</span>
+            </li>
+<li class="tf-item" data-title="is_device_attr 测试设备属性：is_device_attr" data-desc="测试设备的特定属性是否具有给定的值。">
+              <a href="/home-assistant/template-functions/is_device_attr/">
+                <span class="tf-title">测试设备属性：is_device_attr</span>
+                <code class="tf-fn">is_device_attr</code>
+              </a>
+              <span class="tf-desc">测试设备的特定属性是否具有给定的值。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="encoding">
+          <h3 id="encoding">
+<iconify-icon inline icon="mdi:lock-outline"></iconify-icon> 编码 <a class="title-link" name="-5" href="#-5"></a>
+</h3>
+<p>这些模板函数用于编码、解码和哈希数据。使用它们将字节转换为可读文本、生成校验和，或为需要特定编码的 API 准备数据。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="base64_decode 从 base64 解码：base64_decode" data-desc="解码 base64 编码的字符串。">
+              <a href="/home-assistant/template-functions/base64_decode/">
+                <span class="tf-title">从 base64 解码：base64_decode</span>
+                <code class="tf-fn">base64_decode</code>
+              </a>
+              <span class="tf-desc">解码 base64 编码的字符串。</span>
+            </li>
+<li class="tf-item" data-title="base64_encode 编码为 base64：base64_encode" data-desc="将字符串或字节编码为 base64 字符串。">
+              <a href="/home-assistant/template-functions/base64_encode/">
+                <span class="tf-title">编码为 base64：base64_encode</span>
+                <code class="tf-fn">base64_encode</code>
+              </a>
+              <span class="tf-desc">将字符串或字节编码为 base64 字符串。</span>
+            </li>
+<li class="tf-item" data-title="from_hex 将十六进制字符串解码为字节：from_hex" data-desc="将十六进制字符串解码为字节。">
+              <a href="/home-assistant/template-functions/from_hex/">
+                <span class="tf-title">将十六进制字符串解码为字节：from_hex</span>
+                <code class="tf-fn">from_hex</code>
+              </a>
+              <span class="tf-desc">将十六进制字符串解码为字节。</span>
+            </li>
+<li class="tf-item" data-title="md5 md5 哈希：md5" data-desc="计算字符串的 md5 哈希值。">
+              <a href="/home-assistant/template-functions/md5/">
+                <span class="tf-title">MD5 哈希：md5</span>
+                <code class="tf-fn">md5</code>
+              </a>
+              <span class="tf-desc">计算字符串的 MD5 哈希值。</span>
+            </li>
+<li class="tf-item" data-title="pack 将值打包为字节：pack" data-desc="使用 python struct 格式字符串将值打包为字节。">
+              <a href="/home-assistant/template-functions/pack/">
+                <span class="tf-title">将值打包为字节：pack</span>
+                <code class="tf-fn">pack</code>
+              </a>
+              <span class="tf-desc">使用 Python struct 格式字符串将值打包为字节。</span>
+            </li>
+<li class="tf-item" data-title="sha1 sha1 哈希：sha1" data-desc="计算字符串的 sha1 哈希值。">
+              <a href="/home-assistant/template-functions/sha1/">
+                <span class="tf-title">SHA1 哈希：sha1</span>
+                <code class="tf-fn">sha1</code>
+              </a>
+              <span class="tf-desc">计算字符串的 SHA1 哈希值。</span>
+            </li>
+<li class="tf-item" data-title="sha256 sha256 哈希：sha256" data-desc="计算字符串的 sha256 哈希值。">
+              <a href="/home-assistant/template-functions/sha256/">
+                <span class="tf-title">SHA256 哈希：sha256</span>
+                <code class="tf-fn">sha256</code>
+              </a>
+              <span class="tf-desc">计算字符串的 SHA256 哈希值。</span>
+            </li>
+<li class="tf-item" data-title="sha512 sha512 哈希：sha512" data-desc="计算字符串的 sha512 哈希值。">
+              <a href="/home-assistant/template-functions/sha512/">
+                <span class="tf-title">SHA512 哈希：sha512</span>
+                <code class="tf-fn">sha512</code>
+              </a>
+              <span class="tf-desc">计算字符串的 SHA512 哈希值。</span>
+            </li>
+<li class="tf-item" data-title="unpack 将字节解包为值：unpack" data-desc="使用 python struct 格式字符串将字节解包为一个值。">
+              <a href="/home-assistant/template-functions/unpack/">
+                <span class="tf-title">将字节解包为值：unpack</span>
+                <code class="tf-fn">unpack</code>
+              </a>
+              <span class="tf-desc">使用 Python struct 格式字符串将字节解包为一个值。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="entity">
+          <h3 id="entity">
+<iconify-icon inline icon="mdi:shape-outline"></iconify-icon> 实体 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<p>这些模板函数让您可以操作 Home Assistant 中的实体。获取实体名称、检查可见性，并查询实体所属的集成或配置条目。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="config_entry_attr 获取配置条目属性：config_entry_attr" data-desc="从配置条目中获取特定属性。">
+              <a href="/home-assistant/template-functions/config_entry_attr/">
+                <span class="tf-title">获取配置条目属性：config_entry_attr</span>
+                <code class="tf-fn">config_entry_attr</code>
+              </a>
+              <span class="tf-desc">从配置条目中获取特定属性。</span>
+            </li>
+<li class="tf-item" data-title="config_entry_id 获取配置条目 id：config_entry_id" data-desc="从实体 id 获取配置条目 id。">
+              <a href="/home-assistant/template-functions/config_entry_id/">
+                <span class="tf-title">获取配置条目 ID：config_entry_id</span>
+                <code class="tf-fn">config_entry_id</code>
+              </a>
+              <span class="tf-desc">从实体 ID 获取配置条目 ID。</span>
+            </li>
+<li class="tf-item" data-title="entity_name 获取实体名称：entity_name" data-desc="根据实体 id 获取实体名称，不包含其设备的名称。">
+              <a href="/home-assistant/template-functions/entity_name/">
+                <span class="tf-title">获取实体名称：entity_name</span>
+                <code class="tf-fn">entity_name</code>
+              </a>
+              <span class="tf-desc">根据实体 ID 获取实体名称，不包含其设备的名称。</span>
+            </li>
+<li class="tf-item" data-title="integration_entities 获取某个集成的实体：integration_entities" data-desc="返回与某个集成或配置条目关联的实体 id 列表。">
+              <a href="/home-assistant/template-functions/integration_entities/">
+                <span class="tf-title">获取某个集成的实体：integration_entities</span>
+                <code class="tf-fn">integration_entities</code>
+              </a>
+              <span class="tf-desc">返回与某个集成或配置条目关联的实体 ID 列表。</span>
+            </li>
+<li class="tf-item" data-title="is_hidden_entity 测试实体是否隐藏：is_hidden_entity" data-desc="测试一个实体（entity）是否在实体注册表中处于隐藏状态。">
+              <a href="/home-assistant/template-functions/is_hidden_entity/">
+                <span class="tf-title">测试实体是否隐藏：is_hidden_entity</span>
+                <code class="tf-fn">is_hidden_entity</code>
+              </a>
+              <span class="tf-desc">测试一个实体（entity）是否在实体注册表中处于隐藏状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="floor">
+          <h3 id="floor">
+<iconify-icon inline icon="mdi:layers-outline"></iconify-icon> 楼层 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<p>这些模板函数让您可以操作 Home Assistant 中的楼层。查询楼层名称和 ID，查找哪些区域属于某个楼层，并获取整个楼层的所有实体。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="floor_areas 获取楼层上的区域：floor_areas" data-desc="返回属于给定楼层的区域 id 列表。">
+              <a href="/home-assistant/template-functions/floor_areas/">
+                <span class="tf-title">获取楼层上的区域：floor_areas</span>
+                <code class="tf-fn">floor_areas</code>
+              </a>
+              <span class="tf-desc">返回属于给定楼层的区域 ID 列表。</span>
+            </li>
+<li class="tf-item" data-title="floor_entities 获取楼层上的实体：floor_entities" data-desc="返回指定楼层上所有实体的实体 id 列表。">
+              <a href="/home-assistant/template-functions/floor_entities/">
+                <span class="tf-title">获取楼层上的实体：floor_entities</span>
+                <code class="tf-fn">floor_entities</code>
+              </a>
+              <span class="tf-desc">返回指定楼层上所有实体的实体 ID 列表。</span>
+            </li>
+<li class="tf-item" data-title="floor_id 获取楼层 id：floor_id" data-desc="根据给定的楼层名称、区域名称、设备 id 或实体 id 返回对应的楼层 id。">
+              <a href="/home-assistant/template-functions/floor_id/">
+                <span class="tf-title">获取楼层 ID：floor_id</span>
+                <code class="tf-fn">floor_id</code>
+              </a>
+              <span class="tf-desc">根据给定的楼层名称、区域名称、设备 ID 或实体 ID 返回对应的楼层 ID。</span>
+            </li>
+<li class="tf-item" data-title="floor_name 获取楼层名称：floor_name" data-desc="根据楼层 id、区域名称、设备 id 或实体 id 返回楼层的名称。">
+              <a href="/home-assistant/template-functions/floor_name/">
+                <span class="tf-title">获取楼层名称：floor_name</span>
+                <code class="tf-fn">floor_name</code>
+              </a>
+              <span class="tf-desc">根据楼层 ID、区域名称、设备 ID 或实体 ID 返回楼层的名称。</span>
+            </li>
+<li class="tf-item" data-title="floors 获取所有楼层：floors" data-desc="返回 home assistant 实例中所有楼层 id 的列表。">
+              <a href="/home-assistant/template-functions/floors/">
+                <span class="tf-title">获取所有楼层：floors</span>
+                <code class="tf-fn">floors</code>
+              </a>
+              <span class="tf-desc">返回 Home Assistant 实例中所有楼层 ID 的列表。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="functional">
+          <h3 id="functional">
+<iconify-icon inline icon="mdi:cog-outline"></iconify-icon> 函数式 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>这些模板函数帮助您处理控制流、条件逻辑和通用工具操作。它们让您能够做出决策、转换值，并以灵活的方式处理数据。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="apply 动态调用函数：apply" data-desc="以某个值作为参数调用函数，让你可以把任意函数传入需要过滤器（filter）的地方。">
+              <a href="/home-assistant/template-functions/apply/">
+                <span class="tf-title">动态调用函数：apply</span>
+                <code class="tf-fn">apply</code>
+              </a>
+              <span class="tf-desc">以某个值作为参数调用函数，让你可以把任意函数传入需要过滤器（filter）的地方。</span>
+            </li>
+<li class="tf-item" data-title="as_function 将宏转换为函数：as_function" data-desc="将模板宏转换为可复用的函数，你可以将其传递给 map、select 和 reject。">
+              <a href="/home-assistant/template-functions/as_function/">
+                <span class="tf-title">将宏转换为函数：as_function</span>
+                <code class="tf-fn">as_function</code>
+              </a>
+              <span class="tf-desc">将模板宏转换为可复用的函数，你可以将其传递给 map、select 和 reject。</span>
+            </li>
+<li class="tf-item" data-title="contains 检查值是否包含另一个值：contains" data-desc="测试一个值是否包含另一个值。适用于字符串、列表和字典。">
+              <a href="/home-assistant/template-functions/contains/">
+                <span class="tf-title">检查值是否包含另一个值：contains</span>
+                <code class="tf-fn">contains</code>
+              </a>
+              <span class="tf-desc">测试一个值是否包含另一个值。适用于字符串、列表和字典。</span>
+            </li>
+<li class="tf-item" data-title="cycler 循环取值：cycler" data-desc="创建一个可在值列表之间循环的对象。适用于在循环中交替使用不同的值。">
+              <a href="/home-assistant/template-functions/cycler/">
+                <span class="tf-title">循环取值：cycler</span>
+                <code class="tf-fn">cycler</code>
+              </a>
+              <span class="tf-desc">创建一个可在值列表之间循环的对象。适用于在循环中交替使用不同的值。</span>
+            </li>
+<li class="tf-item" data-title="dict 创建字典：dict" data-desc="从关键字参数创建字典。">
+              <a href="/home-assistant/template-functions/dict/">
+                <span class="tf-title">创建字典：dict</span>
+                <code class="tf-fn">dict</code>
+              </a>
+              <span class="tf-desc">从关键字参数创建字典。</span>
+            </li>
+<li class="tf-item" data-title="iif 立即 if（三元表达式）：iif" data-desc="在单个表达式中实现基本 if/else 逻辑的简写方式。">
+              <a href="/home-assistant/template-functions/iif/">
+                <span class="tf-title">立即 if（三元表达式）：iif</span>
+                <code class="tf-fn">iif</code>
+              </a>
+              <span class="tf-desc">在单个表达式中实现基本 if/else 逻辑的简写方式。</span>
+            </li>
+<li class="tf-item" data-title="joiner 连接循环迭代：joiner" data-desc="创建一个辅助元素，用分隔符连接循环迭代，首次调用时返回空字符串。">
+              <a href="/home-assistant/template-functions/joiner/">
+                <span class="tf-title">连接循环迭代：joiner</span>
+                <code class="tf-fn">joiner</code>
+              </a>
+              <span class="tf-desc">创建一个辅助元素，用分隔符连接循环迭代，首次调用时返回空字符串。</span>
+            </li>
+<li class="tf-item" data-title="lipsum 生成占位文本：lipsum" data-desc="生成 lorem ipsum 占位文本。可用于测试和原型设计模板。">
+              <a href="/home-assistant/template-functions/lipsum/">
+                <span class="tf-title">生成占位文本：lipsum</span>
+                <code class="tf-fn">lipsum</code>
+              </a>
+              <span class="tf-desc">生成 lorem ipsum 占位文本。可用于测试和原型设计模板。</span>
+            </li>
+<li class="tf-item" data-title="namespace 创建可变命名空间：namespace" data-desc="创建一个可变的命名空间对象，用于在模板中的循环作用域之间存储变量。">
+              <a href="/home-assistant/template-functions/namespace/">
+                <span class="tf-title">创建可变命名空间：namespace</span>
+                <code class="tf-fn">namespace</code>
+              </a>
+              <span class="tf-desc">创建一个可变的命名空间对象，用于在模板中的循环作用域之间存储变量。</span>
+            </li>
+<li class="tf-item" data-title="ord unicode 码点：ord" data-desc="返回单个字符的 unicode 码点。">
+              <a href="/home-assistant/template-functions/ord/">
+                <span class="tf-title">Unicode 码点：ord</span>
+                <code class="tf-fn">ord</code>
+              </a>
+              <span class="tf-desc">返回单个字符的 Unicode 码点。</span>
+            </li>
+<li class="tf-item" data-title="random 选择随机值：random" data-desc="从列表中随机选择一个值。每次模板求值时都会返回不同的值。">
+              <a href="/home-assistant/template-functions/random/">
+                <span class="tf-title">选择随机值：random</span>
+                <code class="tf-fn">random</code>
+              </a>
+              <span class="tf-desc">从列表中随机选择一个值。每次模板求值时都会返回不同的值。</span>
+            </li>
+<li class="tf-item" data-title="range 生成数字序列：range" data-desc="生成一个数字序列，类似于 python 的 range()。常用于循环特定次数。">
+              <a href="/home-assistant/template-functions/range/">
+                <span class="tf-title">生成数字序列：range</span>
+                <code class="tf-fn">range</code>
+              </a>
+              <span class="tf-desc">生成一个数字序列，类似于 Python 的 range()。常用于循环特定次数。</span>
+            </li>
+<li class="tf-item" data-title="version 解析版本字符串：version" data-desc="将字符串转换为支持比较运算符的版本对象。">
+              <a href="/home-assistant/template-functions/version/">
+                <span class="tf-title">解析版本字符串：version</span>
+                <code class="tf-fn">version</code>
+              </a>
+              <span class="tf-desc">将字符串转换为支持比较运算符的版本对象。</span>
+            </li>
+<li class="tf-item" data-title="zip 组合可迭代对象：zip" data-desc="将多个可迭代对象按位置配对，压缩成一个元组列表。">
+              <a href="/home-assistant/template-functions/zip/">
+                <span class="tf-title">组合可迭代对象：zip</span>
+                <code class="tf-fn">zip</code>
+              </a>
+              <span class="tf-desc">将多个可迭代对象按位置配对，压缩成一个元组列表。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="label">
+          <h3 id="label">
+<iconify-icon inline icon="mdi:tag-outline"></iconify-icon> 标签 <a class="title-link" name="-9" href="#-9"></a>
+</h3>
+<p>这些模板函数让您可以操作 Home Assistant 中的标签。标签是您可以分配给实体、设备和区域以进行组织的标记。使用这些函数查询标签、查找具有特定标签的项目，并构建对已标记项目组进行操作的自动化。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="label_areas 获取带有标签的区域：label_areas" data-desc="返回已分配特定标签的区域 id 列表。">
+              <a href="/home-assistant/template-functions/label_areas/">
+                <span class="tf-title">获取带有标签的区域：label_areas</span>
+                <code class="tf-fn">label_areas</code>
+              </a>
+              <span class="tf-desc">返回已分配特定标签的区域 ID 列表。</span>
+            </li>
+<li class="tf-item" data-title="label_description 获取标签描述：label_description" data-desc="根据标签 id 返回标签的描述。">
+              <a href="/home-assistant/template-functions/label_description/">
+                <span class="tf-title">获取标签描述：label_description</span>
+                <code class="tf-fn">label_description</code>
+              </a>
+              <span class="tf-desc">根据标签 ID 返回标签的描述。</span>
+            </li>
+<li class="tf-item" data-title="label_devices 获取带有标签的设备：label_devices" data-desc="返回已分配特定标签的设备 id 列表。">
+              <a href="/home-assistant/template-functions/label_devices/">
+                <span class="tf-title">获取带有标签的设备：label_devices</span>
+                <code class="tf-fn">label_devices</code>
+              </a>
+              <span class="tf-desc">返回已分配特定标签的设备 ID 列表。</span>
+            </li>
+<li class="tf-item" data-title="label_entities 获取带有标签的实体：label_entities" data-desc="返回被分配了特定标签的实体 id 列表。">
+              <a href="/home-assistant/template-functions/label_entities/">
+                <span class="tf-title">获取带有标签的实体：label_entities</span>
+                <code class="tf-fn">label_entities</code>
+              </a>
+              <span class="tf-desc">返回被分配了特定标签的实体 ID 列表。</span>
+            </li>
+<li class="tf-item" data-title="label_id 获取标签 id：label_id" data-desc="返回给定标签名称对应的标签 id。">
+              <a href="/home-assistant/template-functions/label_id/">
+                <span class="tf-title">获取标签 ID：label_id</span>
+                <code class="tf-fn">label_id</code>
+              </a>
+              <span class="tf-desc">返回给定标签名称对应的标签 ID。</span>
+            </li>
+<li class="tf-item" data-title="label_name 获取标签名称：label_name" data-desc="根据标签 id 返回标签的名称。">
+              <a href="/home-assistant/template-functions/label_name/">
+                <span class="tf-title">获取标签名称：label_name</span>
+                <code class="tf-fn">label_name</code>
+              </a>
+              <span class="tf-desc">根据标签 ID 返回标签的名称。</span>
+            </li>
+<li class="tf-item" data-title="labels 获取所有标签：labels" data-desc="返回所有标签 id 的列表，或分配给特定实体、设备或区域的标签。">
+              <a href="/home-assistant/template-functions/labels/">
+                <span class="tf-title">获取所有标签：labels</span>
+                <code class="tf-fn">labels</code>
+              </a>
+              <span class="tf-desc">返回所有标签 ID 的列表，或分配给特定实体、设备或区域的标签。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="math">
+          <h3 id="math">
+<iconify-icon inline icon="mdi:calculator-variant-outline"></iconify-icon> 数学 <a class="title-link" name="-10" href="#-10"></a>
+</h3>
+<p>这些模板函数为您的模板提供数学运算。从基本的算术辅助函数到三角函数、统计和数值约束，它们让您能够对传感器数据、跨房间的平均值等进行计算。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="abs 绝对值：abs" data-desc="返回一个数字的绝对值。">
+              <a href="/home-assistant/template-functions/abs/">
+                <span class="tf-title">绝对值：abs</span>
+                <code class="tf-fn">abs</code>
+              </a>
+              <span class="tf-desc">返回一个数字的绝对值。</span>
+            </li>
+<li class="tf-item" data-title="acos 反余弦：acos" data-desc="返回一个值的反余弦（arc cosine），单位为弧度。">
+              <a href="/home-assistant/template-functions/acos/">
+                <span class="tf-title">反余弦：acos</span>
+                <code class="tf-fn">acos</code>
+              </a>
+              <span class="tf-desc">返回一个值的反余弦（arc cosine），单位为弧度。</span>
+            </li>
+<li class="tf-item" data-title="asin 反正弦（逆正弦）：asin" data-desc="返回某个值的反正弦（逆正弦），单位为弧度。">
+              <a href="/home-assistant/template-functions/asin/">
+                <span class="tf-title">反正弦（逆正弦）：asin</span>
+                <code class="tf-fn">asin</code>
+              </a>
+              <span class="tf-desc">返回某个值的反正弦（逆正弦），单位为弧度。</span>
+            </li>
+<li class="tf-item" data-title="atan 反正切（逆正切）：atan" data-desc="返回一个值的反正切（逆正切），单位为弧度。">
+              <a href="/home-assistant/template-functions/atan/">
+                <span class="tf-title">反正切（逆正切）：atan</span>
+                <code class="tf-fn">atan</code>
+              </a>
+              <span class="tf-desc">返回一个值的反正切（逆正切），单位为弧度。</span>
+            </li>
+<li class="tf-item" data-title="atan2 四象限反正切：atan2" data-desc="返回 y/x 的四象限反正切值，单位为弧度。">
+              <a href="/home-assistant/template-functions/atan2/">
+                <span class="tf-title">四象限反正切：atan2</span>
+                <code class="tf-fn">atan2</code>
+              </a>
+              <span class="tf-desc">返回 y/x 的四象限反正切值，单位为弧度。</span>
+            </li>
+<li class="tf-item" data-title="average 平均值（算术平均）：average" data-desc="计算一组数值的算术平均值。">
+              <a href="/home-assistant/template-functions/average/">
+                <span class="tf-title">平均值（算术平均）：average</span>
+                <code class="tf-fn">average</code>
+              </a>
+              <span class="tf-desc">计算一组数值的算术平均值。</span>
+            </li>
+<li class="tf-item" data-title="bitwise_and 按位与：bitwise_and" data-desc="对两个值执行按位与运算。">
+              <a href="/home-assistant/template-functions/bitwise_and/">
+                <span class="tf-title">按位与：bitwise_and</span>
+                <code class="tf-fn">bitwise_and</code>
+              </a>
+              <span class="tf-desc">对两个值执行按位与运算。</span>
+            </li>
+<li class="tf-item" data-title="bitwise_or 按位 or：bitwise_or" data-desc="对两个值执行按位 or 运算。">
+              <a href="/home-assistant/template-functions/bitwise_or/">
+                <span class="tf-title">按位 OR：bitwise_or</span>
+                <code class="tf-fn">bitwise_or</code>
+              </a>
+              <span class="tf-desc">对两个值执行按位 OR 运算。</span>
+            </li>
+<li class="tf-item" data-title="bitwise_xor 按位异或：bitwise_xor" data-desc="对两个值执行按位异或（xor，exclusive or）运算。">
+              <a href="/home-assistant/template-functions/bitwise_xor/">
+                <span class="tf-title">按位异或：bitwise_xor</span>
+                <code class="tf-fn">bitwise_xor</code>
+              </a>
+              <span class="tf-desc">对两个值执行按位异或（XOR，exclusive OR）运算。</span>
+            </li>
+<li class="tf-item" data-title="clamp 将数值限制（钳制）在范围内：clamp" data-desc="将数值限制在最小值和最大值之间。">
+              <a href="/home-assistant/template-functions/clamp/">
+                <span class="tf-title">将数值限制（钳制）在范围内：clamp</span>
+                <code class="tf-fn">clamp</code>
+              </a>
+              <span class="tf-desc">将数值限制在最小值和最大值之间。</span>
+            </li>
+<li class="tf-item" data-title="cos 余弦：cos" data-desc="返回以弧度表示的值的余弦。">
+              <a href="/home-assistant/template-functions/cos/">
+                <span class="tf-title">余弦：cos</span>
+                <code class="tf-fn">cos</code>
+              </a>
+              <span class="tf-desc">返回以弧度表示的值的余弦。</span>
+            </li>
+<li class="tf-item" data-title="divisibleby 测试是否能被整除：divisibleby" data-desc="测试一个数字是否能被另一个数字整除。">
+              <a href="/home-assistant/template-functions/divisibleby/">
+                <span class="tf-title">测试是否能被整除：divisibleby</span>
+                <code class="tf-fn">divisibleby</code>
+              </a>
+              <span class="tf-desc">测试一个数字是否能被另一个数字整除。</span>
+            </li>
+<li class="tf-item" data-title="e 欧拉数：e" data-desc="数学常数 e（欧拉数），约等于 2.71828。">
+              <a href="/home-assistant/template-functions/e/">
+                <span class="tf-title">欧拉数：e</span>
+                <code class="tf-fn">e</code>
+              </a>
+              <span class="tf-desc">数学常数 e（欧拉数），约等于 2.71828。</span>
+            </li>
+<li class="tf-item" data-title="even 测试是否为偶数：even" data-desc="测试一个数字是否为偶数。">
+              <a href="/home-assistant/template-functions/even/">
+                <span class="tf-title">测试是否为偶数：even</span>
+                <code class="tf-fn">even</code>
+              </a>
+              <span class="tf-desc">测试一个数字是否为偶数。</span>
+            </li>
+<li class="tf-item" data-title="log 对数：log" data-desc="返回一个值的对数，可指定底数（默认为自然对数）。">
+              <a href="/home-assistant/template-functions/log/">
+                <span class="tf-title">对数：log</span>
+                <code class="tf-fn">log</code>
+              </a>
+              <span class="tf-desc">返回一个值的对数，可指定底数（默认为自然对数）。</span>
+            </li>
+<li class="tf-item" data-title="max 最大值：max" data-desc="返回一组值中的最大值。">
+              <a href="/home-assistant/template-functions/max/">
+                <span class="tf-title">最大值：max</span>
+                <code class="tf-fn">max</code>
+              </a>
+              <span class="tf-desc">返回一组值中的最大值。</span>
+            </li>
+<li class="tf-item" data-title="median 统计中位数：median" data-desc="计算一组数值的统计中位数（中间值）。">
+              <a href="/home-assistant/template-functions/median/">
+                <span class="tf-title">统计中位数：median</span>
+                <code class="tf-fn">median</code>
+              </a>
+              <span class="tf-desc">计算一组数值的统计中位数（中间值）。</span>
+            </li>
+<li class="tf-item" data-title="min 最小值：min" data-desc="返回一组值中的最小值。">
+              <a href="/home-assistant/template-functions/min/">
+                <span class="tf-title">最小值：min</span>
+                <code class="tf-fn">min</code>
+              </a>
+              <span class="tf-desc">返回一组值中的最小值。</span>
+            </li>
+<li class="tf-item" data-title="odd 奇数测试：odd" data-desc="测试一个数字是否为奇数。">
+              <a href="/home-assistant/template-functions/odd/">
+                <span class="tf-title">奇数测试：odd</span>
+                <code class="tf-fn">odd</code>
+              </a>
+              <span class="tf-desc">测试一个数字是否为奇数。</span>
+            </li>
+<li class="tf-item" data-title="pi pi: pi" data-desc="数学常数 pi，约等于 3.14159。">
+              <a href="/home-assistant/template-functions/pi/">
+                <span class="tf-title">Pi</span>
+                <code class="tf-fn">pi</code>
+              </a>
+              <span class="tf-desc">数学常数 pi，约等于 3.14159。</span>
+            </li>
+<li class="tf-item" data-title="remap 在范围之间重新映射数值：remap" data-desc="将一个数值从一个数字范围重新映射到另一个范围，支持可选的步进和边界处理。">
+              <a href="/home-assistant/template-functions/remap/">
+                <span class="tf-title">在范围之间重新映射数值：remap</span>
+                <code class="tf-fn">remap</code>
+              </a>
+              <span class="tf-desc">将一个数值从一个数字范围重新映射到另一个范围，支持可选的步进和边界处理。</span>
+            </li>
+<li class="tf-item" data-title="sin 正弦：sin" data-desc="返回以弧度表示的值的正弦。">
+              <a href="/home-assistant/template-functions/sin/">
+                <span class="tf-title">正弦：sin</span>
+                <code class="tf-fn">sin</code>
+              </a>
+              <span class="tf-desc">返回以弧度表示的值的正弦。</span>
+            </li>
+<li class="tf-item" data-title="sqrt 平方根：sqrt" data-desc="返回一个值的平方根。">
+              <a href="/home-assistant/template-functions/sqrt/">
+                <span class="tf-title">平方根：sqrt</span>
+                <code class="tf-fn">sqrt</code>
+              </a>
+              <span class="tf-desc">返回一个值的平方根。</span>
+            </li>
+<li class="tf-item" data-title="statistical_mode 统计众数：statistical_mode" data-desc="返回一组值中出现频率最高的值。">
+              <a href="/home-assistant/template-functions/statistical_mode/">
+                <span class="tf-title">统计众数：statistical_mode</span>
+                <code class="tf-fn">statistical_mode</code>
+              </a>
+              <span class="tf-desc">返回一组值中出现频率最高的值。</span>
+            </li>
+<li class="tf-item" data-title="tan 正切：tan" data-desc="返回以弧度给出的值的正切。">
+              <a href="/home-assistant/template-functions/tan/">
+                <span class="tf-title">正切：tan</span>
+                <code class="tf-fn">tan</code>
+              </a>
+              <span class="tf-desc">返回以弧度给出的值的正切。</span>
+            </li>
+<li class="tf-item" data-title="tau tau: tau" data-desc="数学常数 tau（2 * pi），约为 6.28318。">
+              <a href="/home-assistant/template-functions/tau/">
+                <span class="tf-title">Tau</span>
+                <code class="tf-fn">tau</code>
+              </a>
+              <span class="tf-desc">数学常数 tau（2 * pi），约为 6.28318。</span>
+            </li>
+<li class="tf-item" data-title="wrap 循环折返数值：wrap" data-desc="在给定范围内对数值进行循环折返。">
+              <a href="/home-assistant/template-functions/wrap/">
+                <span class="tf-title">循环折返数值：wrap</span>
+                <code class="tf-fn">wrap</code>
+              </a>
+              <span class="tf-desc">在给定范围内对数值进行循环折返。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="regex">
+          <h3 id="regex">
+<iconify-icon inline icon="mdi:regex"></iconify-icon> 正则表达式 <a class="title-link" name="-11" href="#-11"></a>
+</h3>
+<p>这些模板函数让您可以使用正则表达式搜索、匹配和转换文本。当您需要提取字符串的特定部分、验证格式或替换传感器值中的模式时，可以使用它们。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="match 测试字符串是否匹配模式：match" data-desc="模板测试，检查字符串是否在开头匹配正则表达式。">
+              <a href="/home-assistant/template-functions/match/">
+                <span class="tf-title">测试字符串是否匹配模式：match</span>
+                <code class="tf-fn">match</code>
+              </a>
+              <span class="tf-desc">模板测试，检查字符串是否在开头匹配正则表达式。</span>
+            </li>
+<li class="tf-item" data-title="regex_findall 查找所有正则表达式匹配：regex_findall" data-desc="查找字符串中正则表达式模式的所有匹配项，并以列表形式返回。">
+              <a href="/home-assistant/template-functions/regex_findall/">
+                <span class="tf-title">查找所有正则表达式匹配：regex_findall</span>
+                <code class="tf-fn">regex_findall</code>
+              </a>
+              <span class="tf-desc">查找字符串中正则表达式模式的所有匹配项，并以列表形式返回。</span>
+            </li>
+<li class="tf-item" data-title="regex_findall_index 查找指定索引处的正则表达式匹配：regex_findall_index" data-desc="查找正则表达式模式的所有匹配项，并返回指定索引处的匹配。">
+              <a href="/home-assistant/template-functions/regex_findall_index/">
+                <span class="tf-title">查找指定索引处的正则表达式匹配：regex_findall_index</span>
+                <code class="tf-fn">regex_findall_index</code>
+              </a>
+              <span class="tf-desc">查找正则表达式模式的所有匹配项，并返回指定索引处的匹配。</span>
+            </li>
+<li class="tf-item" data-title="regex_match 匹配正则表达式模式：regex_match" data-desc="测试字符串是否在开头匹配正则表达式模式。">
+              <a href="/home-assistant/template-functions/regex_match/">
+                <span class="tf-title">匹配正则表达式模式：regex_match</span>
+                <code class="tf-fn">regex_match</code>
+              </a>
+              <span class="tf-desc">测试字符串是否在开头匹配正则表达式模式。</span>
+            </li>
+<li class="tf-item" data-title="regex_replace 使用正则表达式模式替换：regex_replace" data-desc="替换字符串中所有匹配正则表达式模式的内容。">
+              <a href="/home-assistant/template-functions/regex_replace/">
+                <span class="tf-title">使用正则表达式模式替换：regex_replace</span>
+                <code class="tf-fn">regex_replace</code>
+              </a>
+              <span class="tf-desc">替换字符串中所有匹配正则表达式模式的内容。</span>
+            </li>
+<li class="tf-item" data-title="regex_search 搜索正则表达式模式：regex_search" data-desc="在字符串中的任意位置搜索正则表达式模式。">
+              <a href="/home-assistant/template-functions/regex_search/">
+                <span class="tf-title">搜索正则表达式模式：regex_search</span>
+                <code class="tf-fn">regex_search</code>
+              </a>
+              <span class="tf-desc">在字符串中的任意位置搜索正则表达式模式。</span>
+            </li>
+<li class="tf-item" data-title="search 测试字符串是否包含模式：search" data-desc="检查字符串中任意位置是否包含正则表达式模式的模板测试。">
+              <a href="/home-assistant/template-functions/search/">
+                <span class="tf-title">测试字符串是否包含模式：search</span>
+                <code class="tf-fn">search</code>
+              </a>
+              <span class="tf-desc">检查字符串中任意位置是否包含正则表达式模式的模板测试。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="repairs">
+          <h3 id="repairs">
+<iconify-icon inline icon="mdi:wrench-outline"></iconify-icon> 修复 <a class="title-link" name="-12" href="#-12"></a>
+</h3>
+<p>这些模板函数让您可以读取 Home Assistant 标记的修复问题。使用它们构建仪表盘或通知，以呈现需要您关注的问题。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="issue 获取特定的修复问题：issue" data-desc="按集成域和问题 id 返回特定修复问题；如果不存在，则返回 none。">
+              <a href="/home-assistant/template-functions/issue/">
+                <span class="tf-title">获取特定的修复问题：issue</span>
+                <code class="tf-fn">issue</code>
+              </a>
+              <span class="tf-desc">按集成域和问题 ID 返回特定修复问题；如果不存在，则返回 None。</span>
+            </li>
+<li class="tf-item" data-title="issues 获取所有修复问题：issues" data-desc="返回 home assistant 中所有当前的修复问题，包括已忽略的问题。">
+              <a href="/home-assistant/template-functions/issues/">
+                <span class="tf-title">获取所有修复问题：issues</span>
+                <code class="tf-fn">issues</code>
+              </a>
+              <span class="tf-desc">返回 Home Assistant 中所有当前的修复问题，包括已忽略的问题。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="state">
+          <h3 id="state">
+<iconify-icon inline icon="mdi:toggle-switch-outline"></iconify-icon> 状态 <a class="title-link" name="-13" href="#-13"></a>
+</h3>
+<p>这些模板函数让您可以访问和检查实体的状态。它们是 Home Assistant 中大多数模板逻辑的基础，让您能够读取传感器值、检查设备的开或关状态，并对智能家居中的变化做出反应。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="closest 查找最近的实体：closest" data-desc="查找距离给定位置、家庭或其他实体最近的实体。">
+              <a href="/home-assistant/template-functions/closest/">
+                <span class="tf-title">查找最近的实体：closest</span>
+                <code class="tf-fn">closest</code>
+              </a>
+              <span class="tf-desc">查找距离给定位置、家庭或其他实体最近的实体。</span>
+            </li>
+<li class="tf-item" data-title="distance 计算距离：distance" data-desc="计算两点之间或从家出发的距离，单位为公里或英里。">
+              <a href="/home-assistant/template-functions/distance/">
+                <span class="tf-title">计算距离：distance</span>
+                <code class="tf-fn">distance</code>
+              </a>
+              <span class="tf-desc">计算两点之间或从家出发的距离，单位为公里或英里。</span>
+            </li>
+<li class="tf-item" data-title="expand 将组展开为实体：expand" data-desc="将组和地理位置区域展开为单个实体状态对象的列表。">
+              <a href="/home-assistant/template-functions/expand/">
+                <span class="tf-title">将组展开为实体：expand</span>
+                <code class="tf-fn">expand</code>
+              </a>
+              <span class="tf-desc">将组和地理位置区域展开为单个实体状态对象的列表。</span>
+            </li>
+<li class="tf-item" data-title="has_value 检查实体是否有值：has_value" data-desc="测试实体是否存在并具有有效状态（不是 unavailable 或 unknown）。">
+              <a href="/home-assistant/template-functions/has_value/">
+                <span class="tf-title">检查实体是否有值：has_value</span>
+                <code class="tf-fn">has_value</code>
+              </a>
+              <span class="tf-desc">测试实体是否存在并具有有效状态（不是 unavailable 或 unknown）。</span>
+            </li>
+<li class="tf-item" data-title="is_state 测试实体状态：is_state" data-desc="测试实体（entity）是否处于特定状态。">
+              <a href="/home-assistant/template-functions/is_state/">
+                <span class="tf-title">测试实体状态：is_state</span>
+                <code class="tf-fn">is_state</code>
+              </a>
+              <span class="tf-desc">测试实体（entity）是否处于特定状态。</span>
+            </li>
+<li class="tf-item" data-title="is_state_attr 测试状态属性：is_state_attr" data-desc="测试实体（entity）的特定属性是否具有给定值。">
+              <a href="/home-assistant/template-functions/is_state_attr/">
+                <span class="tf-title">测试状态属性：is_state_attr</span>
+                <code class="tf-fn">is_state_attr</code>
+              </a>
+              <span class="tf-desc">测试实体（entity）的特定属性是否具有给定值。</span>
+            </li>
+<li class="tf-item" data-title="state_attr 获取状态属性：state_attr" data-desc="从实体的状态中返回特定属性的值。">
+              <a href="/home-assistant/template-functions/state_attr/">
+                <span class="tf-title">获取状态属性：state_attr</span>
+                <code class="tf-fn">state_attr</code>
+              </a>
+              <span class="tf-desc">从实体的状态中返回特定属性的值。</span>
+            </li>
+<li class="tf-item" data-title="state_attr_translated 获取翻译后的属性值：state_attr_translated" data-desc="返回实体（entity）状态中特定属性的翻译后的值。">
+              <a href="/home-assistant/template-functions/state_attr_translated/">
+                <span class="tf-title">获取翻译后的属性值：state_attr_translated</span>
+                <code class="tf-fn">state_attr_translated</code>
+              </a>
+              <span class="tf-desc">返回实体（entity）状态中特定属性的翻译后的值。</span>
+            </li>
+<li class="tf-item" data-title="state_translated 获取翻译后的状态：state_translated" data-desc="以您配置的语言返回实体的翻译后状态值。">
+              <a href="/home-assistant/template-functions/state_translated/">
+                <span class="tf-title">获取翻译后的状态：state_translated</span>
+                <code class="tf-fn">state_translated</code>
+              </a>
+              <span class="tf-desc">以您配置的语言返回实体的翻译后状态值。</span>
+            </li>
+<li class="tf-item" data-title="states 获取实体状态：states" data-desc="返回实体的状态值，或让你遍历所有实体状态。">
+              <a href="/home-assistant/template-functions/states/">
+                <span class="tf-title">获取实体状态：states</span>
+                <code class="tf-fn">states</code>
+              </a>
+              <span class="tf-desc">返回实体的状态值，或让你遍历所有实体状态。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="strings">
+          <h3 id="strings">
+<iconify-icon inline icon="mdi:format-text"></iconify-icon> 字符串 <a class="title-link" name="-14" href="#-14"></a>
+</h3>
+<p>这些模板函数帮助您格式化、转换和塑造文本。使用它们构建友好的消息、清理传感器值，或为仪表盘和通知准备文本。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="capitalize 首字母大写：capitalize" data-desc="将字符串的首字符转换为大写，并将其余字符转换为小写。">
+              <a href="/home-assistant/template-functions/capitalize/">
+                <span class="tf-title">首字母大写：capitalize</span>
+                <code class="tf-fn">capitalize</code>
+              </a>
+              <span class="tf-desc">将字符串的首字符转换为大写，并将其余字符转换为小写。</span>
+            </li>
+<li class="tf-item" data-title="center 在字段中居中文本：center" data-desc="将字符串在给定宽度的字段中居中，并用空格填充。">
+              <a href="/home-assistant/template-functions/center/">
+                <span class="tf-title">在字段中居中文本：center</span>
+                <code class="tf-fn">center</code>
+              </a>
+              <span class="tf-desc">将字符串在给定宽度的字段中居中，并用空格填充。</span>
+            </li>
+<li class="tf-item" data-title="escape 转义 html 字符：escape e" data-desc="转义字符串中的 html 特殊字符，使其以字面文本形式显示。">
+              <a href="/home-assistant/template-functions/escape/">
+                <span class="tf-title">转义 HTML 字符：escape</span>
+                <code class="tf-fn">escape</code>
+              </a>
+              <span class="tf-desc">转义字符串中的 HTML 特殊字符，使其以字面文本形式显示。</span>
+            </li>
+<li class="tf-item" data-title="filesizeformat 将字节大小格式化为人类可读格式：filesizeformat" data-desc="将字节数格式化为人类可读的文件大小字符串，例如 1.2 mb。">
+              <a href="/home-assistant/template-functions/filesizeformat/">
+                <span class="tf-title">将字节大小格式化为人类可读格式：filesizeformat</span>
+                <code class="tf-fn">filesizeformat</code>
+              </a>
+              <span class="tf-desc">将字节数格式化为人类可读的文件大小字符串，例如 1.2 MB。</span>
+            </li>
+<li class="tf-item" data-title="forceescape 强制转义 html 字符：forceescape" data-desc="转义 html 特殊字符，即使字符串已被标记为安全。">
+              <a href="/home-assistant/template-functions/forceescape/">
+                <span class="tf-title">强制转义 HTML 字符：forceescape</span>
+                <code class="tf-fn">forceescape</code>
+              </a>
+              <span class="tf-desc">转义 HTML 特殊字符，即使字符串已被标记为安全。</span>
+            </li>
+<li class="tf-item" data-title="format printf 风格的字符串格式化：format" data-desc="使用 %s、%d、%f 等 printf 风格的占位符格式化字符串。">
+              <a href="/home-assistant/template-functions/format/">
+                <span class="tf-title">Printf 风格的字符串格式化：format</span>
+                <code class="tf-fn">format</code>
+              </a>
+              <span class="tf-desc">使用 %s、%d、%f 等 printf 风格的占位符格式化字符串。</span>
+            </li>
+<li class="tf-item" data-title="indent 缩进文本：indent" data-desc="按给定的空格数缩进文本，并可为第一行和空行提供选项。">
+              <a href="/home-assistant/template-functions/indent/">
+                <span class="tf-title">缩进文本：indent</span>
+                <code class="tf-fn">indent</code>
+              </a>
+              <span class="tf-desc">按给定的空格数缩进文本，并可为第一行和空行提供选项。</span>
+            </li>
+<li class="tf-item" data-title="join 将列表连接为字符串：join" data-desc="将值列表连接为单个字符串，每个元素之间使用分隔符。">
+              <a href="/home-assistant/template-functions/join/">
+                <span class="tf-title">将列表连接为字符串：join</span>
+                <code class="tf-fn">join</code>
+              </a>
+              <span class="tf-desc">将值列表连接为单个字符串，每个元素之间使用分隔符。</span>
+            </li>
+<li class="tf-item" data-title="lower 转换为小写：lower" data-desc="将字符串中的所有字符转换为小写。">
+              <a href="/home-assistant/template-functions/lower/">
+                <span class="tf-title">转换为小写：lower</span>
+                <code class="tf-fn">lower</code>
+              </a>
+              <span class="tf-desc">将字符串中的所有字符转换为小写。</span>
+            </li>
+<li class="tf-item" data-title="ordinal 将数字转换为序数词：ordinal" data-desc="将数字转换为其序数词字符串表示形式（1st、2nd、3rd 等等）。">
+              <a href="/home-assistant/template-functions/ordinal/">
+                <span class="tf-title">将数字转换为序数词：ordinal</span>
+                <code class="tf-fn">ordinal</code>
+              </a>
+              <span class="tf-desc">将数字转换为其序数词字符串表示形式（1st、2nd、3rd 等等）。</span>
+            </li>
+<li class="tf-item" data-title="pprint 美化输出值：pprint" data-desc="以易读的格式美化输出值，便于调试模板。">
+              <a href="/home-assistant/template-functions/pprint/">
+                <span class="tf-title">美化输出值：pprint</span>
+                <code class="tf-fn">pprint</code>
+              </a>
+              <span class="tf-desc">以易读的格式美化输出值，便于调试模板。</span>
+            </li>
+<li class="tf-item" data-title="replace 替换字符串中的内容：replace" data-desc="将子字符串的所有出现替换为另一个字符串。">
+              <a href="/home-assistant/template-functions/replace/">
+                <span class="tf-title">替换字符串中的内容：replace</span>
+                <code class="tf-fn">replace</code>
+              </a>
+              <span class="tf-desc">将子字符串的所有出现替换为另一个字符串。</span>
+            </li>
+<li class="tf-item" data-title="safe 标记为安全 html：safe" data-desc="将字符串标记为安全 html，使后续的 escape 过滤器对其不做更改。">
+              <a href="/home-assistant/template-functions/safe/">
+                <span class="tf-title">标记为安全 HTML：safe</span>
+                <code class="tf-fn">safe</code>
+              </a>
+              <span class="tf-desc">将字符串标记为安全 HTML，使后续的 escape 过滤器对其不做更改。</span>
+            </li>
+<li class="tf-item" data-title="slugify 转换为 slug 格式：slugify" data-desc="将字符串转换为 slug 格式，可指定分隔符字符。">
+              <a href="/home-assistant/template-functions/slugify/">
+                <span class="tf-title">转换为 slug 格式：slugify</span>
+                <code class="tf-fn">slugify</code>
+              </a>
+              <span class="tf-desc">将字符串转换为 slug 格式，可指定分隔符字符。</span>
+            </li>
+<li class="tf-item" data-title="striptags 去除 html 标签：striptags" data-desc="从字符串中移除所有 html/xml 标签，仅保留文本内容。">
+              <a href="/home-assistant/template-functions/striptags/">
+                <span class="tf-title">去除 HTML 标签：striptags</span>
+                <code class="tf-fn">striptags</code>
+              </a>
+              <span class="tf-desc">从字符串中移除所有 HTML/XML 标签，仅保留文本内容。</span>
+            </li>
+<li class="tf-item" data-title="title 转换为标题格式：title" data-desc="将字符串转换为标题格式，将每个单词的首字母大写。">
+              <a href="/home-assistant/template-functions/title/">
+                <span class="tf-title">转换为标题格式：title</span>
+                <code class="tf-fn">title</code>
+              </a>
+              <span class="tf-desc">将字符串转换为标题格式，将每个单词的首字母大写。</span>
+            </li>
+<li class="tf-item" data-title="trim 去除空白字符：trim" data-desc="去除字符串开头和结尾的空白字符（或指定字符）。">
+              <a href="/home-assistant/template-functions/trim/">
+                <span class="tf-title">去除空白字符：trim</span>
+                <code class="tf-fn">trim</code>
+              </a>
+              <span class="tf-desc">去除字符串开头和结尾的空白字符（或指定字符）。</span>
+            </li>
+<li class="tf-item" data-title="truncate 将文本截断到指定长度：truncate" data-desc="将字符串截断到给定长度，如果字符串被缩短则追加省略号。">
+              <a href="/home-assistant/template-functions/truncate/">
+                <span class="tf-title">将文本截断到指定长度：truncate</span>
+                <code class="tf-fn">truncate</code>
+              </a>
+              <span class="tf-desc">将字符串截断到给定长度，如果字符串被缩短则追加省略号。</span>
+            </li>
+<li class="tf-item" data-title="upper 转换为大写：upper" data-desc="将字符串中的所有字符转换为大写。">
+              <a href="/home-assistant/template-functions/upper/">
+                <span class="tf-title">转换为大写：upper</span>
+                <code class="tf-fn">upper</code>
+              </a>
+              <span class="tf-desc">将字符串中的所有字符转换为大写。</span>
+            </li>
+<li class="tf-item" data-title="urlencode 对值进行 url 编码：urlencode" data-desc="对由值组成的字典进行 url 编码，以便在 http 请求中使用。">
+              <a href="/home-assistant/template-functions/urlencode/">
+                <span class="tf-title">对值进行 URL 编码：urlencode</span>
+                <code class="tf-fn">urlencode</code>
+              </a>
+              <span class="tf-desc">对由值组成的字典进行 URL 编码，以便在 HTTP 请求中使用。</span>
+            </li>
+<li class="tf-item" data-title="urlize 将 url 转换为 html 链接：urlize" data-desc="将纯文本 url 转换为 html 链接。">
+              <a href="/home-assistant/template-functions/urlize/">
+                <span class="tf-title">将 URL 转换为 HTML 链接：urlize</span>
+                <code class="tf-fn">urlize</code>
+              </a>
+              <span class="tf-desc">将纯文本 URL 转换为 HTML 链接。</span>
+            </li>
+<li class="tf-item" data-title="wordcount 统计文本中的单词数：wordcount" data-desc="统计字符串中的单词数量。">
+              <a href="/home-assistant/template-functions/wordcount/">
+                <span class="tf-title">统计文本中的单词数：wordcount</span>
+                <code class="tf-fn">wordcount</code>
+              </a>
+              <span class="tf-desc">统计字符串中的单词数量。</span>
+            </li>
+<li class="tf-item" data-title="wordwrap 按行宽换行文本：wordwrap" data-desc="通过插入换行符，将文本按给定的行宽进行换行。">
+              <a href="/home-assistant/template-functions/wordwrap/">
+                <span class="tf-title">按行宽换行文本：wordwrap</span>
+                <code class="tf-fn">wordwrap</code>
+              </a>
+              <span class="tf-desc">通过插入换行符，将文本按给定的行宽进行换行。</span>
+            </li>
+<li class="tf-item" data-title="xmlattr 将字典转换为 html 属性：xmlattr" data-desc="将字典转换为 xml/html 属性字符串。">
+              <a href="/home-assistant/template-functions/xmlattr/">
+                <span class="tf-title">将字典转换为 HTML 属性：xmlattr</span>
+                <code class="tf-fn">xmlattr</code>
+              </a>
+              <span class="tf-desc">将字典转换为 XML/HTML 属性字符串。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="type">
+          <h3 id="type">
+<iconify-icon inline icon="mdi:swap-horizontal"></iconify-icon> 类型转换 <a class="title-link" name="-15" href="#-15"></a>
+</h3>
+<p>这些模板函数在文本、数字和其他类型之间转换值，并让您可以检查值当前的类型。每当您需要将传感器状态转换为数字进行数学运算，或在处理数据之前验证其结构时，都可以使用它们。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="add 为数值添加：add" data-desc="将指定的数值加到一个数值上，如果转换失败可返回可选的默认值。">
+              <a href="/home-assistant/template-functions/add/">
+                <span class="tf-title">为数值添加：add</span>
+                <code class="tf-fn">add</code>
+              </a>
+              <span class="tf-desc">将指定的数值加到一个数值上，如果转换失败可返回可选的默认值。</span>
+            </li>
+<li class="tf-item" data-title="bool 转换为布尔值：bool" data-desc="将值转换为布尔值（true/false），并可在转换失败时提供可选的默认值。">
+              <a href="/home-assistant/template-functions/bool/">
+                <span class="tf-title">转换为布尔值：bool</span>
+                <code class="tf-fn">bool</code>
+              </a>
+              <span class="tf-desc">将值转换为布尔值（true/false），并可在转换失败时提供可选的默认值。</span>
+            </li>
+<li class="tf-item" data-title="boolean 测试是否为布尔值：boolean" data-desc="测试某个值是否为布尔类型。">
+              <a href="/home-assistant/template-functions/boolean_test/">
+                <span class="tf-title">测试是否为布尔值：boolean</span>
+                <code class="tf-fn">boolean</code>
+              </a>
+              <span class="tf-desc">测试某个值是否为布尔类型。</span>
+            </li>
+<li class="tf-item" data-title="callable 测试是否可调用：callable" data-desc="测试一个值是否可调用（即函数或方法）。">
+              <a href="/home-assistant/template-functions/callable/">
+                <span class="tf-title">测试是否可调用：callable</span>
+                <code class="tf-fn">callable</code>
+              </a>
+              <span class="tf-desc">测试一个值是否可调用（即函数或方法）。</span>
+            </li>
+<li class="tf-item" data-title="default 设置默认值：default" data-desc="如果变量未定义，则提供回退值。可选地还会替换 none、空值和 false 值。">
+              <a href="/home-assistant/template-functions/default/">
+                <span class="tf-title">设置默认值：default</span>
+                <code class="tf-fn">default</code>
+              </a>
+              <span class="tf-desc">如果变量未定义，则提供回退值。可选地还会替换 none、空值和 false 值。</span>
+            </li>
+<li class="tf-item" data-title="defined 测试是否已定义：defined" data-desc="测试某个变量是否已定义（而非未定义）。">
+              <a href="/home-assistant/template-functions/defined/">
+                <span class="tf-title">测试是否已定义：defined</span>
+                <code class="tf-fn">defined</code>
+              </a>
+              <span class="tf-desc">测试某个变量是否已定义（而非未定义）。</span>
+            </li>
+<li class="tf-item" data-title="false 测试是否为 false：false" data-desc="测试某个值是否为 false。">
+              <a href="/home-assistant/template-functions/false_test/">
+                <span class="tf-title">测试是否为 false：false</span>
+                <code class="tf-fn">false</code>
+              </a>
+              <span class="tf-desc">测试某个值是否为 false。</span>
+            </li>
+<li class="tf-item" data-title="float 转换为浮点数：float" data-desc="将值转换为浮点数，转换失败时可返回可选的默认值。">
+              <a href="/home-assistant/template-functions/float/">
+                <span class="tf-title">转换为浮点数：float</span>
+                <code class="tf-fn">float</code>
+              </a>
+              <span class="tf-desc">将值转换为浮点数，转换失败时可返回可选的默认值。</span>
+            </li>
+<li class="tf-item" data-title="float 测试是否为 float：float" data-desc="测试某个值是否为浮点数类型。">
+              <a href="/home-assistant/template-functions/float_test/">
+                <span class="tf-title">测试是否为 float：float</span>
+                <code class="tf-fn">float</code>
+              </a>
+              <span class="tf-desc">测试某个值是否为浮点数类型。</span>
+            </li>
+<li class="tf-item" data-title="in 测试是否在序列中：in" data-desc="测试某个值是否包含在序列中。">
+              <a href="/home-assistant/template-functions/in_test/">
+                <span class="tf-title">测试是否在序列中：in</span>
+                <code class="tf-fn">in</code>
+              </a>
+              <span class="tf-desc">测试某个值是否包含在序列中。</span>
+            </li>
+<li class="tf-item" data-title="int 转换为整数：int" data-desc="将值转换为整数，转换失败时可返回可选的默认值。">
+              <a href="/home-assistant/template-functions/int/">
+                <span class="tf-title">转换为整数：int</span>
+                <code class="tf-fn">int</code>
+              </a>
+              <span class="tf-desc">将值转换为整数，转换失败时可返回可选的默认值。</span>
+            </li>
+<li class="tf-item" data-title="integer 测试是否为整数：integer" data-desc="测试某个值是否为整数类型。">
+              <a href="/home-assistant/template-functions/integer_test/">
+                <span class="tf-title">测试是否为整数：integer</span>
+                <code class="tf-fn">integer</code>
+              </a>
+              <span class="tf-desc">测试某个值是否为整数类型。</span>
+            </li>
+<li class="tf-item" data-title="is_defined 要求值已定义：is_defined" data-desc="如果值未定义则强制产生模板错误，确保变量在使用前已存在。">
+              <a href="/home-assistant/template-functions/is_defined/">
+                <span class="tf-title">要求值已定义：is_defined</span>
+                <code class="tf-fn">is_defined</code>
+              </a>
+              <span class="tf-desc">如果值未定义则强制产生模板错误，确保变量在使用前已存在。</span>
+            </li>
+<li class="tf-item" data-title="is_number 测试值是否为数字：is_number" data-desc="测试某个值是否可以转换为有限数字。">
+              <a href="/home-assistant/template-functions/is_number/">
+                <span class="tf-title">测试值是否为数字：is_number</span>
+                <code class="tf-fn">is_number</code>
+              </a>
+              <span class="tf-desc">测试某个值是否可以转换为有限数字。</span>
+            </li>
+<li class="tf-item" data-title="iterable 测试是否可迭代：iterable" data-desc="测试一个值是否可迭代。">
+              <a href="/home-assistant/template-functions/iterable/">
+                <span class="tf-title">测试是否可迭代：iterable</span>
+                <code class="tf-fn">iterable</code>
+              </a>
+              <span class="tf-desc">测试一个值是否可迭代。</span>
+            </li>
+<li class="tf-item" data-title="list 转换为列表：list" data-desc="将值转换为列表。">
+              <a href="/home-assistant/template-functions/list/">
+                <span class="tf-title">转换为列表：list</span>
+                <code class="tf-fn">list</code>
+              </a>
+              <span class="tf-desc">将值转换为列表。</span>
+            </li>
+<li class="tf-item" data-title="list test if list: list" data-desc="测试一个值是否为列表。">
+              <a href="/home-assistant/template-functions/list_test/">
+                <span class="tf-title">Test if list</span>
+                <code class="tf-fn">list</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为列表。</span>
+            </li>
+<li class="tf-item" data-title="mapping test if mapping: mapping" data-desc="测试一个值是否为映射（mapping，字典）。">
+              <a href="/home-assistant/template-functions/mapping/">
+                <span class="tf-title">Test if mapping</span>
+                <code class="tf-fn">mapping</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为映射（mapping，字典）。</span>
+            </li>
+<li class="tf-item" data-title="multiply 数值相乘：multiply" data-desc="将数值乘以指定的量，转换失败时可返回可选的默认值。">
+              <a href="/home-assistant/template-functions/multiply/">
+                <span class="tf-title">数值相乘：multiply</span>
+                <code class="tf-fn">multiply</code>
+              </a>
+              <span class="tf-desc">将数值乘以指定的量，转换失败时可返回可选的默认值。</span>
+            </li>
+<li class="tf-item" data-title="none test if none: none" data-desc="测试一个值是否为 none。">
+              <a href="/home-assistant/template-functions/none/">
+                <span class="tf-title">Test if none</span>
+                <code class="tf-fn">none</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为 None。</span>
+            </li>
+<li class="tf-item" data-title="number test if number: number" data-desc="测试一个值是否为数字（整数或浮点数）。">
+              <a href="/home-assistant/template-functions/number_test/">
+                <span class="tf-title">Test if number</span>
+                <code class="tf-fn">number</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为数字（整数或浮点数）。</span>
+            </li>
+<li class="tf-item" data-title="round 对数字进行四舍五入：round" data-desc="使用多种舍入方法将数值四舍五入到指定的小数位数。">
+              <a href="/home-assistant/template-functions/round/">
+                <span class="tf-title">对数字进行四舍五入：round</span>
+                <code class="tf-fn">round</code>
+              </a>
+              <span class="tf-desc">使用多种舍入方法将数值四舍五入到指定的小数位数。</span>
+            </li>
+<li class="tf-item" data-title="sameas 测试同一对象：sameas" data-desc="测试一个值是否与另一个值是同一对象（同一性检查）。">
+              <a href="/home-assistant/template-functions/sameas/">
+                <span class="tf-title">测试同一对象：sameas</span>
+                <code class="tf-fn">sameas</code>
+              </a>
+              <span class="tf-desc">测试一个值是否与另一个值是同一对象（同一性检查）。</span>
+            </li>
+<li class="tf-item" data-title="sequence sequence 测试" data-desc="测试一个值是否为序列（sequence，列表、元组、字符串或字典）。">
+              <a href="/home-assistant/template-functions/sequence/">
+                <span class="tf-title">sequence 测试</span>
+                <code class="tf-fn">sequence</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为序列（sequence，列表、元组、字符串或字典）。</span>
+            </li>
+<li class="tf-item" data-title="set 测试是否为集合：set" data-desc="测试一个值是否为集合（set）。">
+              <a href="/home-assistant/template-functions/set_test/">
+                <span class="tf-title">测试是否为集合：set</span>
+                <code class="tf-fn">set</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为集合（set）。</span>
+            </li>
+<li class="tf-item" data-title="string 转换为字符串：string" data-desc="将一个值转换为其字符串表示形式。">
+              <a href="/home-assistant/template-functions/string/">
+                <span class="tf-title">转换为字符串：string</span>
+                <code class="tf-fn">string</code>
+              </a>
+              <span class="tf-desc">将一个值转换为其字符串表示形式。</span>
+            </li>
+<li class="tf-item" data-title="string 测试是否为字符串：string" data-desc="测试一个值是否为字符串类型。">
+              <a href="/home-assistant/template-functions/string_test/">
+                <span class="tf-title">测试是否为字符串：string</span>
+                <code class="tf-fn">string</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为字符串类型。</span>
+            </li>
+<li class="tf-item" data-title="string_like 测试类字符串：string_like" data-desc="测试一个值是否为字符串、bytes 或 bytearray。">
+              <a href="/home-assistant/template-functions/string_like/">
+                <span class="tf-title">测试类字符串：string_like</span>
+                <code class="tf-fn">string_like</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为字符串、bytes 或 bytearray。</span>
+            </li>
+<li class="tf-item" data-title="timedelta test if timedelta: timedelta" data-desc="测试某个值是否为 timedelta。">
+              <a href="/home-assistant/template-functions/timedelta_test/">
+                <span class="tf-title">Test if timedelta</span>
+                <code class="tf-fn">timedelta</code>
+              </a>
+              <span class="tf-desc">测试某个值是否为 timedelta。</span>
+            </li>
+<li class="tf-item" data-title="tojson 序列化为 json：tojson" data-desc="将值序列化为 json 格式的字符串。">
+              <a href="/home-assistant/template-functions/tojson/">
+                <span class="tf-title">序列化为 JSON：tojson</span>
+                <code class="tf-fn">tojson</code>
+              </a>
+              <span class="tf-desc">将值序列化为 JSON 格式的字符串。</span>
+            </li>
+<li class="tf-item" data-title="true 测试是否为真：true" data-desc="测试一个值是否为 true。">
+              <a href="/home-assistant/template-functions/true_test/">
+                <span class="tf-title">测试是否为真：true</span>
+                <code class="tf-fn">true</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为 true。</span>
+            </li>
+<li class="tf-item" data-title="tuple test if tuple: tuple" data-desc="测试一个值是否为元组（tuple）。">
+              <a href="/home-assistant/template-functions/tuple_test/">
+                <span class="tf-title">Test if tuple</span>
+                <code class="tf-fn">tuple</code>
+              </a>
+              <span class="tf-desc">测试一个值是否为元组（tuple）。</span>
+            </li>
+<li class="tf-item" data-title="typeof 获取值的类型：typeof" data-desc="以字符串形式返回值的类型名称。">
+              <a href="/home-assistant/template-functions/typeof/">
+                <span class="tf-title">获取值的类型：typeof</span>
+                <code class="tf-fn">typeof</code>
+              </a>
+              <span class="tf-desc">以字符串形式返回值的类型名称。</span>
+            </li>
+<li class="tf-item" data-title="undefined 测试是否未定义：undefined" data-desc="测试变量是否未定义。">
+              <a href="/home-assistant/template-functions/undefined/">
+                <span class="tf-title">测试是否未定义：undefined</span>
+                <code class="tf-fn">undefined</code>
+              </a>
+              <span class="tf-desc">测试变量是否未定义。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-no-results" style="display:none">
+        <div class="alert alert-note"><p class="alert-content">没有与您的搜索匹配的模板函数。</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var searchEl = document.getElementById('search');
+  var categories = document.querySelectorAll('.tf-category');
+  var noResults = document.querySelector('.tf-no-results');
+
+  function applyFilter() {
+    var search = searchEl.value.toLowerCase().trim();
+    var visibleCount = 0;
+
+    categories.forEach(function (cat) {
+      var catVisible = false;
+
+      cat.querySelectorAll('.tf-item').forEach(function (row) {
+        var title = row.getAttribute('data-title');
+        var desc = row.getAttribute('data-desc');
+
+        if (!search || title.indexOf(search) !== -1 || desc.indexOf(search) !== -1) {
+          row.classList.remove('hidden');
+          catVisible = true;
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      if (catVisible) {
+        cat.classList.remove('hidden');
+      } else {
+        cat.classList.add('hidden');
+      }
+    });
+
+    noResults.style.display = visibleCount === 0 ? '' : 'none';
+  }
+
+  var debounceTimer;
+  searchEl.addEventListener('input', function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(applyFilter, 200);
+  });
+
+  setTimeout(function () { searchEl.focus(); }, 1);
+})();
+</script>
+
+<noscript>
+  <ul>
+<li>
+<a href="/home-assistant/template-functions/abs/"><code>abs</code></a> - 返回一个数字的绝对值。</li>
+<li>
+<a href="/home-assistant/template-functions/acos/"><code>acos</code></a> - 返回一个值的反余弦（arc cosine），单位为弧度。</li>
+<li>
+<a href="/home-assistant/template-functions/add/"><code>add</code></a> - 将指定的数值加到一个数值上，如果转换失败可返回可选的默认值。</li>
+<li>
+<a href="/home-assistant/template-functions/apply/"><code>apply</code></a> - 以某个值作为参数调用函数，让你可以把任意函数传入需要过滤器（filter）的地方。</li>
+<li>
+<a href="/home-assistant/template-functions/area_devices/"><code>area_devices</code></a> - 返回与给定区域关联的设备 ID 列表。</li>
+<li>
+<a href="/home-assistant/template-functions/area_entities/"><code>area_entities</code></a> - 返回与给定区域关联的实体 ID 列表。</li>
+<li>
+<a href="/home-assistant/template-functions/area_id/"><code>area_id</code></a> - 返回给定区域名称、实体 ID 或设备 ID 的区域 ID。</li>
+<li>
+<a href="/home-assistant/template-functions/area_name/"><code>area_name</code></a> - 根据区域 ID、实体 ID 或设备 ID 返回区域名称。</li>
+<li>
+<a href="/home-assistant/template-functions/areas/"><code>areas</code></a> - 返回你的 Home Assistant 实例中所有区域 ID 的列表。</li>
+<li>
+<a href="/home-assistant/template-functions/as_datetime/"><code>as_datetime</code></a> - 将字符串或时间戳转换为日期时间对象。</li>
+<li>
+<a href="/home-assistant/template-functions/as_function/"><code>as_function</code></a> - 将模板宏转换为可复用的函数，你可以将其传递给 map、select 和 reject。</li>
+<li>
+<a href="/home-assistant/template-functions/as_local/"><code>as_local</code></a> - 将 datetime 对象转换到您的本地时区。</li>
+<li>
+<a href="/home-assistant/template-functions/as_timedelta/"><code>as_timedelta</code></a> - 将 ISO 8601 持续时间字符串解析为 timedelta 对象。</li>
+<li>
+<a href="/home-assistant/template-functions/as_timestamp/"><code>as_timestamp</code></a> - 将日期时间对象或字符串转换为 UNIX 时间戳。</li>
+<li>
+<a href="/home-assistant/template-functions/asin/"><code>asin</code></a> - 返回某个值的反正弦（逆正弦），单位为弧度。</li>
+<li>
+<a href="/home-assistant/template-functions/atan/"><code>atan</code></a> - 返回一个值的反正切（逆正切），单位为弧度。</li>
+<li>
+<a href="/home-assistant/template-functions/atan2/"><code>atan2</code></a> - 返回 y/x 的四象限反正切值，单位为弧度。</li>
+<li>
+<a href="/home-assistant/template-functions/attr/"><code>attr</code></a> - 当属性名来自变量时，从对象中读取该属性。</li>
+<li>
+<a href="/home-assistant/template-functions/average/"><code>average</code></a> - 计算一组数值的算术平均值。</li>
+<li>
+<a href="/home-assistant/template-functions/base64_decode/"><code>base64_decode</code></a> - 解码 base64 编码的字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/base64_encode/"><code>base64_encode</code></a> - 将字符串或字节编码为 base64 字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/batch/"><code>batch</code></a> - 将列表拆分为指定大小的较小批次。</li>
+<li>
+<a href="/home-assistant/template-functions/bitwise_and/"><code>bitwise_and</code></a> - 对两个值执行按位与运算。</li>
+<li>
+<a href="/home-assistant/template-functions/bitwise_or/"><code>bitwise_or</code></a> - 对两个值执行按位 OR 运算。</li>
+<li>
+<a href="/home-assistant/template-functions/bitwise_xor/"><code>bitwise_xor</code></a> - 对两个值执行按位异或（XOR，exclusive OR）运算。</li>
+<li>
+<a href="/home-assistant/template-functions/bool/"><code>bool</code></a> - 将值转换为布尔值（true/false），并可在转换失败时提供可选的默认值。</li>
+<li>
+<a href="/home-assistant/template-functions/boolean_test/"><code>boolean</code></a> - 测试某个值是否为布尔类型。</li>
+<li>
+<a href="/home-assistant/template-functions/callable/"><code>callable</code></a> - 测试一个值是否可调用（即函数或方法）。</li>
+<li>
+<a href="/home-assistant/template-functions/capitalize/"><code>capitalize</code></a> - 将字符串的首字符转换为大写，并将其余字符转换为小写。</li>
+<li>
+<a href="/home-assistant/template-functions/center/"><code>center</code></a> - 将字符串在给定宽度的字段中居中，并用空格填充。</li>
+<li>
+<a href="/home-assistant/template-functions/clamp/"><code>clamp</code></a> - 将数值限制在最小值和最大值之间。</li>
+<li>
+<a href="/home-assistant/template-functions/closest/"><code>closest</code></a> - 查找距离给定位置、家庭或其他实体最近的实体。</li>
+<li>
+<a href="/home-assistant/template-functions/combine/"><code>combine</code></a> - 将多个字典合并为一个。</li>
+<li>
+<a href="/home-assistant/template-functions/config_entry_attr/"><code>config_entry_attr</code></a> - 从配置条目中获取特定属性。</li>
+<li>
+<a href="/home-assistant/template-functions/config_entry_id/"><code>config_entry_id</code></a> - 从实体 ID 获取配置条目 ID。</li>
+<li>
+<a href="/home-assistant/template-functions/contains/"><code>contains</code></a> - 测试一个值是否包含另一个值。适用于字符串、列表和字典。</li>
+<li>
+<a href="/home-assistant/template-functions/cos/"><code>cos</code></a> - 返回以弧度表示的值的余弦。</li>
+<li>
+<a href="/home-assistant/template-functions/cycler/"><code>cycler</code></a> - 创建一个可在值列表之间循环的对象。适用于在循环中交替使用不同的值。</li>
+<li>
+<a href="/home-assistant/template-functions/datetime_test/"><code>datetime</code></a> - 测试一个值是否为 datetime。</li>
+<li>
+<a href="/home-assistant/template-functions/default/"><code>default</code></a> - 如果变量未定义，则提供回退值。可选地还会替换 none、空值和 false 值。</li>
+<li>
+<a href="/home-assistant/template-functions/defined/"><code>defined</code></a> - 测试某个变量是否已定义（而非未定义）。</li>
+<li>
+<a href="/home-assistant/template-functions/device_attr/"><code>device_attr</code></a> - 返回设备中特定属性的值。</li>
+<li>
+<a href="/home-assistant/template-functions/device_entities/"><code>device_entities</code></a> - 返回与给定设备关联的实体 ID 列表。</li>
+<li>
+<a href="/home-assistant/template-functions/device_id/"><code>device_id</code></a> - 返回给定实体 ID 或设备名称对应的设备 ID。</li>
+<li>
+<a href="/home-assistant/template-functions/device_name/"><code>device_name</code></a> - 根据设备 ID 或实体 ID 返回设备名称。</li>
+<li>
+<a href="/home-assistant/template-functions/dict/"><code>dict</code></a> - 从关键字参数创建字典。</li>
+<li>
+<a href="/home-assistant/template-functions/dictsort/"><code>dictsort</code></a> - 按字典的键或值对字典排序，返回键/值对列表。</li>
+<li>
+<a href="/home-assistant/template-functions/difference/"><code>difference</code></a> - 返回在第一个列表中但不在第二个列表中的项（集合差集）。</li>
+<li>
+<a href="/home-assistant/template-functions/distance/"><code>distance</code></a> - 计算两点之间或从家出发的距离，单位为公里或英里。</li>
+<li>
+<a href="/home-assistant/template-functions/divisibleby/"><code>divisibleby</code></a> - 测试一个数字是否能被另一个数字整除。</li>
+<li>
+<a href="/home-assistant/template-functions/e/"><code>e</code></a> - 数学常数 e（欧拉数），约等于 2.71828。</li>
+<li>
+<a href="/home-assistant/template-functions/entity_name/"><code>entity_name</code></a> - 根据实体 ID 获取实体名称，不包含其设备的名称。</li>
+<li>
+<a href="/home-assistant/template-functions/eq/"><code>eq</code></a> - 测试两个值是否相等。也称为 equalto 或 ==。</li>
+<li>
+<a href="/home-assistant/template-functions/escape/"><code>escape</code></a> - 转义字符串中的 HTML 特殊字符，使其以字面文本形式显示。</li>
+<li>
+<a href="/home-assistant/template-functions/even/"><code>even</code></a> - 测试一个数字是否为偶数。</li>
+<li>
+<a href="/home-assistant/template-functions/expand/"><code>expand</code></a> - 将组和地理位置区域展开为单个实体状态对象的列表。</li>
+<li>
+<a href="/home-assistant/template-functions/false_test/"><code>false</code></a> - 测试某个值是否为 false。</li>
+<li>
+<a href="/home-assistant/template-functions/filesizeformat/"><code>filesizeformat</code></a> - 将字节数格式化为人类可读的文件大小字符串，例如 1.2 MB。</li>
+<li>
+<a href="/home-assistant/template-functions/first/"><code>first</code></a> - 返回列表的第一项或字符串的第一个字符。</li>
+<li>
+<a href="/home-assistant/template-functions/flatten/"><code>flatten</code></a> - 将嵌套列表展平为单个扁平列表。</li>
+<li>
+<a href="/home-assistant/template-functions/float/"><code>float</code></a> - 将值转换为浮点数，转换失败时可返回可选的默认值。</li>
+<li>
+<a href="/home-assistant/template-functions/float_test/"><code>float</code></a> - 测试某个值是否为浮点数类型。</li>
+<li>
+<a href="/home-assistant/template-functions/floor_areas/"><code>floor_areas</code></a> - 返回属于给定楼层的区域 ID 列表。</li>
+<li>
+<a href="/home-assistant/template-functions/floor_entities/"><code>floor_entities</code></a> - 返回指定楼层上所有实体的实体 ID 列表。</li>
+<li>
+<a href="/home-assistant/template-functions/floor_id/"><code>floor_id</code></a> - 根据给定的楼层名称、区域名称、设备 ID 或实体 ID 返回对应的楼层 ID。</li>
+<li>
+<a href="/home-assistant/template-functions/floor_name/"><code>floor_name</code></a> - 根据楼层 ID、区域名称、设备 ID 或实体 ID 返回楼层的名称。</li>
+<li>
+<a href="/home-assistant/template-functions/floors/"><code>floors</code></a> - 返回 Home Assistant 实例中所有楼层 ID 的列表。</li>
+<li>
+<a href="/home-assistant/template-functions/forceescape/"><code>forceescape</code></a> - 转义 HTML 特殊字符，即使字符串已被标记为安全。</li>
+<li>
+<a href="/home-assistant/template-functions/format/"><code>format</code></a> - 使用 %s、%d、%f 等 printf 风格的占位符格式化字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/from_hex/"><code>from_hex</code></a> - 将十六进制字符串解码为字节。</li>
+<li>
+<a href="/home-assistant/template-functions/from_json/"><code>from_json</code></a> - 将 JSON 字符串解析为 Python 对象。</li>
+<li>
+<a href="/home-assistant/template-functions/ge/"><code>ge</code></a> - 测试一个值是否大于或等于另一个值。也称为 &gt;=。</li>
+<li>
+<a href="/home-assistant/template-functions/groupby/"><code>groupby</code></a> - 按共同属性对项目列表进行分组，生成 (grouper, list) 对的列表。</li>
+<li>
+<a href="/home-assistant/template-functions/gt/"><code>gt</code></a> - 测试一个值是否大于另一个值。也称为 greaterthan 或 &gt;。</li>
+<li>
+<a href="/home-assistant/template-functions/has_value/"><code>has_value</code></a> - 测试实体是否存在并具有有效状态（不是 unavailable 或 unknown）。</li>
+<li>
+<a href="/home-assistant/template-functions/iif/"><code>iif</code></a> - 在单个表达式中实现基本 if/else 逻辑的简写方式。</li>
+<li>
+<a href="/home-assistant/template-functions/in_test/"><code>in</code></a> - 测试某个值是否包含在序列中。</li>
+<li>
+<a href="/home-assistant/template-functions/indent/"><code>indent</code></a> - 按给定的空格数缩进文本，并可为第一行和空行提供选项。</li>
+<li>
+<a href="/home-assistant/template-functions/int/"><code>int</code></a> - 将值转换为整数，转换失败时可返回可选的默认值。</li>
+<li>
+<a href="/home-assistant/template-functions/integer_test/"><code>integer</code></a> - 测试某个值是否为整数类型。</li>
+<li>
+<a href="/home-assistant/template-functions/integration_entities/"><code>integration_entities</code></a> - 返回与某个集成或配置条目关联的实体 ID 列表。</li>
+<li>
+<a href="/home-assistant/template-functions/intersect/"><code>intersect</code></a> - 返回两个列表中共同的项（集合交集）。</li>
+<li>
+<a href="/home-assistant/template-functions/is_defined/"><code>is_defined</code></a> - 如果值未定义则强制产生模板错误，确保变量在使用前已存在。</li>
+<li>
+<a href="/home-assistant/template-functions/is_device_attr/"><code>is_device_attr</code></a> - 测试设备的特定属性是否具有给定的值。</li>
+<li>
+<a href="/home-assistant/template-functions/is_hidden_entity/"><code>is_hidden_entity</code></a> - 测试一个实体（entity）是否在实体注册表中处于隐藏状态。</li>
+<li>
+<a href="/home-assistant/template-functions/is_number/"><code>is_number</code></a> - 测试某个值是否可以转换为有限数字。</li>
+<li>
+<a href="/home-assistant/template-functions/is_state/"><code>is_state</code></a> - 测试实体（entity）是否处于特定状态。</li>
+<li>
+<a href="/home-assistant/template-functions/is_state_attr/"><code>is_state_attr</code></a> - 测试实体（entity）的特定属性是否具有给定值。</li>
+<li>
+<a href="/home-assistant/template-functions/issue/"><code>issue</code></a> - 按集成域和问题 ID 返回特定修复问题；如果不存在，则返回 None。</li>
+<li>
+<a href="/home-assistant/template-functions/issues/"><code>issues</code></a> - 返回 Home Assistant 中所有当前的修复问题，包括已忽略的问题。</li>
+<li>
+<a href="/home-assistant/template-functions/items/"><code>items</code></a> - 以元组列表的形式返回字典中的键/值对。</li>
+<li>
+<a href="/home-assistant/template-functions/iterable/"><code>iterable</code></a> - 测试一个值是否可迭代。</li>
+<li>
+<a href="/home-assistant/template-functions/join/"><code>join</code></a> - 将值列表连接为单个字符串，每个元素之间使用分隔符。</li>
+<li>
+<a href="/home-assistant/template-functions/joiner/"><code>joiner</code></a> - 创建一个辅助元素，用分隔符连接循环迭代，首次调用时返回空字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/label_areas/"><code>label_areas</code></a> - 返回已分配特定标签的区域 ID 列表。</li>
+<li>
+<a href="/home-assistant/template-functions/label_description/"><code>label_description</code></a> - 根据标签 ID 返回标签的描述。</li>
+<li>
+<a href="/home-assistant/template-functions/label_devices/"><code>label_devices</code></a> - 返回已分配特定标签的设备 ID 列表。</li>
+<li>
+<a href="/home-assistant/template-functions/label_entities/"><code>label_entities</code></a> - 返回被分配了特定标签的实体 ID 列表。</li>
+<li>
+<a href="/home-assistant/template-functions/label_id/"><code>label_id</code></a> - 返回给定标签名称对应的标签 ID。</li>
+<li>
+<a href="/home-assistant/template-functions/label_name/"><code>label_name</code></a> - 根据标签 ID 返回标签的名称。</li>
+<li>
+<a href="/home-assistant/template-functions/labels/"><code>labels</code></a> - 返回所有标签 ID 的列表，或分配给特定实体、设备或区域的标签。</li>
+<li>
+<a href="/home-assistant/template-functions/last/"><code>last</code></a> - 返回列表的最后一项或字符串的最后一个字符。</li>
+<li>
+<a href="/home-assistant/template-functions/le/"><code>le</code></a> - 测试一个值是否小于或等于另一个值。也称为 &lt;=。</li>
+<li>
+<a href="/home-assistant/template-functions/length/"><code>length</code></a> - 返回列表中的项数、字符串中的字符数或字典中的键数。也可以使用 count。</li>
+<li>
+<a href="/home-assistant/template-functions/lipsum/"><code>lipsum</code></a> - 生成 lorem ipsum 占位文本。可用于测试和原型设计模板。</li>
+<li>
+<a href="/home-assistant/template-functions/list/"><code>list</code></a> - 将值转换为列表。</li>
+<li>
+<a href="/home-assistant/template-functions/list_test/"><code>list</code></a> - 测试一个值是否为列表。</li>
+<li>
+<a href="/home-assistant/template-functions/log/"><code>log</code></a> - 返回一个值的对数，可指定底数（默认为自然对数）。</li>
+<li>
+<a href="/home-assistant/template-functions/lower/"><code>lower</code></a> - 将字符串中的所有字符转换为小写。</li>
+<li>
+<a href="/home-assistant/template-functions/lt/"><code>lt</code></a> - 测试一个值是否小于另一个值。也称为 lessthan 或 &lt;。</li>
+<li>
+<a href="/home-assistant/template-functions/map/"><code>map</code></a> - 对列表中的每个项目应用过滤器，或从每个项目中提取属性。</li>
+<li>
+<a href="/home-assistant/template-functions/mapping/"><code>mapping</code></a> - 测试一个值是否为映射（mapping，字典）。</li>
+<li>
+<a href="/home-assistant/template-functions/match/"><code>match</code></a> - 模板测试，检查字符串是否在开头匹配正则表达式。</li>
+<li>
+<a href="/home-assistant/template-functions/max/"><code>max</code></a> - 返回一组值中的最大值。</li>
+<li>
+<a href="/home-assistant/template-functions/md5/"><code>md5</code></a> - 计算字符串的 MD5 哈希值。</li>
+<li>
+<a href="/home-assistant/template-functions/median/"><code>median</code></a> - 计算一组数值的统计中位数（中间值）。</li>
+<li>
+<a href="/home-assistant/template-functions/merge_response/"><code>merge_response</code></a> - 将动作响应字典合并为一个扁平列表。</li>
+<li>
+<a href="/home-assistant/template-functions/min/"><code>min</code></a> - 返回一组值中的最小值。</li>
+<li>
+<a href="/home-assistant/template-functions/multiply/"><code>multiply</code></a> - 将数值乘以指定的量，转换失败时可返回可选的默认值。</li>
+<li>
+<a href="/home-assistant/template-functions/namespace/"><code>namespace</code></a> - 创建一个可变的命名空间对象，用于在模板中的循环作用域之间存储变量。</li>
+<li>
+<a href="/home-assistant/template-functions/ne/"><code>ne</code></a> - 测试两个值是否不相等。也称为 !=。</li>
+<li>
+<a href="/home-assistant/template-functions/none/"><code>none</code></a> - 测试一个值是否为 None。</li>
+<li>
+<a href="/home-assistant/template-functions/now/"><code>now</code></a> - 返回您所在本地时区的当前日期和时间。</li>
+<li>
+<a href="/home-assistant/template-functions/number_test/"><code>number</code></a> - 测试一个值是否为数字（整数或浮点数）。</li>
+<li>
+<a href="/home-assistant/template-functions/odd/"><code>odd</code></a> - 测试一个数字是否为奇数。</li>
+<li>
+<a href="/home-assistant/template-functions/ord/"><code>ord</code></a> - 返回单个字符的 Unicode 码点。</li>
+<li>
+<a href="/home-assistant/template-functions/ordinal/"><code>ordinal</code></a> - 将数字转换为其序数词字符串表示形式（1st、2nd、3rd 等等）。</li>
+<li>
+<a href="/home-assistant/template-functions/pack/"><code>pack</code></a> - 使用 Python struct 格式字符串将值打包为字节。</li>
+<li>
+<a href="/home-assistant/template-functions/pi/"><code>pi</code></a> - 数学常数 pi，约等于 3.14159。</li>
+<li>
+<a href="/home-assistant/template-functions/pprint/"><code>pprint</code></a> - 以易读的格式美化输出值，便于调试模板。</li>
+<li>
+<a href="/home-assistant/template-functions/random/"><code>random</code></a> - 从列表中随机选择一个值。每次模板求值时都会返回不同的值。</li>
+<li>
+<a href="/home-assistant/template-functions/range/"><code>range</code></a> - 生成一个数字序列，类似于 Python 的 range()。常用于循环特定次数。</li>
+<li>
+<a href="/home-assistant/template-functions/regex_findall/"><code>regex_findall</code></a> - 查找字符串中正则表达式模式的所有匹配项，并以列表形式返回。</li>
+<li>
+<a href="/home-assistant/template-functions/regex_findall_index/"><code>regex_findall_index</code></a> - 查找正则表达式模式的所有匹配项，并返回指定索引处的匹配。</li>
+<li>
+<a href="/home-assistant/template-functions/regex_match/"><code>regex_match</code></a> - 测试字符串是否在开头匹配正则表达式模式。</li>
+<li>
+<a href="/home-assistant/template-functions/regex_replace/"><code>regex_replace</code></a> - 替换字符串中所有匹配正则表达式模式的内容。</li>
+<li>
+<a href="/home-assistant/template-functions/regex_search/"><code>regex_search</code></a> - 在字符串中的任意位置搜索正则表达式模式。</li>
+<li>
+<a href="/home-assistant/template-functions/reject/"><code>reject</code></a> - 过滤列表，移除通过给定测试的条目。与 select 相反。</li>
+<li>
+<a href="/home-assistant/template-functions/rejectattr/"><code>rejectattr</code></a> - 过滤一个列表，移除指定属性通过测试的条目。selectattr 的反向操作。</li>
+<li>
+<a href="/home-assistant/template-functions/relative_time/"><code>relative_time</code></a> - 返回一个人类可读的字符串，描述某个日期时间距今多久。</li>
+<li>
+<a href="/home-assistant/template-functions/remap/"><code>remap</code></a> - 将一个数值从一个数字范围重新映射到另一个范围，支持可选的步进和边界处理。</li>
+<li>
+<a href="/home-assistant/template-functions/replace/"><code>replace</code></a> - 将子字符串的所有出现替换为另一个字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/reverse/"><code>reverse</code></a> - 反转列表中条目的顺序或字符串中字符的顺序。</li>
+<li>
+<a href="/home-assistant/template-functions/round/"><code>round</code></a> - 使用多种舍入方法将数值四舍五入到指定的小数位数。</li>
+<li>
+<a href="/home-assistant/template-functions/safe/"><code>safe</code></a> - 将字符串标记为安全 HTML，使后续的 escape 过滤器对其不做更改。</li>
+<li>
+<a href="/home-assistant/template-functions/sameas/"><code>sameas</code></a> - 测试一个值是否与另一个值是同一对象（同一性检查）。</li>
+<li>
+<a href="/home-assistant/template-functions/search/"><code>search</code></a> - 检查字符串中任意位置是否包含正则表达式模式的模板测试。</li>
+<li>
+<a href="/home-assistant/template-functions/select/"><code>select</code></a> - 筛选列表，仅保留通过给定测试的条目。</li>
+<li>
+<a href="/home-assistant/template-functions/selectattr/"><code>selectattr</code></a> - 筛选列表，仅保留指定属性通过测试的条目。</li>
+<li>
+<a href="/home-assistant/template-functions/sequence/"><code>sequence</code></a> - 测试一个值是否为序列（sequence，列表、元组、字符串或字典）。</li>
+<li>
+<a href="/home-assistant/template-functions/set/"><code>set</code></a> - 将可迭代对象转换为集合，去除重复值。</li>
+<li>
+<a href="/home-assistant/template-functions/set_test/"><code>set</code></a> - 测试一个值是否为集合（set）。</li>
+<li>
+<a href="/home-assistant/template-functions/sha1/"><code>sha1</code></a> - 计算字符串的 SHA1 哈希值。</li>
+<li>
+<a href="/home-assistant/template-functions/sha256/"><code>sha256</code></a> - 计算字符串的 SHA256 哈希值。</li>
+<li>
+<a href="/home-assistant/template-functions/sha512/"><code>sha512</code></a> - 计算字符串的 SHA512 哈希值。</li>
+<li>
+<a href="/home-assistant/template-functions/shuffle/"><code>shuffle</code></a> - 随机打乱列表中的项目顺序。</li>
+<li>
+<a href="/home-assistant/template-functions/sin/"><code>sin</code></a> - 返回以弧度表示的值的正弦。</li>
+<li>
+<a href="/home-assistant/template-functions/slice/"><code>slice</code></a> - 将一个列表切分为指定数量的、大小大致相等的子列表。</li>
+<li>
+<a href="/home-assistant/template-functions/slugify/"><code>slugify</code></a> - 将字符串转换为 slug 格式，可指定分隔符字符。</li>
+<li>
+<a href="/home-assistant/template-functions/sort/"><code>sort</code></a> - 对列表中的项目进行排序，支持基于属性的排序和反向排序。</li>
+<li>
+<a href="/home-assistant/template-functions/sqrt/"><code>sqrt</code></a> - 返回一个值的平方根。</li>
+<li>
+<a href="/home-assistant/template-functions/state_attr/"><code>state_attr</code></a> - 从实体的状态中返回特定属性的值。</li>
+<li>
+<a href="/home-assistant/template-functions/state_attr_translated/"><code>state_attr_translated</code></a> - 返回实体（entity）状态中特定属性的翻译后的值。</li>
+<li>
+<a href="/home-assistant/template-functions/state_translated/"><code>state_translated</code></a> - 以您配置的语言返回实体的翻译后状态值。</li>
+<li>
+<a href="/home-assistant/template-functions/states/"><code>states</code></a> - 返回实体的状态值，或让你遍历所有实体状态。</li>
+<li>
+<a href="/home-assistant/template-functions/statistical_mode/"><code>statistical_mode</code></a> - 返回一组值中出现频率最高的值。</li>
+<li>
+<a href="/home-assistant/template-functions/string/"><code>string</code></a> - 将一个值转换为其字符串表示形式。</li>
+<li>
+<a href="/home-assistant/template-functions/string_test/"><code>string</code></a> - 测试一个值是否为字符串类型。</li>
+<li>
+<a href="/home-assistant/template-functions/string_like/"><code>string_like</code></a> - 测试一个值是否为字符串、bytes 或 bytearray。</li>
+<li>
+<a href="/home-assistant/template-functions/striptags/"><code>striptags</code></a> - 从字符串中移除所有 HTML/XML 标签，仅保留文本内容。</li>
+<li>
+<a href="/home-assistant/template-functions/strptime/"><code>strptime</code></a> - 按指定格式将时间字符串解析为 datetime 对象。</li>
+<li>
+<a href="/home-assistant/template-functions/sum/"><code>sum</code></a> - 对列表中的所有值求和，支持可选的属性提取和起始值。</li>
+<li>
+<a href="/home-assistant/template-functions/symmetric_difference/"><code>symmetric_difference</code></a> - 返回仅在其中一个列表中出现的项目。</li>
+<li>
+<a href="/home-assistant/template-functions/tan/"><code>tan</code></a> - 返回以弧度给出的值的正切。</li>
+<li>
+<a href="/home-assistant/template-functions/tau/"><code>tau</code></a> - 数学常数 tau（2 * pi），约为 6.28318。</li>
+<li>
+<a href="/home-assistant/template-functions/time_since/"><code>time_since</code></a> - 返回一个人类可读的字符串，描述自某个日期时间以来经过了多少时间。</li>
+<li>
+<a href="/home-assistant/template-functions/time_until/"><code>time_until</code></a> - 返回一个人类可读的字符串，描述距离某个日期时间还剩多少时间。</li>
+<li>
+<a href="/home-assistant/template-functions/timedelta/"><code>timedelta</code></a> - 根据数值时间组件创建 timedelta 对象。</li>
+<li>
+<a href="/home-assistant/template-functions/timedelta_test/"><code>timedelta</code></a> - 测试某个值是否为 timedelta。</li>
+<li>
+<a href="/home-assistant/template-functions/timedelta_string/"><code>timedelta_string</code></a> - 返回 timedelta 时长的人类可读字符串表示。</li>
+<li>
+<a href="/home-assistant/template-functions/timestamp_custom/"><code>timestamp_custom</code></a> - 使用自定义格式将 UNIX 时间戳格式化为字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/timestamp_local/"><code>timestamp_local</code></a> - 将 UNIX 时间戳格式化为本地日期时间字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/timestamp_utc/"><code>timestamp_utc</code></a> - 将 UNIX 时间戳格式化为 UTC 日期时间字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/title/"><code>title</code></a> - 将字符串转换为标题格式，将每个单词的首字母大写。</li>
+<li>
+<a href="/home-assistant/template-functions/to_json/"><code>to_json</code></a> - 将一个值序列化为 JSON 字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/today_at/"><code>today_at</code></a> - 返回今天的日期与指定时间的组合。</li>
+<li>
+<a href="/home-assistant/template-functions/tojson/"><code>tojson</code></a> - 将值序列化为 JSON 格式的字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/trim/"><code>trim</code></a> - 去除字符串开头和结尾的空白字符（或指定字符）。</li>
+<li>
+<a href="/home-assistant/template-functions/true_test/"><code>true</code></a> - 测试一个值是否为 true。</li>
+<li>
+<a href="/home-assistant/template-functions/truncate/"><code>truncate</code></a> - 将字符串截断到给定长度，如果字符串被缩短则追加省略号。</li>
+<li>
+<a href="/home-assistant/template-functions/tuple/"><code>tuple</code></a> - 将可迭代对象转换为元组。</li>
+<li>
+<a href="/home-assistant/template-functions/tuple_test/"><code>tuple</code></a> - 测试一个值是否为元组（tuple）。</li>
+<li>
+<a href="/home-assistant/template-functions/typeof/"><code>typeof</code></a> - 以字符串形式返回值的类型名称。</li>
+<li>
+<a href="/home-assistant/template-functions/undefined/"><code>undefined</code></a> - 测试变量是否未定义。</li>
+<li>
+<a href="/home-assistant/template-functions/union/"><code>union</code></a> - 返回两个列表中所有不重复的条目（集合并集）。</li>
+<li>
+<a href="/home-assistant/template-functions/unique/"><code>unique</code></a> - 从列表中移除重复值，仅保留唯一项。</li>
+<li>
+<a href="/home-assistant/template-functions/unpack/"><code>unpack</code></a> - 使用 Python struct 格式字符串将字节解包为一个值。</li>
+<li>
+<a href="/home-assistant/template-functions/upper/"><code>upper</code></a> - 将字符串中的所有字符转换为大写。</li>
+<li>
+<a href="/home-assistant/template-functions/urlencode/"><code>urlencode</code></a> - 对由值组成的字典进行 URL 编码，以便在 HTTP 请求中使用。</li>
+<li>
+<a href="/home-assistant/template-functions/urlize/"><code>urlize</code></a> - 将纯文本 URL 转换为 HTML 链接。</li>
+<li>
+<a href="/home-assistant/template-functions/utcnow/"><code>utcnow</code></a> - 返回当前的 UTC 日期和时间。</li>
+<li>
+<a href="/home-assistant/template-functions/version/"><code>version</code></a> - 将字符串转换为支持比较运算符的版本对象。</li>
+<li>
+<a href="/home-assistant/template-functions/wordcount/"><code>wordcount</code></a> - 统计字符串中的单词数量。</li>
+<li>
+<a href="/home-assistant/template-functions/wordwrap/"><code>wordwrap</code></a> - 通过插入换行符，将文本按给定的行宽进行换行。</li>
+<li>
+<a href="/home-assistant/template-functions/wrap/"><code>wrap</code></a> - 在给定范围内对数值进行循环折返。</li>
+<li>
+<a href="/home-assistant/template-functions/xmlattr/"><code>xmlattr</code></a> - 将字典转换为 XML/HTML 属性字符串。</li>
+<li>
+<a href="/home-assistant/template-functions/zip/"><code>zip</code></a> - 将多个可迭代对象按位置配对，压缩成一个元组列表。</li>
+</ul>
+</noscript>
+
+
+  
+
+
+
+  
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+  <ul>
+    <li><a  href='/home-assistant/docs/templating/introduction/'>简介 </a></li>
+    <li><a  href='/home-assistant/docs/templating/where-to-use/'>在哪里使用模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/syntax/'>模板语法 </a></li>
+    <li><a  href='/home-assistant/docs/templating/loops-and-conditions/'>循环和条件 </a></li>
+    <li><a  href='/home-assistant/docs/templating/yaml/'>YAML 中的模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/states/'>使用状态 </a></li>
+    <li><a  href='/home-assistant/docs/templating/types/'>类型和转换 </a></li>
+    <li><a  href='/home-assistant/docs/templating/dates-and-times/'>日期和时间 </a></li>
+    <li><a  href='/home-assistant/docs/templating/python-methods/'>Python 方法 </a></li>
+    <li><a  href='/home-assistant/docs/templating/patterns/'>常见模式 </a></li>
+    <li><a  href='/home-assistant/docs/templating/limited-templates/'>受限模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/debugging/'>调试模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/errors/'>模板错误故障排除 </a></li>
+    <li><a  href='/home-assistant/docs/templating/custom-templates/'>自定义模板和宏 </a></li>
+    <li><a  href='/home-assistant/docs/templating/tutorial-battery-alerts/'>教程：低电量警报 </a></li>
+    <li><a  href='/home-assistant/docs/templating/tutorial-average-temperature/'>教程：平均温度 </a></li>
+    <li><a class='active' href='/home-assistant/template-functions/'>模板函数参考 </a></li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+    <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板函数</h2>
+    <ul class="divided sidebar-menu">
+      <li><a class='active' href='/home-assistant/template-functions/'>所有模板函数 </a></li>
+      <li><a  href='/home-assistant/docs/templating/'>模板文档 </a></li>
+    </ul>
+
+    <ul class="divided sidebar-menu"><li>
+          区域 (5)</li><li>
+          集合 (30)</li><li>
+          比较 (6)</li><li>
+          日期与时间 (17)</li><li>
+          设备 (5)</li><li>
+          编码 (9)</li><li>
+          实体 (5)</li><li>
+          楼层 (5)</li><li>
+          函数式 (14)</li><li>
+          标签 (7)</li><li>
+          数学 (27)</li><li>
+          正则表达式 (7)</li><li>
+          修复 (2)</li><li>
+          状态 (10)</li><li>
+          字符串 (24)</li><li>
+          类型转换 (34)</li></ul>
+  </div>
+</section>
+
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#area"> 区域</a></li>
+<li class="toc-entry toc-h3"><a href="#collection"> 集合</a></li>
+<li class="toc-entry toc-h3"><a href="#comparison"> 比较</a></li>
+<li class="toc-entry toc-h3"><a href="#datetime"> 日期与时间</a></li>
+<li class="toc-entry toc-h3"><a href="#device"> 设备</a></li>
+<li class="toc-entry toc-h3"><a href="#encoding"> 编码</a></li>
+<li class="toc-entry toc-h3"><a href="#entity"> 实体</a></li>
+<li class="toc-entry toc-h3"><a href="#floor"> 楼层</a></li>
+<li class="toc-entry toc-h3"><a href="#functional"> 函数式</a></li>
+<li class="toc-entry toc-h3"><a href="#label"> 标签</a></li>
+<li class="toc-entry toc-h3"><a href="#math"> 数学</a></li>
+<li class="toc-entry toc-h3"><a href="#regex"> 正则表达式</a></li>
+<li class="toc-entry toc-h3"><a href="#repairs"> 修复</a></li>
+<li class="toc-entry toc-h3"><a href="#state"> 状态</a></li>
+<li class="toc-entry toc-h3"><a href="#strings"> 字符串</a></li>
+<li class="toc-entry toc-h3"><a href="#type"> 类型转换</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

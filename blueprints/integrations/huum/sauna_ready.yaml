@@ -1,0 +1,32 @@
+blueprint:
+  name: 当 Huum 桑拿房准备就绪时运行操作
+  description: 当 Huum 桑拿房在开始加热后达到其配置的目标温度时运行操作。
+  domain: automation
+  input:
+    sauna:
+      name: 桑拿房 climate 实体
+      selector:
+        entity:
+          filter:
+            - integration: huum
+              domain: climate
+    actions:
+      name: 操作
+      description: 当桑拿房达到目标温度时要运行的操作。
+      selector:
+        action:
+variables:
+  sauna: !input sauna
+triggers:
+  - trigger: state
+    entity_id: !input sauna
+    from: "off"
+    to: "heat"
+actions:
+  - wait_template: >-
+      {% set current = state_attr(sauna, 'current_temperature') | float(none) %}
+      {% set target = state_attr(sauna, 'temperature') | float(none) %}
+      {{ current is not none and target is not none and current >= target }}
+    continue_on_timeout: false
+  - sequence: !input actions
+mode: restart

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Technology | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/technology/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[万物皆可代理：不让任何设备掉队]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/06/18/proxy-all-the-things-no-device-left-behind/"/>
+    <updated>2026-06-18T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/06/18/proxy-all-the-things-no-device-left-behind</id>
+    <content type="html"><![CDATA[<p>每个智能家居都有这样的设备：一些旧设备仍然运行良好，却不再能完美融入现代化的设置中。与其让它们在抽屉里积灰，Open Home Foundation 的项目可以帮助你让它们重新派上用场。下面介绍如何通过一点代理技术，让你心爱的旧设备焕发新生，并让你的智能家居更加可持续。<!--more--></p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Matter & Thread: where we’re at]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2023/02/08/state-of-matter-and-thread/"/>
+    <updated>2023-02-08T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2023/02/08/state-of-matter-and-thread</id>
+    <content type="html"><![CDATA[<p>Home Assistant 在 Matter 和 Thread 方面有很多进展。要跟上所有这些变化并不容易，因此我们想借此机会写一篇更新，介绍当前的状态以及我们接下来的计划。</p>
+<p>摘要：</p>
+<ul>
+<li>Matter 已经可以工作，包括通过 Apple 和 Google 的 Thread 边界路由器连接的 Thread 设备。</li>
+<li>Home Assistant 中的 Thread 边界路由器已经可以运行，但要到下一个版本 Home Assistant 2023.3 才会集成。</li>
+<li>我们扩展了 Matter 和 Thread 的文档，涵盖了最常见的问题，并加入了如何将 Matter 设备添加到 Home Assistant 的视频。</li>
+<li>使用 <a href="/home-assistant/yellow">Home Assistant Yellow</a> 集线器的用户可以启用实验性的 Thread 边界路由器。</li>
+<li>使用其他系统的用户可以通过 <a href="/home-assistant/skyconnect">Home Assistant SkyConnect</a> 获得 Thread 边界路由器。</li>
+<li>宣布推出 <a href="https://github.com/NabuCasa/sl-web-tools">SL Web Tools</a>。它允许用户使用浏览器更新基于 SiLabs 芯片的 Zigbee/Thread 适配器，例如 Home Assistant SkyConnect。</li>
+<li>我们正在开源我们的<a href="https://github.com/NabuCasa/silabs-firmware-builder">自动化构建脚本</a>，用于为基于 SiLabs 芯片的 Zigbee/Thread 适配器创建可复现的固件构建。</li>
+</ul>
+<p><lite-youtube videoid="8y79Kq3QfCQ" videotitle="Add Matter device via iOS app in Home Assistant"></lite-youtube></p>
+<h2>Matter</h2>
+<p><a href="/home-assistant/integrations/matter">Matter</a> 是一种新的本地运行的智能家居标准。它的首个版本于去年年底发布，目前正在被整个行业逐步采用。我们一直在努力使其与 Home Assistant 协同工作。</p>
+<p>如今，Home Assistant 可以控制大多数 Matter 设备的基本操作。你可以添加基于 Wi-Fi 和 Thread 的设备，最常见的设备类型都能正常工作。Matter 桥接器尚不支持——这将在 Home Assistant 2023.3 中加入。</p>
+<!--more-->
+<p>Home Assistant 中的 Matter 实现构建在由连接标准联盟（CSA）成员开发的开源 Matter SDK 之上。这也是为 Google 和 Apple 产品提供 Matter 功能的同一 SDK。作为该联盟的成员，我们正在合作进一步改进这个 Matter SDK，使其成为我们 Matter 支持的坚实基础。</p>
+<p>与这篇博文一起，我们对<a href="/home-assistant/integrations/matter">我们的 Matter 文档</a>发布了一次重大更新。我们添加了配有视频的说明，介绍如何将 Matter 设备与 Home Assistant 配对，以及如何将 Matter 设备从 Apple Home/Google Home 共享到 Home Assistant。</p>
+<p><lite-youtube videoid="-B4WWevd2JI" videotitle="Share Matter device from Google Home to Home Assistant"></lite-youtube></p>
+<h2>Thread</h2>
+<p><a href="/home-assistant/integrations/thread">Thread</a> 是一种低功耗网状网络标准，允许用户在家庭网络中连接他们的设备。它使用与 Zigbee 相同的射频技术，但提供类似 Wi-Fi 的 IP 连接。Matter 支持 Thread 作为低功耗和电池供电设备的连接选项。</p>
+<p>与这篇博文一起，我们对<a href="/home-assistant/integrations/thread">我们的 Thread 文档</a>发布了一次更新。我们解释了构成 Thread 网络的不同部分，以及如何在家中创建一个 Thread 网络。</p>
+<p class='img'>
+<img src='/home-assistant/images/blog/2023-02-08-state-of-matter-and-thread/android-thread.png' alt='Screenshot of a Google prompt if Home Assistant can access network credentials.'>
+Google Android 会询问你是否要将 Google Thread 凭据与 Home Assistant 共享。
+</p>
+<p>随着用户在家中购买更多支持 Thread 的产品，他们最终可能会拥有多个 Thread 网络。由于一个 Thread 设备只能与单个 Thread 网络通信，因此能够统一你的 Thread 网络非常重要。</p>
+<p>即将推出的 Home Assistant Thread 面板的目标是让你管理你的 Thread 网络，并帮助你将它们合并为一个。这是与 Home Assistant Companion 应用合作完成的，使我们能够在 Apple/Google 与 Home Assistant 之间同步 Thread 网络。</p>
+<p>我们创建了这个面板的原型，你可以<a href="https://www.figma.com/proto/DDz0MNwzzxjJdeEHCamQi1/Thread?node-id=68:2863&amp;scaling=scale-down&amp;page-id=68:2862&amp;starting-point-node-id=68:2863">在这里试用</a>。</p>
+<p class='img'>
+<a href="https://www.figma.com/proto/DDz0MNwzzxjJdeEHCamQi1/Thread?node-id=68:2863&scaling=scale-down&page-id=68:2862&starting-point-node-id=68:2863" target="_blank"><img src='/home-assistant/images/blog/2023-02-08-state-of-matter-and-thread/thread-mockup.png' alt='Screenshot of a Thread panel mockup.'></a>
+Thread 面板原型的截图。 <a href="https://www.figma.com/proto/DDz0MNwzzxjJdeEHCamQi1/Thread?node-id=68:2863&scaling=scale-down&page-id=68:2862&starting-point-node-id=68:2863" target="_blank">打开原型</a>
+</p>
+<h2>用于 Thread 和 Matter 的硬件</h2>
+<p>Matter 和 Thread 都是正在进入主流市场的技术。这两种技术都有很多复杂的组成部分。我们高度依赖 Google、Apple 以及 CSA 其他成员所做的工作，使这些技术能够被 Home Assistant 用户使用（谢谢！）。</p>
+<p>Google 和 Apple 已更新其产品以支持 Matter 和 Thread。然而，重要的是我们能够独立运行。Home Assistant Yellow 和 Home Assistant SkyConnect 包含可以同时运行 Zigbee 和 Thread 的射频芯片。我们正在努力使这种多协议支持对所有 Home Assistant 用户可用。</p>
+<h3>Home Assistant Yellow</h3>
+<p><a href="/home-assistant/yellow">Home Assistant Yellow</a> 是我们对完美家庭自动化集线器的诠释。它由 Raspberry Pi Compute Module 4（CM4）驱动，如果你需要更多内存，可以进行升级。而且如果存储空间不足，它还有插入硬盘的空间。<a href="https://yellow.home-assistant.io/documentation/">而且它是开放硬件。</a></p>
+<p class='img'>
+<img src='/home-assistant/images/blog/2021-09-home-assistant-yellow/overview.png' alt='Overview of Home Assistant Yellow features.'>
+</p>
+<p>在射频连接方面，它包含一个 Silicon Labs 模块，开箱即用地设置为提供 Zigbee。在最新的 Home Assistant 2023.2 版本中，你可以将 Home Assistant Yellow 变成 Thread 边界路由器。这可以通过在 <a href='https://my.home-assistant.io/redirect/hardware' class='my' target='_blank'><strong>Settings</strong> &gt; <strong>Hardware</strong></a> 中启用我们的实验性多协议支持并点击 Configure 来完成。</p>
+<p>目前，一旦启用多协议支持，就无法将其禁用。我们很快会提供一种禁用多协议支持的方法，让用户在遇到问题时可以回滚。</p>
+<p>Home Assistant Yellow 最初于 2021 年 10 月通过众筹推出。我们一直忙于生产，上个月已向所有原始支持者和大部分预购用户交付。</p>
+<p>这就是为什么今天，我们很高兴地宣布 RaspberryPi.dk 将成为我们在 Crowd Supply 之外的第一家经销商，开始销售 Home Assistant Yellow。这些设备已经生产完毕，目前正在运往他们那里的船上。所有型号都可以在<a href="https://raspberrypi.dk/en/?s=home+assistant+yellow&amp;post_type=product">他们的网站上预订</a>。</p>
+<p>一旦芯片短缺情况允许，将会有更多经销商加入！</p>
+<h3>Home Assistant SkyConnect</h3>
+<p>Home Assistant 讲究选择自由。你不必局限于在官方硬件上运行它，你可以使用自己的硬件。事实上，Raspberry Pi 设备是迄今为止运行 Home Assistant 最受欢迎的平台，但有一个问题：它们缺乏任何智能家居射频连接。</p>
+<p>我们创建了 <a href="/home-assistant/skyconnect">Home Assistant SkyConnect</a> 来提供缺失的智能家居连接。它包含一个与 Home Assistant Yellow 同系列的芯片。它开箱即用地设置为提供 Zigbee。在最新的 Home Assistant 2023.2 中，并且在使用 Home Assistant OS 时，你可以将 Home Assistant SkyConnect 变成 Thread 边界路由器。这可以通过在 <a href='https://my.home-assistant.io/redirect/hardware' class='my' target='_blank'><strong>Settings</strong> &gt; <strong>Hardware</strong></a> 中启用我们的实验性多协议支持并点击 Configure 来完成。</p>
+<p class='img'>
+<img src='/home-assistant/images/connectzbt1/connectzbt1_isometric.png' alt='Picture of a Home Assistant SkyConnect.'>
+</p>
+<p>Home Assistant SkyConnect 于 2022 年底通过我们的经销商网络推出（在<a href="/home-assistant/skyconnect">我们的网站</a>上点击”购买”）。许多经销商很快就卖断了货，但大多数应该很快会收到新库存。</p>
+<p>与今天的博文一起，我们对 <a href="https://skyconnect.home-assistant.io">SkyConnect 文档网站</a>推送了一次重大更新，包括关于如何从其他 Zigbee 适配器迁移的教程。</p>
+<h2>SiLabs multi-flasher 与 SL Web Tools</h2>
+<p>我们的使命是构建开放家居（Open Home）：一个提供隐私、选择自由和可持续性的智能家居。我们努力的一部分是构建工具，帮助其他创作者制作项目和产品，以进一步推动开放家居事业。</p>
+<p>作为这项工作的一部分，两年前我们构建了 ESP Web Tools。它通过允许任何 ESP32/ESP8266 项目在其主页上提供简单的网页安装器，彻底改变了 DIY 固件世界，让用户可以直接从浏览器开始使用。它已被所有优秀的项目采用，包括 <a href="https://tasmota.github.io/install/">Tasmota</a>、<a href="https://install.wled.me/">WLED</a> 和 <a href="https://espresense.com/firmware">ESPresense</a>。自 ESP Web Tools 推出以来，我们就一直希望将其扩展到更多设备。</p>
+<p>今天我们宣布推出 <a href="https://github.com/NabuCasa/sl-web-tools">SL Web Tools</a>。它允许用户直接从浏览器管理使用 SiLabs 芯片的 Zigbee/Thread 适配器上的固件，无需终端或编译。这使任何创作者都能为其用户提供简单的固件更新，并让实验性更新可供测试，以快速修复错误。</p>
+<p>要查看它的实际效果，SL Web Tools 已被添加到 <a href="https://skyconnect.home-assistant.io">Home Assistant SkyConnect 文档</a>中。</p>
+<p>SL Web Tools 由我们新的开源 Python 包 <a href="https://github.com/NabuCasa/universal-silabs-flasher"><code>silabs-universal-flasher</code></a> 提供支持。我们使用 <a href="https://pyodide.org/en/stable/">Pyodide</a> 在浏览器中运行它。</p>
+<p><lite-youtube videoid="-88K23e8XYw" videotitle="SL Web Tools: upgrading Zigbee firmware in the browser"></lite-youtube></p>
+<h2>为 Silicon Labs 芯片构建固件</h2>
+<p>为 SiLabs 芯片编译固件可能是一件痛苦的事情。很难追踪不同的版本、你的补丁集以及不同的芯片。我们是自动化的拥护者，因此我们创建了一个自动化构建系统，为 Home Assistant Yellow 和 Home Assistant SkyConnect 创建可复现的固件构建。</p>
+<p>我们将其开源，以便其他创作者更容易向其用户提供最新的固件。结合 SL Web Tools，我们提供了一个完整的方案，让其他创作者能够向其用户提供最新的固件更新。</p>
+<p><a href="https://github.com/NabuCasa/silabs-firmware-builder">在 GitHub 上查找该仓库。</a></p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[用开放标准庆祝节日]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2019/12/20/all-i-want-is-open-standards/"/>
+    <updated>2019-12-20T00:43:02+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2019/12/20/all-i-want-is-open-standards</id>
+    <content type="html"><![CDATA[<p>这一周非常忙碌，围绕 IoT 标准发布了许多公告，因此我想快速总结一下这些公告，以及它们可能对 Home Assistant 用户产生的影响。</p>
+<h2>新的 IoT 标准公布</h2>
+<p>由于已经有一段时间了，业界又宣布了一项创建名为 <a href="https://buildwithmatter.com">Project Matter</a>（正式名称为：“Connected Home over IP”）的新 IoT 标准的举措。我认为这个标准有几个值得关注的亮点：</p>
+<p>该标准将免收专利费。这一点意义重大，因为这意味着企业可以轻松地构建产品。以 Homekit 为例，它是一个优秀的基于 IP 的本地标准。但 Homekit 有严格的授权和专利费要求，这阻碍了它的广泛普及。</p>
+<p>新标准的规范将与该标准的开源实现同步编写。一旦全部完成，我们就能将这个实现集成到 Home Assistant 中。</p>
+<p>最后，Apple、Google 和 Amazon 都在认真参与，甚至贡献了各自的 IoT 标准来帮助启动这一规范。这大大提高了他们也将该标准集成到自己产品中的可能性。由于他们的产品无处不在，这意味着更多公司可能会采用该标准，从而使其得到广泛普及。</p>
+<p>但别抱太大期望。制定标准需要时间。他们的目标是在 2020 年底发布草案。而这仅仅是规范本身，并不包括使用它构建的任何设备。如果（这是一个很大的”如果”）一切顺利，预计这个标准要到 2022 年才能进入你的家中。</p>
+<!--more-->
+<h2>Z-Wave 将成为开放标准</h2>
+<p>Silicon Labs 和 Z-Wave Alliance 已宣布计划在 2020 年下半年<a href="https://news.silabs.com/2019-12-19-Silicon-Labs-and-Z-Wave-Alliance-Expand-Smart-Home-Ecosystem-by-Opening-Z-Wave-to-Silicon-and-Stack-Suppliers">开放 Z-Wave</a>。除其他事项外，这将允许其他公司制造 Z-Wave 无线电设备，从而可能带来更广泛的普及和更便宜的设备。</p>
+<h2>开源 HomeKit 配件开发工具包</h2>
+<p>作为 Connected Home over IP 公告的一部分，Apple 发布了其配件开发工具包（ADK）的<a href="https://github.com/apple/HomeKitADK">开源版本</a>。ADK 允许设备被 HomeKit 控制器（如 Home Assistant，当然还有 iOS 设备）控制。该规范早已开放，Home Assistant 通过 <a href="/home-assistant/integrations/homekit/">Homekit 集成</a>实现了它。开放 ADK 仍然很有帮助，因为它提供了一个参考实现，可以了解该规范应该如何运作。</p>
+<h2>附赠：deCONZ hass.io 附加组件获得 Ingress 支持</h2>
+<p>这其实关系不大，但也有一点关联。deCONZ 是与 Conbee Zigbee 棒配合使用的 Zigbee 控制器软件。它是一个白金级 Home Assistant 集成，我们一直在与 deCONZ 和 Conbee 背后的公司 <a href="https://phoscon.de">Phoscon</a> 合作，为 Hass.io 附加组件添加 Ingress 支持。</p>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">等等……我刚刚是不是为 <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> 发布了支持 Ingress 的 deCONZ 附加组件 4.0？ 🎉<br><br>感谢 <a href="https://twitter.com/phosconde?ref_src=twsrc%5Etfw">@phosconde</a> 解决了 deCONZ 2.05.72 中的最后几个问题，才让这一切成为可能！ <a href="https://t.co/t9aVNdLJEg">pic.twitter.com/t9aVNdLJEg</a></p>&mdash; Franck Nijhof (@Frenck) <a href="https://twitter.com/Frenck/status/1207770759273353231?ref_src=twsrc%5Etfw">December 19, 2019</a>
+</blockquote>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[弃用 Python 3.4 支持]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2017/10/06/deprecating-python-3.4-support/"/>
+    <updated>2017-10-06T00:36:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2017/10/06/deprecating-python-3.4-support</id>
+    <content type="html"><![CDATA[<p><strong>2018 年 2 月 16 日更新</strong>：
+Home Assistant 0.64 将是最后一个支持 Python 3.4 的版本。从 0.65 版本开始，Home Assistant 将要求最低版本为 Python 3.5.3。</p>
+<hr />
+<p>从下一个版本 0.55 开始，我们将弃用 Python 3.4 支持。目前的计划是在 2018 年初移除对 Python 3.4 的支持。</p>
+<p>Python 3.5 于 2015 年 9 月 13 日发布。此后，它已成为 Debian、Ubuntu、Raspbian 和 Hassbian 稳定版本上的默认 Python 安装。我们自己的另一个操作系统 Hass.io 更为先进，已经在运行改进巨大的 Python 3.6。</p>
+<p>将最低版本提升到 Python 3.5 是由 Home Assistant 核心驱动的，它基于 asyncio。从 Python 3.5 开始，asyncio 在语言层面获得了改进的支持，引入了专用的关键字 <code>async</code> 和 <code>await</code>。由于这是在 Python 中进行异步编程的正确方式，我们看到许多异步库要么从一开始就只支持新语法，要么放弃对 Python 3.4 方式的支持。如果不随之迁移，将意味着维护负担的增加，因为我们无法使用库的最新版本。此外，这还会阻止我们的用户利用 Python 3.5 带来的错误修复和性能改进。</p>
+<h4>Hass.io</h4>
+<p>如果您正在运行 Hass.io，则无需执行任何操作。您的系统将始终保持最新。</p>
+<h4>Hassbian</h4>
+<p>如果您正在运行 Hassbian，建议您备份配置文件，并在全新安装后恢复它们。不建议升级现有安装。</p>
+<h4>Windows</h4>
+<p>如果您使用的是 Windows，那么您没有问题，因为我们的 Windows 最低版本要求已经有一段时间是 3.5 了。</p>
+<h4>其他基于 Debian 的系统</h4>
+<p>如果您正在运行基于 Debian 的系统，请按照<a href="https://linuxconfig.org/raspbian-gnu-linux-upgrade-from-jessie-to-raspbian-stretch-9">这些说明</a>进行升级。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[改进的 Hass.io 构建系统]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2017/09/26/new-hassio-build-system/"/>
+    <updated>2017-09-26T03:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2017/09/26/new-hassio-build-system</id>
+    <content type="html"><![CDATA[<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon='mdi:information-outline'></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>这将是一篇面向 Hass.io 附加组件开发者以及本地构建附加组件（非默认方式）用户的技术文章。</p>
+  </div>
+</div>
+<p>两个月前，我们<a href="/home-assistant/blog/2017/07/25/introducing-hassio/">发布了 Hass.io</a>，让用户能够轻松安装、更新和管理他们的 Home Assistant 安装。在这么短的时间内，我们看到了社区的高度认可。目前约有 20% 的用户选择 Hass.io 作为运行 Home Assistant 的方式。我们还看到许多附加组件在<a href="https://community.home-assistant.io/tags/hassio-repository">论坛</a>上发布。目前已有 14 个充满附加组件的仓库在分享！</p>
+<p>Hass.io 构建在 Docker（一种容器运行时）之上。Docker 不支持的一件事是动态构建环境。这对 Hass.io 来说很麻烦，因为支持多种 CPU 架构正是我们所需要的！幸运的是，这个功能已在 Docker 17.05 中加入。通过将 Docker 17.05 作为最低支持版本，我们将能够用开箱即用的标准 Dockerfile 替换我们基于模板的 Dockerfile 方案。感谢 <a href="https://github.com/frenck">Frenck</a> 告知我们这个新的构建功能。</p>
+<p>此变更仅影响构建附加组件或使用本地构建附加组件的用户。你可以在附加组件的详情页面查看你的附加组件是否为本地构建。</p>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon='mdi:lightbulb-outline'></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>如果你是附加组件开发者，请阅读<a href="/home-assistant/developers/hassio/addon_publishing/#custom-add-ons">文档</a>了解如何将你的附加组件发布到 Docker Hub。这将大大改善用户体验。</p>
+  </div>
+</div>
+<h3>模板变更</h3>
+<p>作为附加组件开发者，你只需在模板中修改一行即可使其与新系统兼容。如果愿意，你还可以使用新的 <a href="/home-assistant/developers/hassio/addon_config/#add-on-extended-build"><code>build.json</code></a> 文件更改镜像的默认构建选项。</p>
+<p>旧版：</p>
+<div class="language-dockerfile highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="dockerfile"><span class="k">FROM</span><span class="s"> %%BASE_IMAGE%%</span>
+</code></pre></div></div>
+<p>新版：</p>
+<div class="language-dockerfile highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="dockerfile"><span class="k">ARG</span><span class="s"> BUILD_FROM</span>
+<span class="k">FROM</span><span class="s"> $BUILD_FROM</span>
+</code></pre></div></div>
+<h3>时间安排</h3>
+<p>新系统将随 Hass.io 0.64 和 Host OS 1.1 一起启用。Host OS 1.1 现已可用。请前往 Hass.io 面板中的高级设置开始 OTA 更新。</p>
+<p>我们还更新了构建脚本，并将其替换为 <a href="https://github.com/home-assistant/hassio-builder">builder docker 引擎</a>。这个构建器使部署 Hass.io 组件变得非常简单。所有基础功能均已支持。如果你需要更多功能，请查看<a href="https://github.com/hassio-addons/build-env">Community Hass.io Add-ons 项目的构建器</a>。</p>
+]]></content>
+  </entry>
+  
+</feed>

@@ -1,0 +1,15 @@
+{
+  "current_version": "2026.12.1",
+  "release_date": "2026-12-07T00:00:00+00:00",
+  "release_notes": "https://www.hasscn.top/home-assistant/blog/2026/12/02/release-202612/",
+  "release_notes_path": "/home-assistant/blog/2026/12/02/release-202612/",
+  "release_title": "2026.12：遮阳帘之下 🪟",
+  "release_description": "全新设计的遮阳帘对话框，随手一拖即可控制；Home Assistant Cloud 更名为 Home Assistant Link；按钮支持长按；新一代语音功能等你体验；一探究竟是什么填满了你的数据库；还有 15 个新集成！",
+  "patch_version_notes": "#2026121---december-7",
+  "root_url": "https://www.hasscn.top",
+  "semantic_version": {
+    "major": 2026,
+    "minor": 12,
+    "patch": 1
+  }
+}

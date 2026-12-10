@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Assist | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/assist/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[语音第 11 章：多语言助手来了]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2025/10/22/voice-chapter-11/"/>
+    <updated>2025-10-22T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2025/10/22/voice-chapter-11</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2025-10-voice-chapter-11/art.webp' style='border: 0;box-shadow: none;' alt="Voice Chapter 11: multilingual assistants are here">
+<p>欢迎来到语音篇第 11 期 🎉，这是我们<a href="/home-assistant/blog/categories/assist/">长期连载的系列</a>，分享开放语音领域的所有重要进展。在本期中，我们将告诉你，我们的助手现在可以控制家中更多的设备，同时支持多种语言，而且不会喋喋不休。此外，我们支持的语言列表再次扩充，新增了几种大厂语音助手不会支持的语言。欢迎加入我们，在 10 月 29 日（星期三）的<a href="https://www.youtube.com/watch?v=sIkguv0NEQI">直播</a>中深入了解本期语音篇。几个月过去了，我们一直在打磨语音功能，现在有很多话要说，那就开始吧！<!--more--></p>
+<h2>多语言助手</h2>
+<p>我们在 <a href="/home-assistant/blog/2022/12/20/year-of-voice/">2023 年语音之年</a>的最初目标是”让用户用自己的语言控制 Home Assistant”。我们已经朝这个目标走了很远，并大大拓宽了语言支持。我们还提供了多种选项，让用户可以使用最能支持其语言的服务来自定义语音助手管道，无论是在本地运行还是在他们选择的云端运行。但如果您在家中说两种语言呢？</p>
+<p>一段时间以来，用户已经可以在 Home Assistant 中为不同语言创建 <a href="/home-assistant/voice_control/">Assist</a> 语音助手管道，但与不同管道交互要么需要多个语音卫星设备（每种语言一个），要么需要某种自动化<a href="https://www.youtube.com/live/ZgoaoTpIhm8?t=3902">触发器来切换语言</a>。</p>
+<p>由于我们支持的即使是最小巧的语音卫星硬件现在也能够运行<a href="/home-assistant/blog/2024/06/26/voice-chapter-7/#3x-wake-words-and-2x-accuracy">多个唤醒词</a>，我们在 2025.10 中添加了对在每个 Assist 卫星上配置<strong>最多两个唤醒词</strong>和语音助手管道的支持！这使得支持双语家庭变得非常简单，只需为不同语言分配不同的唤醒词。例如，“Okay Nabu”可以运行英语语音助手管道，而”Hey Jarvis”用于法语。</p>
+<p>多个唤醒词和管道还可以用于其他目的。想让本地和基于云的语音助手分开使用？很简单！将”Okay Nabu”这样的唤醒词分配给一个完全本地的管道，使用我们自己的 <a href="/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/">Speech-to-Phrase</a> 和 <a href="https://github.com/home-assistant/addons/blob/master/piper/DOCS.md">Piper</a>。这个管道仅限于基本的语音命令，但不需要在 Home Assistant 服务器之外运行任何东西。与此同时，“Hey Jarvis”可以分配给另一个管道，使用 Home Assistant Link（前身为 Home Assistant Cloud）和 LLM 等外部服务来回答问题或执行复杂操作。</p>
+<p>我们很乐意听到您计划如何在家中多个唤醒词和语音助手的反馈！</p>
+<h2>无需 AI 的语音</h2>
+<p>整个世界都被 AI 的热潮所笼罩，并把它加到所有东西上——<a href="/home-assistant/blog/2025/09/11/ai-in-home-assistant/">我们对自己用 AI 做的酷事也并不低调。</a>虽然用 AI/LLM 驱动语音助手使其更加灵活和强大，但这也有代价：付费使用 OpenAI 和 Google 等基于云的服务，或者用昂贵的硬件和能源通过 Ollama 等系统运行本地模型。我们在 AI 兴起之前就开始构建语音助手，因此它的设计并不需要 AI。我们继续为希望家中不使用 AI 的用户稳步推进，提供可靠的语音体验——保持 <a href="https://newsletter.openhomefoundation.org/ai-is-optional-privacy-isnt/">AI 仅为可选而非必需</a>是我们遵循的准则。</p>
+<p>我们内置的语音助手 <a href="/home-assistant/voice_control/">Assist</a> 无需 AI 就能做很多很酷的事情！这包括<a href="/home-assistant/voice_control/builtin_sentences/">数十种语言的大量语音命令</a>，可用于：</p>
+<ul>
+<li>打开/关闭灯和其他设备</li>
+<li>打开/关闭以及锁定/解锁门窗、窗帘等</li>
+<li>调节灯的亮度和颜色</li>
+<li>运行脚本和激活场景</li>
+<li>控制媒体播放器并调节音量</li>
+<li>通过 <a href="/home-assistant/integrations/music_assistant/">Music Assistant</a> 在支持的媒体播放器上播放音乐</li>
+<li>启动/停止/暂停多个计时器，可选择命名</li>
+<li>在待办事项列表中添加/完成项目</li>
+<li>延迟执行命令（“5 分钟后关灯”）……</li>
+<li>……等等！</li>
+</ul>
+<p>想添加自己的语音命令？您可以快速向自动化添加<a href="/home-assistant/voice_control/custom_sentences/">自定义句子</a>，从而执行任何操作并定制响应。</p>
+<p>最简单的入门方式是使用 <a href="/home-assistant/voice-pe/">Home Assistant Voice Preview Edition</a>，这是我们小巧易上手的语音助手硬件。结合 <a href="/home-assistant/cloud/">Home Assistant Link 订阅</a>，任何 Home Assistant 系统都可以快速处理语音命令，因为我们注重隐私的云服务会处理语音转文本（将您的语音转换为 Home Assistant 可用的文本）和文本转语音（将 Home Assistant 的响应转换回语音）。这一切都无需使用 LLM，并且支持 Home Assistant 的开发 😎。</p>
+<p>对于希望将所有语音处理保留在本地的用户，我们提供语音转文本和文本转语音的附加组件：</p>
+<ul>
+<li><a href="https://github.com/home-assistant/addons/blob/master/whisper/DOCS.md">Whisper</a> 是一个强大的语音转文本系统，提供<a href="https://github.com/openai/whisper#available-models-and-languages">不同大小、硬件要求各异的版本</a></li>
+<li><a href="/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/">Speech-to-Phrase</a> 是我们的语音转文本系统，以灵活性换取速度</li>
+<li><a href="https://github.com/home-assistant/addons/blob/master/piper/DOCS.md">Piper</a> 是我们快速的神经文本转语音系统，具有<a href="https://rhasspy.github.io/piper-samples/">广泛的语言支持</a></li>
+</ul>
+<p>所有这些加在一起表明，即使 AI 可以做<a href="https://youtu.be/mLtFUG4YG1A">一些非常惊人的事情</a>，不使用 AI 也能完成很多工作。我们还在继续缩小差距，本篇博文中重点介绍的功能包括多语言助手、改进的句子匹配，以及从自动化中提问的能力。</p>
+<h3>更多意图</h3>
+<p>意图是将语音命令连接到 Home Assistant 中正确操作以完成任务的桥梁。虽然最终结果往往很简单，比如打开一盏灯，但意图被设计为在基本操作之上的”理解我的意思”层。在上一节中，我们列出了意图支持的语音命令类型，从开灯到在待办事项列表中添加项目。在过去三年中，我们一直在逐步添加新的、更复杂的意图。</p>
+<p>最近，我们添加了三个新意图，让 Assist 更加出色。控制媒体播放器时，您现在可以通过”调大音量”或”将电视音量降低 25%“等语音命令设置<strong>相对</strong>音量。这补充了现有的音量意图，后者允许您设置绝对音量级别，如”将电视音量设置为 50%”。</p>
+<p>其次，现在可以按百分比设置风扇的速度。例如，“将桌面风扇速度设置为 50%”，甚至”将风扇设置为 50%“以控制当前区域的所有风扇。请确保<a href="/home-assistant/voice_control/voice_remote_expose_devices/">公开</a>您希望 Assist 能够控制的风扇。</p>
+<p>最后，您现在可以告诉孩子们”离开我的草坪”，因为您的机器人要来修剪它了！利用 <a href="/home-assistant/integrations/lawn_mower">lawn_mower</a> 集成，您的语音助手现在可以理解”修剪草坪”和”停止割草机”等命令。配合现有的智能吸尘器命令，您可能再也不用动一根手指来保持家里干净整洁了。</p>
+<h3>提问</h3>
+<p>*想象一下：*您下班回家，走进客厅时，语音助手询问您准备晚餐时想听什么类型的音乐。当音乐开始播放时，它提到您忘了关车库门，并想知道您是否希望它关上。晚饭后，当您在沙发上休息时，语音助手告诉您室外温度低于空调设定温度，并请求确认是否关闭空调并打开窗户。</p>
+<p>*当然，您需要一个强大的 LLM 才能实现这种魔法，对吧？*借助<a href="/home-assistant/integrations/assist_satellite/#action-assist_satelliteask_question">提问动作</a>，这一切都可以在本地使用 Assist 和几个自动化来完成！</p>
+<div class="contain">
+    <img src="/home-assistant/images/blog/2025-10-voice-chapter-11/automation.webp" alt="Ask Question LLM in action" style="width:100%;max-width:unset;">
+</div>
+<p>在自动化中，<a href="/home-assistant/blog/2025/07/02/release-20257/#let-assist-ask-the-questions">提问</a>动作允许您在语音卫星上播报一条消息，将响应与可能的答案列表进行匹配，并根据用户的回答执行操作。答案可以是开放式的，例如音乐家或流派，但限制可能的答案可以让您使用完全本地的 <a href="/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/">Speech-to-Phrase</a> 在没有互联网连接的情况下识别语音。</p>
+<h2>改进的句子匹配</h2>
+<p>Assist 的设计目标是在 Raspberry Pi 4 等硬件上为多种语言快速、完全离线地运行。它的工作原理是将您的语音命令文本与句子模板进行匹配，例如”打开 {name}“或”关闭 {area} 的灯”。虽然这非常快速且易于<a href="https://github.com/home-assistant/intents/">翻译成多种语言</a>，但它也可能不够灵活，导致令人沮丧的”抱歉，我没听懂”或其他错误。</p>
+<div class="contain">
+    <img src="/home-assistant/images/blog/2025-10-voice-chapter-11/sentence-matching.webp" alt="Conversation with sentence matching" style="width:100%;max-width:420px;">
+</div>
+<p>从 <a href="/home-assistant/blog/2025/09/03/release-20259/">Home Assistant 2025.9</a> 开始，我们加入了一个改进的”模糊匹配器”，它能更好地处理多余的词语或我们支持的语音命令的其他表达方式。</p>
+<div class="contain">
+    <img src="/home-assistant/images/blog/2025-10-voice-chapter-11/fuzzy-matching.webp" alt="Conversation with fuzzy matcher" style="width:100%;max-width:420px;">
+</div>
+<p>模糊匹配器已在现有句子模板上进行了预训练，因此我们可以将其用于所有支持的语言。不过，它目前仅支持英语，我们正在努力确定将其启用到其他语言的最佳方式。</p>
+<h2>非语音确认</h2>
+<p>在语音命令之后，Assist 会以简短的确认进行响应，例如”已打开灯”或”亮度已设置”。这让您知道它理解了您的命令并采取了相应的操作。但是，如果您与语音助手在同一个房间，这种确认就是多余的；您可以看到或听到相应的操作已经执行。</p>
+<p>从 <a href="/home-assistant/blog/2025/10/01/release-202510/">Home Assistant 2025.10</a> 开始，Assist 将检测语音命令的操作是否全部发生在与卫星设备相同的区域内。如果是，将播放简短的确认”哔”声，而不是完整的语音响应。除了更简洁之外，这也提醒您语音命令只影响了当前区域。</p>
+<p>非语音确认不会在带有 LLM 的语音助手管道中使用，因为用户可能在提示中给出了特定指令，例如”像海盗一样回答”，我们可不想剥夺您有趣的回应，我的船友们 🏴‍☠️。</p>
+<h2>文本转语音流式传输</h2>
+<p>大语言模型（LLM）的响应可能特别冗长，我们很快意识到这暴露了 Home Assistant 文本转语音（TTS）实现的一个弱点。在大部分时间里，Home Assistant 中的 TTS 都要求在播放任何音频之前先生成完整的响应。这意味着对于多段落的 LLM 响应需要等待很长时间，尤其是使用 Piper 等本地 TTS 系统时。</p>
+<p>解决这个问题需要对 TTS 架构进行彻底改造以支持<strong>流式传输</strong>。我们不再等待整个音频消息合成完毕后再播放，而是使 Home Assistant 内的 TTS 服务能够处理文本块（输入）和音频块（输出）。当文本块从 LLM 流式传入时，TTS 服务可以合成音频块并立即发送出去播放。</p>
+<p>为了展示流式传输的好处，我们让 LLM”<a href="/home-assistant/blog/2025/09/11/ai-in-home-assistant/#:~:text=Prompt%3A%20%E2%80%9CTell%20me%20a%20long%20story%20about%20a%20frog%E2%80%9D">讲一个关于青蛙的长故事</a>”，并计时开始朗读（多段落）响应所需的时间。在没有流式传输的情况下，Home Assistant Link 和 Piper 都需要超过五秒才能响应！这足以让您怀疑语音助手是否听到了您的话 😄 启用流式传输后，两个 TTS 服务都只需大约半秒即可开始说话。延迟提升了 10 倍！</p>
+<h2>新的 Piper 语音</h2>
+<p>我们自研的文本转语音工具 Piper 持续发展，新增了对几种语言的支持！这些新语音是基于公开可用的语音数据集训练的，现已在 <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_piper">Piper 附加组件</a>中提供：</p>
+<ul>
+<li>Daniela（阿根廷西班牙语）</li>
+<li>Pratham、Priyamvada、Rohan（印地语）</li>
+<li>News TTS（印尼语）</li>
+<li>Maya、Padmavathi、Venkatesh（泰卢固语）</li>
+</ul>
+<p>想知道新语音听起来如何？您可以<a href="https://rhasspy.github.io/piper-samples/">试听</a>每个可用的 Piper 语音，甚至可以免费<a href="https://rhasspy.github.io/piper-samples/demo.html">在网页浏览器中完全运行 Piper</a>。</p>
+<p>如果 Piper 缺少您的语言，或者您不喜欢现有语音，我们一直在寻找志愿者贡献自己的声音！请通过 <a href="mailto:voice@openhomefoundation.org">voice@openhomefoundation.org</a> 联系我们。</p>
+<h2>结语</h2>
+<p>在过去三年中，我们在硬件和软件两方面都取得了长足的进步。如今，用户在语音方面有各种各样的选择：从完全本地到使用最新最强大的 AI 来驱动他们的智能家居。我们进行 AI 实验的好处是，没有寻求回报的投资者、虚假资金或”卷款跑路”。我们为您——我们的社区——做一切事情。我们着眼于长远，希望这一切都由您选择，让您完全掌控是使用这项技术还是完全避开炒作。</p>
+<p>语音方面的许多先进工作只有在社区的支持下才有可能实现，尤其是订阅 <a href="/home-assistant/cloud/">Home Assistant Link</a> 的用户或购买了我们 <a href="/home-assistant/voice-pe/">Home Assistant Voice Preview Edition</a> 的用户（两者都是开始使用语音的好方式）。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[打造AI驱动的本地智能家居]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2025/09/11/ai-in-home-assistant/"/>
+    <updated>2025-09-11T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2025/09/11/ai-in-home-assistant</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2025-09-ai/art.webp' style='border: 0;box-shadow: none;' alt="Building the AI-powered local smart home">
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon='mdi:information-outline'></iconify-icon> Update</p>
+  <div class="alert-content">
+<p>从 Home Assistant 2026.11 开始，HACS 已作为<a href="/home-assistant/integrations/marketplace/">市场</a>内置于 Home Assistant 中。本文描述的是撰写时的 HACS。</p>
+  </div>
+</div>
+<p>去年，我们阐述了<a href="/home-assistant/blog/2024/06/07/ai-agents-for-the-smart-home/">我们对智能家居中 AI 的愿景</a>，为在 Home Assistant 中试验 AI 打开了大门。在那次更新中，我们让集成各类本地和云端 AI 工具变得更加容易，并提供了使用它们来控制和自动化您家庭的方式。一年过去了，AI 领域发生了许多变化，而我们的社区也确保 Home Assistant 始终站在前沿。</p>
+<p>我们抢在了大型科技公司前面；我们是第一个让 AI 在家庭中真正有用的。我们的做法是让社区完全掌控如何以及何时使用 AI，使 AI 成为家庭中强大的_工具_，而不是接管您家庭的东西。我们的社区正在利用 AI 的独特能力（例如图像识别或总结技能），同时也可以将其排除在他们不希望 AI 处理的关键任务之外。最棒的是，这一切都可以在本地运行，任何数据都不会离开您的家！</p>
+<p>此外，如果用户不想要家中有 AI，那是他们的选择，他们可以选择不启用任何这些功能。我希望看到大型科技公司采取如此审慎的方式，但从他们最近几场主题演讲来看，我不抱太大期望。</p>
+<p>在过去一年中，我们添加了许多新的 AI 功能，并让它们可以直接通过 Home Assistant 的用户界面轻松使用。我们紧跟 AI 领域的所有发展，并使用最新的标准来集成比以往更多的模型和工具。我们还在持续对本地和云端模型进行基准测试，让用户了解什么效果最好。请继续阅读，了解所有新内容，也许您可以让您的智能家居学会一些酷炫的新技巧。</p>
+<p class="img">
+    <lite-youtube videoid="iZ-JdpxEx3o" videotitle="Multiple commands with Ollama"></lite-youtube>
+    本地 AI 让控制家庭变得非常自然
+</p>
+<p>非常感谢我们的 AI 社区贡献者团队：<br>
+<a href="https://github.com/allenporter">@AllenPorter</a>、<a href="https://github.com/shulyaka">@shulyaka</a>、<a href="https://github.com/tronikos">@tronikos</a>、<a href="https://github.com/IvanLH">@IvanLH</a>、<a href="https://github.com/Joostlek">@Joostlek</a>！</p>
+<!--more-->
+<h2>用 AI 超级增强语音控制</h2>
+<p>在 AI 还不流行的时候，我们就在做语音助手了。2023 年，我们启动了<a href="/home-assistant/blog/2022/12/20/year-of-voice/">语音之年</a>。从那时起，我们一直朝着构建本地、开放且私密的语音助手所需的所有组件这一目标努力。当 AI 大热时，我们迅速将其集成进来。</p>
+<p>如今，用户可以与集成到 Home Assistant 中的任何大语言模型（LLM）对话，无论是云端的，还是通过 <a href="/home-assistant/integrations/ollama/">Ollama</a> 等服务在本地运行的。<a href="/home-assistant/voice_control/">Assist</a> 是我们自研的（非 AI）语音助手代理，专注于一组预定义的、以家庭控制为主的命令；而 AI 则允许您提出更开放的问题。总结您<a href="/home-assistant/voice_control/voice_remote_expose_devices/">暴露给 Assist</a> 的智能家居传感器上正在发生的事情，或者回答一些冷知识问题。您甚至可以<a href="/home-assistant/voice_control/assist_create_open_ai_personality/">给您的 LLM 赋予个性</a>！</p>
+<p>用户还可以借助 AI 的力量，按照_自己的说话方式_进行交流，因为 LLM 在理解话语背后的意图方面要出色得多。默认情况下，Assist 会先处理命令。只有它无法理解的问题或命令才会被发送给您设置的 AI。例如，_“打开厨房的灯”<em>可以由 Assist 处理，而</em>“厨房里很暗，你能帮忙吗？”_则可以由 AI 处理。这加快了简单命令的响应速度，也让语音助手更加可持续。</p>
+<p>过去一年的另一个强大新增功能是代理之间的上下文共享。您的 Assist 代理可以与您选择的 AI 代理共享最近的命令。通过这种共享上下文，您可以说_“把牛奶加到我的购物清单上”<em>，Assist 会执行该操作；要添加更多物品，只需说</em>“加上大米”_。AI 代理会理解这些命令是相关联的，并相应地执行。</p>
+<p class="img">
+    <lite-youtube videoid="mLtFUG4YG1A" videotitle="Current state of conversational AI - September 2025"></lite-youtube>
+    这里有一段关于 JLo 的 AI 驱动家庭的精彩演示视频，展示了其中许多新功能的实际应用
+</p>
+<p>另一个实用的改进让对话得以延续；如果 LLM 向您提问，您的 Assist 硬件会聆听您的回答。如果您说”很暗”，它可能会问您是否想打开一些灯，您可以告诉它继续执行。我们在这方面的实现甚至超越了其他语音助手，因为现在您可以让 Home Assistant 主动发起对话。例如，您可以设置一个自动化，检测车库门何时打开并询问您是否想关闭它（不过这也可以在不使用 AI 的情况下，通过一个非常巧妙的<a href="https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fwww.home-assistant.io%2Fblueprints%2Fblog%2F2025-07%2Fask_yes_no_question.yaml">蓝图</a>来实现）。</p>
+<p>AI 促使我们彻底改造了文本转语音（TTS）系统，以利用 LLM 的流式响应。虽然本地 AI 模型可能较慢，但我们使用一个简单的技巧让延迟几乎察觉不到。现在，<a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>（我们的本地 TTS）和 <a href="/home-assistant/cloud/">Home Assistant Link</a>（前身为 Home Assistant Cloud）的 TTS 都可以在 LLM 生成前几个词时立即开始生成音频，将语音响应的速度提升了十倍。</p>
+<p><strong>提示词：“给我讲一个关于青蛙的长故事”</strong></p>
+<table>
+<thead>
+<tr>
+<th><strong>配置</strong></th>
+<th><strong>开始说话的时间</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Link，非流式</td>
+<td>6.62 秒</td>
+</tr>
+<tr>
+<td>Link，流式</td>
+<td>0.51 秒（快 13 倍）</td>
+</tr>
+<tr>
+<td>Piper，非流式</td>
+<td>5.31 秒</td>
+</tr>
+<tr>
+<td>Piper，流式</td>
+<td>0.56 秒（快 9.5 倍）</td>
+</tr>
+</tbody>
+</table>
+<p><em>RTX 3090 上的 Ollama gemma3:4b，以及 i5 上的 Piper</em></p>
+<h2>适合与 AI 协作的出色硬件</h2>
+<p>人们制作了一些非常酷的语音硬件，从固定电话到会说话的小机器人，但它过于 DIY 的特性始终是一道入门门槛。为了让我们的语音助手面向所有人，我们发布了 <a href="/home-assistant/blog/2024/12/19/voice-preview-edition-the-era-of-open-voice/">Home Assistant Voice Preview Edition</a>。这是体验 Home Assistant Voice 的一种简单且实惠的方式。它时尚的外壳内装有一些非常强大的音频处理硬件。如果您还在犹豫是否要尝试语音功能，这确实是<a href="/home-assistant/voice-pe/">最佳的入门方式</a>。</p>
+<p class="img">
+    <img src="/home-assistant/images/blog/2025-09-ai/voice-pe.webp" style='border: 0;box-shadow: none;' alt="Home Assistant Voice Preview Edition">
+    Voice Preview Edition 不仅开放且强大，外观和手感也非常出色！
+</p>
+<p>现在，通过我们的<a href="https://my.home-assistant.io/redirect/voice_assistants/">语音助手</a>设置页面，设置您的 Assist 硬件与 LLM 协作比以往任何时候都更加容易，您甚至可以为每台设备分配不同的 LLM。LLM 可以识别它所在的房间以及房间内的设备，使其响应更加贴合实际。Assist 的设计初衷是作为控制家中设备的好方法，但有了 AI，它的作用远不止于此。</p>
+<h2>AI 驱动的建议</h2>
+<p><a href="/home-assistant/blog/2025/08/06/release-20258/">上个月</a>，Home Assistant 推出了一项新的可选功能，在使用 Home Assistant 进行自动化时借助 AI 的力量。其目标是缩短从一张白纸到完成您的想法的旅程。</p>
+<p>在保存自动化或脚本时，用户现在可以使用新的”建议”按钮：<img src="/home-assistant/images/blog/2025-09-ai/suggest.webp" style='border: 0;box-shadow: none;'> 点击后，它会将您的自动化配置以及现有自动化的标题和标签发送给 AI，为您的新自动化建议名称、描述、类别和标签。在接下来的几个月里，我们将探索还有哪些功能可以从 AI 建议中受益。</p>
+<div class="contain nb">
+    <img src="/home-assistant/images/blog/2025-09-ai/suggest-button.webp" alt="A rename modal open with the new Suggest button top right">
+</div>
+<p>要启用此功能，您需要执行两个步骤。首先，您需要配置一个提供 <a href="/home-assistant/integrations/?cat=ai"><em>AI Tasks</em> 实体</a>的集成。对于本地 AI，您可以配置 Ollama，也可以使用基于云端的 AI，如 Google、OpenAI 或 Anthropic。配置完成后，您需要前往 <strong><em>系统 -&gt; 通用</em></strong> 下新的 <a href="https://my.home-assistant.io/redirect/config_ai_task/">AI Task 偏好设置面板</a>，并选择用于在界面中提供建议的 AI Task 实体。如果您没有配置 AI Tasks 实体，“建议”按钮将不会显示。</p>
+<div class="contain nb">
+    <img src="/home-assistant/images/blog/2025-09-ai/ai-suggestions.webp" alt="The AI Suggestions setting within Home Assistant">
+</div>
+<h2>AI Tasks 完成任务</h2>
+<p>启用 <a href="/home-assistant/integrations/ai_task/">AI Tasks</a> 不仅仅是快速为您的自动化添加标签和摘要；它真正的超能力是让 AI 在模板、脚本和自动化中易于使用。AI Tasks 允许其他代码利用 AI 生成数据，包括附加文件以及定义您希望数据如何输出（例如 JSON 模式）的选项。</p>
+<p>我们都见过那些令人惊叹的社区作品，用户利用 AI 图像识别和分析来<a href="https://www.reddit.com/r/homeassistant/comments/1lytyv9/parking_spot_detection/">检测可用的停车位</a>或<a href="https://houndhillhomestead.com/google-gemini-powered-goose-coop-door/">统计鸡舍里鸡的数量</a>。现在，AI Tasks 很可能可以帮助您在 Home Assistant 中轻松实现这些，而无需复杂的脚本、额外的附加组件或 HACS 集成。</p>
+<p>下面是一个模板实体，它通过一组简短而简单的指令来统计视频画面中鸡的数量。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">template</span><span class="pi">:</span>
+<span class="na"> - triggers</span><span class="pi">:</span>
+<span class="na">     - trigger</span><span class="pi">:</span> <span class="s">homeassistant</span>
+<span class="na">       event</span><span class="pi">:</span> <span class="s">start</span>
+<span class="na">     - trigger</span><span class="pi">:</span> <span class="s">time_pattern</span>
+<span class="na">       minutes</span><span class="pi">:</span> <span class="s2">"</span><span class="s">/5"</span>
+<span class="na">   actions</span><span class="pi">:</span>
+<span class="na">     - action</span><span class="pi">:</span> <span class="s">ai_task.generate_data</span>
+<span class="na">       data</span><span class="pi">:</span>
+<span class="na">         task_name</span><span class="pi">:</span> <span class="s">Count chickens</span>
+<span class="na">         instructions</span><span class="pi">:</span> <span class="pi">&gt;-</span>
+<span class="err"> </span><span class="s">          This is the inside of my coop. How many birds (chickens, geese, and</span>
+<span class="err"> </span><span class="s">          ducks) are inside the coop?</span>
+<span class="err"> </span><span class="s">        structure:</span>
+<span class="err"> </span><span class="s">          birds:</span>
+<span class="err"> </span><span class="s">            selector:</span>
+<span class="err"> </span><span class="s">              number:</span>
+<span class="err"> </span><span class="s">        attachments:</span>
+<span class="err"> </span><span class="s">          media_content_id: media-source://camera/camera.chicken_coop</span>
+<span class="err"> </span><span class="s">          media_content_type: image/jpeg</span>
+<span class="err"> </span><span class="s">      response_variable: result</span>
+<span class="err"> </span><span class="s">  sensor:</span>
+<span class="err"> </span><span class="s">    - name: "Chickens"</span>
+<span class="err"> </span><span class="s">      state: "{{ result.data.birds }}"</span>
+<span class="err"> </span><span class="s">      state_class: total</span>
+</code></pre></div></div>
+<p>这个模板将摄像头的快照发送给 AI，要求它分析正在发生的情况。它定义了输出应始终是一个数字，因为我们想在 Home Assistant 中使用该信息。所有这些都嵌入在一个每 5 分钟自动更新的模板实体中。AI Task 也可以嵌入到自动化、脚本或任何其他可以执行动作的地方。</p>
+<div class="contain">
+    <img src="/home-assistant/images/blog/2025-09-ai/activity.webp" alt="Activity view in Home Assistant of the doorbell image analyzed by AI Tasks">
+    一个自动化触发 AI Task 来识别是什么导致摄像头检测到移动。
+</div>
+<p>最后，用户可以设置默认的 AI Task 实体。这让用户在创建 AI 自动化时无需再选择实体 ID。它还让您只需单击一下，即可将所有使用 AI Tasks 的内容迁移到最新模型。这也使得分享利用 AI Tasks 的蓝图变得容易，例如这个在检测到移动时分析摄像头快照的蓝图：</p>
+<p><a href='https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fcommunity.home-assistant.io%2Ft%2Fai-camera-analysis%2F911634' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/blueprint_import.svg' /></a></p>
+<h2>MCP 开启全新世界</h2>
+<p><a href="/home-assistant/integrations/mcp/">Model Context Protocol</a>（MCP）是一个轻量层，允许 LLM 集成_任何东西_。当该规范发布时，我们迅速跟进并将其集成到 Home Assistant 中。实际上，这些服务器让 Home Assistant 的 Assist 对话代理可以访问各种新工具。您可以连接让 Assist 访问最新新闻、您的待办事项列表的服务器，或者一个为您的黑胶唱片编目的服务器，让您进行更丰富的对话（<em>“好的 Nabu，我有哪些 The Replacements 的专辑，哪些不在我的待购黑胶清单上？”</em>）。</p>
+<p>反过来，您也可以<a href="/home-assistant/integrations/mcp_server/">将 Home Assistant 变成 MCP 服务器</a>，允许 AI 系统访问您家庭的信息。例如，您可以创建一个擅长制作 Home Assistant 自动化的本地 AI，它可以包含您所有的实体名称或可用动作。MCP 获得的支持越来越多，目前已有一些出色的云端和自托管解决方案。</p>
+<h2>如何选择模型</h2>
+<p>可用的模型非常多，很难知道从哪里开始。幸运的是，Home Assistant 的常驻 AI 大师 <a href="https://github.com/allenporter">@AllenPorter</a> 来帮忙了。他整理了一个非常有用的 <a href="https://github.com/allenporter/home-assistant-datasets/tree/main/reports">Home LLM 排行榜</a>。该数据集包括他对云端和本地 LLM 选项的广泛测试，甚至还有一些让小型本地 LLM 也有机会一较高下的测试（参见 <a href="https://github.com/allenporter/home-assistant-datasets/tree/main/reports#assist-mini">assist-mini</a>）。</p>
+<p>目前，榜单显示各大云端厂商的最新模型排名相当接近，而使用 8GB 或更多显存的最新本地模型也几乎不相上下。过去，大多数模型之间存在巨大差距，但现在很难选错。</p>
+<p>这一点尤其有帮助，因为随着 <a href="/home-assistant/integrations/open_router">OpenRouter</a>（一个 LLM 的统一接口）的加入，Home Assistant 中的 LLM 选项刚刚呈指数级增长。借助 OpenRouter，用户可以在 Home Assistant 中访问 400 多个新模型，并且它从第一天起就支持 AI Tasks。我们真是选择多到眼花缭乱。</p>
+<h2>未来是开放的，也是开源的</h2>
+<p>Home Assistant 是开放的。我们相信您应该掌控您的数据和您的智能家居。全部掌控。本地 LLM 以及我们构建 Home Assistant 的架构方式将这种选择延伸到了 AI 领域，同时保护您的隐私。</p>
+<p>最关键的是，我们将这一切开源。我们由社区驱动，与社区共同开发。开放家庭基金会（Open Home Foundation）没有投资者，只对我们的用户负责。我们的工作通过硬件销售和 <a href="/home-assistant/cloud/">Home Assistant Link</a> 订阅获得资金支持，这让我们能够将构建的所有技术免费开放。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[我们的语音助手迎来新迭代 - Voice 第 10 章]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2025/06/25/voice-chapter-10/"/>
+    <updated>2025-06-25T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2025/06/25/voice-chapter-10</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2025-06-voice-chapter-10/art.png' style='border: 0;box-shadow: none;' alt="Chapter 10 of our ongoing voice series">
+<p>欢迎来到语音第 10 章 🎉，<a href="/home-assistant/blog/categories/assist/">本系列</a>分享 Open Voice 的所有关键进展。本章涵盖了 Open Voice 各个方面的改进。这些改进使其支持更多语言、可在更多硬件上使用、更易于贡献，同时速度更快、更可靠。</p>
+<h2>帮助引导 Open Voice</h2>
+<p>在开始之前，我们想说，语音第 10 章不只是一次广播；<strong>它是一份邀请</strong> ✉️。我们的<strong>公开语音项目看板</strong>位于 GitHub 上，展示了我们正在修复的内容、正在构建的内容以及接下来要做的工作。每张卡片都可以评论，欢迎随时查看并参与讨论。</p>
+<p>👉 <strong>项目看板</strong>：<a href="https://github.com/orgs/OHF-Voice/projects/2">https://github.com/orgs/OHF-Voice/projects/2</a><!--more--></p>
+<h2>ESPHome 获得语音能力</h2>
+<p>当我们开始为开源语音助手硬件 <a href="/home-assistant/voice-pe/">Home Assistant Voice Preview Edition</a> 设计和构建固件时，我们心中有几个特定的功能目标：</p>
+<ol>
+<li>在设备上运行唤醒词。</li>
+<li>使用完全开源的媒体播放器平台，能够解码来自高质量来源的音乐。</li>
+<li>唤醒词可以动态启用和禁用；例如，“stop” 仅在长时间播报正在播放或计时器响铃时才激活。</li>
+<li>在降低音量（即”压低”）的音乐之上混合语音助手播报。</li>
+</ol>
+<p>这些功能需要在驱动该设备的软件 ESPHome 中运行。起初，ESPHome 只能做到 1 和 2，甚至无法同时做到！</p>
+<p>为了实现所有这些功能，我们最初将它们构建为外部组件，以便快速迭代（当然过程中也弄坏了不少东西）。我们一直打算将这些组件纳入 ESPHome，这个纳入过程称为<em>上游化</em>。这将使任何人都能轻松构建一个包含 Voice Preview Edition 所有功能的语音助手，这也是自去年 12 月发布以来我们一直在做的工作。</p>
+<p class="img"><img src='/home-assistant/images/blog/2025-06-voice-chapter-10/devices.jpg' alt="S3 Box 3 next to Voice Preview Edition"/>不让任何设备掉队！</p>
+<p>ESPHome 2025.5.0 版本已包含所有这些组件！我们不仅仅是把代码复制过去，还努力改进了它，使其更具通用性、更易于配置，而且快得多。</p>
+<p>举一个速度改进的例子：Voice Preview Edition 上最高的 CPU 负载出现在音乐与长播报混合时。在这种情况下，它需要解码两个不同的 FLAC 音频流，同时运行三个 microWakeWord 模型（一个语音活动检测器、“Okay Nabu” 和 “Stop”）。使用去年 12 月的原始固件，这会占用 72% 的 CPU 😅。借助现在已在 ESPHome 中提供的新优化，当前的 Voice Preview Edition 固件只占用 35%❗ 这些改进甚至让资源极其受限的 ATOM Echo 也能支持其中许多功能，包括媒体播放和连续对话。</p>
+<h2>打造你自己的 Voice Preview Edition</h2>
+<p class="img"><img src='/home-assistant/images/blog/2025-06-voice-chapter-10/circuits.png' alt="Circuit schematics to help display how components work together"/>我就假装我全都懂了</p>
+<p>说到语音硬件越来越像 Voice Preview Edition，为什么不把这款领先的硬件作为你自己创作的基础呢？我们现在已将 KiCad 项目文件（包括电路原理图和电路板布局）以及其他有用的文档<a href="https://github.com/NabuCasa/home-assistant-voice-pe">放在 GitHub 上供下载</a>。结合我们的开源固件文件，任何人都可以在我们的工作基础上继续构建，打造梦想中的开源语音助手。更大的扬声器、内置人体存在传感器、带有微笑 Nabu 吉祥物的显示屏——选择几乎无穷无尽。构建 Voice Preview Edition 本来就是为了孵化一个完整的语音硬件生态系统，我们已经看到了一些使用这项开放技术的精彩作品。</p>
+<h2>现在你说的是我的语言</h2>
+<h3>Speech-to-Phrase 更加流畅</h3>
+<p><a href="/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#voice-for-the-masses">如果你错过了</a>，我们构建了自己的本地运行的语音转文本（STT）工具，即使在硬件受限的设备上也能快速运行。<a href="https://github.com/OHF-Voice/speech-to-phrase">Speech-to-Phrase</a> 的工作方式与其他 STT 工具略有不同，它只接受特定的预定短语，因此得名。我们一直在大步前进，使其成为家庭本地隐私语音控制的最佳选择。</p>
+<p>Speech-to-Phrase 的句子格式正在升级！除了让社区成员更容易贡献之外，它现在还允许更全面的测试，以确保与现有 Home Assistant 命令的兼容性。</p>
+<p>我们还开始尝试更精确的句子生成，例如将”把 {light} 设为红色”这样的句子限制为仅适用于支持设置颜色的灯。另一项改进是让 Speech-to-Phrase 在某些语言中更谨慎地组合名称和冠词。例如，在法语中，以元音或 “h” 开头的设备或实体开头会带有 “l” 撇号，例如 l’humidificateur 或 l’entrée。让 Speech-to-Phrase 理解这一点可以避免它为无意义的组合猜测发音。</p>
+<p>Speech-to-Phrase 目前支持<strong>六种语言</strong>，即英语、法语、德语、荷兰语、西班牙语和意大利语。我们现在正与语言负责人合作，以增加对俄语、捷克语、加泰罗尼亚语、希腊语、罗马尼亚语、葡萄牙语、波兰语、印地语、巴斯克语、芬兰语、蒙古语、斯洛文尼亚语、斯瓦希里语、泰语和土耳其语的支持——这将使我们的语言支持达到 <strong>21 种语言</strong> 🥳！</p>
+<p>这些新模型最初由 <a href="https://github.com/coqui-ai/STT-models">Coqui STT</a> 项目的社区成员训练（该项目现已停止运营，但幸运的是他们的工作是开源的——<em>这是 FOSS 拯救局面的又一个例子</em>），我们非常感激有机会使用它们！性能和准确性因语言而异，我们可能需要根据社区的反馈训练自己的模型。</p>
+<h3>Piper 的音量在增长</h3>
+<p><a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> 是我们为家庭本地隐私语音构建的另一个工具，它能快速将文本转换为自然听感的语音。Piper 正在成为最全面的开源文本转语音选项之一，并且势头强劲。最近，我们增加了对新语言的支持，并为现有语言提供了更多语音，包括：</p>
+<ul>
+<li><strong>荷兰语</strong> - Pim 和 Ronnie - <em>新语音</em></li>
+<li><strong>葡萄牙语（巴西）</strong> - Cadu 和 Jeff - <em>新语音</em></li>
+<li><strong>波斯语</strong> - Reza_ibrahim 和 Ganji - <em>新语言</em></li>
+<li><strong>威尔士语</strong> - Bu_tts - <em>新语音</em></li>
+<li><strong>瑞典语</strong> - Lisa - <em>新语音</em></li>
+<li><strong>马拉雅拉姆语</strong> - Arjun 和 Meera - <em>新语言</em></li>
+<li><strong>尼泊尔语</strong> - Chitwan - <em>新语音</em></li>
+<li><strong>拉脱维亚语</strong> - aivar - <em>新语音</em></li>
+<li><strong>斯洛文尼亚语</strong> - artur - <em>新语音</em></li>
+<li><strong>斯洛伐克语</strong> - lili - <em>新语音</em></li>
+<li><strong>英语</strong> - Sam（非二元性别）和 Reza_ibrahim - <em>新语音</em></li>
+</ul>
+<p>这使 Piper 支持的语言和方言从 34 种增加到现在的 39 种 🙌！这让世界上相当大一部分人口（大约 30 亿人）能够用自己的母语生成语音 😎！</p>
+<h3>语言支持评分</h3>
+<p class="img"><img src='/home-assistant/images/blog/2025-06-voice-chapter-10/intents.png' alt="Scoring table of our supported intents by language"/>这只是意图的评分表……事情可能变得很复杂</p>
+<p>Home Assistant 用户在开始语音之旅时，通常首先会问一个问题：“我的语言受支持吗？“由于 Home Assistant 中的语音助手非常灵活，这个看似简单的问题其实很难回答！从高层次来看，语音助手需要将你的语音转换为文本（语音转文本），弄清楚你想让它做什么（意图识别），然后回复你（文本转语音）。这条流水线的每个部分都可以混搭，意图识别甚至可以通过回退到大语言模型（LLM）来增强，LLM 非常擅长理清被误解的词语或复杂的查询。</p>
+<p>考虑到整条流水线，“我的语言受支持吗？“这个问题就变成了”每个部分对我的语言支持得有多好？“对于使用 Microsoft Azure 语音服务的 Home Assistant Link（前身为 Home Assistant Cloud），我们可以确信所有支持的语言都能良好工作。</p>
+<p>像 <a href="https://github.com/openai/whisper">Whisper</a>（语音转文本）这样的本地选项，以及程度稍低的 Piper（文本转语音），可能在技术上支持某种语言，但在实践中或在用户硬件的限制下表现不佳。例如，Whisper 有不同大小的模型，模型越大需要越强大的硬件来运行。像法语这样的语言在最大的 Whisper 模型（需要 GPU）下可能工作良好，但在 Raspberry Pi 甚至 N100 级别的 PC 上无法使用。</p>
+<p>我们自己的 Speech-to-Phrase 系统对法语支持良好，并且能在 Raspberry Pi 4 或 <a href="/home-assistant/green/">Home Assistant Green</a> 上良好运行。代价是只支持有限的预定义语音命令，因此无法使用 LLM 作为回退（因为意外的命令无法转换为文本供 LLM 处理）。</p>
+<p>最后，当然，并非每个人都想（或能）依赖云端，他们需要完全本地的语音助手。这意味着语言支持既取决于用户的偏好，也取决于他们的硬件和可用的语音服务。基于这些原因，我们根据特定的服务组合将语言支持分为三个类别：</p>
+<ul>
+<li><em><strong>Link</strong></em> - Home Assistant Link</li>
+<li><em><strong>聚焦本地</strong></em> - Speech-to-Phrase 和 Piper</li>
+<li><em><strong>完全本地</strong></em> - Whisper 和 Piper</li>
+</ul>
+<p>每个类别都会得到 0 到 3 的评分，0 表示不支持，3 表示完全支持。选择 Home Assistant Link 的用户可以查看 Link 评分来确定语言支持水平。想要本地语音助手的用户则需要在聚焦本地（低功耗硬件上的有限命令）和完全本地（高功耗硬件上的开放式命令）之间做出选择。重要的是，这些评分考虑了由我们的语言负责人翻译的语音命令的可用性。如果某种语言对实用语音命令的覆盖很少，它在每个类别中的评分都会降低。</p>
+<p>有了这些语言评分，我们希望用户在开始 Home Assistant 语音之旅时能够做出明智的决定。它们目前展示在 Home Assistant 的语音设置向导以及我们的<a href="/home-assistant/voice_control/#supported-languages-and-sentences">语言支持页面</a>上。</p>
+<h2>名字里有什么</h2>
+<p>Home Assistant 中的语音命令会触发<em>意图</em>，这是使用名称而非 ID 的灵活动作。意图处理诸如打开或关闭设备、调节灯光颜色等事情。到目前为止，句子翻译只关注某种语言是否支持某个意图（如打开/关闭设备），但没有清楚地显示该命令是否支持设备名称、区域名称，或两者都支持。这可能因语言而异，使得差距难以发现。我们正在切换到一种突出这些组合的新格式，让贡献者更容易看到支持哪些名称，这应该会让翻译更简单。</p>
+<h2>连续对话更新</h2>
+<p>自上一章语音章节以来，语音团队一直致力于让 Assist 对基于 LLM 的代理更具对话性。我们从基于 LLM 的代理开始，因为迭代起来更简单。如果 LLM 返回一个问题，我们会检测到并保持对话继续，无需你再次说”Ok Nabu”。</p>
+<p>除此之外，你现在可以通过一个名为 <code>start_conversation</code> 的新动作，直接从自动化或仪表盘发起对话。这为基于 LLM 的代理提供了完整的对话能力。</p>
+<p>下面是两个功能协同工作的快速演示：</p>
+<p><lite-youtube videoid="dq7--T_pVNA" videotitle="Continued conversations demo"></lite-youtube></p>
+<h2>媒体搜索与播放意图</h2>
+<p>Home Assistant 和开源的伟大之处在于，有时最好的想法来自社区中的其他项目。早期，很多人有兴趣用语音驱动 Music Assistant，但 Home Assistant 缺少一些核心功能，例如搜索媒体库的能力。</p>
+<p>我们努力将这一功能带入 Home Assistant 的核心体验，并创建了一个新的意图：<strong>搜索与播放</strong>意图。你现在可以对语音助手说话，让它播放家中任何房间的音乐。</p>
+<p><lite-youtube videoid="bPMXz2nI-6w" videotitle="Media search and play demo"></lite-youtube></p>
+<p>该意图可以被基于 LLM 的对话代理使用，但我们也有无需任何 LLM 魔法即可工作的句子。你可以在<a href="https://github.com/OHF-Voice/intents/tree/main/sentences/en/HassMediaSearchAndPlay">这里找到英语句子</a>。由于这是一项新功能，支持程度可能因你的语言而异，请耐心等待我们出色的语言负责人完成这些翻译。</p>
+<h2>未来的工作 - Assist 将有话要说</h2>
+<p>与你的家对话应该像隔着厨房台面与朋友聊天一样自然。大语言模型（LLM）已经证明了这种来回交流可以多么流畅，现在我们希望每个 Home Assistant 安装都能享受同样的体验。因此，我们正聚焦于默认对话代理的三个关键用例，包括关键确认、后续追问和自定义对话。请注意，这些仍处于开发的早期阶段，可能需要一段时间你才能看到其中一些功能。</p>
+<h3>关键确认</h3>
+<p>有些动作太重要，不能不快速二次确认就执行。解锁前门、关闭百叶窗，或运行”离家”脚本。我们希望你能将这些实体标记为<strong>受保护</strong>。每当你发出涉及这些实体的命令时，Assist 会在执行前要求口头确认：</p>
+  <blockquote style="font-style: normal;">
+    Ok Nabu，解锁前门<br>
+    <i>你确定吗？</i><br>
+    是的<br>
+    <i>已解锁</i>
+  </blockquote>
+<p>因为每个家庭都不同，我们正在考虑<strong>按实体</strong>管理这些确认，并使其完全可由用户配置。</p>
+<h3>对缺失参数的后续追问</h3>
+<p>有时 Assist 明白你想要什么，但需要更多细节才能执行。我们希望 Assist 不要失败，而是主动询问缺失的部分。这里有一个例子来说明。</p>
+  <blockquote style="font-style: normal;">
+    Ok Nabu，设置一个计时器<br>
+    <i>要多久？</i><br>
+    15 分钟<br>
+    <i>计时器已启动</i>
+  </blockquote>
+<p>目前，我们仍在评估该用例的相关句子。我们正在为计时器实现后续追问，不过寻找更多用例目前不是我们的首要任务。当然，我们欢迎建议。</p>
+<h3>自定义对话</h3>
+<p>与 Home Assistant 的其他部分一样，我们希望 Assist 的对话方面能够个性化。简单的语音事务已经可以通过我们的自动化引擎使用 <code>conversation</code> 触发器和 <code>set_conversation_response</code> 动作来创建。</p>
+<p>我们希望为对话带来同样程度的自定义，让你可以创建完全本地的、预定义的对话，在你需要时触发，例如当你进入一个房间、开始睡前例行程序等。</p>
+<p>我们首先专注于让自定义对话成为可能，让你向我们展示你用这个强大新工具构建的东西。然后我们将处理关键确认用例，最后处理参数缺失时的后续追问。</p>
+<h2>让我们继续推进 Open Voice</h2>
+<p>仅仅几年前，语音控制还是数据饥渴型公司的领地，这些开放技术基本上都不存在。现在，作为一个社区，我们已经构建了拥有一个高度实用的语音助手所需的全部组件，它完全开放，任何人都可以免费使用（甚至在其基础上构建）。<br />
+每一章，我们都在稳步前进，这只有在你们的支持下才有可能。无论是通过支持 Open Home Foundation 资助其开发的人（订阅 <a href="/home-assistant/cloud/">Home Assistant Link</a>、购买<a href="/home-assistant/voice-pe/">官方 Home Assistant 硬件</a>），还是贡献时间改进它的人。一如既往，我们希望支持尽可能多的语言，如果你在我们的支持列表中没有看到你的母语，请考虑<a href="/home-assistant/voice_control/contribute-voice">为这个项目做贡献</a>。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Speech-to-Phrase 让语音回家 - Voice 第 9 章]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/"/>
+    <updated>2025-02-13T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase</id>
+    <content type="html"><![CDATA[<p><lite-youtube videoid="k6VvzDSI8RU" videotitle="Voice Chapter 9 - Speech-to-Phrase"></lite-youtube></p>
+<p><strong>欢迎来到语音篇第 9 期 🎉，这是我们<a href="https://www.home-assistant.io/blog/categories/assist/">长期系列</a>的一部分，持续追踪开放语音的发展。</strong></p>
+<p>12 月底 <a href="/home-assistant/voice-pe/">Home Assistant Voice Preview Edition</a> 的发布仍让我们兴奋不已。它在公告发布 23 分钟内就售罄了——哇！我们一直在努力确保<a href="/home-assistant/voice-pe#buy">所有经销商</a>都有现货。</p>
+<p>今天，我们带来了许多很棒的内容，来改善你使用 Voice PE 或任何其他 Assist 卫星设备的体验。其中包括完全本地、离线的语音控制，几乎可以在任何 Home Assistant 系统上运行。</p>
+<ul>
+<li><a href="#voice-for-the-masses">大众的语音</a></li>
+<li><a href="#building-an-open-voice-ecosystem">构建开放语音生态系统</a></li>
+<li><a href="#large-language-model-improvements">大语言模型改进</a></li>
+<li><a href="#expanding-voice-capabilities">扩展语音功能</a></li>
+<li><a href="#home-assistant-phones-home-analog-phones-are-back">Home Assistant 打电话回家：模拟电话回来了！</a></li>
+<li><a href="#wyoming-improvements">Wyoming 改进</a></li>
+<li><a href="#-help-us-bring-choice-to-voice">🫵 帮助我们为语音带来更多选择！</a></li>
+</ul>
+<!--more-->
+<p>Dragon NaturallySpeaking 是 1997 年推出的一款流行的语音识别程序。运行该软件至少需要 133 MHz 的 Pentium 处理器、32 MB 内存以及 Windows 95 或更高版本。将近三十年后的今天，语音转文本（Speech-to-Text）已经好得多，但需要的资源也高出了几个数量级。</p>
+<p>语音处理领域正在开发令人惊叹的技术，但对于一台价格低于 100 美元的设备来说，要真正利用这些技术目前还不现实。当然这是可能的，但在此前推荐的语音转文本工具 <a href="https://github.com/openai/whisper">Whisper</a> 上，用 Raspberry Pi 4 将语音转换为文本至少需要 5 秒钟，而且效果参差不齐。这就是为什么我们最终建议至少使用 Intel N100 来完全本地运行语音助手。这确实让人心疼。我们的自愿参与分析显示，超过 <a href="https://analytics.home-assistant.io/">50% 的 Home Assistant OS 用户</a>在价格实惠、性能较低的机器上运行他们的家庭系统，例如 <a href="/home-assistant/green">Home Assistant Green</a> 或 Raspberry Pi。</p>
+<p>更重要的是，Whisper 的发展很大程度上掌握在 OpenAI 手中，因为我们没有为该工具添加语言所需的资源。我们可以为 Home Assistant 添加所有可能的语言，但如果语音管线的任何单一环节缺乏对某种语言的支持，语音功能对该语言就无法使用。因此，许多使用广泛的语言此前无法进行本地语音控制。</p>
+<p>这让许多用户无法使用语音控制他们的智能家居，除非购买额外的硬件或服务。今天，我们通过发布语音管线的一个关键新组件来改变这一现状。</p>
+<h2>大众的语音</h2>
+<img src='/home-assistant/images/blog/2025-02-voice-chapter-9/stp-logo.jpg' style='border: 0;box-shadow: none;' alt="Speech-to-Phrase logo">
+<p><a href="https://github.com/OHF-voice/speech-to-phrase">Speech-to-Phrase</a> 基于以当今标准来看相当古老、甚至可以说是远古的语音技术。它不具备将几乎任何语音转录为文本的能力，而是仅限于一组预先训练的短语。Speech-to-Phrase 会根据你 Home Assistant 服务器中的设备、区域和句子触发器自动生成短语并微调模型——100% 本地且离线运行。</p>
+<p>**结果是：**在 Home Assistant Green 或 Raspberry Pi 4 上，语音转录在不到一秒内完成。Raspberry Pi 5 的处理速度快七倍，每条命令仅需 150 毫秒！</p>
+<p>速度极快的同时也带来了<em>一些</em>限制。Speech-to-Phrase 仅支持 Assist 语音命令的一个子集，一些更开放的功能（如购物清单、为计时器命名和广播）开箱即用时无法使用。任何可以接受任意词语（通配符）的命令都无法工作。出于同样的原因，Speech-to-Phrase 仅用于家庭控制，而非大语言模型。</p>
+<p>最重要的家庭控制命令都受支持，包括开关灯、调节亮度和颜色、查询天气、设置计时器以及控制媒体播放器。还可以添加<a href="/home-assistant/docs/automation/trigger/#sentence-trigger">自定义句子</a>来触发当前命令未覆盖的功能，我们期待社区能想出一些巧妙的新用法。</p>
+<img src='/home-assistant/images/blog/2025-02-voice-chapter-9/green-pe.png' style='border: 0;box-shadow: none;' alt="Green and Voice PE join forces">
+<p align="center"><em>开始使用语音所需的一切</em></p>
+<p>Speech-to-Phrase 发布时支持英语、法语、德语、荷兰语、西班牙语和意大利语——覆盖了近 70% 的 Home Assistant 用户。不错。与目前可用的本地语音转文本工具不同，为 Speech-to-Phrase 添加语言要容易得多。这意味着未来版本将提供更多语言，<a href="/home-assistant/voice_control/contribute-voice">我们非常欢迎你的帮助</a>来添加它们！</p>
+<p>我们正在更新语音向导以包含 Speech-to-Phrase。在此之前，你需要手动安装该附加组件：</p>
+<p><a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_speech-to-phrase"><img src='https://my.home-assistant.io/badges/supervisor_addon.svg' style='border: 0;box-shadow: none;' alt="!Open your Home Assistant instance and show the dashboard of an add-on."></a></p>
+<h2>构建开放语音生态系统</h2>
+<p>当我们发布 Home Assistant Voice Preview Edition 时，我们不仅仅是发布了一款产品；我们启动了一个生态系统。我们通过开源所有部件来实现这一点，并确保内置于 Home Assistant 的语音体验不与单一产品绑定。任何为开放家庭（Open Home）生态系统构建的语音助手都可以利用所有这些成果。甚至包括你 DIY 的那些！</p>
+<p>随着我们下周发布的 ESPHome 2025.2，任何基于 ESPHome 的语音助手都将支持<a href="/home-assistant/blog/2025/02/05/release-20252/#new-broadcast-intent">广播</a>（详见下文），并且它们还可以使用我们新的语音向导，确保新用户拥有入门所需的一切。</p>
+<p>这包括我们在语音之年期间用于开发的 <a href="/home-assistant/voice_control/thirteen-usd-voice-remote/">$13 Atom Echo</a> 和 ESP32-S3-Box-3 设备的更新！</p>
+<p class='img'><lite-youtube videoid="HMqXHN0KBQM" videotitle="New broadcast feature in action with Atom and Box 3"></lite-youtube>Atom 和 Box 3 上新广播功能的实际演示</p>
+<h2>大语言模型改进</h2>
+<p>我们的目标是让 Home Assistant 成为<a href="/home-assistant/blog/2024/06/07/ai-agents-for-the-smart-home/">智能家居中 AI 实验的乐园</a>。我们支持广泛的模型，包括本地和云端模型，并不断改进人们与它们交互的各种方式。我们一直在运行<a href="https://github.com/allenporter/home-assistant-datasets/tree/main/reports">基准测试</a>来追踪最佳模型，并确保我们的改动带来更好的体验。</p>
+<p>如果你设置了 <a href="/home-assistant/voice_control/">Assist</a>（Home Assistant 内置的语音助手）并将其配置为使用大语言模型，你可能已经注意到最近有一些新功能上线。一个重大变化是新的”<a href="/home-assistant/blog/2024/12/04/release-202412/#let-your-voice-assistant-fall-back-to-an-llm-based-agent">优先在本地处理命令</a>“设置，它总是先尝试用内置对话代理运行命令，然后再发送给大语言模型。我们注意到许多易于执行的命令被发送给了大语言模型，这会拖慢速度并浪费 token。如果 Home Assistant 能理解该命令（例如，打开灯），它就会执行必要的动作，只有在它无法理解命令时（例如，现在的空气质量如何）才会传递给你选择的大语言模型。</p>
+<p>添加上述功能让我们意识到，大语言模型需要理解在本地处理的命令。现在，<a href="/home-assistant/blog/2025/02/05/release-20252/#shared-history-between-the-default-conversation-agent-and-its-llm-based-fallback">对话历史会与大语言模型共享</a>。借助这些上下文，你可以向大语言模型提出与最近命令相关的后续问题，无论这些命令是否由它协助处理。</p>
+<img src='/home-assistant/images/blog/2025-02-voice-chapter-9/shared-history.png' style='border: 0;box-shadow: none;' alt="Speech-to-Phrase logo">
+<p align="center"><em>左：不共享对话。右：共享对话让 GPT 能够理解上下文。</em></p>
+<h3>通过流式传输缩短首字响应时间<!-- omit in toc --></h3>
+<p>在试验更大的模型或较慢的硬件时，大语言模型可能会感觉迟缓。它们只有在生成完整回复后才会响应，对于冗长的回复来说，等待时间可能令人沮丧（如果你让它讲一个史诗般的童话故事，你得等上一阵子）。</p>
+<p>在 Home Assistant 2025.3 中，我们引入了对大语言模型将回复流式传输到聊天的支持，让用户可以在回复生成的同时开始阅读。一个额外的好处是命令现在也更快了：命令一到达就会立即执行，无需等待消息的其余部分完成。</p>
+<p>流式传输最初将支持 Ollama 和 OpenAI。</p>
+<h3>Model Context Protocol 让 Home Assistant 接入每一个 AI<!-- omit in toc --></h3>
+<p>2024 年 11 月，Anthropic 宣布了 <a href="https://modelcontextprotocol.io/introduction">Model Context Protocol</a>（MCP）。这是一个允许大语言模型控制外部服务的新协议。在本版本中，由 <a href="https://github.com/allenporter">Allen Porter</a> 贡献，Home Assistant 可以使用 MCP 了。</p>
+<p>通过新的 Model Context Protocol <a href="/home-assistant/integrations/mcp">集成</a>，Home Assistant 可以接入外部 MCP 服务器，并将其工具提供给它所对话的大语言模型（用于你的语音助手或自动化中）。现有<a href="https://github.com/punkpeye/awesome-mcp-servers">相当多的 MCP 服务器集合</a>，包括一些疯狂的，比如抓取网站（<a href="https://gist.github.com/allenporter/b0e9946feb2ab60901c4f467ac1ba6f9">教程</a>）、文件服务器访问，甚至 BlueSky。</p>
+<p>借助新的 Model Context Protocol <a href="/home-assistant/integrations/mcp_server">服务器集成</a>，Home Assistant 的大语言模型工具可以被包含在其他 AI 应用中，例如 Claude 桌面应用（<a href="https://modelcontextprotocol.io/quickstart/user">教程</a>）。如果智能体 AI（agentic AI）兴起，你的智能家居将随时可以接入。</p>
+<p>感谢 Allen！</p>
+<h2>扩展语音功能</h2>
+<p>我们持续增强 Home Assistant 内置对话代理的能力。在最新版本中，我们解锁了两个新功能：</p>
+<h4>“广播一下该吃晚饭了”<!-- omit in toc --></h4>
+<p>新的<a href="/home-assistant/blog/2025/02/05/release-20252/#new-broadcast-intent">广播</a>功能让你可以快速向家中的其他 Assist 卫星设备发送消息。这样就可以宣布该吃晚饭了，或者宣布你的孩子们之间的”战斗” 😅。</p>
+<h4>“把温度设为 19 度”<!-- omit in toc --></h4>
+<p>以前 Assist 只能告诉你温度，现在它可以帮助你更改暖通空调（HVAC）系统的温度。非常适合在温暖的毯子下舒舒服服地调节温度。</p>
+<h2>Home Assistant 打电话回家：模拟电话回来了！</h2>
+<p>两年前，我们推出了<a href="/home-assistant/voice_control/worlds-most-private-voice-assistant/">世界上最私密的语音助手</a>：一部模拟电话！用户可以拿起它来与智能家居对话，而且只有用户能听到回应。我们今天添加的一个有趣功能是，Home Assistant 现在<strong>可以拨打你的模拟电话！</strong></p>
+<p>当你想通知某个房间而不是整个家时，模拟电话非常好用。例如，当洗衣完成时，你可以通知客厅里的人，而不通知办公室里的人。而且由于用户需要拿起听筒才能接听电话，你会知道通知是否已被接收。</p>
+<p class='img'><lite-youtube videoid="TaoNY1gINWc" videotitle="Have your Home Assistant give you a call"></lite-youtube>让你的 Home Assistant 给你打电话</p>
+<p>如果你使用大语言模型作为语音助手，你还可以从电话通话中发起对话。你可以提供开场句子，并通过新的”额外系统提示”选项，为大语言模型提供额外的上下文来解读用户的回应。例如，</p>
+<ul>
+<li>额外系统上下文：车库门 cover.garage_door 已打开 30 分钟。我们询问用户是否应该关闭</li>
+<li>助手：应该关闭车库门吗？</li>
+<li>用户：当然</li>
+</ul>
+<p>感谢 <a href="https://github.com/jaminh">JaminH</a> 的贡献。</p>
+<h2>Wyoming 改进</h2>
+<p>Wyoming 是我们的标准，用于连接构建语音助手所需的各个不同部分。Home Assistant 2025.3 将为 Wyoming 卫星设备添加公告支持，使它们也能使用新的广播功能。</p>
+<p>我们还在添加一个新的 microWakeWord 附加组件（与 Voice PE 上运行的唤醒词引擎相同！），可以作为 openWakeWord 的替代方案。随着我们从<a href="https://ohf-voice.github.io/wake-word-collective/">Wake Word Collective</a> 收集更多真实样本，microWakeWord 中包含的模型将被重新训练和改进。</p>
+<h2>🫵 帮助我们为语音带来更多选择！</h2>
+<p>我们说过，还要再说一遍——开放语音的时代已经开始，加入我们的人越多，一切就越好。Home Assistant 提供了许多开始语音控制的方式，无论是<a href="/home-assistant/voice_control/#expand-and-experiment">自己动手构建</a> Assist 硬件，还是购买 <a href="/home-assistant/voice-pe/">Home Assistant Voice Preview Edition</a>。每次更新，你都会看到新功能，并提前预览语音的未来。</p>
+<p>衷心感谢所有帮助塑造家庭开放语音的语言负责人和贡献者！参与的方式有很多，从翻译或分享语音样本到构建新功能——了解更多关于<a href="/home-assistant/voice_control/contribute-voice">你可以如何贡献</a>。支持开发的另一个好方式是订阅 <a href="/home-assistant/cloud/">Home Assistant Link</a>（前身为 Home Assistant Cloud），它有助于资助驱动语音的开放家庭项目。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[开放语音助手的时代已经到来]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2024/12/19/voice-preview-edition-the-era-of-open-voice/"/>
+    <updated>2024-12-19T00:00:02+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2024/12/19/voice-preview-edition-the-era-of-open-voice</id>
+    <content type="html"><![CDATA[<p><lite-youtube videoid="ZgoaoTpIhm8" videotitle="Voice Chapter 8 - Voice Preview Edition launch"></lite-youtube></p>
+<p><strong>TL;DR：<a href="/home-assistant/voice-pe/">查看产品页面</a></strong></p>
+<p>我们都应该拥有一个不收集我们的数据、不随意限制功能的语音助手。正如 Home Assistant 让私有、本地的家庭自动化成为可行的选择一样，我们相信语音助手也可以、也必须做到这一点。</p>
+<p>自从我们开始为 Home Assistant 开发开源语音助手以来，一直缺少一个关键要素——易于设置和使用的出色硬件。能够听到你的声音、给你清晰的反馈，并无缝融入家中的硬件。价格实惠且高质量的语音硬件将让更多人参与到它的开发中来，并让任何人都能在今天<em>预览</em>语音助手的未来。为未来几年的发展设定一个标准。</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-12-vpe/vpe-packaging.png' style='border: 0;box-shadow: none;' alt="Voice Preview Edition with packaging"></p>
+<p>我们推出 <a href="/home-assistant/voice-pe/">Home Assistant Voice Preview Edition</a>，以加速实现我们的目标：不仅要匹敌现有语音助手的能力，更要超越它们。这是必然的：它们将专注于语音变现，而我们的社区将专注于改进开放且私有的语音。我们将支持大公司忽视的语言，并为你在家庭中运行语音的方式提供真正的选择。</p>
+<p><strong>开放、私有的语音助手时代从现在开始，我们希望你能成为其中的一员。</strong></p>
+<h3>目录</h3>
+<ul>
+<li><a href="#introducing-home-assistant-voice-preview-edition">认识 Home Assistant Voice Preview Edition</a>
+<ul>
+<li><a href="#why-preview-edition">为什么叫 Preview Edition</a></li>
+<li><a href="#built-for-home-assistant">为 Home Assistant 而生</a></li>
+<li><a href="#advanced-audio-processing">先进的音频处理</a></li>
+<li><a href="#bringing-choice-to-voice">为语音带来选择</a></li>
+<li><a href="#fully-open-and-customizable">完全开放且可定制</a></li>
+<li><a href="#community-driven">社区驱动</a></li>
+</ul>
+</li>
+<li><a href="#conclusion">结语</a>
+<ul>
+<li><a href="#see-what-voice-can-do-today">看看语音今天能做什么</a></li>
+</ul>
+</li>
+</ul>
+<!--more-->
+<h2>认识 Home Assistant Voice Preview Edition</h2>
+<img src='/home-assistant/images/blog/2024-12-vpe/voice-preview-edition.png' style='border: 0;box-shadow: none;' alt="Voice Preview Edition with packaging">
+<p>我们开发 Voice Preview Edition 的主要目标，是打造最好的硬件来上手 <a href="/home-assistant/voice_control/">Assist</a>——Home Assistant 内置的语音助手。如果你已经在使用其他第三方硬件来运行 Assist，这将是一次重大升级。我们优先考虑了它听取命令的能力，为其配备了业界领先的专用音频处理器和双麦克风——它在我房间各处拾取我声音的表现总是让我惊叹不已。</p>
+<p>接下来，我们确保它能融入家居环境，赋予它时尚而不突兀的设计。但这并不意味着它没有个性。当你拿到 Voice Preview Edition 时，首先注意到的就是它手感高级的注塑外壳，它是半透明的，就像你最喜欢的 90 年代科技产品一样。LED 灯环也非常引人注目，你可以随心所欲地自定义它，从满血游戏 RGB 到低调的微光皆可。</p>
+<div style="text-align: center; margin-top: 20px;">
+<img src='/home-assistant/images/blog/2024-12-vpe/vpe-finish.png' style='border: 0;box-shadow: none;' alt="3 different views of Voice Preview Edition">
+</div>
+<p>很难用语言表达这个旋钮用起来有多舒服；它细腻的段落感配合 LED 动画，让人忍不住一直把玩。最重要的是，旋钮让家中的任何人都能直观地调节音量。多功能按钮和静音开关（它会物理切断麦克风的电源，实现极致隐私）也是如此。我们知道，要让它发挥最佳效果，就需要摆在外面显眼的位置，可以说在设计它时，<a href="https://newsletter.openhomefoundation.org/open-home-approval-factor/#:~:text=2023.1%20release%20notes.-,Home%20Approval%20Factor,-We%20have%20a">Home Approval Factor</a>（家人认可度）始终是我们最优先考虑的因素。</p>
+<p>我们还努力将价格保持在实惠水平，仅为 59 美元，与其他语音助手硬件相当（这是建议零售价，实际价格因零售商而异）。这不是预售，现在就可以购买！</p>
+<div style="text-align: center; margin-bottom: 20px;">
+<img src='/home-assistant/images/blog/2024-12-vpe/vpe-price.png' style='border: 0;box-shadow: none;' alt="Voice Preview Edition price">
+</div>
+<div style="text-align: center; margin-bottom: 20px;">
+  <a href="/home-assistant/voice-pe/">
+    <img src="/home-assistant/images/blog/2024-12-voice-chapter-8/buy-now.png"
+         style="border: 0; box-shadow: none;"
+         alt="buy now">
+  </a>
+</div>
+<h3>为什么叫 Preview Edition</h3>
+<p>对某些人来说，我们的语音助手已经足够了；他们只想说几个命令、设置定时器、管理购物清单，以及控制最常用的设备。而对另一些人，我们理解他们想让语音助手发出鲸鱼的声音，或者告诉他们泰勒·斯威夫特有多高——这个语音助手还不能完全做到这些（<a href="/home-assistant/voice_control/assist_create_open_ai_personality/">暂时</a>还不能）。我们认为在它准备好进入每个家庭之前，我们还有很多工作要做，在那之前，我们将出售这个语音助手未来的<em>预览版</em>。我们打造了市面上最好的硬件，并为未来几年设定了新标准，让我们能够专注于开发，为让语音助手进入每个家庭做好准备。夺回我们的隐私并不适合每个人——这是一段旅程——我们希望尽可能多的人尽早加入我们，让它变得更好。</p>
+<h3>为 Home Assistant 而生</h3>
+<p>许多其他语音助手可以与 Home Assistant 配合使用，但这一款是为 Home Assistant 而<em>打造</em>的。与其他可以配合 Assist 使用的语音硬件不同，它不需要刷写固件或任何组装。你只需插上电源，它就会被 Home Assistant 无缝发现。向导会立即启动，帮助你设置语音助手，而且至关重要的是，如果你以前没有使用过语音功能，它会快速引导你完成获得最佳体验所需的步骤。</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-12-vpe/wizard.webp' alt="Video of Assist wizard">通过我们的新向导，几分钟内即可启动并运行 Voice Preview Edition</a>
+<p>这不是一个 DIY 产品。我们努力让体验尽可能流畅，提供简单快速的更新，以及可以在 Home Assistant 界面中管理的设置。</p>
+<h3>先进的音频处理</h3>
+<p>如果你一直在关注我们在语音方面的工作，你就会知道我们尝试过很多不同的语音助手硬件。市面上大多数支持 Assist 的硬件在最关键的工作上都表现不佳——听清你的声音，然后提供视听反馈。这正是促使我们打造 Voice Preview Edition 的原因。</p>
+<p class='img'><lite-youtube videoid="DS_8cDZKBPc" videotitle="Music Assistant - VPE"></lite-youtube>Voice Preview Edition 的麦克风和音频处理器能在它正在播放的嘈杂音乐中轻松听清命令</p>
+<p>我们的 Assist 软件在音频质量不佳时能做的有限，而清晰的音频能极大提升其功能。双麦克风与 XMOS 音频处理芯片相结合，造就了它如此出色的能力。它们共同让 Voice Preview Edition 具备回声消除、稳态噪声消除和自动增益控制，这些都带来了更清晰的音频。再加上搭载 8 MB 八通道 PSRAM 的 ESP32-S3——目前可用的最快的 ESP 与内存组合之一——造就了一台响应极其迅速的设备。这是你今天能买到的最好的 Assist 硬件，而且随着 Assist 功能集在未来几年的扩展，它将继续提供出色的体验。</p>
+<h3>为语音带来选择</h3>
+<p>Assist 能做到几乎所有其他语音助手都做不到的事情——<em>它可以在没有互联网的情况下运行</em> 🤯。你可以对着 Voice Preview Edition 说话，这些命令可以完全在你家的四面墙内处理。在撰写本文时，还有一些相当大的限制，特别是你需要说一种<a href="/home-assistant/voice-pe/#language-support">受支持的语言</a>，并且需要相当强大的硬件来运行它（我们推荐运行在 Intel N100 或更好处理器上的 Home Assistant 系统）。</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-12-vpe/local-cloud.png' style='border: 0;box-shadow: none;' alt="graphic of local vs cloud">云端与本地语音处理对比图</p>
+<p>如果你使用的是低配置的 Home Assistant 硬件，有一个简单且实惠的基于互联网的解决方案：<a href="/home-assistant/cloud/">Home Assistant Link</a>（前身为 Home Assistant Cloud）。这项注重隐私的服务让你可以卸载语音转文字和文字转语音的处理，同时响应迅速并保持较低的能耗。语音转文字是两者中更难在本地运行的，而且我们的云端处理对更多语言来说几乎总是更准确（请访问我们的<a href="/home-assistant/voice-pe/#language-support">语言支持检查器</a>）。</p>
+<p>我们的目标是让 Assist 能够轻松、实惠、完全本地地为所有语言运行。作为一个在过去几年里见证了这项技术快速发展的人，我对这一天的到来持乐观态度，但在那之前，许多语言已经有了一系列提供强大隐私保护的良好选择。</p>
+<h3>完全开放且可定制</h3>
+<p class='img'><img src='/home-assistant/images/blog/2024-12-vpe/3d-prints.jpg' style='border: 0;box-shadow: none;' alt="Some interesting cartoon-inspired 3D prints for Voice Preview Edition">如果你想要 3D 打印一个新外壳，我们分享了设计文件……这些外壳是必然会出现</p>
+<p>我们不仅仅是推出一款新产品，<em><strong>我们将把它完全开源</strong></em>。我们是为 Home Assistant 社区打造它的。我们的社区不想要单一的语音助手，他们想要适合自己的那一个——他们想要选择。创建语音助手很难，而且直到现在，解决方案的部分内容还被昂贵的许可证和专有软件所锁定。随着 Voice Preview Edition 的开源，我们希望以此引导一个语音助手生态系统的诞生。</p>
+<p>我们努力让 Voice Preview Edition 的方方面面都可以定制，当你与 ESPHome 和 Home Assistant 紧密合作时，这其实相当容易。它在默认设置下就运行良好，但如果你愿意，你还可以自定义 Assist 软件、ESP32 固件和 XMOS 固件。</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-12-vpe/grove.jpg' style='border: 0;box-shadow: none;' alt="Voice Preview Edition with packaging">连接 Grove 传感器让你可以把 Voice Preview Edition 当作更传统的 ESPHome 设备使用——这里它同时充当语音助手和空气监测器。</p>
+<p>我们还让硬件从内到外都易于改装。例如，随附的扬声器用于警报和语音提示，但如果你想把它当作媒体播放器使用，可以将音箱连接到随附的 3.5mm 耳机插孔，并使用 <a href="https://music-assistant.io/">Music Assistant</a> 等软件进行控制。随附的 DAC 非常干净，能够播放无损音频。它也可以用作一台非常强大的 ESP32 设备。设备底部有一个 <a href="https://wiki.seeedstudio.com/Grove_System/">Grove 接口</a>（隐藏在可永久拆除的盖子下），让你可以连接庞大的传感器和配件生态系统。</p>
+<p>我们还让拆开它变得毫无痛苦，螺丝易于触及，没有卡扣。我们甚至在电路板上预留了外露的焊盘，让改装更加简单直接。我们提供了所有 <a href="https://voice-pe.home-assistant.io/resources/">3D 文件</a>，让你可以打印自己的组件……甚至是受卡通人物启发的那些。我们不是来规定你能对你的设备做什么、不能做什么的，我们尽力不碍你的事。</p>
+<h3>社区驱动</h3>
+<p>Home Assistant 和 ESPHome 的美妙之处在于，在修复问题或添加功能时，你永远不会孤单。我们打造这款设备是为了让社区能够在语音方面更紧密地合作；我们甚至考虑过把它命名为<em>社区</em>版。归根结底，是社区在推动语音的发展——无论是参与其开发，还是通过购买官方硬件或 Home Assistant Link 来支持其开发。语音方面已经取得了如此多的成果，我迫不及待想看到我们共同取得的进步。</p>
+<h2>结语</h2>
+<p>Home Assistant <del>重视</del> 崇尚选择。今天，我们提供了语音硬件的最佳选择之一——一个真正私有且完全开放的选择。我为团队打造出这样一款工作出色、手感极佳的硬件感到无比自豪——这是语音硬件领域的一次巨大飞跃。我预计它将成为未来数年开放语音项目的硬件标杆。我还要感谢我们的语言负责人，他们正在扩大这个项目的影响力；感谢这款 Preview Edition 的测试者们；也感谢过去几年里参与我们语音工作的每一个人。</p>
+<p>硬件其实只是故事的一半，真正将这一切凝聚在一起的是软件。Mike Hansen 刚刚撰写了配合本次发布的 <a href="/home-assistant/blog/2024/12/19/voice-chapter-8-assist-in-the-home/">Voice Chapter 8 博客</a>，其中介绍了我们在过去两年中为让 Assist 今天就能在家庭中工作而构建的所有内容。他还重点介绍了 Voice Preview Edition 旨在帮助加速开发的所有方面。</p>
+<h3><a href="/home-assistant/blog/2024/12/19/voice-chapter-8-assist-in-the-home/">看看语音今天能做什么</a></h3>
+]]></content>
+  </entry>
+  
+</feed>

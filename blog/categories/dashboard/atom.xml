@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Dashboard | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/dashboard/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[仪表盘第二章：让我们一起重新设计卡片吧！]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2024/07/26/dashboard-chapter-2/"/>
+    <updated>2024-07-26T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2024/07/26/dashboard-chapter-2</id>
+    <content type="html"><![CDATA[<p class='img'>
+    <lite-youtube videoid="9zmXLxQPr1o" videotitle="A Home-Approved Dashboard - Chapter 2: Let's redesign the cards together!"></lite-youtube>
+</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon='mdi:information-outline'></iconify-icon> Update</p>
+  <div class="alert-content">
+<p>从 Home Assistant 2026.11 开始，HACS 已作为<a href="/home-assistant/integrations/marketplace/">市场</a>内置于 Home Assistant 中。本文描述的是撰写时的 HACS 情况。</p>
+  </div>
+</div>
+<p>自我们宣布 <a href="/home-assistant/blog/2024/03/04/dashboard-chapter-1/#what-is-project-grace">Project Grace</a> 以来，我们每个月都在持续发布新仪表盘设计的更新，而我们的新网格系统终于日趋成熟，我们希望社区贡献者能够参与进来！</p>
+<p>如果你是一名 UX/UI 设计师或自定义卡片开发者，并希望为 Home Assistant 项目做出贡献，<a href="/home-assistant/join-dashboard-group">请注册加入我们的仪表盘工作组</a>，并进一步了解你可以做些什么来提升自定义卡片的兼容性。</p>
+<!--more-->
+<h2>自上一章以来有哪些新变化？</h2>
+<p>感谢大家的反馈，我们在网格系统和分区布局的基础上继续构建了以下功能：</p>
+<ul>
+<li><a href="/home-assistant/blog/2024/04/03/release-20244/#define-the-columns-in-the-section-view">分区的最大列数选项</a>（2024.4）</li>
+<li><a href="/home-assistant/blog/2024/05/01/release-20245/#reorder-features-of-the-tile-card">卡片功能的拖放操作</a>（2024.5）</li>
+<li><a href="/home-assistant/blog/2024/06/05/release-20246/#dashboards">分区和卡片的可见性选项</a>（2024.6）</li>
+<li><a href="/home-assistant/blog/2024/06/05/release-20246/#setting-a-dashboard-background">仪表盘背景</a>（2024.6）</li>
+<li><a href="/home-assistant/blog/2024/07/03/release-20247/#resize-the-cards-on-your-dashboard">分区视图中可调整大小的卡片</a>（2024.7）</li>
+</ul>
+<p>详情请查看相应的博客文章。</p>
+<h3>全新徽章！</h3>
+<p>在即将发布的 2024.8 中，我们将推出重新设计的<a href="/home-assistant/dashboards/badges/">徽章</a>。</p>
+<p>最初的徽章早在 2015 年 8 月的<a href="/home-assistant/blog/2015/08/31/version-7-revamped-ui-and-improved-distribution/">版本 0.7</a> 中就已创建，其设计自那时起几乎没有变化。徽章设计用于放置在仪表盘视图的顶部，让你一眼就能概览最重要的信息。</p>
+<p>根据我们对用户所创建仪表盘的案例研究，我们发现这些徽章的使用率偏低，主要原因是其过时的外观、臃肿的尺寸，以及缺乏可从 UI 配置的选项。相反，我们发现许多用户出于类似目的在使用由同样就职于 Nabu Casa 的 <a href="https://github.com/pittaya">@piitaya</a> 创建的 <a href="https://github.com/piitaya/lovelace-mushroom/blob/main/docs/cards/chips.md">Mushroom Chip 卡片</a>。因此，我们决定重新设计徽章，使其与 Mushroom Chip 卡片的设计相匹配。</p>
+<p><img src="/home-assistant/images/blog/2024-07-dashboard-chapter-2/new-badges.png" alt="新徽章位于仪表盘视图顶部！" /></p>
+<p>新徽章提供了丰富的可从 UI 配置的选项。对于每个徽章，你现在可以指定图标、名称和/或状态是否可见，并且可以配置这些组件中的内容：状态可以包含多个要显示的属性，图标可以替换为实体图片，例如人物头像或 media_player 的唱片封面。</p>
+<p>新徽章还提供可见性选项，允许你根据查看仪表盘的用户、显示的屏幕尺寸、某个实体是否处于特定状态等条件来显示或隐藏它们。</p>
+<p>徽章可以通过拖放轻松重新排序，并且还具备新分区视图中卡片所拥有的复制、粘贴和重复功能。最后同样重要的是，新徽章同时适用于新的分区视图和旧的瀑布流视图。</p>
+<h4>面向卡片开发者的说明</h4>
+<p>在默认安装中，我们提供一个内置徽章，即实体徽章。不过，你并不局限于此，你可以构建并使用自己的徽章！
+定义徽章的方式与定义自定义卡片非常相似。更多信息请查看<a href="https://developers.home-assistant.io/docs/frontend/custom-ui/custom-badge">我们的开发者文档</a>。</p>
+<p>我们非常期待看到你的新作品——也许是一个小型迷你折线图，或者一个迷你进度条如何？用户希望在仪表盘上一眼快速了解什么？你又能在这小小的空间里展示什么来传达信息？尽情发挥你的创造力吧！</p>
+<h2>仪表盘的下一步是什么？</h2>
+<p>随着新分区视图的功能日趋成熟，我们希望开始专注于一项更大的任务：全面改版所有仪表盘卡片，使其达到现代标准。为实现这一目标，我们需要你——我们贡献者社区的力量！</p>
+<h3>我们如何实现这一目标？</h3>
+<p>曾几何时（我是说 2018 年夏天），<a href="/home-assistant/blog/2018/06/22/release-72/">一群开发者聚在一起创建了 Lovelace 仪表盘</a>。它是自然生长起来的——开发者们在看到需求时贡献代码，无论是复刻之前状态 UI 中的功能，还是添加他们个人使用的东西。虽然 Lovelace 自带的卡片已经够用，但在易用性和美观性方面还有很大提升空间。为了提高我们的设计标准，我们需要更多具有设计思维的贡献者。</p>
+<p>于是，（半）开源设计应运而生。</p>
+<p>传统上，开源项目围绕 GitHub 等代码仓库构建。这使得任何会写代码的人都能轻松提交贡献。我们想，或许在产品方向和 UX 设计方面也能做到同样的事。</p>
+<p>然而，从一张白纸开始并不容易，而且设计师和开发者的工作流程各不相同。因此，作为 Home Assistant 项目的维护者，我们将提供产品目标、基础设计框架以及促进协作的流程。</p>
+<h3>产品目标：我们想要实现什么？</h3>
+<p>Project Grace 的目标是让家庭中的所有用户都能轻松直观地自定义和组织仪表盘。仪表盘的创建是为了帮助用户监控和控制智能家居，而卡片是仪表盘的构建模块，因此卡片也应实现同样的产品目标：</p>
+<ul>
+<li><strong>监控</strong>：让用户能够监控设备和服务实体的状态，并提供易于快速理解的数据可视化。</li>
+<li><strong>控制</strong>：让用户能够控制其智能家居中的设备，主要通过触摸屏，偶尔在桌面上使用鼠标。</li>
+</ul>
+<p>为了使卡片达到现代标准，我们希望你加入我们，共同：</p>
+<ul>
+<li><strong>改版现有卡片以适配新网格系统。</strong> 这将实现我们希望通过分区视图达成的模块化和易于自定义的目标。</li>
+<li><strong>标准化设计系统。</strong> 新卡片应遵循相同的排版、图标、形状、尺寸等设计令牌。</li>
+<li><strong>创建新卡片。</strong> 这将填补我们尚未解决的现有功能空白。</li>
+<li><strong>通过卡片功能扩展现有卡片。</strong> 卡片功能让每张卡片都更加模块化并始终保持最新。</li>
+<li><strong>引入 HACS 上现有的热门卡片。</strong> 这将减少安装自定义卡片的需求，同时使其达到 Home Assistant 前端的 UX 标准。</li>
+</ul>
+<h3>设计框架：我们的卡片设计将以什么为基础？</h3>
+<h4>网格系统</h4>
+<p>新卡片将基于之前定义的<a href="/home-assistant/blog/2024/03/04/dashboard-chapter-1/#the-grid-system">设计网格系统</a>，并经过一些调整以获得更好的信息密度和美观性。我们减小了网格中每行的高度，以消除卡片内容与卡片功能之间的空白：</p>
+<p class='text-center'><img src='/home-assistant/images/blog/2024-07-dashboard-chapter-2/card-size-comparison.png' style='width: 66%;' alt='Comparison of the old and new grid dimensions effect on cards'></p>
+<p>最终确定的网格尺寸如下：</p>
+<ul>
+<li>行高：66px → 56px</li>
+<li>间距：8px</li>
+<li>图标大小：40px → 36px</li>
+<li>功能高度：40px → 42px</li>
+</ul>
+<p class='text-center'><img src='/home-assistant/images/blog/2024-07-dashboard-chapter-2/grid-dimensions.png' alt='Grid size dimensions'></p>
+<h4>设计准则</h4>
+<p>我们还研究了磁贴（Tile）卡片的设计，以下是我们从研究中得出的一些准则：</p>
+<ul>
+<li>每张用于控制的卡片都应有一个清晰的主要操作。</li>
+<li>可供性：所有旨在邀请用户交互的元素都应看起来可点击。</li>
+<li>功能比图标按钮效果更好。</li>
+<li>不要让卡片显得杂乱。</li>
+</ul>
+<p>至于设计系统的其余部分，过去一年我们一直在逐步向 Material 3 迁移，但尚未在我们的前端完全定稿并采用。我们希望听到你关于如何将其应用到我们卡片中的意见。</p>
+<h3>流程：我们如何协作？</h3>
+<p>由于开源设计并不常见，可供参考的先例不多。我们正在试验我们的流程，并会随着经验的积累不断调整。目前，我们制定了以下流程：</p>
+<ol>
+<li><strong>工作组，集合！</strong> 如果你是 UX 设计师、产品人员或前端开发者，欢迎<a href="/home-assistant/join-dashboard-group">注册</a>加入仪表盘工作组！我们会根据仪表盘和卡片设计与开发经验进行挑选。</li>
+<li><strong>见面认识。</strong> 我们将组织介绍工作坊，让大家聚在一起了解我们能提供什么，并确定项目目标。</li>
+<li><strong>从小处着手。</strong> 我们会将每张卡片作为一个独立项目来分配。我们会先从较简单的卡片开始。每位工作组成员可以参与任意数量的卡片。</li>
+<li><strong>研究与设计。</strong> 我们将一起快速研究、构思、制作原型并验证设计，并在 Figma 上实时分享我们的设计和进行中的工作。</li>
+<li><strong>动手构建！</strong> 我们将整理并定稿设计，开发卡片，并随下一个 HA 版本发布新卡片！</li>
+</ol>
+<h3>行动项：作为自定义卡片开发者，你现在能做什么？</h3>
+<p>如果你已经创建了一些自定义卡片，现在是时候将你的作品提升到新水平了！</p>
+<h4>1. 让你的自定义卡片适配网格系统</h4>
+<p>为了让你的自定义卡片在分区视图中良好运行，你需要指定卡片的默认、最小和最大宽度与高度：</p>
+<ul>
+<li><strong>默认</strong>宽度和高度是卡片首次添加到仪表盘时的尺寸。</li>
+<li><strong>最小</strong>宽度和高度是卡片内容无法再缩小以适应并可用于所提供区域时的尺寸。</li>
+<li><strong>最大</strong>宽度和高度是卡片内容无法再扩大以适应并可用于所提供区域时的尺寸。</li>
+</ul>
+<p>我们的网格系统行高是固定的，这意味着你可以用卡片高度除以行高与间距之和，来估算你的卡片需要占用多少行。</p>
+<p>关于如何实现卡片大小调整逻辑的更多信息，请查看我们的<a href="https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card#sizing-in-sections-view">开发者文档</a>。</p>
+<h4>2. 遵循用户研究得出的易用性准则</h4>
+<p>使用上文提到的<a href="#design-guidelines">准则</a>审查你的自定义卡片的易用性。</p>
+<h4>3. 创建新的卡片功能</h4>
+<p class='text-center'><img src='https://developers.home-assistant.io/assets/images/dashboard-custom-card-feature-screenshot-8425524ea32eb5d4744a7557fcfcab33.png' alt='Card feature example'></p>
+<p>卡片功能是可以放置在卡片内部、用于显示或控制实体某个属性的小部件。通过构建<a href="https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card-feature">自定义卡片功能</a>，你可以扩展许多支持卡片功能的卡片的能力。你也可以让你的自定义卡片支持使用卡片功能，就像我们对[Thermostat 卡片]所做的那样。</p>
+<h4>4. 确保功能可在 UI 中编辑</h4>
+<p class='text-center'><img src='/home-assistant/images/blog/2024-07-dashboard-chapter-2/card-visual-editor-example.png' style='width: 50%;' alt='Example of a visual editor for a card'></p>
+<p><a href="https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card-feature">可视化编辑器</a>的加入是自定义卡片易用性的关键，它让更多人能够在自己的仪表盘上编辑和使用这些卡片。请确保在可视化编辑器中只包含必要的选项，同时将较少使用的选项隐藏在 YAML 或折叠式 UI 中，以避免杂乱。</p>
+<hr />
+<p>本次就到这里！想了解更多关于仪表盘背后的 UX 研究和设计思维，请务必观看我们的<a href="https://www.youtube.com/watch?v=9zmXLxQPr1o">仪表盘第二章直播</a>！</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[官方认证的仪表板第一章：拖放、Sections 视图与全新网格系统设计！]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2024/03/04/dashboard-chapter-1/"/>
+    <updated>2024-03-04T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2024/03/04/dashboard-chapter-1</id>
+    <content type="html"><![CDATA[<p>太棒了！终于来了！！群星汇聚，我们面向仪表盘的实验性拖拽功能终于与大家见面了！🥲</p>
+<p>Home Assistant 致力于成为最好的智能家居平台，而智能家居能让住户自动化、控制、观察并预判家中的舒适度、安全性和各种便利。除了语音助手之外，仪表盘也是帮助用户实现这一目标的绝佳方式！</p>
+<p>因此，我们一直在努力让仪表盘的自定义和组织尽可能简单直观，并打造一个开箱即用就更加实用、友好且相关的默认仪表盘。去年四月，<a href="https://github.com/matthiasdebaat">Matthias</a> 和<a href="https://github.com/madelena">我</a>联手共同攻克这个问题，我们将这一系列针对现有仪表盘的改进命名为”Grace 计划”，以已故的极具影响力且才华横溢的 <a href="https://www.nationalww2museum.org/war/articles/grace-hopper-woman-computer">Grace Hopper 海军上将</a>命名。</p>
+<p>经过数月的用户研究和构思，以确保我们的设计能够<a href="https://building.open-home.io/open-home-approval-factor/#home-approval-factor">“获得家庭认可”</a>——也就是对你、你的家人、你的客人、你的室友等人都简单直观易用——我们很高兴在 <a href="https://github.com/piitaya">Paul</a> 以及出色的前端团队的帮助下，在即将发布的 2024.3 版本中分享我们成功的第一个成果。我们希望这些功能能帮助你更快、更轻松地把属于你和你的家的梦想仪表盘从想法变为现实。</p>
+<p>如果你对这些功能及其背后的设计思路感到好奇，请继续阅读，并观看我们上周的<a href="https://www.youtube.com/watch?v=XyBy0ckkiDU">特别直播</a>。你也可以试用我们更新的<a href="https://demo.home-assistant.io/#/lovelace/home">演示</a>，并<a href="http://home-assistant.io/join-research">加入 Home Assistant 用户测试小组</a>参与其中！最后，感谢你通过<a href="https://www.nabucasa.com">订阅 Home Assistant Link</a>（前身为 Home Assistant Cloud）来支持我们的努力！</p>
+<p class='img'>
+    <lite-youtube videoid="XyBy0ckkiDU" videotitle="A Home-Approved Dashboard - Chapter 1: What about Grace?"></lite-youtube>
+</p>
+<p>祝您使用愉快！</p>
+<p>~ Madelena 🥳</p>
+<!--more-->
+<h2>什么是 Grace 计划？</h2>
+<p>Grace 是我们为一系列构建在 <a href="https://www.home-assistant.io/blog/2019/01/23/lovelace-released/">Lovelace</a>（我们仪表盘的框架）之上的改进所使用的代号。我们的目标是保留 Lovelace 的优势，例如其灵活性和可扩展性，同时缓解其不足，例如陡峭的学习曲线、缺乏可扩展性以及布局响应性差的问题。</p>
+<h2>三种布局的问题</h2>
+<p class='img'>
+    <img src='/home-assistant/images/blog/2024-03-dashboard-chapter-1/layout-types.png' alt='The three basic view layouts: Panel, Sidebar, and Masonry'>
+    三种基本视图布局：Panel、Sidebar 和 Masonry
+</p>
+<p>我们的仪表盘默认自带 3 种<a href="https://www.home-assistant.io/dashboards/views/#type">视图布局类型</a>：Panel，即一张卡片覆盖整个视图；Sidebar，即卡片的双栏布局；以及 <a href="https://www.home-assistant.io/dashboards/masonry/">Masonry</a>，它是其中最强大的一种。</p>
+<p>虽然 Masonry 在创建紧凑、节省屏幕空间的仪表盘方面表现出色，但它排列卡片的逻辑对许多用户来说可能并不直观和可预测，这导致创建和自定义卡片布局时的用户体验令人沮丧。而且由于布局逻辑取决于每张卡片的高度，我们仪表盘中可用卡片的高度不一就成了双刃剑：哪怕高度只差 1 个像素，都可能让一张你以为会显示在最左列的卡片被挤到最右边。</p>
+<p class='img'>
+    <img src='/home-assistant/images/dashboards/masonry.png' alt='Image showing how masonry arranges cards based on size.'>
+    Masonry 根据尺寸排列卡片。
+</p>
+<p>更重要的是，与大多数其他智能家居应用不同，Home Assistant 以提供选择而自豪。就仪表盘视图布局而言，选择意味着仪表盘应该能够在对用户最方便的任何屏幕上显示——无论是手机、平板电脑、大显示器还是其他显示设备。虽然 Masonry 布局很擅长构建整齐的卡片墙，但正如其名字所暗示的，它是一堵不关心砖块如何砌放的卡片墙，因此用户记住的卡片位置肌肉记忆在每次仪表盘显示在另一个屏幕上时都会丢失。</p>
+<p class='img'>
+    <img src='/home-assistant/images/blog/2024-03-dashboard-chapter-1/layout-masonry-problem.png' alt='Masonry does not care about where exactly cards are placed when the screen size changes.'>
+    当屏幕尺寸变化时，Masonry 并不关心卡片的确切位置。
+</p>
+<p>在过去几年里，我们尝试创建更直观的方案来重新排列由 Masonry 布局的卡片，但最终这些方案都无法很好地适配多种屏幕尺寸。与此同时，我们的用户想出了自己的解决办法，许多人避开我们的默认视图布局，以便创建更可预测、更易记忆的仪表盘。事实证明，“拖拽”不仅仅是一个工程问题，它也是一个设计问题。</p>
+<p>为了解决布局的这些问题，我们意识到 Masonry 布局、对多种屏幕尺寸的兼容性以及轻松的”拖拽”卡片重排无法共存。在过去一年中，我们构思并确定了几种解决方案，即：</p>
+<ol>
+<li><a href="#the-new-sections-view">全新的 Sections 视图布局</a></li>
+<li><a href="#the-grid-system">一套设计网格系统</a>，以及</li>
+<li><a href="#drag-and-drop-rearrangement-of-cards-and-sections">一种”Z-Grid”自动重排模式</a>。</li>
+</ol>
+<p>让我们深入了解每种解决方案，看看它们如何协同工作，让你的仪表盘更易于自定义和使用！</p>
+<h2>全新的 Sections 视图</h2>
+<p class='img'>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-case-studies.png" alt="Case studies of our users' dashboards"/>
+    用户仪表盘的案例研究
+</p>
+<p>在整个项目过程中，我们查看了数十个由你们创建并发布在我们讨论板上的不同仪表盘。我们注意到的一点是，我们的高级用户都会自然而然地倾向于创建”分区”，即由分组标题划分的不同卡片的组合，他们通常使用<a href="https://www.home-assistant.io/dashboards/grid/">网格</a>和 <a href="https://www.home-assistant.io/dashboards/markdown/">markdown</a> 卡片手动实现。</p>
+<p>Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十张卡片，涵盖各种按钮、开关、图表、指示器等等。通过将卡片分组为”分区”，用户在寻找某张卡片时可以减少需要浏览的项目数量，因为他们可以先查找相关的分组标题，然后缩小范围在该分组中扫描信息。而且通过将分区中的卡片打包进网格卡片，分区内卡片的相对位置不会受到屏幕尺寸变化的影响，因此卡片的空间记忆得以保留，带来更快、更轻松的体验。</p>
+<p class='img'>
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-section-example.png" alt="Example of a dashboard section"/>
+    仪表盘分区示例
+</p>
+<p>对于全新的 Sections 视图，我们将这些分区作为视图的基本单元，并简化其创建和编辑流程。用户无需再摆弄网格卡片和 markdown 卡片来手动组装分区，分区现在自带所有这些功能，甚至更多。</p>
+<h3>Sections 入门</h3>
+<div class="alert alert-warning">
+  <p class="alert-title"><iconify-icon inline icon='mdi:alert-outline'></iconify-icon> Warning</p>
+  <div class="alert-content">
+<p>全新的 Sections 视图是实验性的！请暂时不要在其上构建你的日常仪表盘！</p>
+  </div>
+</div>
+<p class='img'>
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-create-new-view.png" alt="The Create New View configuration screen"/>
+    创建新视图的配置界面
+</p>
+<p>要开始使用全新的 Sections 视图，请在你的仪表盘上创建一个新视图，并选择 <strong>Sections（实验性）</strong> 作为视图类型。我们目前还没有提供迁移现有仪表盘的选项。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon='mdi:information-outline'></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>如果你使用的是默认仪表盘，请阅读如何 <a href="/home-assistant/dashboards/#get-started-with-your-own-dashboard">创建新仪表盘</a>。</p>
+  </div>
+</div>
+<p class='img'>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-blank-sections-view.png" alt="A new dashboard view laid out in Sections"/>
+    以 Sections 布局的新仪表盘视图
+</p>
+<p>你将看到一个干净的新仪表盘视图，其中已经为你创建了一个分区。</p>
+<ul>
+<li>
+<p>要添加新分区，请选择 <strong>创建分区</strong> 按钮。
+<img height="56px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-section-button.png" alt="Add Section button"/></p>
+</li>
+<li>
+<p>要编辑分区的名称，请选择分区右上角的 <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> <strong>编辑</strong> 按钮。（提示：你可以为分区添加任何描述性文字，包括表情符号！）当分区没有名称时，分区标题将被隐藏。</p>
+</li>
+<li>
+<p>要删除分区，请选择分区右上角的 <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-trash.png" alt="Delete icon"/> <strong>删除</strong> 按钮。系统会要求你确认删除。</p>
+</li>
+</ul>
+<h3>填充内容</h3>
+<p class='img'>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-example-dashboard.png" alt="A fully populated dashboard in Sections view layout"/>
+    以 Sections 视图布局的完整仪表盘
+</p>
+<p>有多种方式可以向分区添加卡片并填充你的仪表盘：</p>
+<div class="details-block">
+  <details class='details-block-item'>
+    <summary class='details-block-title'>
+      <span>Using the Add Card button</span>
+      <div class='details-block-arrow'>
+      <svg class="down" width="24" height="24" viewBox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" /></svg>
+      <svg class="up" width="24" height="24" viewBox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z" /></svg>
+      </div>
+    </summary>
+    <div class='details-block-content' id="content_0">
+<ol>
+<li>
+<p>添加卡片最简单的方式是选择分区内的 <strong>添加卡片</strong> [Button icon] 按钮。</p>
+</li>
+<li>
+<p>将出现”添加卡片”对话框，其中有两个选项：</p>
+<ul>
+<li>
+<p><strong>按卡片类型</strong></p>
+  <p class='img'>
+      <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Card type dialog"/>按卡片类型添加卡片的对话框
+  </p>
+<p>如果你很清楚想为某个实体使用什么卡片，可以在此界面浏览可用卡片列表。对于 Sections 视图，我们推荐 Tile 卡片，它现在被固定在”建议卡片”区域的顶部。</p>
+</li>
+<li>
+<p><strong>按实体</strong></p>
+  <p class='img'>
+      <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Entity dialog"/>按实体添加卡片的对话框
+  </p>
+<p>如果你想一次性添加一批实体，请在此列表中选择一个或多个实体。</p>
+  <p class='img'>
+      <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-suggestions.png" alt="Card suggestions"/>卡片建议
+  </p>
+  Home Assistant 将显示要添加的卡片的预览，它们将作为 Sections 视图的默认形式以 Tile 卡片显示。点击"添加到仪表盘"按钮即可完成操作。
+</li>
+</ul>
+</li>
+</ol>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class='details-block-item'>
+    <summary class='details-block-title'>
+      <span>Using the Add to Dashboard button on device pages</span>
+      <div class='details-block-arrow'>
+      <svg class="down" width="24" height="24" viewBox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" /></svg>
+      <svg class="up" width="24" height="24" viewBox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z" /></svg>
+      </div>
+    </summary>
+    <div class='details-block-content' id="content_1">
+<p class='img'>
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-from-device-page.jpg" alt="Add to Dashboard feature on the device page"/>设备页面上的"添加到仪表盘"功能
+</p>
+<p>另一种添加属于同一设备的一批传感器或控件的便捷方法是从设备页面添加它们。</p>
+<ol>
+<li>
+<p>通过设置导航到该设备的页面。</p>
+</li>
+<li>
+<p>点击屏幕上的 <strong>添加到仪表盘</strong> 按钮。</p>
+</li>
+<li>
+<p>系统会提示你选择要将它们添加到哪个仪表盘视图。如果你选择使用 Sections 视图布局的视图，这些传感器或控件将作为 Tile 卡片添加到新分区中。</p>
+</li>
+</ol>
+</div>
+  </details>
+</div>
+<h3>响应式设计</h3>
+<p>全新 Sections 视图的一大优势是，现在构建适配多种屏幕尺寸的仪表盘要容易得多。</p>
+<p class='img'>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-responsive-design.png" alt="Sections view adapt nicely to different screen sizes."/>
+    Sections 视图能很好地适应不同的屏幕尺寸。
+</p>
+<p>视图将根据可用的水平空间重新排列分区，而每个分区内卡片的列数保持不变，从而保留你对卡片位置的肌肉记忆。</p>
+<h2>网格系统</h2>
+<p>我们目前的仪表盘视图以列的方式组织，卡片高度不一，并且默认使用 Masonry 布局。由于卡片的高度会有小幅变化，因此很难预测当把一张卡片移动到另一列时，或者当屏幕尺寸变化导致所有卡片移动时（例如在平板电脑和手机上查看仪表盘时），卡片会”落”在哪里。这给仪表盘的自定义体验带来了阻碍。</p>
+<p>接下来介绍网格系统，它是平面设计原则的堡垒。</p>
+<p class='img'>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system-examples.png" alt="Examples of grid systems in use"/>
+    网格系统的应用示例
+</p>
+<p>排版网格系统在现代平面设计和印刷出版中有着悠久的历史，始于 20 世纪初欧洲构成主义和几何艺术运动兴起时期，它关注视觉图像背后隐藏的节奏。网格系统易于重复使用，因此非常适合生成无限多的页面，同时还能确保印刷品的审美比例和一致性。它们还为页面带来秩序，帮助用户理解页面上各元素之间的关系，以及一个元素是否从属于另一个元素。</p>
+<p class='img'>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system.gif" alt="The Home Assistant dashboard grid system"/>
+    Home Assistant 仪表盘网格系统
+</p>
+<p>当 UI 以结构化布局设计时，那种结构和秩序感会在用户的第一印象中传递出来。</p>
+<p>通过引入一套具有规则行高和列宽倍数的卡片网格系统，我们可以帮助用户以可预测的方式更轻松地重新排列卡片，让 Home Assistant 更容易地将仪表盘适配到不同的屏幕尺寸，当然，还能让仪表盘看起来更整洁、更美观。</p>
+<p class='img'>
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system-available-cards.png" alt="Cards currently optimized for the grid system: Sensor card, Tile card, and Button card"/>
+    目前已针对网格系统优化的卡片：Sensor 卡片、Tile 卡片和 Button 卡片
+</p>
+<p>为了实现网格系统，我们目前正在标准化卡片的宽度和高度，首先从 Tile 卡片、Button 卡片和 Sensor 卡片开始。这些卡片将在网格中占据合适大小的空间，而其他卡片目前默认会占据分区的整个宽度。</p>
+<p>对于卡片开发者，我们很快会提供更多关于如何让你的自定义卡片适配网格系统的信息。</p>
+<h2>卡片和分区的拖拽重排</h2>
+<p>有了分区和网格系统，我们终于可以实现一种直观的卡片和分区排列方式——通过拖拽操作，卡片如何重排是可预测的，同时通过可视化信息层级而不打乱卡片之间的空间关系，创建一个易于导航和记忆的仪表盘。用户再也不用祈祷并猜测卡片在改变顺序后会落在哪里了！</p>
+<p class='img'>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-arrangement-methods-comparison.png" alt="Comparison of four card arrangement methods"/>
+    四种卡片排列方式的对比
+</p>
+<p>在整个设计过程中，我们研究了几种不同的卡片排列方式。最终，我们选择了”Z-Grid”作为默认方案，因为它简单、可预测且易于记忆，尽管它可能比其他方案占用更多空间。Z-Grid 的工作原理很简单：从左到右排列分区，当一行排满时开始新的一行。行高由该行中最高的分区决定，而列宽保持恒定以实现响应式设计。</p>
+<h3>如何拖拽</h3>
+<p>当你的仪表盘处于编辑模式时：</p>
+<p class='img'>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-sections.gif" alt="Rearranging sections with drag-and-drop"/>
+    通过拖拽重新排列分区
+</p>
+<ul>
+<li>要重新排列分区，只需按住 <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> <strong>移动</strong> 手柄，然后将光标或手指移向你想要的位置。其他分区会为所选分区的落点让出位置。</li>
+</ul>
+<p class='img'>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-cards.gif" alt="Rearranging cards with drag-and-drop"/>
+    通过拖拽重新排列分区
+</p>
+<ul>
+<li>要重新排列卡片，按住卡片上的任意位置，然后将光标或手指移向你想要的位置。</li>
+</ul>
+<p>（说明这么简短，你是不是很爱？为简洁欢呼！🦄）</p>
+<h2>接下来是什么？参与进来吧！</h2>
+<p>带拖拽功能的全新 Sections 视图只是 Grace 计划（获得家庭认可的仪表盘）的第一步。我们很清楚在设计和开发过程中下一步要走向哪里，但在继续之前，我们想先听听你的意见，以便确定优先级并打造最能帮助你的产品。</p>
+<p>为了收集你和你的家庭成员的反馈，我们决定以不完整的形态尽早发布这个<em>实验</em>，供你试用全新的 Sections 视图。如果你感到好奇，欢迎查看<a href="https://demo.home-assistant.io/#/lovelace/home">我们更新的演示</a>来把玩一番，享受乐趣！</p>
+<p>我们希望确保新的默认仪表盘不仅适合你，也适合住在你家中的每一个人。我们也很想听听他们的想法。请毫不犹豫地在下方留下你的评论！</p>
+<h3>加入 Home Assistant 用户测试小组！</h3>
+<p>我们会不定期发布用户测试，帮助我们做出更艰难的产品和设计决策。加入我们的用户测试小组，你将帮助引导我们产品的方向，还能抢先一睹正在开发中的潜在设计。</p>
+<p>请<a href="http://home-assistant.io/join-research">填写此表单</a>加入 Home Assistant 用户测试小组！</p>
+<p>非常感谢所有参加用户访谈的朋友们，感谢 <a href="https://www.youtube.com/c/EverythingSmartHome">Everything Smart Home 的 Lewis</a> 为我们的案例研究分享了他的仪表盘宝库，当然，还要感谢出色的 <a href="https://nabucasa.com">Nabu Casa</a> 团队。💖</p>
+<p>今天就到这里！感谢阅读。迫不及待想向你展示接下来的内容！</p>
+<p>~ Madelena</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Lovelace UI released!]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2019/01/23/lovelace-released/"/>
+    <updated>2019-01-23T00:01:02+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2019/01/23/lovelace-released</id>
+    <content type="html"><![CDATA[<p>今天，我们很高兴地宣布，在过去 8 个月里一直处于测试阶段的新 Lovelace UI，将成为 <a href="/home-assistant/blog/2019/01/23/release-86/">Home Assistant 0.86</a> 的新默认界面。借助 Lovelace，我们为 Home Assistant 采用了构建用户界面的全新方式。我们不再将您 UI 的外观和风格存储在 configuration.yaml 中，也不再需要为更改而重启。借助 Lovelace，我们将 UI 相关的事务保留在 UI<sup>1</sup> 中，从而解锁了一整套全新的功能：</p>
+<ul>
+<li><a href="/home-assistant/dashboards/alarm-panel/">24 种卡片</a>，供您随心放置和配置。</li>
+<li>UI 编辑器。一个用于管理 Lovelace UI 的配置界面，编辑卡片时还支持实时预览。</li>
+<li>快速。使用静态配置让我们只需构建一次 UI。</li>
+<li>可定制。
+<ul>
+<li>卡片拥有众多选项，用于配置数据的呈现方式。</li>
+<li>主题；甚至可以针对单个卡片进行设置。</li>
+<li>能够覆盖实体的名称和图标。</li>
+<li>完全支持来自我们出色社区的自定义卡片。</li>
+</ul>
+</li>
+</ul>
+<div class='videoWrapper'>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/XY3R0xI45wA" frameborder="0" allowfullscreen></iframe>
+</div>
+<p>如果您正在阅读本文并想立即体验：我们已更新了 <a href="https://demo.home-assistant.io">Home Assistant 演示</a>。它现在包含多个 Lovelace 配置示例。该演示完全可交互，包括配置 UI（可通过右上角的菜单访问）。您也可以通过更新到 Home Assistant 0.86 来访问它。</p>
+<p>欲深入了解所有新功能，请收听 <a href="https://hasspodcast.io/ha042/">Home Assistant 播客的最新一期</a>，其中包含对来自 Lovelace 团队的 <a href="https://github.com/zsarnett">Zack Arnett</a> 的采访。</p>
+<p>有关所有不同功能的概览，请查看 <a href="/home-assistant/dashboards/">Lovelace 文档</a>。</p>
+<p><sup>1</sup>：如果您更喜欢以 YAML 编写仪表盘配置，Home Assistant 还提供了一个可选的 <a href="/home-assistant/dashboards/yaml-mode/">YAML 模式</a>。</p>
+<h2>迁移到 Lovelace</h2>
+<p>您需要做的……就是什么都不用做！如果未进行配置，Lovelace 将使用与旧 UI 相同的算法来构建 UI。</p>
+<h2>历史</h2>
+<p>借助 Lovelace，我们构建了一个基础，它不仅提供了精简而优雅的界面，还将使我们未来能够添加许多令人兴奋的新功能。与旧 UI 的主要区别在于，我们不再在状态机中存储任何与 UI 相关的内容。</p>
+<p>Home Assistant 诞生之初，我设计了一种算法，它会自动将可用实体整理到徽章、卡片和标签页中，然后显示在屏幕上。用户希望拥有更多的影响力；因此随着时间的推移，我们添加了许多后端组件和功能，它们的主要甚至唯一目的就是影响 UI 中算法显示和整理实体的方式。</p>
+<p>随着这些内容不断增长，我意识到我们走错了方向。不可能存在一种能满足所有需求的算法，而且后端也不应该感知前端的任何内容。后端应该只负责提供实体，而前端应该与用户一起决定如何展示这些内容。</p>
+<p>与此同时，我们还就前端的开发进行了一些讨论。用户希望对显示什么内容、何时显示以及如何显示拥有更多控制权。最终，<a href="https://github.com/andrey-git">@andrey-git</a> 为旧界面开发了 Custom UI。这让用户可以随心所欲地进行定制。然而，它仅限于高级用户使用。</p>
+<p>Lovelace <a href="https://github.com/home-assistant/architecture/issues/14">从一开始</a>就是为解决这些问题而构建的。初始版本完全摒弃了算法，要求用户将每张卡片都添加到自己的配置中。我们从完全自动化的 UI 变成了什么都没有。我们以”实验性 UI”的名义发布了它，它迅速获得了关注。人们喜爱这种控制能力，以及随意注入自定义卡片或实体行的能力。</p>
+<p>高级用户们的热情非常高涨，然而，由于放弃了自动化 UI，我们不再对新手友好。新用户打开 Home Assistant 时，会看到一个空白且未配置的 UI。我们意识到，如果要让 Lovelace 成为默认界面，就必须解决这个问题。</p>
+<p>为了解决这个问题，我们重新引入了自动算法。不过，这一次算法生成的是 Lovelace 配置。如果用户不喜欢自动生成的配置，可以接管控制权，并按照自己的喜好进行配置。当您接管控制后，Home Assistant 将不再更新自动生成的配置，从而允许用户修改每一个细节。</p>
+<p>为了让配置 UI 尽可能简单，Lovelace UI 允许（自定义）卡片包含配置编辑器。这样，用户就可以快速编辑卡片，同时实时预览会显示更改后的效果。如果卡片（尚）未包含编辑器，用户将看到浏览器中的文本编辑器。</p>
+<p>由于定制和分享定制内容非常方便，我们已经看到围绕 Lovelace 形成了一个庞大的社区。他们在 <a href="/home-assistant/join-chat/">我们的聊天室</a> 的 #lovelace 频道中非常活跃，并在 <a href="https://sharethelove.io/">ShareTheLove.io</a> 和 <a href="https://www.awesome-ha.com/#lovelace-ui">Awesome HA 的 Lovelace 版块</a> 上分享作品。</p>
+<h2>致谢</h2>
+<p>Lovelace UI 的开发历时 8 个月，是一项浩大的工程。我们付出了辛勤的努力，并为能够发布第一个版本而感到自豪。如果没有以下 Lovelace 团队现任和前任成员，Lovelace UI 不可能问世：</p>
+<ul>
+<li><a href="https://github.com/balloob">@balloob</a> / Paulus Schoutsen</li>
+<li><a href="https://github.com/bramkragten">@bramkragten</a> / Bram Kragten</li>
+<li><a href="https://github.com/c727">@c727</a></li>
+<li><a href="https://github.com/ciotlosm">@ciotlosm</a> / Marius Ciotloș</li>
+<li><a href="https://github.com/iantrich">@iantrich</a> / Ian Richardson</li>
+<li><a href="https://github.com/jeradM">@jeradM</a> / Jerad Meisner</li>
+<li><a href="https://github.com/thomasloven">@thomasloven</a> / Thomas Lovén</li>
+<li><a href="https://github.com/zsarnett">@zsarnett</a> / Zack Arnett</li>
+</ul>
+<p>我还要感谢社区如此热情地接纳它，构建了大量实用的工具和示例，并互相帮助为自己的家庭创建漂亮的 UI。</p>
+<h2>旧 UI</h2>
+<p>对大多数用户来说，迁移到 Lovelace 应该是无痛的。如果您遇到问题，请 <a href="https://github.com/home-assistant/home-assistant-polymer/issues">告诉我们</a>。目前，您仍然可以针对每台设备切换回旧的用户界面，方法是前往 info 开发者工具并按照说明操作。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[0.72：Lovelace UI、KIWI 门锁、Wireless Tags、Insteon X10。]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2018/06/22/release-72/"/>
+    <updated>2018-06-22T00:01:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2018/06/22/release-72</id>
+    <content type="html"><![CDATA[<p>我对这个版本感到非常兴奋，它带来了一些很好的例子，展示了我们如何让系统变得更加可定制，同时又保持用户友好。首先让我非常兴奋的是我们称之为 Lovelace 的新实验性用户界面。请查看 <a href="https://github.com/ciotlosm">@ciotlosm</a> 撰写的<a href="https://gist.github.com/ciotlosm/9508388876edf92c4c1f3579e740fbd5">这份精彩的功能全面介绍</a>。简而言之：一个更快、更可定制、更可扩展的 UI，同时保持与旧版相同的外观和体验。</p>
+<p>请注意，这_确实_是实验性的，因此会有所变化。不过，我们觉得不想再继续把它藏着了。请查看 <a href="/home-assistant/lovelace">Lovelace UI 文档</a>了解如何入门。记得分享你的作品！</p>
+<p>感谢所有在 <a href="https://discord.gg/home-assistant">Discord</a> 的 #beta 频道中帮助开发、发现并修复 bug 以及提出建议的人们。特别感谢 <a href="https://github.com/c727">@c727</a> 的所有开发工作，以及 <a href="https://github.com/arsaboo">@arsaboo</a> 作为第一位”小白鼠”。</p>
+<p class='img'>
+<img
+    src='/home-assistant/images/blog/2018-06-release-0.72/lovelace.png'
+    alt='Example user interface created using Lovelace.'
+>
+使用 Lovelace 创建的用户界面示例（[来源](https://gist.github.com/ciotlosm/9508388876edf92c4c1f3579e740fbd5#file-ui-lovelace-yaml)）
+</p>
+<p>另一项变化是，Nest、Sonos 和 Cast 现在必须通过配置条目（config entry）进行配置。配置条目可以通过配置面板中的集成页面创建。这是我们开发了几个月的一个概念，我们的目标是最终将其作为配置所有组件的方式。</p>
+<p class='img'>
+<img
+    src='/home-assistant/images/blog/2018-06-release-0.72/config_entry.png'
+    alt='Screenshot of a browser showing a dialog to link a Nest account to Home Assistant.'
+>
+Nest 配置条目的截图。
+</p>
+<p>仿佛这个版本还不够酷，得益于 <a href="https://github.com/teharris1">@teharris1</a>，Insteon 集成现在支持 X10 了。这是 Insteon 社区经常请求的功能。</p>
+<p>最后，我们将把 Home Assistant Link（前身为 Home Assistant Cloud）的公开测试期延长至 9 月 1 日。</p>
+<p>祝大家享受这个版本，周末愉快！</p>
+<h2>新平台</h2>
+<ul>
+<li>天气平台 - IPMA (<a href="https://github.com/dgomes">@dgomes</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14716">#14716</a>) ([weather.ipma docs]) (new-platform)</li>
+<li>添加 Freebox 设备追踪器 (<a href="https://github.com/stilllman">@stilllman</a> - <a href="https://github.com/home-assistant/home-assistant/pull/12727">#12727</a>) (<a href="/home-assistant/integrations/freebox">device_tracker.freebox docs</a>) (new-platform)</li>
+<li>添加 IBM Watson IoT Platform 组件 (<a href="https://github.com/mtreinish">@mtreinish</a> - <a href="https://github.com/home-assistant/home-assistant/pull/13664">#13664</a>) ([watson_iot docs]) (new-platform)</li>
+<li>Wireless tags 平台 (<a href="https://github.com/sergeymaysak">@sergeymaysak</a> - <a href="https://github.com/home-assistant/home-assistant/pull/13495">#13495</a>) ([wirelesstag docs]) (<a href="/home-assistant/integrations/wirelesstag#binary-sensor">binary_sensor.wirelesstag docs</a>) ([sensor.wirelesstag docs]) ([switch.wirelesstag docs]) (new-platform)</li>
+<li>添加 netgear_lte 组件 (<a href="https://github.com/amelchio">@amelchio</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14687">#14687</a>) ([netgear_lte docs]) ([notify docs]) ([sensor.netgear_lte docs]) (new-platform)</li>
+<li>添加 Uptime Robot 传感器 (<a href="https://github.com/ludeeus">@ludeeus</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14631">#14631</a>) (<a href="/home-assistant/integrations/uptimerobot">binary_sensor.uptimerobot docs</a>) (new-platform)</li>
+<li>添加对 Unitymedia Horizon HD 录像机的支持 (<a href="https://github.com/benleb">@benleb</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14275">#14275</a>) (<a href="/home-assistant/integrations/horizon">media_player.horizon docs</a>) (new-platform)</li>
+<li>添加对 KIWI 门锁的支持 (<a href="https://github.com/c7h">@c7h</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14485">#14485</a>) (<a href="/home-assistant/integrations/kiwi">lock.kiwi docs</a>) (new-platform)</li>
+<li>Epson 投影仪支持 (<a href="https://github.com/pszafer">@pszafer</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14841">#14841</a>) (<a href="/home-assistant/integrations/epson">media_player.epson docs</a>) (new-platform)</li>
+<li>添加 sensor.nsw_fuel_station 组件 (<a href="https://github.com/nickw444">@nickw444</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14757">#14757</a>) ([sensor.nsw_fuel_station docs]) (new-platform)</li>
+<li>添加对中弘 HVAC 控制器的支持 (<a href="https://github.com/crhan">@crhan</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14552">#14552</a>) (<a href="/home-assistant/integrations/zhong_hong">climate.zhong_hong docs</a>) (new-platform)</li>
+<li>小米摄像头 - 多种型号 (<a href="https://github.com/vaidyasr">@vaidyasr</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14244">#14244</a>) (<a href="/home-assistant/integrations/xiaomi_aqara">camera.xiaomi docs</a>) (new-platform)</li>
+</ul>
+<h2>0.72.1 版本 - 6 月 25 日</h2>
+<ul>
+<li>防止 Nest 组件因权限不足而在设置时崩溃。(<a href="https://github.com/awarecan">@awarecan</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14966">#14966</a>) ([nest docs])</li>
+<li>修复 0.72 中 Yi 的 socket bug (<a href="https://github.com/bachya">@bachya</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15109">#15109</a>) (<a href="/home-assistant/integrations/yi">camera.yi docs</a>)</li>
+<li>如果不存在 Nest Cam，则跳过 nest 安全状态传感器 (<a href="https://github.com/awarecan">@awarecan</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15112">#15112</a>) ([sensor.nest docs])</li>
+<li>修复 cast 配置 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15143">#15143</a>) ([media_player.cast docs])</li>
+<li>将 python-nest 升级到 4.0.3 (<a href="https://github.com/awarecan">@awarecan</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15098">#15098</a>) ([nest docs]) ([sensor.nest docs])</li>
+</ul>
+<h2>如果您需要帮助……</h2>
+<p>……请随时使用我们非常活跃的<a href="https://community.home-assistant.io/">论坛</a>，或加入我们的<a href="https://discord.gg/home-assistant">聊天</a>。发布说明已启用评论功能，但更建议您使用前述沟通渠道。谢谢。</p>
+<h2>报告问题</h2>
+<p>遇到了此版本引入的问题？请在我们的<a href="https://github.com/home-assistant/home-assistant/issues">问题追踪器</a>中报告。请务必填写问题模板中的所有字段。</p>
+<!--more-->
+<h2>不向后兼容的变更</h2>
+<ul>
+<li>对于自定义面板开发者：移除了直接向前端组件注册面板的功能。请改为向自定义面板组件注册。(<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14805">#14805</a>) (<a href="/home-assistant/integrations/frontend/">frontend docs</a>) (breaking change)</li>
+<li>重命名 Hive 集线器的友好名称以包含 “Hive” 名称 (<a href="https://github.com/SteveEdson">@SteveEdson</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14747">#14747</a>) ([sensor.hive docs]) (breaking change)</li>
+<li>Homematic：RotaryHandleSensorIP 的状态现在将报告 open、tilt、closed (<a href="https://github.com/hanzoh">@hanzoh</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14885">#14885</a>) ([sensor.homematic docs]) (breaking change)</li>
+<li>添加对多个 Doorbird 站点的支持 (<a href="https://github.com/oblogic7">@oblogic7</a> - <a href="https://github.com/home-assistant/home-assistant/pull/13994">#13994</a>) (<a href="/home-assistant/integrations/doorbird/">doorbird docs</a>) (<a href="/home-assistant/integrations/doorbird#camera">camera.doorbird docs</a>) ([switch.doorbird docs]) (breaking change)</li>
+<li>AirVisual：radius 配置参数不再起作用，已被移除。这不会对任何现有集成产生负面影响。其次，此 PR 将修改每个传感器的唯一 ID，以正确包含地区信息。新的唯一 ID 现在将包含 <em>us</em> 和 <em>cn</em> (<a href="https://github.com/bachya">@bachya</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14943">#14943</a>) ([sensor.airvisual docs]) (breaking change)</li>
+<li>Sonos 和 Cast 现在通过配置条目进行配置。请前往配置面板中的集成标签页进行设置。(<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14955">#14955</a>) (<a href="/home-assistant/integrations/media_player/">media_player docs</a>) ([sonos docs]) (<a href="/home-assistant/integrations/sonos">media_player.sonos docs</a>) (breaking change)</li>
+<li>Eight Sleep 添加 REM 类型，更新 async 语法，捕获 API 异常 (<a href="https://github.com/mezz64">@mezz64</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14937">#14937</a>) (<a href="/home-assistant/integrations/eight_sleep/">eight_sleep docs</a>) (<a href="/home-assistant/integrations/eight_sleep">binary_sensor.eight_sleep docs</a>) ([sensor.eight_sleep docs]) (breaking change)</li>
+<li>修复 HS110 v2 用户的电量计量问题。除非您使用自定义组件，否则这不是破坏性变更 (<a href="https://github.com/rytilahti">@rytilahti</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15001">#15001</a>) (<a href="/home-assistant/integrations/tplink">light.tplink docs</a>) ([switch.tplink docs]) (breaking change) (beta fix)</li>
+</ul>
+<h2>Beta 修复</h2>
+<ul>
+<li>移除 USB 通道的负载功率属性 (<a href="https://github.com/syssi">@syssi</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14996">#14996</a>) ([switch.xiaomi_miio docs]) (beta fix)</li>
+<li>切换到自行打包的 spotipy 版本 (<a href="https://github.com/andrey-git">@andrey-git</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14997">#14997</a>) (<a href="/home-assistant/integrations/spotify">media_player.spotify docs</a>) (beta fix)</li>
+<li>升级 pyhs100 版本 (<a href="https://github.com/rytilahti">@rytilahti</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15001">#15001</a>) (<a href="/home-assistant/integrations/tplink">light.tplink docs</a>) ([switch.tplink docs]) (breaking change) (beta fix)</li>
+<li>添加实验性 UI 后端 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15002">#15002</a>) (<a href="/home-assistant/integrations/frontend/">frontend docs</a>) (beta fix)</li>
+<li>修复 Hass.io 的面板 URL 认证 (<a href="https://github.com/pvizeli">@pvizeli</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15024">#15024</a>) (<a href="/home-assistant/integrations/hassio/">hassio docs</a>) (beta fix)</li>
+<li>修复状态属性中的 linode I/O (<a href="https://github.com/MartinHjelmare">@MartinHjelmare</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15010">#15010</a>) (<a href="/home-assistant/integrations/linode#binary-sensor">binary_sensor.linode docs</a>) ([switch.linode docs]) (beta fix)</li>
+<li>将 aiohttp 升级到 3.3.2 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15025">#15025</a>) (beta fix)</li>
+<li>使地理位置区域条目在没有 radius 的情况下也能工作 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15032">#15032</a>) ([zone docs]) (beta fix)</li>
+<li>修复空实体列表的 bug (<a href="https://github.com/pvizeli">@pvizeli</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15035">#15035</a>) (beta fix)</li>
+<li>将实验性 UI 重命名为 lovelace (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15065">#15065</a>) (<a href="/home-assistant/integrations/frontend/">frontend docs</a>) (beta fix)</li>
+<li>X10 (<a href="https://github.com/teharris1">@teharris1</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14741">#14741</a>) (<a href="/home-assistant/integrations/insteon/">insteon_plm docs</a>) ([switch.insteon_plm docs]) (beta fix)</li>
+<li>修复支持 RGB 和亮度的 MQTT 灯 (<a href="https://github.com/thinkl33t">@thinkl33t</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15053">#15053</a>) (<a href="/home-assistant/integrations/light.mqtt/">light.mqtt docs</a>) (beta fix)</li>
+<li>更新 Neato 库并减少云端调用 (<a href="https://github.com/dshokouhi">@dshokouhi</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15072">#15072</a>) ([neato docs]) (<a href="/home-assistant/integrations/neato#camera">camera.neato docs</a>) ([switch.neato docs]) ([vacuum.neato docs]) (beta fix)</li>
+</ul>
+<h2>所有变更</h2>
+<ul>
+<li>天气平台 - IPMA (<a href="https://github.com/dgomes">@dgomes</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14716">#14716</a>) ([weather.ipma docs]) (new-platform)</li>
+<li>为 LAN 协议 V2 添加额外的 86sw 型号标识符 (<a href="https://github.com/syssi">@syssi</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14799">#14799</a>) ([xiaomi_aqara docs]) (<a href="/home-assistant/integrations/binary_sensor.xiaomi_aqara/">binary_sensor.xiaomi_aqara docs</a>)</li>
+<li>允许 Kodi 直播流被识别为暂停状态 (<a href="https://github.com/quthla">@quthla</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14623">#14623</a>) (<a href="/home-assistant/integrations/kodi">media_player.kodi docs</a>)</li>
+<li>更新语法 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14812">#14812</a>) ([sensor.moon docs])</li>
+<li>使用 pihole 模块获取数据 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14809">#14809</a>) ([sensor.pi_hole docs])</li>
+<li>升级 python-miio 版本（关闭：#13749）(<a href="https://github.com/syssi">@syssi</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14796">#14796</a>) (<a href="/home-assistant/integrations/device_tracker/">device_tracker docs</a>) (<a href="/home-assistant/integrations/fan.xiaomi_miio/">fan.xiaomi_miio docs</a>) (<a href="/home-assistant/integrations/light.xiaomi_miio/">light.xiaomi_miio docs</a>) ([remote.xiaomi_miio docs]) ([sensor.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])</li>
+<li>进一步清理前端 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14805">#14805</a>) (<a href="/home-assistant/integrations/frontend/">frontend docs</a>) (breaking change)</li>
+<li>netatmo API 现在以 pyatmo 的形式发布在 pip 上 (<a href="https://github.com/jabesq">@jabesq</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14824">#14824</a>) ([netatmo docs]) (<a href="/home-assistant/integrations/netatmo#binary-sensor">binary_sensor.netatmo docs</a>) (<a href="/home-assistant/integrations/netatmo#camera">camera.netatmo docs</a>) (<a href="/home-assistant/integrations/netatmo#climate">climate.netatmo docs</a>) ([sensor.netatmo docs])</li>
+<li>action 参数不再必须是第一个参数 (<a href="https://github.com/GruberMischa">@GruberMischa</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14815">#14815</a>) (<a href="/home-assistant/integrations/mystrom#binary-sensor">binary_sensor.mystrom docs</a>)</li>
+<li>修复小米电视平台中某些电视无法正确休眠的问题 (<a href="https://github.com/simse">@simse</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14829">#14829</a>) (<a href="/home-assistant/integrations/xiaomi_tv">media_player.xiaomi_tv docs</a>)</li>
+<li>改进了 Fritz!Box 温控器支持 (<a href="https://github.com/thomaskr">@thomaskr</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14789">#14789</a>) (<a href="/home-assistant/integrations/fritzbox">climate.fritzbox docs</a>)</li>
+<li>添加 Freebox 设备追踪器 (<a href="https://github.com/stilllman">@stilllman</a> - <a href="https://github.com/home-assistant/home-assistant/pull/12727">#12727</a>) (<a href="/home-assistant/integrations/freebox">device_tracker.freebox docs</a>) (new-platform)</li>
+<li>将实体注册表迁移为使用 websocket (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14830">#14830</a>) (<a href="/home-assistant/integrations/config/">config docs</a>)</li>
+<li>通过 websocket 路由主题和翻译 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14828">#14828</a>) (<a href="/home-assistant/integrations/frontend/">frontend docs</a>) ([websocket_api docs])</li>
+<li>Feature/gearbest 库更新（关闭：#14813）(<a href="https://github.com/HerrHofrat">@HerrHofrat</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14833">#14833</a>)</li>
+<li>忽略 86sw 的误触 long_both_click 事件（关闭：#14802）(<a href="https://github.com/syssi">@syssi</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14808">#14808</a>) (<a href="/home-assistant/integrations/binary_sensor.xiaomi_aqara/">binary_sensor.xiaomi_aqara docs</a>)</li>
+<li>修复未 await 的测试 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14854">#14854</a>)</li>
+<li>更新 Hue flow 标题 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14852">#14852</a>) (<a href="/home-assistant/integrations/hue/">hue docs</a>)</li>
+<li>将 Mastodon.py 升级到 1.3.0 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14858">#14858</a>)</li>
+<li>提升 LIFX 可靠性 (<a href="https://github.com/amelchio">@amelchio</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14848">#14848</a>) (<a href="/home-assistant/integrations/lifx">light.lifx docs</a>)</li>
+<li>添加通用声音模式支持 (<a href="https://github.com/starkillerOG">@starkillerOG</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14729">#14729</a>) (<a href="/home-assistant/integrations/media_player/">media_player docs</a>)</li>
+<li>添加 IBM Watson IoT Platform 组件 (<a href="https://github.com/mtreinish">@mtreinish</a> - <a href="https://github.com/home-assistant/home-assistant/pull/13664">#13664</a>) ([watson_iot docs]) (new-platform)</li>
+<li>将 aiohttp 升级到 3.3.0 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14766">#14766</a>)</li>
+<li>为 MQTT 温控设备添加 min_temp 和 max_temp (<a href="https://github.com/PhilRW">@PhilRW</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14690">#14690</a>) (<a href="/home-assistant/integrations/climate.mqtt/">climate.mqtt docs</a>)</li>
+<li>在实体注册表中存储配置条目 ID (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14851">#14851</a>)</li>
+<li>捕获 ConnectionError（修复 #14241）(<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14748">#14748</a>) (<a href="/home-assistant/integrations/yamaha">media_player.yamaha docs</a>)</li>
+<li>不在执行器池中运行不必要的方法 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14853">#14853</a>)</li>
+<li>Wireless tags 平台 (<a href="https://github.com/sergeymaysak">@sergeymaysak</a> - <a href="https://github.com/home-assistant/home-assistant/pull/13495">#13495</a>) ([wirelesstag docs]) (<a href="/home-assistant/integrations/wirelesstag#binary-sensor">binary_sensor.wirelesstag docs</a>) ([sensor.wirelesstag docs]) ([switch.wirelesstag docs]) (new-platform)</li>
+<li>修复小米 Aqara LAN 协议 V2 的门窗传感器支持（关闭：#14775）(<a href="https://github.com/syssi">@syssi</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14777">#14777</a>) (<a href="/home-assistant/integrations/binary_sensor.xiaomi_aqara/">binary_sensor.xiaomi_aqara docs</a>)</li>
+<li>zha：在 LevelListener 中处理 “step_with_on_off” 集群命令。(<a href="https://github.com/Adminiuga">@Adminiuga</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14756">#14756</a>) (<a href="/home-assistant/integrations/zha">binary_sensor.zha docs</a>)</li>
+<li>重命名 Hive 集线器的友好名称 (<a href="https://github.com/SteveEdson">@SteveEdson</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14747">#14747</a>) ([sensor.hive docs]) (breaking change)</li>
+<li>为 logger 添加 set_default_level (<a href="https://github.com/dale3h">@dale3h</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14703">#14703</a>) (<a href="/home-assistant/integrations/logger/">logger docs</a>)</li>
+<li>修复单位转换 (<a href="https://github.com/dgomes">@dgomes</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14730">#14730</a>) (<a href="/home-assistant/integrations/generic_thermostat">climate.generic_thermostat docs</a>) (<a href="/home-assistant/integrations/sensibo">climate.sensibo docs</a>) (<a href="/home-assistant/integrations/tado">climate.tado docs</a>)</li>
+<li>当不可用时禁用 Onkyo 的音量控制（关闭：#14774）(<a href="https://github.com/snikch">@snikch</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14863">#14863</a>) (<a href="/home-assistant/integrations/onkyo">media_player.onkyo docs</a>)</li>
+<li>添加 netgear_lte 组件 (<a href="https://github.com/amelchio">@amelchio</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14687">#14687</a>) ([netgear_lte docs]) ([notify docs]) ([sensor.netgear_lte docs]) (new-platform)</li>
+<li>添加对新 hass.io 面板的支持 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14873">#14873</a>) (<a href="/home-assistant/integrations/hassio/">hassio docs</a>) ([panel_custom docs])</li>
+<li>为 Nest Protect 添加 color_status 传感器 (<a href="https://github.com/awarecan">@awarecan</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14868">#14868</a>) ([sensor.nest docs])</li>
+<li>UVC 摄像头平台更好地处理不可用的 NVR 或摄像头 (<a href="https://github.com/exxamalte">@exxamalte</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14864">#14864</a>) (<a href="/home-assistant/integrations/uvc">camera.uvc docs</a>)</li>
+<li>Samsung TV 在空闲一段时间后无法关闭 (<a href="https://github.com/ejel">@ejel</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14587">#14587</a>) (<a href="/home-assistant/integrations/samsungtv">media_player.samsungtv docs</a>)</li>
+<li>发现 Qubino ZMHTDx 智能电表开关 (<a href="https://github.com/turbokongen">@turbokongen</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14884">#14884</a>) ([zwave docs])</li>
+<li>添加缺失的 RotaryHandleSensorIP 状态映射 (<a href="https://github.com/hanzoh">@hanzoh</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14885">#14885</a>) ([sensor.homematic docs]) (breaking change)</li>
+<li>为 media_player.snapcast 添加实体注册表支持 (<a href="https://github.com/jedi7">@jedi7</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14895">#14895</a>) (<a href="/home-assistant/integrations/snapcast">media_player.snapcast docs</a>)</li>
+<li>允许 CPU 温度使用不同的标识符（修复 #10104）(<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14898">#14898</a>) ([sensor.glances docs])</li>
+<li>使 RainMachine 异步化 (<a href="https://github.com/bachya">@bachya</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14879">#14879</a>) ([rainmachine docs]) (<a href="/home-assistant/integrations/rainmachine">binary_sensor.rainmachine docs</a>) ([sensor.rainmachine docs]) ([switch.rainmachine docs])</li>
+<li>添加 Uptime Robot 传感器 (<a href="https://github.com/ludeeus">@ludeeus</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14631">#14631</a>) (<a href="/home-assistant/integrations/uptimerobot">binary_sensor.uptimerobot docs</a>) (new-platform)</li>
+<li>将 python_opendata_transport 升级到 0.1.3 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14905">#14905</a>) ([sensor.swiss_public_transport docs])</li>
+<li>将 psutil 升级到 5.4.6 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14892">#14892</a>) ([sensor.systemmonitor docs])</li>
+<li>将 sendgrid 升级到 5.4.0 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14891">#14891</a>) ([notify docs])</li>
+<li>将 python-mystrom 升级到 0.4.4 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14889">#14889</a>) (<a href="/home-assistant/integrations/mystrom#light">light.mystrom docs</a>) ([switch.mystrom docs])</li>
+<li>将 pylast 升级到 2.3.0 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14888">#14888</a>) ([sensor.lastfm docs])</li>
+<li>为 Openweathermap 添加每日和每小时模式 (<a href="https://github.com/sgttrs">@sgttrs</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14875">#14875</a>) ([weather.openweathermap docs])</li>
+<li>升级到 denonavr 0.7.3 (<a href="https://github.com/klada">@klada</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14907">#14907</a>) (<a href="/home-assistant/integrations/denonavr/">media_player.denonavr docs</a>)</li>
+<li>为 Konnected 配置添加 api_host 选项 (<a href="https://github.com/heythisisnate">@heythisisnate</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14896">#14896</a>) (<a href="/home-assistant/integrations/konnected/">konnected docs</a>)</li>
+<li>添加对 Unitymedia Horizon HD 录像机的支持 (<a href="https://github.com/benleb">@benleb</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14275">#14275</a>) (<a href="/home-assistant/integrations/horizon">media_player.horizon docs</a>) (new-platform)</li>
+<li>添加对多个 Doorbird 站点的支持 (<a href="https://github.com/oblogic7">@oblogic7</a> - <a href="https://github.com/home-assistant/home-assistant/pull/13994">#13994</a>) (<a href="/home-assistant/integrations/doorbird/">doorbird docs</a>) (<a href="/home-assistant/integrations/doorbird#camera">camera.doorbird docs</a>) ([switch.doorbird docs]) (breaking change)</li>
+<li>更新 mqtt_eventstream.py (<a href="https://github.com/molobrakos">@molobrakos</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14923">#14923</a>) (<a href="/home-assistant/integrations/mqtt_eventstream/">mqtt_eventstream docs</a>)</li>
+<li>升级 python-nest，添加 security_state 传感器，nest.set_mode 服务同时设置 ETA (<a href="https://github.com/awarecan">@awarecan</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14901">#14901</a>) ([nest docs]) ([sensor.nest docs])</li>
+<li>为 samsungtv 添加更多测试用例 (<a href="https://github.com/ejel">@ejel</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14900">#14900</a>)</li>
+<li>重构 Arlo 组件并增强 Arlo API 查询和时间处理 (<a href="https://github.com/tchellomello">@tchellomello</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14823">#14823</a>) (<a href="/home-assistant/integrations/arlo/">arlo docs</a>) (<a href="/home-assistant/integrations/arlo">alarm_control_panel.arlo docs</a>) (<a href="/home-assistant/integrations/arlo#camera">camera.arlo docs</a>) ([sensor.arlo docs])</li>
+<li>使用 cv.time_period 代替 cv.time_period_str (<a href="https://github.com/awarecan">@awarecan</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14938">#14938</a>) ([nest docs])</li>
+<li>添加对 KIWI 门锁的支持 (<a href="https://github.com/c7h">@c7h</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14485">#14485</a>) (<a href="/home-assistant/integrations/kiwi">lock.kiwi docs</a>) (new-platform)</li>
+<li>修复 snapcast uuid 使其更加唯一 (<a href="https://github.com/jedi7">@jedi7</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14925">#14925</a>) (<a href="/home-assistant/integrations/snapcast">media_player.snapcast docs</a>)</li>
+<li>pytradfri 5.5.1：改进第三方灯泡支持 (<a href="https://github.com/Hate-Usernames">@Hate-Usernames</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14887">#14887</a>) ([tradfri docs]) (<a href="/home-assistant/integrations/tradfri">light.tradfri docs</a>)</li>
+<li>Epson 投影仪支持 (<a href="https://github.com/pszafer">@pszafer</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14841">#14841</a>) (<a href="/home-assistant/integrations/epson">media_player.epson docs</a>) (new-platform)</li>
+<li>为 RainMachine 添加 scan_interval (<a href="https://github.com/bachya">@bachya</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14945">#14945</a>) ([rainmachine docs])</li>
+<li>将 Myq 从 0.0.8 更新到 0.0.11 (<a href="https://github.com/arraylabs">@arraylabs</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14947">#14947</a>) (<a href="/home-assistant/integrations/myq">cover.myq docs</a>)</li>
+<li>将 pylint 升级到 1.9.2 (<a href="https://github.com/scop">@scop</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14916">#14916</a>)</li>
+<li>将 python-wink 更新到 1.8.0 (<a href="https://github.com/vickyg3">@vickyg3</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14894">#14894</a>) ([wink docs])</li>
+<li>为 MQTT 二进制传感器添加 unique_id (<a href="https://github.com/ciotlosm">@ciotlosm</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14929">#14929</a>) (<a href="/home-assistant/integrations/binary_sensor.mqtt/">binary_sensor.mqtt docs</a>)</li>
+<li>使 Yi 平台异步化 (<a href="https://github.com/bachya">@bachya</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14944">#14944</a>) (<a href="/home-assistant/integrations/yi">camera.yi docs</a>)</li>
+<li>Nest 配置流程 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14921">#14921</a>) ([nest docs])</li>
+<li>修复 Facebox 人脸数据解析 (<a href="https://github.com/robmarkcole">@robmarkcole</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14951">#14951</a>) (<a href="/home-assistant/integrations/facebox">image_processing.facebox docs</a>)</li>
+<li>添加 sensor.nsw_fuel_station 组件 (<a href="https://github.com/nickw444">@nickw444</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14757">#14757</a>) ([sensor.nsw_fuel_station docs]) (new-platform)</li>
+<li>使 AirVisual 平台异步化及其他调整 (<a href="https://github.com/bachya">@bachya</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14943">#14943</a>) ([sensor.airvisual docs]) (breaking change)</li>
+<li>添加对中弘 HVAC 控制器的支持 (<a href="https://github.com/crhan">@crhan</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14552">#14552</a>) (<a href="/home-assistant/integrations/zhong_hong">climate.zhong_hong docs</a>) (new-platform)</li>
+<li>修复测试 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14959">#14959</a>)</li>
+<li>为模拟传感器添加相对时间选项 (<a href="https://github.com/Shou">@Shou</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14038">#14038</a>) ([sensor.simulated docs])</li>
+<li>为 Sonos + Cast 添加配置条目 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14955">#14955</a>) (<a href="/home-assistant/integrations/media_player/">media_player docs</a>) ([sonos docs]) (<a href="/home-assistant/integrations/sonos">media_player.sonos docs</a>) (breaking change)</li>
+<li>修复 smappee 组件 - “设备更新时出错” (<a href="https://github.com/bachya">@bachya</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14883">#14883</a>) ([sensor.smappee docs])</li>
+<li>通过配置条目设置平台时遵循 scan_interval (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14969">#14969</a>)</li>
+<li>添加用于获取事件的日历 API 端点 (<a href="https://github.com/titilambert">@titilambert</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14702">#14702</a>) (<a href="/home-assistant/integrations/calendar/">calendar docs</a>) (<a href="/home-assistant/integrations/caldav">calendar.caldav docs</a>)</li>
+<li>添加日历面板，添加测试 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14973">#14973</a>) (<a href="/home-assistant/integrations/calendar/">calendar docs</a>)</li>
+<li>小米摄像头 - 多种型号 (<a href="https://github.com/vaidyasr">@vaidyasr</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14244">#14244</a>) (<a href="/home-assistant/integrations/xiaomi_aqara">camera.xiaomi docs</a>) (new-platform)</li>
+<li>修复没有事件时 binary_sensor.skybell 的状态更新 (<a href="https://github.com/trisk">@trisk</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14927">#14927</a>) (<a href="/home-assistant/integrations/skybell#binary-sensor">binary_sensor.skybell docs</a>) ([sensor.skybell docs])</li>
+<li>Deconz 使分组可配置 (<a href="https://github.com/Kane610">@Kane610</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14704">#14704</a>) (<a href="/home-assistant/integrations/deconz/">deconz docs</a>) (<a href="/home-assistant/integrations/deconz#light">light.deconz docs</a>)</li>
+<li>当用户配置 Nest client_id/secret 时显示通知 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14970">#14970</a>) (<a href="/home-assistant/integrations/hue/">hue docs</a>) ([nest docs])</li>
+<li>Eight Sleep 添加 REM 类型，更新 async 语法，捕获 API 异常 (<a href="https://github.com/mezz64">@mezz64</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14937">#14937</a>) (<a href="/home-assistant/integrations/eight_sleep/">eight_sleep docs</a>) (<a href="/home-assistant/integrations/eight_sleep">binary_sensor.eight_sleep docs</a>) ([sensor.eight_sleep docs]) (breaking change)</li>
+<li>在预报中返回 ISO 格式的日期时间 (<a href="https://github.com/c727">@c727</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14975">#14975</a>) ([weather.ecobee docs])</li>
+<li>移除针对 pylintrc 中已禁用消息的内联 pylint 禁用 (<a href="https://github.com/scop">@scop</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14978">#14978</a>)</li>
+<li>为 Rflink 实体添加可用性。(<a href="https://github.com/aequitas">@aequitas</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14977">#14977</a>) ([rflink docs])</li>
+<li>将 ring_doorbell 升级到 0.2.1 以修复 oauth 问题 (<a href="https://github.com/tchellomello">@tchellomello</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14984">#14984</a>) ([ring docs])</li>
+<li>修复扩展包支持 (<a href="https://github.com/cdce8p">@cdce8p</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14980">#14980</a>)</li>
+<li>将 PyArlo 升级到 0.1.7 (<a href="https://github.com/tchellomello">@tchellomello</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14987">#14987</a>) (<a href="/home-assistant/integrations/arlo/">arlo docs</a>)</li>
+<li>将 python-amcrest 升级到 1.2.3 (<a href="https://github.com/tchellomello">@tchellomello</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14988">#14988</a>) (<a href="/home-assistant/integrations/amcrest/">amcrest docs</a>)</li>
+<li>将 RainCloudy 升级到 0.0.5 版本 (<a href="https://github.com/tchellomello">@tchellomello</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14986">#14986</a>) ([raincloud docs])</li>
+<li>在虚拟环境中运行时不挂载 deps 文件夹 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14993">#14993</a>)</li>
+<li>重构摄像头组件以使用 async/await 语法。(<a href="https://github.com/awarecan">@awarecan</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14990">#14990</a>) (<a href="/home-assistant/integrations/camera/">camera docs</a>)</li>
+<li>移除 USB 通道的负载功率属性 (<a href="https://github.com/syssi">@syssi</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14996">#14996</a>) ([switch.xiaomi_miio docs]) (beta fix)</li>
+<li>切换到自行打包的 spotipy 版本 (<a href="https://github.com/andrey-git">@andrey-git</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14997">#14997</a>) (<a href="/home-assistant/integrations/spotify">media_player.spotify docs</a>) (beta fix)</li>
+<li>升级 pyhs100 版本 (<a href="https://github.com/rytilahti">@rytilahti</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15001">#15001</a>) (<a href="/home-assistant/integrations/tplink">light.tplink docs</a>) ([switch.tplink docs]) (breaking change) (beta fix)</li>
+<li>添加实验性 UI 后端 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15002">#15002</a>) (<a href="/home-assistant/integrations/frontend/">frontend docs</a>) (beta fix)</li>
+<li>修复 Hass.io 的面板 URL 认证 (<a href="https://github.com/pvizeli">@pvizeli</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15024">#15024</a>) (<a href="/home-assistant/integrations/hassio/">hassio docs</a>) (beta fix)</li>
+<li>修复状态属性中的 linode I/O (<a href="https://github.com/MartinHjelmare">@MartinHjelmare</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15010">#15010</a>) (<a href="/home-assistant/integrations/linode#binary-sensor">binary_sensor.linode docs</a>) ([switch.linode docs]) (beta fix)</li>
+<li>将 aiohttp 升级到 3.3.2 (<a href="https://github.com/fabaff">@fabaff</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15025">#15025</a>) (beta fix)</li>
+<li>使地理位置区域条目在没有 radius 的情况下也能工作 (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15032">#15032</a>) ([zone docs]) (beta fix)</li>
+<li>修复空实体列表的 bug (<a href="https://github.com/pvizeli">@pvizeli</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15035">#15035</a>) (beta fix)</li>
+<li>将实验性 UI 重命名为 lovelace (<a href="https://github.com/balloob">@balloob</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15065">#15065</a>) (<a href="/home-assistant/integrations/frontend/">frontend docs</a>) (beta fix)</li>
+<li>X10 (<a href="https://github.com/teharris1">@teharris1</a> - <a href="https://github.com/home-assistant/home-assistant/pull/14741">#14741</a>) (<a href="/home-assistant/integrations/insteon/">insteon_plm docs</a>) ([switch.insteon_plm docs]) (beta fix)</li>
+<li>修复支持 RGB 和亮度的 MQTT 灯 (<a href="https://github.com/thinkl33t">@thinkl33t</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15053">#15053</a>) (<a href="/home-assistant/integrations/light.mqtt/">light.mqtt docs</a>) (beta fix)</li>
+<li>更新 Neato 库并减少云端调用 (<a href="https://github.com/dshokouhi">@dshokouhi</a> - <a href="https://github.com/home-assistant/home-assistant/pull/15072">#15072</a>) ([neato docs]) (<a href="/home-assistant/integrations/neato#camera">camera.neato docs</a>) ([switch.neato docs]) ([vacuum.neato docs]) (beta fix)</li>
+</ul>
+]]></content>
+  </entry>
+  
+</feed>

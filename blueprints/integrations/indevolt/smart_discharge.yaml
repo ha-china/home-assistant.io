@@ -1,0 +1,145 @@
+blueprint:
+  name: 电池管理（智能放电）
+  description: 根据购电/售电及条件动态调整电池放电
+  domain: automation
+
+  input:
+    net_power:
+      name: 电表 - 净功率（W）
+      selector:
+        entity:
+          domain: sensor
+
+    production_remaining:
+      name: 光伏预测 - 今日剩余发电量（kWh）
+      selector:
+        entity:
+          domain: sensor
+
+    production_threshold:
+      name: 光伏预测 - 夜间模式阈值（kWh）
+      default: 0.25
+      selector:
+        number:
+          min: 0
+          max: 5
+          step: 0.05
+
+    battery_soc:
+      name: 电池 - 当前 SOC
+      selector:
+        entity:
+          domain: sensor
+
+    ac_output_limit:
+      name: 电池 - 交流输出限制
+      selector:
+        entity:
+          domain: number
+
+    import_threshold:
+      name: 允许放电的购电阈值（W）
+      default: 500
+      selector:
+        number:
+          min: 0
+          max: 10000
+          step: 100
+          unit_of_measurement: W
+
+    export_threshold:
+      name: 禁止放电的售电阈值（W）
+      default: 0
+      selector:
+        number:
+          min: -10000
+          max: 0
+          step: 100
+          unit_of_measurement: W
+
+    min_soc_threshold:
+      name: 白天放电的最低 SOC（%）
+      default: 75
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+
+    max_discharge_power:
+      name: 购电时的放电功率（W）
+      default: 800
+      selector:
+        number:
+          min: 0
+          max: 2400
+          step: 100
+          unit_of_measurement: W
+
+trigger:
+  - platform: numeric_state
+    entity_id: !input net_power
+    above: !input import_threshold
+    for: "00:01:00"
+    id: import
+
+  - platform: numeric_state
+    entity_id: !input net_power
+    below: !input export_threshold
+    for: "00:01:00"
+    id: export
+
+condition: []
+
+action:
+  - variables:
+      current_limit: "{{ states(!input ac_output_limit) | float(0) }}"
+      max_power: "{{ !input max_discharge_power | float(0) }}"
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: import
+
+          - condition: template
+            value_template: >
+              {{ current_limit != max_power }}
+
+          - condition: or
+            conditions:
+              - condition: numeric_state
+                entity_id: !input production_remaining
+                below: !input production_threshold
+
+              - condition: and
+                conditions:
+                  - condition: numeric_state
+                    entity_id: !input production_remaining
+                    above: !input production_threshold
+                  - condition: numeric_state
+                    entity_id: !input battery_soc
+                    above: !input min_soc_threshold
+
+        sequence:
+          - service: number.set_value
+            target:
+              entity_id: !input ac_output_limit
+            data:
+              value: !input max_discharge_power
+
+      - conditions:
+          - condition: trigger
+            id: export
+
+          - condition: template
+            value_template: >
+              {{ current_limit != 0 }}
+
+        sequence:
+          - service: number.set_value
+            target:
+              entity_id: !input ac_output_limit
+            data:
+              value: 0
+
+mode: single

@@ -1,0 +1,66 @@
+blueprint:
+  name: Lyngdorf 在环绕声音频上运行场景
+  description: >
+    当 Lyngdorf 处理器报告环绕声音频格式时执行一个动作，
+    当其恢复为立体声时执行另一个动作。音频信息传感器
+    报告的是输入格式，因此此自动化响应的是实际正在播放的内容，
+    而不是所选的音源。
+  domain: automation
+  author: fishloa
+
+  input:
+    audio_information_entity:
+      name: 音频信息
+      description: 音频信息传感器。
+      selector:
+        entity:
+          filter:
+            - integration: lyngdorf
+              domain: sensor
+    surround_formats:
+      name: 环绕声格式
+      description: >
+        视为环绕声的格式。当传感器值包含其中任意一项时即匹配，
+        因此 Atmos 会匹配 Dolby Atmos。
+      default:
+        - Atmos
+        - DTS
+        - Surround
+      selector:
+        text:
+          multiple: true
+    surround_action:
+      name: 环绕声开始时
+      description: 检测到环绕声格式时要执行的操作。
+      selector:
+        action:
+    stereo_action:
+      name: 环绕声停止时
+      description: 当格式不再是环绕声时要执行的操作。
+      default: []
+      selector:
+        action:
+
+mode: single
+
+triggers:
+  - trigger: state
+    entity_id: !input audio_information_entity
+
+variables:
+  formats: !input surround_formats
+  current: "{{ trigger.to_state.state | default('', true) }}"
+  previous: "{{ trigger.from_state.state | default('', true) }}"
+  is_surround: "{{ formats | select('in', current) | list | count > 0 }}"
+  was_surround: "{{ formats | select('in', previous) | list | count > 0 }}"
+
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ is_surround and not was_surround }}"
+        sequence: !input surround_action
+      - conditions:
+          - condition: template
+            value_template: "{{ was_surround and not is_surround }}"
+        sequence: !input stereo_action

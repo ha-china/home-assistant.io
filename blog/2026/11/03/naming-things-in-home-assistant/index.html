@@ -1,0 +1,997 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>由您的反馈塑造的 Home Assistant 命名方式 - Home Assistant</title>
+    <meta name="author" content="Artur Pragacz">
+    <meta name="description" content="我们正在简化 Home Assistant 的命名。您的实体 ID 和自动化将继续正常工作——了解有哪些变化、原因以及需要检查的内容。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2026/11/03/naming-things-in-home-assistant/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="由您的反馈塑造的 Home Assistant 命名方式">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2026/11/03/naming-things-in-home-assistant/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="我们正在简化 Home Assistant 的命名。您的实体 ID 和自动化将继续正常工作——了解有哪些变化、原因以及需要检查的内容。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2026-11-naming-things-in-home-assistant/art.webp">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="由您的反馈塑造的 Home Assistant 命名方式">
+<meta name="twitter:description" content="我们正在简化 Home Assistant 的命名。您的实体 ID 和自动化将继续正常工作——了解有哪些变化、原因以及需要检查的内容。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2026-11-naming-things-in-home-assistant/art.webp">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~1 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Artur Pragacz">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%90%8D%E7%A7%B0%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88">名称里有什么？</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%91%BD%E5%90%8D%E4%BB%8E%E4%BD%95%E8%80%8C%E6%9D%A5">命名从何而来</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%80%E8%A7%88">一览：</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%88%91%E4%BB%AC%E7%9A%84%E6%96%B9%E5%90%91">我们的方向</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%BF%99%E5%AF%B9%E4%BD%A0%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88">这对你意味着什么</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%AA%E8%A1%A8%E7%9B%98%E6%98%BE%E7%A4%BA%E6%96%B0%E5%90%8D%E7%A7%B0">仪表盘显示新名称</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%87%8D%E5%91%BD%E5%90%8D%E5%AE%9E%E4%BD%93%E5%8F%AA%E5%91%BD%E5%90%8D%E5%AE%9E%E4%BD%93%E6%9C%AC%E8%BA%AB">重命名实体只命名实体本身</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A4%8D%E6%9D%82%E8%AE%BE%E5%A4%87%E8%A2%AB%E6%8B%86%E5%88%86%E4%B8%BA%E5%AD%90%E8%AE%BE%E5%A4%87">复杂设备被拆分为子设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%8F%8B%E5%A5%BD%E5%90%8D%E7%A7%B0%E5%8D%B3%E5%B0%86%E9%80%80%E5%87%BA">友好名称即将退出</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E6%96%B0%E5%90%8E%E9%9C%80%E8%A6%81%E6%A3%80%E6%9F%A5%E7%9A%84%E4%BA%8B%E9%A1%B9">更新后需要检查的事项</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%AE%9E%E4%BD%93-id%E8%87%AA%E5%8A%A8%E5%8C%96%E5%92%8C%E4%BB%AA%E8%A1%A8%E7%9B%98%E5%B0%86%E7%BB%A7%E7%BB%AD%E6%AD%A3%E5%B8%B8%E5%B7%A5%E4%BD%9C">实体 ID、自动化和仪表盘将继续正常工作</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%A0%E7%8E%B0%E6%9C%89%E7%9A%84%E5%90%8D%E7%A7%B0%E5%B0%86%E8%A2%AB%E8%BF%81%E7%A7%BB">你现有的名称将被迁移</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%80%E4%BA%9B%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8D%A1%E7%89%87%E5%8F%AF%E8%83%BD%E6%98%BE%E7%A4%BA%E4%B8%8D%E5%90%8C%E7%9A%84%E5%90%8D%E7%A7%B0">一些自定义卡片可能显示不同的名称</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8%E5%8F%8B%E5%A5%BD%E5%90%8D%E7%A7%B0%E7%9A%84%E6%A8%A1%E6%9D%BF%E5%8F%AF%E8%83%BD%E9%9C%80%E8%A6%81%E4%BF%AE%E6%94%B9">使用友好名称的模板可能需要修改</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%8E%A5%E4%B8%8B%E6%9D%A5%E5%91%A2">接下来呢？</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "由您的反馈塑造的 Home Assistant 命名方式",
+        "item": "https://www.hasscn.top/home-assistant/blog/2026/11/03/naming-things-in-home-assistant/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>由您的反馈塑造的 Home Assistant 命名方式</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/arturpragacz" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/arturpragacz?size=64" alt="Artur Pragacz">Artur Pragacz</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2026-11-03T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> November 3, 2026</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/announcements/">Announcements</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <img src="/home-assistant/images/blog/2026-11-naming-things-in-home-assistant/art.webp" alt="Naming things in Home Assistant, shaped by your feedback" style="border: 0;box-shadow: none;">
+<p>就在 <a href="/home-assistant/blog/2026/04/01/release-20264/">2026.4 版本</a>发布前夕，我们撤回了一项关于 Home Assistant 实体命名的改动。你们在 beta 版中测试过它，告诉我们不喜欢的地方，我们听取了意见。虽然多花了几个月，但我们相信现在它处于一个更好的状态。</p>
+<p>我们已经填补了你们发现的空白，包括那些没有显示足够上下文的界面。我们还添加了子设备，让设备的每个部分——比如插线板上的插座——都拥有自己的名称和区域。</p>
+<p>至关重要的是，你的实体 ID、自动化、脚本、场景和仪表盘都将继续正常工作。</p>
+<a name="read-more"></a>
+<p>从明天的 2026.11 版本开始，<em>真正</em>变化的是 Home Assistant 中的命名将变得更简单：你只需按照事物的实际用途为每个设备和实体命名，Home Assistant 会自动在周围添加上下文。</p>
+<p>你最可能首先注意到这一点的地方是仪表盘和其他界面。它们会根据各个部分（例如区域、设备和实体名称）来构建每个名称，这意味着有些名称会比以前包含更多上下文。</p>
+<p>我们知道你们中许多人花费数小时把名称调整得恰到好处。大多数名称会按你预期的方式保留下来。有些看起来会不一样：尤其是那些目前不以设备名称开头的实体名称。下文我们会解释原因，以及如何快速整理它们。</p>
+<p>但在继续之前，有一点：在 beta 测试期间我们经常听到，命名术语令人困惑。设备名称、实体名称、友好名称、实体 ID：它们有什么区别？这里有一份快速指南。</p>
+<h2>名称里有什么？ <a class="title-link" name="" href="#"></a>
+</h2>
+<p>假设一个智能插座为你的咖啡机供电，并放在厨房里。</p>
+<ul>
+<li>**区域：**智能插座所在的房间/空间。<em>厨房。</em>
+</li>
+<li>**设备：**物理对象。<em>智能插座 3</em>，或者你给它起的名字，比如<em>咖啡机。</em>
+</li>
+<li>**实体：**设备能做或能测量的东西。这个智能插座有三个实体：一个<em>开关</em>、一个<em>功率传感器</em>和一个<em>能耗传感器</em>。</li>
+</ul>
+<p>每个实体都有自己的名称、ID 和友好名称。以智能插座的功率传感器为例：</p>
+<ul>
+<li>**实体名称：**那一个东西的名称。<em>功率。</em>
+</li>
+<li>**实体 ID：**你的自动化所使用的固定 ID。<em>sensor.kitchen_smart_plug_3_power。</em>
+</li>
+<li>**友好名称：**一个由设备名称和实体名称组合而成的状态属性。旧版卡片和模板仍在使用它，但我们正在逐步弃用。<em>智能插座 3 功率。</em>
+</li>
+</ul>
+<h2>命名从何而来 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>我们怎么会有这么多名称？一切开始时其实很简单……</p>
+<p>在早期，Home Assistant 只认识实体。那时没有设备、区域或楼层，所以实体的名称必须承载它的全部上下文。为了区分不同的功率传感器，你会把其中一个命名为”厨房咖啡机功率”。社区甚至编写了完整的命名策略指南来保持一致性。</p>
+<p>从 2018 年起，Home Assistant 开始在实体周围添加结构。属于同一物理对象的实体被归组为一个设备。区域、楼层和标签被添加进来，用于描述你家的布局。但这种结构也引入了重复：如果你把咖啡机搬到另一个房间，它的每个实体名称就都错了。</p>
+<p>为了解决这个问题，集成开始单独命名每个实体，不带设备名称。集成按实体的实际用途命名，比如”功率”，然后 Home Assistant 在前面加上设备名称，显示为”智能插座 3 功率”。</p>
+<p>还剩一个空白：重命名实体会去掉它的设备名称。如果你把智能插座的开关重命名为”咖啡机”，设备的其他实体可能仍显示为”智能插座 3 功率”和”智能插座 3 能耗”。结果，你们中许多人不得不手动重命名每个实体以保持一致。</p>
+<h3>一览： <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>新增内容</th>
+<th>对名称的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td>在 YAML 中配置的实体</td>
+<td>每个实体一个名称，承载全部上下文</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>实体注册表和设备</td>
+<td>可在 UI 中重命名实体；设备对实体进行分组</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>区域</td>
+<td>区域已知，但仍常被手动输入到名称中</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>集成的实体命名</td>
+<td>集成独立命名实体；设备名称被添加在前面</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>楼层和标签</td>
+<td>更多上下文可用，但仍会在名称中重复</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>子设备和本次迁移</td>
+<td>每个名称都独立成立，无论是否重命名</td>
+</tr>
+</tbody>
+</table>
+<p>每一步在当时都是合理的，但合在一起，它们留下了一些彼此不一致的规则。我们已经花了好几年理清它们，这个版本就是下一步。</p>
+<h2>我们的方向 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>从现在开始，一套一致的规则将应用于 Home Assistant 的所有地方，从仪表盘到设置页面。你只需为每样东西命名一次，按它的实际用途：你的楼层是”一楼”，你的区域是”厨房”，你的设备是”咖啡机”，它的实体是”功率”和”能耗”。没有任何名称会重复另一个。</p>
+<p>Home Assistant 会按需显示上下文：</p>
+<ul>
+<li>在厨房的区域页面上，区域已经明确，所以设备只显示为”咖啡机”，而不是”厨房咖啡机”。</li>
+<li>在咖啡机的设备页面上，页眉已经标明了设备及其区域，所以实体只显示为”功率”和”能耗”。</li>
+<li>在列出家中所有功率传感器的实体选择器中，每一行还会显示设备和区域，方便你区分它们。</li>
+<li>在仪表盘卡片上，你可以选择显示哪些部分：实体、设备、父设备、区域或楼层，顺序由你决定。</li>
+</ul>
+<p>有些实体不需要自己的名称。插座的开关就是用来开关咖啡机的，所以它将仅以设备名称显示：“咖啡机”。我们称之为设备的主实体，你可以在任何实体的设置中通过”设备的主实体”开关来启用它。这就是为什么重命名设备（而不是开关）对大多数人来说能得到想要的结果。</p>
+<p>由多个部分组成的设备现在会为每个部分获得一个单独的子设备。例如，一个有四个插座的插线板会变成一个设备，带有四个子设备，每个插座一个。每个插座可以有自己的名称，比如”水壶”，以及自己的区域，而不是叫”插座 3”之类的实体。把一个插座放到另一个区域，比如餐厅里的一盏灯，它在那里就只会显示为”灯”，不带插线板的名称。</p>
+<p>我们的目标是让你不再需要命名方案来保持整洁。默认值应该是正确的，如果你确实想重命名某些东西，你只需要做一次，在一个地方，因为没有任何名称包含另一个名称的副本。你仍然可以随意命名。如果区域不够具体，比如一个厨房里有两个射灯，你可以把细节保留在设备名称中：“橱柜射灯”和”台面射灯”。</p>
+<p>新的实体 ID 也由这些部分构成：自 2026.8 起，它们包含区域，而且如果你真的愿意，可以选择哪些部分进入 ID。这样，不同房间里的两个”电视”设备就能得到清晰的 ID，而不用 _2。</p>
+<h2>这对你意味着什么 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>从 2026.11 版本开始，这一变化将主要体现在四个方面。</p>
+<h3>仪表盘显示新名称 <a class="title-link" name="-5" href="#-5"></a>
+</h3>
+<p>没有手动设置名称的卡片、徽章和行将显示新的默认实体名称及其上下文，而不是友好名称。当你在卡片上设置名称时，名称选择器让你挑选想要的部分。你随时可以一键恢复默认。你已经在卡片上设置的名称将保持原样。Home Assistant 的其余部分遵循相同的规则：设置页面、活动日志、自动化描述、语音助手设置、工具页面和地图——以及 Android 和 iOS 的 Home Assistant 应用。</p>
+<h3>重命名实体只命名实体本身 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<p>当你重命名一个实体时，你只需要为实体部分提供一个名称，比如”用电量”，其他什么都不用。Home Assistant 会保留你输入的名称，并在需要的地方添加上下文，比如设备或区域名称。如果你真正想改的是设备名称，你需要重命名设备。</p>
+<h3>复杂设备被拆分为子设备 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<p>从这个版本开始，Z-Wave、MQTT 和 ESPHome 将支持上述子设备，一些 Tuya 设备和其他一些集成也将支持。对 Matter 和 ZHA 的支持正在进行中，后续会有更多集成跟进。因此，原始的父设备将保留，但其结构性元素——比如插线板上的多个插座——将被拆分为彼此独立组织的子设备。</p>
+<h3>友好名称即将退出 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>许多自定义卡片和模板仍在使用友好名称。为了向后兼容，我们暂时会保留它，但计划弃用友好名称并最终将其移除。我们会在移除前提前公告，以便卡片作者和模板用户先行更新。</p>
+<h2>更新后需要检查的事项 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<p>更新后可以期待什么，以及一些你可能需要留意的地方。</p>
+<h3>实体 ID、自动化和仪表盘将继续正常工作 <a class="title-link" name="-id" href="#-id"></a>
+</h3>
+<p>现有的实体 ID 不会改变。自动化、脚本、场景和仪表盘通过 ID 引用实体，所以它们会继续找到正确的实体。只有你看到的名称可能会改变，如下所述。</p>
+<h3>你现有的名称将被迁移 <a class="title-link" name="-10" href="#-10"></a>
+</h3>
+<p>更新时，Home Assistant 会迁移你过去重命名过的实体名称。正如我们在开头提到的，大多数应该会按你预期的方式迁移过来，但有些可能看起来不同。这取决于名称的开头：</p>
+<ol>
+<li>如果实体名称已经以其设备名称开头，比如咖啡机上的”咖啡机用电量”，设备部分将被移除——所以该实体现在将命名为”用电量”，并显示为”咖啡机 用电量”，与之前基本一致。</li>
+<li>如果它不以设备名称开头，除了 Home Assistant 会在需要的地方添加正确的上下文之外，不会有任何变化——所以你在设备”智能插座 3”上重命名为”咖啡机”的开关将显示为”智能插座 3 咖啡机”。</li>
+</ol>
+<p>如果第二种情况看起来很奇怪，修复起来很快。把设备（在这个例子中是智能插座）重命名为”咖啡机”，并为该开关打开”设备的主实体”。然后它在所有地方都只会显示为”咖啡机”。如果你有时间，现在也是把区域名称从你的实体和设备名称中移除的好时机。Home Assistant 会在需要的地方显示正确的内容。</p>
+<p>对于你暴露给 <a href="/home-assistant/voice_control/">Assist</a>、Alexa 或 Google Assistant 的实体，旧名称也会被添加为别名，因此语音命令将继续有效。</p>
+<p>我们的<a href="/home-assistant/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements">命名文档</a>更详细地解释了命名的工作方式，以及你可能想要重命名的内容。</p>
+<h3>一些自定义卡片可能显示不同的名称 <a class="title-link" name="-11" href="#-11"></a>
+</h3>
+<p>内置卡片允许你用各个部分组合名称：将实体、设备、父设备、区域和楼层拖动到你想要的顺序，或者输入你自己的自定义名称。一些自定义卡片可能仍在读取友好名称，因此可能显示与内置卡片不同的名称，而且一旦你重命名实体或其设备，该名称就会改变。在卡片上设置名称即可解决，或者等卡片作者支持新命名后更新卡片。</p>
+<h3>使用友好名称的模板可能需要修改 <a class="title-link" name="-12" href="#-12"></a>
+</h3>
+<p>如果你的模板仍在使用友好名称，例如在通知中显示实体名称，这些名称可能与 Home Assistant 显示的不同，并且一旦你重命名实体或其设备就会改变。要只选取你需要的部分，请改用 entity_name()、device_name() 和 area_name()。</p>
+<h2>接下来呢？ <a class="title-link" name="-13" href="#-13"></a>
+</h2>
+<p>我们知道命名是很个人化的事情，而这一变化涉及每一个安装——即使对许多用户来说它并不显眼。它不会对每种配置都完美，但我们相信这是一个向好的改变。在接下来的几个版本中，我们会继续让更多集成迁移到子设备，并帮助自定义卡片作者采用新命名。</p>
+<p>感谢所有测试了 2026.4 beta、报告问题并坦诚告诉我们想法的人：谢谢你们。是你们让这个变化变得更好。</p>
+<p>再提一个请求：如果更新后有什么看起来不对劲，请告诉我们。一如既往，你可以在 <a href="https://community.home-assistant.io" target="_blank" rel="noopener">community forums</a> 或 <a href="https://discord.gg/home-assistant" target="_blank" rel="noopener external nofollow">Discord</a> 上找到我们。</p>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2026/11/03/naming-things-in-home-assistant/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2026%2F11%2F03%2Fnaming-things-in-home-assistant%2F&text=%E7%94%B1%E6%82%A8%E7%9A%84%E5%8F%8D%E9%A6%88%E5%A1%91%E9%80%A0%E7%9A%84+Home+Assistant+%E5%91%BD%E5%90%8D%E6%96%B9%E5%BC%8F+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2026%2F11%2F03%2Fnaming-things-in-home-assistant%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%90%8D%E7%A7%B0%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88">名称里有什么？</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%91%BD%E5%90%8D%E4%BB%8E%E4%BD%95%E8%80%8C%E6%9D%A5">命名从何而来</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%80%E8%A7%88">一览：</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%88%91%E4%BB%AC%E7%9A%84%E6%96%B9%E5%90%91">我们的方向</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%BF%99%E5%AF%B9%E4%BD%A0%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88">这对你意味着什么</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%AA%E8%A1%A8%E7%9B%98%E6%98%BE%E7%A4%BA%E6%96%B0%E5%90%8D%E7%A7%B0">仪表盘显示新名称</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%87%8D%E5%91%BD%E5%90%8D%E5%AE%9E%E4%BD%93%E5%8F%AA%E5%91%BD%E5%90%8D%E5%AE%9E%E4%BD%93%E6%9C%AC%E8%BA%AB">重命名实体只命名实体本身</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A4%8D%E6%9D%82%E8%AE%BE%E5%A4%87%E8%A2%AB%E6%8B%86%E5%88%86%E4%B8%BA%E5%AD%90%E8%AE%BE%E5%A4%87">复杂设备被拆分为子设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%8F%8B%E5%A5%BD%E5%90%8D%E7%A7%B0%E5%8D%B3%E5%B0%86%E9%80%80%E5%87%BA">友好名称即将退出</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E6%96%B0%E5%90%8E%E9%9C%80%E8%A6%81%E6%A3%80%E6%9F%A5%E7%9A%84%E4%BA%8B%E9%A1%B9">更新后需要检查的事项</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%AE%9E%E4%BD%93-id%E8%87%AA%E5%8A%A8%E5%8C%96%E5%92%8C%E4%BB%AA%E8%A1%A8%E7%9B%98%E5%B0%86%E7%BB%A7%E7%BB%AD%E6%AD%A3%E5%B8%B8%E5%B7%A5%E4%BD%9C">实体 ID、自动化和仪表盘将继续正常工作</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%A0%E7%8E%B0%E6%9C%89%E7%9A%84%E5%90%8D%E7%A7%B0%E5%B0%86%E8%A2%AB%E8%BF%81%E7%A7%BB">你现有的名称将被迁移</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%80%E4%BA%9B%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8D%A1%E7%89%87%E5%8F%AF%E8%83%BD%E6%98%BE%E7%A4%BA%E4%B8%8D%E5%90%8C%E7%9A%84%E5%90%8D%E7%A7%B0">一些自定义卡片可能显示不同的名称</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8%E5%8F%8B%E5%A5%BD%E5%90%8D%E7%A7%B0%E7%9A%84%E6%A8%A1%E6%9D%BF%E5%8F%AF%E8%83%BD%E9%9C%80%E8%A6%81%E4%BF%AE%E6%94%B9">使用友好名称的模板可能需要修改</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%8E%A5%E4%B8%8B%E6%9D%A5%E5%91%A2">接下来呢？</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

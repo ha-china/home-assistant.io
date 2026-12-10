@@ -1,0 +1,945 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Home Assistant Companion Android 应用 3.0.0 版本发布 - Home Assistant</title>
+    <meta name="author" content="Daniel Shokouhi">
+    <meta name="description" content="Home Assistant Companion Android 应用 3.0.0 的新功能">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2020/11/06/android-300-release/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Home Assistant Companion Android 应用 3.0.0 版本发布">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2020/11/06/android-300-release/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="Home Assistant Companion Android 应用 3.0.0 的新功能">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2020-11-06-android-300-release/Companion.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Home Assistant Companion Android 应用 3.0.0 版本发布">
+<meta name="twitter:description" content="Home Assistant Companion Android 应用 3.0.0 的新功能">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2020-11-06-android-300-release/Companion.png">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~1 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Daniel Shokouhi">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%B8%8D%E5%90%91%E5%90%8E%E5%85%BC%E5%AE%B9%E7%9A%84%E5%8F%98%E6%9B%B4">不向后兼容的变更</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%BC%95%E5%AF%BC%E6%B5%81%E7%A8%8B%E6%94%B9%E8%BF%9B">引导流程改进</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%96%B0%E4%BC%A0%E6%84%9F%E5%99%A8">新传感器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E8%AE%BE%E7%BD%AE">传感器设置</a></li>
+<li class="toc-entry toc-h2"><a href="#android-11-%E7%94%B5%E6%BA%90%E8%8F%9C%E5%8D%95">Android 11 电源菜单</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%80%9A%E7%9F%A5%E6%94%B9%E8%BF%9B">通知改进</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%85%B6%E4%BB%96%E5%A2%9E%E5%BC%BA">其他增强</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Home Assistant Companion Android 应用 3.0.0 版本发布",
+        "item": "https://www.hasscn.top/home-assistant/blog/2020/11/06/android-300-release/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>Home Assistant Companion Android 应用 3.0.0 版本发布</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/dshokouhi" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/dshokouhi?size=64" alt="Daniel Shokouhi">Daniel Shokouhi</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2020-11-06T00:00:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> November 6, 2020</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/release-notes/">Release-Notes</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <p>大家好，距离上次交流已经有一段时间了。我们带来了全新的 Home Assistant Companion for Android 版本，非常期待它能尽快到达大家手中，并将在接下来一两天内陆续在 Google Play 商店推出。</p>
+<p>在进入发布详情之前，我想提一下，本月是 Home Companion 应用在 Google Play 商店上架的<a rel="external nofollow" target="_blank" href="https://youtu.be/tc17q1Zn0Xs?t=3487">一周年纪念</a>！想想整个应用从最初的 alpha 状态发展到今天发布版本所提供的功能，已经走了多远。你能相信已经过去一年了吗？</p>
+<p>在 Hacktoberfest 期间，Android 方面一直相当忙碌！我们共收到了来自众多贡献者的 84 个 pull request，对此我们深表感谢，谢谢大家的努力！如果你错过了，我们其实在 2.4.0 版本之后不久又发布了一个版本，但由于当时没有配套的博客文章，我们将在本文中介绍自上次交流以来的新内容。下面列出的所有功能都已在 <a href="https://companion.home-assistant.io/">Companion</a> 网站上有文档记录，请务必前往查看更多细节。在继续介绍新内容之前，先来看看本次发布的不向后兼容的变更。</p>
+<h2>不向后兼容的变更 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>在<a href="https://www.home-assistant.io/blog/2020/09/12/android-240-release/">上一篇博客文章</a>中我们提到，将会拆分一些传感器及其属性。从 3.0.0 开始，我们已完成这项任务，任何传感器都不再包含非静态属性。如果你缺少某些数据，请检查”应用配置”下的”管理传感器”界面，并启用你之前作为属性使用的传感器。</p>
+<p>本次发布的另一个重大破坏性变更是，小组件经过了重构以与应用架构保持一致。遗憾的是，这意味着一些现有小组件可能会从你的主屏幕上消失，需要重新创建。对此我们深表歉意，并且无法找回丢失的现有小组件。如果你忘记了那里原本有什么数据，我们确实保存了这些信息，更多内容见<a href="#other-enhancements">下文</a>。</p>
+<h2>引导流程改进 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>第一个重大变化是我们的引导界面发生了变化，现在我们会要求用户输入其偏好的设备名称，该名称会附加到应用创建的所有实体上。这对一些用户来说曾是一个令人沮丧的问题，因为这意味着他们每次登录应用后，都需要将实体重命名为他们真正想要的名称。默认情况下，设备名称是设备型号，但这对于某些用户来说并不直观，尤其是当他们拥有多台相同型号的设备时。</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2020-11-06-android-300-release/onboarding.png" alt="Screenshot of the new onboarding flow">
+新引导流程的截图。
+</p>
+<h2>新传感器 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>我们迎来了几个新传感器，它们默认都是禁用的。第一批传感器实际上是在 2.5.0 中引入的：</p>
+<ul>
+<li>
+<a href="https://companion.home-assistant.io/docs/core/sensors#traffic-stats-sensor">流量统计传感器</a> - 其状态表示设备发送和接收的数据量的传感器。移动数据可能不准确，这取决于我们从 API 获取的数据。</li>
+</ul>
+<p>以下传感器是 3.0.0 中的新功能：</p>
+<ul>
+<li>
+<a href="https://companion.home-assistant.io/docs/core/sensors#keyguard-sensors">Keyguard 传感器</a> - 表示 Keyguard API 各种状态的传感器，例如设备当前是否已锁定或是否设置了密码。这些传感器会在每 15 分钟的周期性间隔内更新。</li>
+<li>
+<a href="https://companion.home-assistant.io/docs/core/sensors#last-notification-sensor">最后通知传感器</a> - 一个非常强大的传感器，需要你授予一项特殊权限才能读取设备上发布的所有通知。通知的所有属性都会作为该传感器的属性提供。你可以把这个传感器看作是集成任何向你的设备发送通知的应用的好方法，让你可以围绕它进行自动化。就我个人而言，我一直在用它集成一个外卖应用，以检测我的订单何时送达并围绕它进行自动化。该传感器会在通知发布后立即更新。</li>
+<li>
+<a href="https://companion.home-assistant.io/docs/core/sensors#last-update-trigger-sensor">最后更新触发器</a> - 其状态表示发送到你的 Home Assistant 实例的最后一次更新的原因的传感器。每当有更新发送到你的 Home Assistant 实例时，该传感器都会更新。</li>
+</ul>
+<h2>传感器设置 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>我们不仅仅停留在添加新传感器上，还对整体传感器体验进行了增强。从 2.5.0 版本开始，某些传感器具有自定义设置，可以帮助控制哪些更新实际发送到你的 Home Assistant 实例。</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2020-11-06-android-300-release/location_sensor_settings.png" alt="Screenshot of location settings">
+位置设置的截图。
+</p>
+<ul>
+<li>下一闹钟 - 该传感器有一个允许列表设置。这意味着，如果你有一个应用会把非常奇怪的时间戳报告为实际闹钟，你现在可以通过告诉应用从哪些包发送报告来忽略它们。默认情况下该列表为空。建议 Tasker 用户使用此设置。</li>
+<li>最后通知 - 该传感器也有一个允许列表，让用户可以创建一个想要从中获取通知数据的应用列表。默认情况下，所有通知都会发送到你的 Home Assistant 实例。我们强烈建议你一旦想到要允许哪些应用就尽快设置允许列表，以防止大量更新。你会惊讶于短时间内会出现的数据量。</li>
+<li>最后重启 - 我们发现了一个 bug，有时设备最后重启时间的计算可能出现偏差，导致不必要的更新。现在有一个死区设置，允许你调整忽略更新的时间。默认设置为 1 分钟，你很可能不需要更改它。</li>
+<li>位置传感器 - 所有 3 个位置传感器现在都有设置，允许你调整向 Home Assistant 实例发送更新所需的最低精度。还有一个设置用于调整更新之间的最短时间间隔。这应该能帮助很多没有获得预期位置结果的用户。我们建议在你评估完 3.0.0 中所有位置修复之后再更改此设置，因为位置跟踪可能已经得到改进，无需调整这些设置。</li>
+<li>WiFi BSSID - 该传感器有一个设置，允许用户为当前连接的 BSSID 提供别名。不是每个人都能记住 MAC 地址，更不用说几十个了。此设置旨在帮助使用该传感器的用户更好地理解这些内容，而无需使用密钥或模板。如果你家中有多台接入点，你可能会发现设置别名有助于实现房间存在检测等功能。默认情况下，该传感器报告已连接的 MAC 地址。</li>
+</ul>
+<h2>Android 11 电源菜单 <a class="title-link" name="android-11-" href="#android-11-"></a>
+</h2>
+<p>我们现在集成了 Android 11 的电源菜单设备控制功能。以下域<a href="https://companion.home-assistant.io/docs/integrations/android-power-menu">目前受支持</a>：</p>
+<ul>
+<li>
+<code>automation</code> 开/关</li>
+<li>
+<code>climate</code> 温度滑块</li>
+<li>
+<code>cover</code> 打开/关闭</li>
+<li>
+<code>fan</code> 开/关、速度滑块</li>
+<li>
+<code>input_boolean</code> 开/关</li>
+<li>
+<code>input_number</code> 数字控制滑块</li>
+<li>
+<code>light</code> 开/关、亮度控制滑块</li>
+<li>
+<code>lock</code> 锁定/解锁</li>
+<li>
+<code>scene</code> 开启场景</li>
+<li>
+<code>script</code> 开启脚本</li>
+<li>
+<code>switch</code> 开/关</li>
+</ul>
+<p class="img">
+<img src="/home-assistant/images/blog/2020-11-06-android-300-release/power_menu.png" alt="Screenshot of power menu">
+电源菜单的截图。
+</p>
+<h2>通知改进 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>通知方面也有多项改进。</p>
+<ul>
+<li>通知被<a href="https://companion.home-assistant.io/docs/notifications/notification-cleared">清除</a>时会发送一个事件，并附带所有通知数据。</li>
+<li>通知可以使用闹钟音频流来绕过设备的铃声模式设置。如果发生重要事件（例如触发警报），这会很有用。请务必查看<a href="https://companion.home-assistant.io/docs/notifications/critical-notifications">伴侣网站</a>上更新后的 Android 示例。</li>
+<li>
+<a href="https://companion.home-assistant.io/docs/notifications/notifications-basic#text-to-speech-notifications">文本转语音通知</a>，并可根据需要使用闹钟音频流。默认情况下，它将使用设备的音乐音频流。还有一个额外选项，可以在朗读时临时将音量调到最大，之后恢复到之前的音量。</li>
+<li>新的设备<a href="https://companion.home-assistant.io/docs/notifications/notification-commands">命令</a>用于控制你的手机：向另一个应用广播 intent、控制免打扰和铃声模式。</li>
+<li>通过<a href="https://companion.home-assistant.io/docs/notifications/actionable-notifications#building-automations-for-notification-actions">可操作通知</a>打开另一个应用，请务必遵循 Android 示例。</li>
+</ul>
+<h2>其他增强 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p>我们还花时间改进了其他所有方面，最显著的是”应用配置”内部：</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2020-11-06-android-300-release/settings.png" alt="Screenshot of settings">
+设置的截图。
+</p>
+<ul>
+<li>应用语言现在可以被覆盖以匹配用户的偏好，这将影响添加的实体名称以及”应用配置”的外观。默认情况下，你的设备将使用手机的语言，但我们注意到一些用户实际上更希望 Home Assistant 在其设备上始终使用另一种语言。借助此功能，你现在可以将语言设置为应用支持的任何语言。你也可以在 <a rel="external nofollow" target="_blank" href="https://lokalise.com/public/145814835dd655bc5ab0d0.36753359/">Lokalise</a> 上帮助我们翻译应用。</li>
+<li>最近收到的通知的历史记录，以及发送的所有数据</li>
+<li>通知速率限制信息，帮助你了解是否即将超过每日限额。</li>
+<li>可编辑的小组件，并可以删除缺失的小组件，如<a href="#backward-incompatible-changes">不向后兼容的变更</a>中所述。如果你曾创建了一个小组件，后来发现还需要再调整一下，这会非常有用。</li>
+<li>小组件现在会在屏幕点亮时更新，以提供更快的更新</li>
+<li>一个新的小组件，用于控制任何<a href="https://companion.home-assistant.io/docs/integrations/android-widgets#media-player">媒体播放器</a>
+</li>
+</ul>
+<p class="img">
+<img src="/home-assistant/images/blog/2020-11-06-android-300-release/media_player_widget.png" alt="Screenshot of media player widget">
+媒体播放器小组件的截图。
+</p>
+<ul>
+<li>启用/禁用所有传感器</li>
+<li>进入或退出地理位置区域的<a href="https://companion.home-assistant.io/docs/integrations/app-events">事件</a>，并附带所有位置数据</li>
+<li>链接到 GitHub 上当前版本的更新日志</li>
+<li>支持为附加组件或个人头像上传文件</li>
+<li>可以选择不发送崩溃报告，以帮助团队调查崩溃问题。如果你决定选择不发送，请务必在 GitHub 上报告问题，否则我们可能不知道该问题的存在。</li>
+<li>大量位置修复，以实现更准确的报告</li>
+<li>大量 bug 修复和其他各种增强</li>
+</ul>
+<p>非常感谢所有参与其中的人。希望大家能花时间消化所有新功能。期待大家提出的所有新用例和功能请求。</p>
+<p>完整的更新日志可以在 <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/android/releases/tag/3.0.0">GitHub</a> 上找到。</p>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2020/11/06/android-300-release/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2020%2F11%2F06%2Fandroid-300-release%2F&text=Home+Assistant+Companion+Android+%E5%BA%94%E7%94%A8+3.0.0+%E7%89%88%E6%9C%AC%E5%8F%91%E5%B8%83+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2020%2F11%2F06%2Fandroid-300-release%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%B8%8D%E5%90%91%E5%90%8E%E5%85%BC%E5%AE%B9%E7%9A%84%E5%8F%98%E6%9B%B4">不向后兼容的变更</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%BC%95%E5%AF%BC%E6%B5%81%E7%A8%8B%E6%94%B9%E8%BF%9B">引导流程改进</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%96%B0%E4%BC%A0%E6%84%9F%E5%99%A8">新传感器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8%E8%AE%BE%E7%BD%AE">传感器设置</a></li>
+<li class="toc-entry toc-h2"><a href="#android-11-%E7%94%B5%E6%BA%90%E8%8F%9C%E5%8D%95">Android 11 电源菜单</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%80%9A%E7%9F%A5%E6%94%B9%E8%BF%9B">通知改进</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%85%B6%E4%BB%96%E5%A2%9E%E5%BC%BA">其他增强</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

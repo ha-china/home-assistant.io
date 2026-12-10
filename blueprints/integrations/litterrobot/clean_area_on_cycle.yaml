@@ -1,0 +1,58 @@
+blueprint:
+  name: Litter-Robot 清理循环时清扫区域
+  description: >
+    当 Whisker (Litter-Robot) 集成中的 Litter-Robot 开始清理循环时，触发吸尘器
+    清扫所选区域。
+
+    适用于在猫砂盆运行后自动清扫其周围区域。
+  domain: automation
+  author: natekspencer
+  homeassistant:
+    min_version: 2026.3.0
+
+  input:
+    litter_robot_entity:
+      name: Litter-Robot
+      description: >
+        选择要监控的 Litter-Robot 吸尘器实体。当设备状态变为 "cleaning" 时，
+        自动化将被触发。
+      selector:
+        entity:
+          filter:
+            - integration: litterrobot
+              domain: vacuum
+
+    vacuum_entity:
+      name: 吸尘器
+      description: >
+        应清扫所选区域的扫地机器人。仅显示支持 `vacuum.clean_area` 服务的
+        吸尘器。
+      selector:
+        entity:
+          filter:
+            - domain: vacuum
+              supported_features:
+                - vacuum.VacuumEntityFeature.CLEAN_AREA
+
+    clean_area:
+      name: 要清扫的区域
+      description: >
+        选择一个或多个 Home Assistant 区域，供吸尘器在 Litter-Robot 开始
+        清理循环时进行清扫。
+      selector:
+        area:
+          multiple: true
+
+mode: single
+
+trigger:
+  - trigger: state
+    entity_id: !input litter_robot_entity
+    to: cleaning
+
+action:
+  - service: vacuum.clean_area
+    target:
+      entity_id: !input vacuum_entity
+    data:
+      cleaning_area_id: !input clean_area

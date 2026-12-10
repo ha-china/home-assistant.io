@@ -1,0 +1,1279 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>MQTT 热水器 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="如何将 MQTT 热水器集成到 Home Assistant 的说明。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/water_heater.mqtt/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="MQTT 热水器">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/water_heater.mqtt/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="如何将 MQTT 热水器集成到 Home Assistant 的说明。">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fwater_heater.mqtt%2F">
+
+
+
+<meta property="og:image:installs" content="48.1%">
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="MQTT 热水器">
+<meta name="twitter:description" content="如何将 MQTT 热水器集成到 Home Assistant 的说明。">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fwater_heater.mqtt%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B9%90%E8%A7%82%E6%A8%A1%E5%BC%8F">乐观模式</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E6%A8%A1%E6%9D%BF">使用模板</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A4%BA%E4%BE%8B">示例</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "MQTT 热水器",
+            "item": "https://www.hasscn.top/home-assistant/integrations/water_heater.mqtt/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        MQTT 热水器
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p><strong>MQTT 热水器</strong> <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 集成让您可以控制支持 MQTT 的热水器设备。</p>
+<h2>配置 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>MQTT water heater 可以通过以下方式设置：</p>
+<ul>
+<li>通过在 UI 中<a href="/home-assistant/integrations/mqtt/#configuration-via-subentries">将 MQTT 设备添加为子条目</a>。</li>
+<li>通过<a href="/home-assistant/integrations/mqtt/#device-discovery-payload">设备发现</a>，作为在设备的发现有效载荷中包含 <code>"platform": "water_heater"</code>(<code>p</code>)的组件。</li>
+<li>通过<a href="/home-assistant/integrations/mqtt/#single-component-discovery-payload">单个组件发现</a>，在发现主题 <code>&lt;discovery_prefix&gt;/water_heater/[&lt;node_id&gt;/]&lt;object_id&gt;/config</code> 上。</li>
+<li>
+<a href="/home-assistant/integrations/mqtt/#manual-configured-mqtt-items">在 YAML 中手动配置</a>，将配置添加到您的 <span class="terminology"><code>configuration.yaml</code><span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span> 文件中，如下例所示。</li>
+</ul>
+<p>以下配置变量适用于发现和 YAML。设备信息的设置方式取决于配置方法。请参阅 <a href="/home-assistant/integrations/mqtt/#mqtt-device-configuration">MQTT 设备配置</a>。</p>
+<p>更改 <span class="terminology"><code>configuration.yaml</code><span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span> 文件后，<a href="/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes">重启 Home Assistant</a> 以应用更改。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">mqtt</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">water_heater</span><span class="pi">:</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">Boiler</span>
+      <span class="na">mode_command_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">basement/boiler/mode/set"</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="water_heater-mqtt-configuration-variables" href="#water_heater-mqtt-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> availability </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="availability" class="title-link" href="#availability"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于接收可用性（在线/离线）更新的 MQTT 主题订阅列表。不能与 <code>availability_topic</code> 一起使用。</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> payload_available </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: online</span>)</span><a name="payload_available" class="title-link" href="#payload_available"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>表示可用状态的有效载荷。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> payload_not_available </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: offline</span>)</span><a name="payload_not_available" class="title-link" href="#payload_not_available"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>表示不可用状态的有效载荷。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> topic </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="topic" class="title-link" href="#topic"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于接收可用性（在线/离线）更新的 MQTT 订阅主题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> value_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="value_template" class="title-link" href="#value_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>定义一个<a href="/home-assistant/docs/templating/where-to-use/#mqtt">模板</a>，用于从 <code>topic</code> 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 <code>payload_available</code> 和 <code>payload_not_available</code> 进行比较。</p>
+</span></div>
+</div>
+</div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> availability_mode </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: latest</span>)</span><a name="availability_mode" class="title-link" href="#availability_mode"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>当配置了 <code>availability</code> 时，此项控制将实体设置为 <code>available</code> 所需的条件。有效值为 <code>all</code>、<code>any</code> 和 <code>latest</code>。如果设置为 <code>all</code>，则必须在所有已配置的可用性主题上接收到 <code>payload_available</code> 后，实体才会被标记为在线。如果设置为 <code>any</code>，则只需在至少一个已配置的可用性主题上接收到 <code>payload_available</code>，实体就会被标记为在线。如果设置为 <code>latest</code>，则在任何已配置的可用性主题上最后接收到的 <code>payload_available</code> 或 <code>payload_not_available</code> 将决定可用性。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> availability_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="availability_template" class="title-link" href="#availability_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>定义一个<a href="/home-assistant/docs/templating/where-to-use/#mqtt">模板</a>，用于从 <code>availability_topic</code> 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 <code>payload_available</code> 和 <code>payload_not_available</code> 进行比较。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> availability_topic </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="availability_topic" class="title-link" href="#availability_topic"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于接收可用性（在线/离线）更新的 MQTT 订阅主题。不能与 <code>availability</code> 一起使用。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> current_temperature_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="current_temperature_template" class="title-link" href="#current_temperature_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个模板，用于渲染在 <code>current_temperature_topic</code> 上接收到的值。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> current_temperature_topic </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="current_temperature_topic" class="title-link" href="#current_temperature_topic"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于监听当前温度的 MQTT 主题。接收到的 <code>"None"</code> 值将重置当前温度。空值（<code>'''</code>）将被忽略。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> default_entity_id </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="default_entity_id" class="title-link" href="#default_entity_id"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>使用 <code>default_entity_id</code> 而不是名称来自动生成实体 ID。例如，<code>water_heater.foobar</code>。在不使用 <code>unique_id</code> 的情况下，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果该实体 ID 已存在，则会在末尾加上数字创建实体 ID。在使用 <code>unique_id</code> 的情况下，<code>default_entity_id</code> 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，这将覆盖用户自定义的实体 ID。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> device </span><span class="config-vars-type">map</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="device" class="title-link" href="#device"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>有关此 entity 所属设备的信息，用于将其关联到<a href="https://contributors.home-assistant.io/core/integrations/device-registry/">设备注册表</a>。 仅在设置了 <a href="#unique_id"><code>unique_id</code></a> 时有效。 有关设备选项以及如何为每种配置方法进行设置，请参见 <a href="/home-assistant/integrations/mqtt/#mqtt-device-configuration">MQTT 设备配置</a>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> enabled_by_default </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="enabled_by_default" class="title-link" href="#enabled_by_default"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>控制此实体是否默认启用。设置为 <code>true</code> 时，实体立即启用并可用。设置为 <code>false</code> 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity">启用它</a>之前，无法在自动化或仪表盘中使用。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> encoding </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: utf-8</span>)</span><a name="encoding" class="title-link" href="#encoding"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>接收和发布消息的有效载荷的编码。设置为 <code>""</code> 可禁用对传入有效载荷的解码。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> entity_category </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="entity_category" class="title-link" href="#entity_category"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>实体的<a href="https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties">类别</a>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> entity_picture </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="entity_picture" class="title-link" href="#entity_picture"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>实体的图片 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="group" class="title-link" href="#group"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>成员热水器实体的唯一 ID 列表。如果热水器实体代表一个热水器组，请设置此项。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> initial </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="initial" class="title-link" href="#initial"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>设置初始目标温度。默认值取决于温度单位，为 43.3°C 或 110°F。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> icon </span><span class="config-vars-type"><a href="/home-assistant/integrations/homeassistant/#icon">icon</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="icon" class="title-link" href="#icon"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>实体的<a href="/home-assistant/integrations/homeassistant/#icon">图标</a>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> json_attributes_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="json_attributes_template" class="title-link" href="#json_attributes_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>定义一个<a href="/home-assistant/docs/templating/where-to-use/#mqtt">模板</a>，用于从在 <code>json_attributes_topic</code> 上接收到的消息中提取 JSON 字典。使用示例可在 <a href="/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration">MQTT 传感器</a>文档中找到。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> json_attributes_topic </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="json_attributes_topic" class="title-link" href="#json_attributes_topic"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于接收 JSON 字典有效载荷并将其设置为传感器属性的 MQTT 订阅主题。使用示例可在 <a href="/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration">MQTT 传感器</a>文档中找到。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> max_temp </span><span class="config-vars-type">float</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="max_temp" class="title-link" href="#max_temp"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>可用的最大设定点。默认值取决于温度单位，为 60°C 或 140°F。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> message_expiry_interval </span><span class="config-vars-type">map</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="message_expiry_interval" class="title-link" href="#message_expiry_interval"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>控制 Home Assistant 发送的排队或保留消息在代理（broker）上为离线订阅者保留的时间。此选项可防止代理保留过期的消息。此选项的期望值是一个 JSON 映射，例如 <code>{"days": 1, "hours": 2, "minutes": 20, "seconds": 30}</code> 或 <code>{"seconds": 3600}</code>。</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> days </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="days" class="title-link" href="#days"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为离线订阅者排队或保留已发布消息的天数。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> hours </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="hours" class="title-link" href="#hours"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为离线订阅者排队或保留已发布消息的小时数。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> minutes </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="minutes" class="title-link" href="#minutes"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为离线订阅者排队或保留已发布消息的分钟数。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> seconds </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="seconds" class="title-link" href="#seconds"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为离线订阅者排队或保留已发布消息的秒数。</p>
+</span></div>
+</div>
+</div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> min_temp </span><span class="config-vars-type">float</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="min_temp" class="title-link" href="#min_temp"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>可用的最小设定点。默认值取决于温度单位，为 43.3°C 或 110°F。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> mode_command_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="mode_command_template" class="title-link" href="#mode_command_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个模板，用于渲染发送到 <code>mode_command_topic</code> 的值。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> mode_command_topic </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="mode_command_topic" class="title-link" href="#mode_command_topic"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于发布更改热水器运行模式命令的 MQTT 主题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> mode_state_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="mode_state_template" class="title-link" href="#mode_state_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个模板，用于渲染在 <code>mode_state_topic</code> 上接收到的值。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> mode_state_topic </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="mode_state_topic" class="title-link" href="#mode_state_topic"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于订阅热水器运行模式变化的 MQTT 主题。如果未设置，运行模式将以乐观模式工作（见下文）。接收到的 “None” 有效载荷会将状态重置为 <code>unknown</code>。空有效载荷将被忽略。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> modes </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="modes" class="title-link" href="#modes"></a>
+</div>
+<div class="config-vars-description-and-children">
+<span class="config-vars-description"><p>支持的模式列表。必须是默认值的子集。</p>
+</span><div class="config-vars-default">
+Default: <p>[“off”, “eco”, “electric”, “gas”, “heat_pump”, “high_demand”, “performance”]</p>
+</div>
+</div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> name </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: MQTT water heater</span>)</span><a name="name" class="title-link" href="#name"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>热水器的名称。如果只有设备名称相关，可以设置为 <code>null</code>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> optimistic </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="optimistic" class="title-link" href="#optimistic"></a>
+</div>
+<div class="config-vars-description-and-children">
+<span class="config-vars-description"><p>定义热水器是否以乐观模式工作的标志</p>
+</span><div class="config-vars-default">
+Default: <p><code>true</code> if no state topic defined, else <code>false</code>.</p>
+</div>
+</div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> payload_available </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: online</span>)</span><a name="payload_available" class="title-link" href="#payload_available"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>表示可用状态的有效载荷。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> payload_not_available </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: offline</span>)</span><a name="payload_not_available" class="title-link" href="#payload_not_available"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>表示不可用状态的有效载荷。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> payload_off </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: OFF</span>)</span><a name="payload_off" class="title-link" href="#payload_off"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>表示禁用状态的有效载荷。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> payload_on </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: ON</span>)</span><a name="payload_on" class="title-link" href="#payload_on"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>表示启用状态的有效载荷。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> platform </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="platform" class="title-link" href="#platform"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>必须为 <code>water_heater</code>。仅在 <a href="/home-assistant/integrations/mqtt/#device-discovery-payload">MQTT 自动发现设备消息</a>中允许且必需。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> power_command_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="power_command_template" class="title-link" href="#power_command_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个模板，用于渲染发送到 <code>power_command_topic</code> 的值。<code>value</code> 参数是为 <code>payload_on</code> 或 <code>payload_off</code> 设置的有效载荷。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> power_command_topic </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="power_command_topic" class="title-link" href="#power_command_topic"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于发布更改热水器电源状态命令的 MQTT 主题。当通过 <code>water_heater.turn_on</code> 动作打开热水器时，发送使用 <code>payload_on</code> 配置的有效载荷；当通过 <code>water_heater.turn_off</code> 动作关闭热水器时，发送使用 <code>payload_off</code> 配置的有效载荷。请注意，<code>water_heater.turn_on</code> 和 <code>water_heater.turn_off</code> 动作不支持 <code>optimistic</code> 模式。调用这些动作时，它们会向设备发送电源命令，但不会以乐观方式更新热水器的状态。热水器设备应通过 <code>mode_state_topic</code> 报告其状态。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> precision </span><span class="config-vars-type">float</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="precision" class="title-link" href="#precision"></a>
+</div>
+<div class="config-vars-description-and-children">
+<span class="config-vars-description"><p>此设备所需的精度。可用于匹配您实际热水器的精度。支持的值为 <code>0.1</code>、<code>0.5</code> 和 <code>1.0</code>。</p>
+</span><div class="config-vars-default">
+Default: <p>0.1 for Celsius and 1.0 for Fahrenheit.</p>
+</div>
+</div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> qos </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 0</span>)</span><a name="qos" class="title-link" href="#qos"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>接收和发布消息时使用的最大 QoS 级别。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> retain </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="retain" class="title-link" href="#retain"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>定义发布的消息是否应设置保留（retain）标志。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> temperature_command_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="temperature_command_template" class="title-link" href="#temperature_command_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个模板，用于渲染发送到 <code>temperature_command_topic</code> 的值。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> temperature_command_topic </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="temperature_command_topic" class="title-link" href="#temperature_command_topic"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于发布更改目标温度命令的 MQTT 主题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> temperature_state_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="temperature_state_template" class="title-link" href="#temperature_state_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个模板，用于渲染在 <code>temperature_state_topic</code> 上接收到的值。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> temperature_state_topic </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="temperature_state_topic" class="title-link" href="#temperature_state_topic"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于订阅目标温度变化的 MQTT 主题。如果未设置，目标温度将以乐观模式工作（见下文）。接收到的 <code>"None"</code> 值将重置温度设定点。空值（<code>'''</code>）将被忽略。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> temperature_unit </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="temperature_unit" class="title-link" href="#temperature_unit"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>定义设备的温度单位，<code>C</code> 或 <code>F</code>。如果未设置，温度单位将设置为系统温度单位。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> unique_id </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="unique_id" class="title-link" href="#unique_id"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>唯一标识此热水器设备的 ID。如果两个热水器设备具有相同的唯一 ID，Home Assistant 将引发异常。在与基于设备的发现一起使用时必需。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> value_template </span><span class="config-vars-type"><a href="/home-assistant/docs/configuration/templating/">template</a></span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="value_template" class="title-link" href="#value_template"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于渲染 <em>所有</em> <code>*_state_topic</code> 上有效载荷的默认模板。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> visible_by_default </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="visible_by_default" class="title-link" href="#visible_by_default"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>控制此实体是否默认可见。设置为 false 时，实体将被隐藏，不会出现在仪表盘上，直到您在其设置中手动将其设为可见。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h2>乐观模式 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>如果某个属性以<em>乐观模式</em>工作（当未设置相应的状态主题时），Home Assistant 将假定发布到命令主题的任何状态更改都生效，并在发布到命令主题后立即更改 <span class="terminology">entity<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span> 的内部状态。如果它不以乐观模式工作，则只有在设备通过状态主题确认所请求的更新后，<span class="terminology">entity<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span> 的内部状态才会更新。您可以通过将 <code>optimistic</code> 选项设置为 <code>true</code> 来强制启用乐观模式。设置后，即使定义了状态主题，内部状态也将始终更新。</p>
+<h2>使用模板 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>对于所有 <code>*_state_topic</code>，可以指定一个模板，用于渲染这些主题上传入的有效载荷。此外，还可以将适用于所有状态主题的默认模板指定为 <code>value_template</code>。如果您接收到的有效载荷例如是 JSON 格式，这会很有用。由于在 JSON 中，带引号的字符串（例如 <code>"foo"</code>）只是一个字符串，因此这也可用于去除引号。</p>
+<p>假设您通过 <code>mode_state_topic</code> 接收到运行模式 <code>"off"</code>，但该模式实际上只叫 <code>off</code>，您可以这样做：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">mqtt</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">water_heater</span><span class="pi">:</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">Boiler</span>
+      <span class="na">modes</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="s2">"</span><span class="s">off"</span>
+        <span class="pi">-</span> <span class="s2">"</span><span class="s">eco"</span>
+        <span class="pi">-</span> <span class="s2">"</span><span class="s">performance"</span>
+      <span class="na">mode_command_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">basement/boiler/mode/set"</span>
+      <span class="na">mode_state_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">basement/boiler/mode/state"</span>
+      <span class="na">mode_state_template</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">value_json</span><span class="nv"> </span><span class="s">}}"</span>
+</code></pre></div></div>
+<p>这会将传入的 <code>"off"</code> 解析为 JSON，结果为 <code>off</code>。显然，在这种情况下，您也可以直接设置 <code>value_template: {% raw %}"{{ value_json }}"{% endraw %}</code>。</p>
+<p>同样，对于 <code>*_command_topic</code>，也可以指定一个模板来渲染这些主题上传出的有效载荷。</p>
+<h2>示例 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>完整的配置示例如下所示。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Full example configuration.yaml entry</span>
+<span class="na">mqtt</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">water_heater</span><span class="pi">:</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">Boiler</span>
+      <span class="na">modes</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="s2">"</span><span class="s">off"</span>
+        <span class="pi">-</span> <span class="s2">"</span><span class="s">eco"</span>
+        <span class="pi">-</span> <span class="s2">"</span><span class="s">performance"</span>
+      <span class="na">mode_state_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">basement/boiler/mode"</span>
+      <span class="na">mode_command_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">basement/boiler/mode/set"</span>
+      <span class="na">mode_command_template</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">value=="off" else "on" }}"</span>
+      <span class="na">temperature_state_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">basement/boiler/temperature"</span>
+      <span class="na">temperature_command_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">basement/boiler/temperature/set"</span>
+      <span class="na">current_temperature_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">basement/boiler/current_temperature"</span>
+      <span class="na">precision</span><span class="pi">:</span> <span class="m">1.0</span>
+</code></pre></div></div>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/water_heater.mqtt.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Fwater_heater.mqtt%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20mqtt" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+mqtt%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/mqtt//logo.png' srcset='https://brands.home-assistant.io/_/mqtt/logo@2x.png 2x' /></div>
+
+  <div class='section'>MQTT 热水器  integration 于 Home Assistant 2023.7 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          占活跃安装的 48.1%</a>。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:download-network-outline'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Local Polling。</a>
+    </div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/mqtt" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+mqtt%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+mqtt%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+      <div class="section">
+        此集成由社区维护。<br />
+        如果您是开发者并愿意提供帮助，欢迎贡献！
+      </div>
+    
+  </div>
+</section>
+
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B9%90%E8%A7%82%E6%A8%A1%E5%BC%8F">乐观模式</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E6%A8%A1%E6%9D%BF">使用模板</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A4%BA%E4%BE%8B">示例</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

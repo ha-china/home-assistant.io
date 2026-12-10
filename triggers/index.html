@@ -1,0 +1,3381 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Triggers - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="Home Assistant 中所有可用触发器的参考，按集成分组。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/triggers/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Triggers">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/triggers/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="Home Assistant 中所有可用触发器的参考，按集成分组。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Triggers">
+<meta name="twitter:description" content="Home Assistant 中所有可用触发器的参考，按集成分组。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#homeassistant"> 通用</a></li>
+<li class="toc-entry toc-h3"><a href="#air_quality"> Air quality</a></li>
+<li class="toc-entry toc-h3"><a href="#alarm_control_panel"> Alarm control panel</a></li>
+<li class="toc-entry toc-h3"><a href="#assist_satellite"> Assist Satellite</a></li>
+<li class="toc-entry toc-h3"><a href="#battery"> Battery</a></li>
+<li class="toc-entry toc-h3"><a href="#button"> Button</a></li>
+<li class="toc-entry toc-h3"><a href="#calendar"> Calendar</a></li>
+<li class="toc-entry toc-h3"><a href="#climate"> Climate</a></li>
+<li class="toc-entry toc-h3"><a href="#conversation"> Conversation</a></li>
+<li class="toc-entry toc-h3"><a href="#counter"> Counter</a></li>
+<li class="toc-entry toc-h3"><a href="#cover"> Cover</a></li>
+<li class="toc-entry toc-h3"><a href="#device_automation"> Device automation</a></li>
+<li class="toc-entry toc-h3"><a href="#door"> Door</a></li>
+<li class="toc-entry toc-h3"><a href="#doorbell"> Doorbell</a></li>
+<li class="toc-entry toc-h3"><a href="#event"> Event</a></li>
+<li class="toc-entry toc-h3"><a href="#fan"> Fan</a></li>
+<li class="toc-entry toc-h3"><a href="#fumis"> Fumis</a></li>
+<li class="toc-entry toc-h3"><a href="#garage_door"> Garage door</a></li>
+<li class="toc-entry toc-h3"><a href="#gate"> Gate</a></li>
+<li class="toc-entry toc-h3"><a href="#geo_location"> Geolocation</a></li>
+<li class="toc-entry toc-h3"><a href="#humidifier"> Humidifier</a></li>
+<li class="toc-entry toc-h3"><a href="#humidity"> Humidity</a></li>
+<li class="toc-entry toc-h3"><a href="#illuminance"> Illuminance</a></li>
+<li class="toc-entry toc-h3"><a href="#lawn_mower"> Lawn mower</a></li>
+<li class="toc-entry toc-h3"><a href="#lg_netcast"> LG Netcast</a></li>
+<li class="toc-entry toc-h3"><a href="#light"> Light</a></li>
+<li class="toc-entry toc-h3"><a href="#lock"> Lock</a></li>
+<li class="toc-entry toc-h3"><a href="#media_player"> Media player</a></li>
+<li class="toc-entry toc-h3"><a href="#moisture"> Moisture</a></li>
+<li class="toc-entry toc-h3"><a href="#moon"> Moon</a></li>
+<li class="toc-entry toc-h3"><a href="#motion"> Motion</a></li>
+<li class="toc-entry toc-h3"><a href="#mqtt"> MQTT</a></li>
+<li class="toc-entry toc-h3"><a href="#occupancy"> Occupancy</a></li>
+<li class="toc-entry toc-h3"><a href="#persistent_notification"> Persistent Notification</a></li>
+<li class="toc-entry toc-h3"><a href="#power"> Power</a></li>
+<li class="toc-entry toc-h3"><a href="#remote"> Remote</a></li>
+<li class="toc-entry toc-h3"><a href="#samsungtv"> Samsung Smart TV</a></li>
+<li class="toc-entry toc-h3"><a href="#scene"> Scenes</a></li>
+<li class="toc-entry toc-h3"><a href="#schedule"> Schedule</a></li>
+<li class="toc-entry toc-h3"><a href="#select"> Select</a></li>
+<li class="toc-entry toc-h3"><a href="#siren"> Siren</a></li>
+<li class="toc-entry toc-h3"><a href="#sun"> Sun</a></li>
+<li class="toc-entry toc-h3"><a href="#switch"> Switch</a></li>
+<li class="toc-entry toc-h3"><a href="#tag"> Tags</a></li>
+<li class="toc-entry toc-h3"><a href="#temperature"> Temperature</a></li>
+<li class="toc-entry toc-h3"><a href="#text"> Text</a></li>
+<li class="toc-entry toc-h3"><a href="#timer"> Timer</a></li>
+<li class="toc-entry toc-h3"><a href="#timer_list"> Timer list</a></li>
+<li class="toc-entry toc-h3"><a href="#todo"> To-do list</a></li>
+<li class="toc-entry toc-h3"><a href="#update"> Update</a></li>
+<li class="toc-entry toc-h3"><a href="#vacuum"> Vacuum</a></li>
+<li class="toc-entry toc-h3"><a href="#valve"> Valve</a></li>
+<li class="toc-entry toc-h3"><a href="#vibration"> Vibration</a></li>
+<li class="toc-entry toc-h3"><a href="#water_heater"> Water heater</a></li>
+<li class="toc-entry toc-h3"><a href="#webostv"> LG webOS TV</a></li>
+<li class="toc-entry toc-h3"><a href="#window"> Window</a></li>
+<li class="toc-entry toc-h3"><a href="#zone"> Zone</a></li>
+<li class="toc-entry toc-h3"><a href="#zwave_js"> Z-Wave</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+    <h1 class="title indent">
+      
+        Triggers
+      
+    </h1>
+  </header>
+  
+  
+  <p>
+  触发器是启动自动化的机制。它们会在家中发生特定事件时作出反应，例如灯亮起、门被打开或太阳落山。它们不会持续检查某个条件是否为真。当触发器作出反应时，自动化会检查其条件，如果条件满足，则运行其操作。
+</p>
+<p>
+  浏览下面的完整列表，或使用搜索框按名称或描述查找特定的触发器。每个触发器都有自己的页面，其中包含分步 UI 演练、示例和完整的字段参考。
+</p>
+<p>
+  刚接触触发器？阅读<a href="/home-assistant/docs/automation/trigger/">自动化中的触发器</a>，了解它们如何与条件和操作配合使用。
+</p>
+
+<div class="grid">
+  <div class="grid__item six-sixths lap-one-whole palm-one-whole">
+    <div class="component-search">
+      <form onsubmit="event.preventDefault(); return false">
+        <input type="text" name="search" id="search" class="search text-input" placeholder="搜索触发器..." autofocus>
+      </form>
+    </div>
+  </div>
+
+  <div class="grid__item six-sixths lap-one-whole palm-one-whole">
+    <div id="tf-container">
+<div class="tf-category" data-category="homeassistant">
+          <h3 id="homeassistant">
+<iconify-icon inline icon="simple-icons:homeassistant"></iconify-icon> 通用 <a class="title-link" name="" href="#"></a>
+</h3>
+<p>可与任何实体、事件或时间配合使用的触发器，而非仅适用于某一类型的设备。</p>
+<ul class="tf-list">
+<li class="tf-item" data-title="event 收到手动事件" data-desc="当 home assistant 事件总线上触发某个事件时触发。">
+              <a href="/home-assistant/triggers/event/">
+                <span class="tf-title">收到手动事件</span>
+                <code class="tf-fn">event</code>
+              </a>
+              <span class="tf-desc">当 Home Assistant 事件总线上触发某个事件时触发。</span>
+            </li>
+<li class="tf-item" data-title="homeassistant home assistant" data-desc="在 home assistant 启动或关闭时触发。">
+              <a href="/home-assistant/triggers/homeassistant/">
+                <span class="tf-title">Home Assistant</span>
+                <code class="tf-fn">homeassistant</code>
+              </a>
+              <span class="tf-desc">在 Home Assistant 启动或关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="homeassistant.host_reboot_required 需要重启主机" data-desc="当主机需要重启以应用已安装的更新或更改的设置时触发。">
+              <a href="/home-assistant/triggers/homeassistant.host_reboot_required/">
+                <span class="tf-title">需要重启主机</span>
+                <code class="tf-fn">homeassistant.host_reboot_required</code>
+              </a>
+              <span class="tf-desc">当主机需要重启以应用已安装的更新或更改的设置时触发。</span>
+            </li>
+<li class="tf-item" data-title="homeassistant.restart_required 需要重启" data-desc="当 home assistant 需要重启以应用已安装的更新或更改的设置时触发。">
+              <a href="/home-assistant/triggers/homeassistant.restart_required/">
+                <span class="tf-title">需要重启</span>
+                <code class="tf-fn">homeassistant.restart_required</code>
+              </a>
+              <span class="tf-desc">当 Home Assistant 需要重启以应用已安装的更新或更改的设置时触发。</span>
+            </li>
+<li class="tf-item" data-title="homeassistant.updated home assistant 已更新" data-desc="在 home assistant 以与之前不同的版本启动后触发一次。">
+              <a href="/home-assistant/triggers/homeassistant.updated/">
+                <span class="tf-title">Home Assistant 已更新</span>
+                <code class="tf-fn">homeassistant.updated</code>
+              </a>
+              <span class="tf-desc">在 Home Assistant 以与之前不同的版本启动后触发一次。</span>
+            </li>
+<li class="tf-item" data-title="numeric_state 数值状态越过阈值" data-desc="当数值越过阈值时触发。">
+              <a href="/home-assistant/triggers/numeric_state/">
+                <span class="tf-title">数值状态越过阈值</span>
+                <code class="tf-fn">numeric_state</code>
+              </a>
+              <span class="tf-desc">当数值越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="state 状态已更改" data-desc="当状态或某个属性发生更改时触发。">
+              <a href="/home-assistant/triggers/state/">
+                <span class="tf-title">状态已更改</span>
+                <code class="tf-fn">state</code>
+              </a>
+              <span class="tf-desc">当状态或某个属性发生更改时触发。</span>
+            </li>
+<li class="tf-item" data-title="template 模板" data-desc="当模板从 false 变为 true 时触发。">
+              <a href="/home-assistant/triggers/template/">
+                <span class="tf-title">模板</span>
+                <code class="tf-fn">template</code>
+              </a>
+              <span class="tf-desc">当模板从 false 变为 true 时触发。</span>
+            </li>
+<li class="tf-item" data-title="time 时间" data-desc="在特定时间，或根据日期/时间辅助元素或时间戳样式的传感器触发。">
+              <a href="/home-assistant/triggers/time/">
+                <span class="tf-title">时间</span>
+                <code class="tf-fn">time</code>
+              </a>
+              <span class="tf-desc">在特定时间，或根据日期/时间辅助元素或时间戳样式的传感器触发。</span>
+            </li>
+<li class="tf-item" data-title="time_pattern 时间模式" data-desc="按定义的时间间隔周期性触发。">
+              <a href="/home-assistant/triggers/time_pattern/">
+                <span class="tf-title">时间模式</span>
+                <code class="tf-fn">time_pattern</code>
+              </a>
+              <span class="tf-desc">按定义的时间间隔周期性触发。</span>
+            </li>
+<li class="tf-item" data-title="webhook webhook" data-desc="当 home assistant 收到发送到 webhook 地址的网络请求时触发。">
+              <a href="/home-assistant/triggers/webhook/">
+                <span class="tf-title">Webhook</span>
+                <code class="tf-fn">webhook</code>
+              </a>
+              <span class="tf-desc">当 Home Assistant 收到发送到 webhook 地址的网络请求时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="air_quality">
+          <h3 id="air_quality">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Air quality <a class="title-link" name="air-quality" href="#air-quality"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="air_quality.co2_changed 二氧化碳浓度变化" data-desc="当一个或多个二氧化碳浓度发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.co2_changed/">
+                <span class="tf-title">二氧化碳浓度变化</span>
+                <code class="tf-fn">air_quality.co2_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个二氧化碳浓度发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.co2_crossed_threshold 二氧化碳浓度超过阈值" data-desc="当一个或多个二氧化碳浓度超过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.co2_crossed_threshold/">
+                <span class="tf-title">二氧化碳浓度超过阈值</span>
+                <code class="tf-fn">air_quality.co2_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个二氧化碳浓度超过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.co_changed 一氧化碳浓度变化" data-desc="当一个或多个一氧化碳浓度发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.co_changed/">
+                <span class="tf-title">一氧化碳浓度变化</span>
+                <code class="tf-fn">air_quality.co_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个一氧化碳浓度发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.co_cleared 一氧化碳警报解除" data-desc="当一个或多个一氧化碳传感器停止检测到一氧化碳时触发。">
+              <a href="/home-assistant/triggers/air_quality.co_cleared/">
+                <span class="tf-title">一氧化碳警报解除</span>
+                <code class="tf-fn">air_quality.co_cleared</code>
+              </a>
+              <span class="tf-desc">当一个或多个一氧化碳传感器停止检测到一氧化碳时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.co_crossed_threshold 一氧化碳浓度超过阈值" data-desc="当一个或多个一氧化碳浓度超过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.co_crossed_threshold/">
+                <span class="tf-title">一氧化碳浓度超过阈值</span>
+                <code class="tf-fn">air_quality.co_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个一氧化碳浓度超过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.co_detected 检测到一氧化碳" data-desc="当一个或多个一氧化碳传感器开始检测到一氧化碳时触发。">
+              <a href="/home-assistant/triggers/air_quality.co_detected/">
+                <span class="tf-title">检测到一氧化碳</span>
+                <code class="tf-fn">air_quality.co_detected</code>
+              </a>
+              <span class="tf-desc">当一个或多个一氧化碳传感器开始检测到一氧化碳时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.gas_cleared 燃气解除" data-desc="当一个或多个燃气传感器停止检测到燃气时触发。">
+              <a href="/home-assistant/triggers/air_quality.gas_cleared/">
+                <span class="tf-title">燃气解除</span>
+                <code class="tf-fn">air_quality.gas_cleared</code>
+              </a>
+              <span class="tf-desc">当一个或多个燃气传感器停止检测到燃气时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.gas_detected 检测到燃气" data-desc="当一个或多个燃气传感器开始检测到燃气时触发。">
+              <a href="/home-assistant/triggers/air_quality.gas_detected/">
+                <span class="tf-title">检测到燃气</span>
+                <code class="tf-fn">air_quality.gas_detected</code>
+              </a>
+              <span class="tf-desc">当一个或多个燃气传感器开始检测到燃气时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.n2o_changed 一氧化二氮水平变化" data-desc="当一个或多个一氧化二氮水平发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.n2o_changed/">
+                <span class="tf-title">一氧化二氮水平变化</span>
+                <code class="tf-fn">air_quality.n2o_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个一氧化二氮水平发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.n2o_crossed_threshold 一氧化二氮水平超过阈值" data-desc="当一个或多个一氧化二氮水平超过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.n2o_crossed_threshold/">
+                <span class="tf-title">一氧化二氮水平超过阈值</span>
+                <code class="tf-fn">air_quality.n2o_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个一氧化二氮水平超过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.no2_changed 二氧化氮水平变化" data-desc="当一个或多个二氧化氮水平发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.no2_changed/">
+                <span class="tf-title">二氧化氮水平变化</span>
+                <code class="tf-fn">air_quality.no2_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个二氧化氮水平发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.no2_crossed_threshold 二氧化氮水平越过阈值" data-desc="当一个或多个二氧化氮水平越过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.no2_crossed_threshold/">
+                <span class="tf-title">二氧化氮水平越过阈值</span>
+                <code class="tf-fn">air_quality.no2_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个二氧化氮水平越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.no_changed 一氧化氮水平变化" data-desc="当一个或多个一氧化氮水平发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.no_changed/">
+                <span class="tf-title">一氧化氮水平变化</span>
+                <code class="tf-fn">air_quality.no_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个一氧化氮水平发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.no_crossed_threshold 一氧化氮浓度超过阈值" data-desc="当一个或多个一氧化氮浓度超过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.no_crossed_threshold/">
+                <span class="tf-title">一氧化氮浓度超过阈值</span>
+                <code class="tf-fn">air_quality.no_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个一氧化氮浓度超过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.ozone_changed 臭氧浓度变化" data-desc="当一个或多个臭氧浓度发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.ozone_changed/">
+                <span class="tf-title">臭氧浓度变化</span>
+                <code class="tf-fn">air_quality.ozone_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个臭氧浓度发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.ozone_crossed_threshold 臭氧浓度超过阈值" data-desc="当一个或多个臭氧浓度超过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.ozone_crossed_threshold/">
+                <span class="tf-title">臭氧浓度超过阈值</span>
+                <code class="tf-fn">air_quality.ozone_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个臭氧浓度超过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.pm10_changed pm10 水平变化" data-desc="当一个或多个 pm10 水平发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.pm10_changed/">
+                <span class="tf-title">PM10 水平变化</span>
+                <code class="tf-fn">air_quality.pm10_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个 PM10 水平发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.pm10_crossed_threshold pm10 浓度超过阈值" data-desc="当一个或多个 pm10 浓度超过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.pm10_crossed_threshold/">
+                <span class="tf-title">PM10 浓度超过阈值</span>
+                <code class="tf-fn">air_quality.pm10_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个 PM10 浓度超过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.pm1_changed pm1 水平变化" data-desc="当一个或多个 pm1 水平发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.pm1_changed/">
+                <span class="tf-title">PM1 水平变化</span>
+                <code class="tf-fn">air_quality.pm1_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个 PM1 水平发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.pm1_crossed_threshold pm1 浓度超过阈值" data-desc="当一个或多个 pm1 浓度超过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.pm1_crossed_threshold/">
+                <span class="tf-title">PM1 浓度超过阈值</span>
+                <code class="tf-fn">air_quality.pm1_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个 PM1 浓度超过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.pm25_changed pm2.5 浓度变化" data-desc="当一个或多个 pm2.5 浓度发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.pm25_changed/">
+                <span class="tf-title">PM2.5 浓度变化</span>
+                <code class="tf-fn">air_quality.pm25_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个 PM2.5 浓度发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.pm25_crossed_threshold pm2.5 浓度越过阈值" data-desc="当一个或多个 pm2.5 浓度越过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.pm25_crossed_threshold/">
+                <span class="tf-title">PM2.5 浓度越过阈值</span>
+                <code class="tf-fn">air_quality.pm25_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个 PM2.5 浓度越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.pm4_changed pm4 水平变化" data-desc="当一个或多个 pm4 水平发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.pm4_changed/">
+                <span class="tf-title">PM4 水平变化</span>
+                <code class="tf-fn">air_quality.pm4_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个 PM4 水平发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.pm4_crossed_threshold pm4 浓度越过阈值" data-desc="当一个或多个 pm4 浓度越过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.pm4_crossed_threshold/">
+                <span class="tf-title">PM4 浓度越过阈值</span>
+                <code class="tf-fn">air_quality.pm4_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个 PM4 浓度越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.radon_changed 氡浓度变化" data-desc="当一个或多个氡浓度发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.radon_changed/">
+                <span class="tf-title">氡浓度变化</span>
+                <code class="tf-fn">air_quality.radon_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个氡浓度发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.radon_crossed_threshold 氡浓度超过阈值" data-desc="当一个或多个氡浓度超过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.radon_crossed_threshold/">
+                <span class="tf-title">氡浓度超过阈值</span>
+                <code class="tf-fn">air_quality.radon_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个氡浓度超过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.smoke_cleared 烟雾已消散" data-desc="当一个或多个烟雾传感器停止检测到烟雾时触发。">
+              <a href="/home-assistant/triggers/air_quality.smoke_cleared/">
+                <span class="tf-title">烟雾已消散</span>
+                <code class="tf-fn">air_quality.smoke_cleared</code>
+              </a>
+              <span class="tf-desc">当一个或多个烟雾传感器停止检测到烟雾时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.smoke_detected 检测到烟雾" data-desc="当一个或多个烟雾传感器开始检测到烟雾时触发。">
+              <a href="/home-assistant/triggers/air_quality.smoke_detected/">
+                <span class="tf-title">检测到烟雾</span>
+                <code class="tf-fn">air_quality.smoke_detected</code>
+              </a>
+              <span class="tf-desc">当一个或多个烟雾传感器开始检测到烟雾时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.so2_changed 二氧化硫水平变化" data-desc="当一个或多个二氧化硫水平发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.so2_changed/">
+                <span class="tf-title">二氧化硫水平变化</span>
+                <code class="tf-fn">air_quality.so2_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个二氧化硫水平发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.so2_crossed_threshold 二氧化硫水平越过阈值" data-desc="当一个或多个二氧化硫水平越过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.so2_crossed_threshold/">
+                <span class="tf-title">二氧化硫水平越过阈值</span>
+                <code class="tf-fn">air_quality.so2_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个二氧化硫水平越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.voc_changed 挥发性有机化合物浓度变化" data-desc="当一个或多个挥发性有机化合物浓度发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.voc_changed/">
+                <span class="tf-title">挥发性有机化合物浓度变化</span>
+                <code class="tf-fn">air_quality.voc_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个挥发性有机化合物浓度发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.voc_crossed_threshold 挥发性有机化合物浓度超过阈值" data-desc="当一个或多个挥发性有机化合物浓度超过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.voc_crossed_threshold/">
+                <span class="tf-title">挥发性有机化合物浓度超过阈值</span>
+                <code class="tf-fn">air_quality.voc_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个挥发性有机化合物浓度超过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.voc_ratio_changed 挥发性有机化合物比率变化" data-desc="当一个或多个挥发性有机化合物比率发生变化时触发。">
+              <a href="/home-assistant/triggers/air_quality.voc_ratio_changed/">
+                <span class="tf-title">挥发性有机化合物比率变化</span>
+                <code class="tf-fn">air_quality.voc_ratio_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个挥发性有机化合物比率发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="air_quality.voc_ratio_crossed_threshold 挥发性有机化合物比率越过阈值" data-desc="当一个或多个挥发性有机化合物比率越过阈值时触发。">
+              <a href="/home-assistant/triggers/air_quality.voc_ratio_crossed_threshold/">
+                <span class="tf-title">挥发性有机化合物比率越过阈值</span>
+                <code class="tf-fn">air_quality.voc_ratio_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个挥发性有机化合物比率越过阈值时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="alarm_control_panel">
+          <h3 id="alarm_control_panel">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Alarm control panel <a class="title-link" name="alarm-control-panel" href="#alarm-control-panel"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="alarm_control_panel.armed 警报已布防" data-desc="当一个或多个警报布防时触发，无论布防模式如何。">
+              <a href="/home-assistant/triggers/alarm_control_panel.armed/">
+                <span class="tf-title">警报已布防</span>
+                <code class="tf-fn">alarm_control_panel.armed</code>
+              </a>
+              <span class="tf-desc">当一个或多个警报布防时触发，无论布防模式如何。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.armed_away 警报离家布防" data-desc="当一个或多个警报切换为离家布防模式时触发。">
+              <a href="/home-assistant/triggers/alarm_control_panel.armed_away/">
+                <span class="tf-title">警报离家布防</span>
+                <code class="tf-fn">alarm_control_panel.armed_away</code>
+              </a>
+              <span class="tf-desc">当一个或多个警报切换为离家布防模式时触发。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.armed_home 警报在家布防" data-desc="当一个或多个警报进入在家布防模式时触发。">
+              <a href="/home-assistant/triggers/alarm_control_panel.armed_home/">
+                <span class="tf-title">警报在家布防</span>
+                <code class="tf-fn">alarm_control_panel.armed_home</code>
+              </a>
+              <span class="tf-desc">当一个或多个警报进入在家布防模式时触发。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.armed_night 报警控制器夜间布防" data-desc="当一个或多个报警控制器进入夜间布防状态时触发。">
+              <a href="/home-assistant/triggers/alarm_control_panel.armed_night/">
+                <span class="tf-title">报警控制器夜间布防</span>
+                <code class="tf-fn">alarm_control_panel.armed_night</code>
+              </a>
+              <span class="tf-desc">当一个或多个报警控制器进入夜间布防状态时触发。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.armed_vacation 警报布防度假模式" data-desc="当一个或多个警报切换到度假模式布防状态时触发。">
+              <a href="/home-assistant/triggers/alarm_control_panel.armed_vacation/">
+                <span class="tf-title">警报布防度假模式</span>
+                <code class="tf-fn">alarm_control_panel.armed_vacation</code>
+              </a>
+              <span class="tf-desc">当一个或多个警报切换到度假模式布防状态时触发。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.disarmed 警报已撤防" data-desc="当一个或多个警报被撤防时触发。">
+              <a href="/home-assistant/triggers/alarm_control_panel.disarmed/">
+                <span class="tf-title">警报已撤防</span>
+                <code class="tf-fn">alarm_control_panel.disarmed</code>
+              </a>
+              <span class="tf-desc">当一个或多个警报被撤防时触发。</span>
+            </li>
+<li class="tf-item" data-title="alarm_control_panel.triggered 警报已触发" data-desc="当一个或多个警报被触发时触发。">
+              <a href="/home-assistant/triggers/alarm_control_panel.triggered/">
+                <span class="tf-title">警报已触发</span>
+                <code class="tf-fn">alarm_control_panel.triggered</code>
+              </a>
+              <span class="tf-desc">当一个或多个警报被触发时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="assist_satellite">
+          <h3 id="assist_satellite">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Assist Satellite <a class="title-link" name="assist-satellite" href="#assist-satellite"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="assist_satellite.idle 卫星变为空闲" data-desc="当一个或多个 assist 卫星在处理完命令后变为空闲时触发。">
+              <a href="/home-assistant/triggers/assist_satellite.idle/">
+                <span class="tf-title">卫星变为空闲</span>
+                <code class="tf-fn">assist_satellite.idle</code>
+              </a>
+              <span class="tf-desc">当一个或多个 Assist 卫星在处理完命令后变为空闲时触发。</span>
+            </li>
+<li class="tf-item" data-title="assist_satellite.listening 卫星开始聆听" data-desc="在一个或多个 assist 卫星开始聆听语音命令后触发。">
+              <a href="/home-assistant/triggers/assist_satellite.listening/">
+                <span class="tf-title">卫星开始聆听</span>
+                <code class="tf-fn">assist_satellite.listening</code>
+              </a>
+              <span class="tf-desc">在一个或多个 Assist 卫星开始聆听语音命令后触发。</span>
+            </li>
+<li class="tf-item" data-title="assist_satellite.processing 卫星开始处理" data-desc="在一个或多个 assist 卫星开始处理语音命令后触发。">
+              <a href="/home-assistant/triggers/assist_satellite.processing/">
+                <span class="tf-title">卫星开始处理</span>
+                <code class="tf-fn">assist_satellite.processing</code>
+              </a>
+              <span class="tf-desc">在一个或多个 Assist 卫星开始处理语音命令后触发。</span>
+            </li>
+<li class="tf-item" data-title="assist_satellite.responding 卫星开始响应" data-desc="在一个或多个 assist 卫星开始播放响应后触发。">
+              <a href="/home-assistant/triggers/assist_satellite.responding/">
+                <span class="tf-title">卫星开始响应</span>
+                <code class="tf-fn">assist_satellite.responding</code>
+              </a>
+              <span class="tf-desc">在一个或多个 Assist 卫星开始播放响应后触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="battery">
+          <h3 id="battery">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Battery <a class="title-link" name="battery" href="#battery"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="battery.became_low 电池电量变低" data-desc="在一个或多个电池传感器报告电池电量低后触发。">
+              <a href="/home-assistant/triggers/battery.became_low/">
+                <span class="tf-title">电池电量变低</span>
+                <code class="tf-fn">battery.became_low</code>
+              </a>
+              <span class="tf-desc">在一个或多个电池传感器报告电池电量低后触发。</span>
+            </li>
+<li class="tf-item" data-title="battery.level_changed 电池电量变化" data-desc="当一个或多个电池的电量发生变化时触发。">
+              <a href="/home-assistant/triggers/battery.level_changed/">
+                <span class="tf-title">电池电量变化</span>
+                <code class="tf-fn">battery.level_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个电池的电量发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="battery.level_crossed_threshold 电池电量越过阈值" data-desc="在一个或多个电池电量读数越过阈值后触发。">
+              <a href="/home-assistant/triggers/battery.level_crossed_threshold/">
+                <span class="tf-title">电池电量越过阈值</span>
+                <code class="tf-fn">battery.level_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">在一个或多个电池电量读数越过阈值后触发。</span>
+            </li>
+<li class="tf-item" data-title="battery.no_longer_low 电池电量不再低" data-desc="在一个或多个电池传感器停止报告电池电量低之后触发。">
+              <a href="/home-assistant/triggers/battery.no_longer_low/">
+                <span class="tf-title">电池电量不再低</span>
+                <code class="tf-fn">battery.no_longer_low</code>
+              </a>
+              <span class="tf-desc">在一个或多个电池传感器停止报告电池电量低之后触发。</span>
+            </li>
+<li class="tf-item" data-title="battery.started_charging 电池开始充电" data-desc="当一个或多个电池开始充电时触发。">
+              <a href="/home-assistant/triggers/battery.started_charging/">
+                <span class="tf-title">电池开始充电</span>
+                <code class="tf-fn">battery.started_charging</code>
+              </a>
+              <span class="tf-desc">当一个或多个电池开始充电时触发。</span>
+            </li>
+<li class="tf-item" data-title="battery.stopped_charging 电池停止充电" data-desc="当一个或多个电池供电的设备停止充电时触发。">
+              <a href="/home-assistant/triggers/battery.stopped_charging/">
+                <span class="tf-title">电池停止充电</span>
+                <code class="tf-fn">battery.stopped_charging</code>
+              </a>
+              <span class="tf-desc">当一个或多个电池供电的设备停止充电时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="button">
+          <h3 id="button">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Button <a class="title-link" name="button" href="#button"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="button.held 按钮长按" data-desc="当一个或多个按钮被长按时触发，并可在按钮保持按住期间按设定的间隔重复触发。">
+              <a href="/home-assistant/triggers/button.held/">
+                <span class="tf-title">按钮长按</span>
+                <code class="tf-fn">button.held</code>
+              </a>
+              <span class="tf-desc">当一个或多个按钮被长按时触发，并可在按钮保持按住期间按设定的间隔重复触发。</span>
+            </li>
+<li class="tf-item" data-title="button.hold_ended 按钮长按结束" data-desc="当一个或多个按钮在长按后被释放时触发。">
+              <a href="/home-assistant/triggers/button.hold_ended/">
+                <span class="tf-title">按钮长按结束</span>
+                <code class="tf-fn">button.hold_ended</code>
+              </a>
+              <span class="tf-desc">当一个或多个按钮在长按后被释放时触发。</span>
+            </li>
+<li class="tf-item" data-title="button.pressed 按钮按下" data-desc="当一个或多个按钮被按下时触发。">
+              <a href="/home-assistant/triggers/button.pressed/">
+                <span class="tf-title">按钮按下</span>
+                <code class="tf-fn">button.pressed</code>
+              </a>
+              <span class="tf-desc">当一个或多个按钮被按下时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="calendar">
+          <h3 id="calendar">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Calendar <a class="title-link" name="calendar" href="#calendar"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="calendar.event_ended 日历事件结束" data-desc="在一个或多个日历事件结束时触发。">
+              <a href="/home-assistant/triggers/calendar.event_ended/">
+                <span class="tf-title">日历事件结束</span>
+                <code class="tf-fn">calendar.event_ended</code>
+              </a>
+              <span class="tf-desc">在一个或多个日历事件结束时触发。</span>
+            </li>
+<li class="tf-item" data-title="calendar.event_started 日历事件开始" data-desc="在一个或多个日历事件开始时触发。">
+              <a href="/home-assistant/triggers/calendar.event_started/">
+                <span class="tf-title">日历事件开始</span>
+                <code class="tf-fn">calendar.event_started</code>
+              </a>
+              <span class="tf-desc">在一个或多个日历事件开始时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="climate">
+          <h3 id="climate">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Climate <a class="title-link" name="climate" href="#climate"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="climate.hvac_mode_changed 恒温器模式改变" data-desc="当一个或多个恒温器的模式发生改变时触发。">
+              <a href="/home-assistant/triggers/climate.hvac_mode_changed/">
+                <span class="tf-title">恒温器模式改变</span>
+                <code class="tf-fn">climate.hvac_mode_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个恒温器的模式发生改变时触发。</span>
+            </li>
+<li class="tf-item" data-title="climate.started_cooling 恒温器开始制冷" data-desc="当一个或多个恒温器开始制冷时触发。">
+              <a href="/home-assistant/triggers/climate.started_cooling/">
+                <span class="tf-title">恒温器开始制冷</span>
+                <code class="tf-fn">climate.started_cooling</code>
+              </a>
+              <span class="tf-desc">当一个或多个恒温器开始制冷时触发。</span>
+            </li>
+<li class="tf-item" data-title="climate.started_drying 恒温器开始除湿" data-desc="当一个或多个恒温器开始除湿时触发。">
+              <a href="/home-assistant/triggers/climate.started_drying/">
+                <span class="tf-title">恒温器开始除湿</span>
+                <code class="tf-fn">climate.started_drying</code>
+              </a>
+              <span class="tf-desc">当一个或多个恒温器开始除湿时触发。</span>
+            </li>
+<li class="tf-item" data-title="climate.started_heating 恒温器开始制热" data-desc="当一个或多个恒温器开始制热时触发。">
+              <a href="/home-assistant/triggers/climate.started_heating/">
+                <span class="tf-title">恒温器开始制热</span>
+                <code class="tf-fn">climate.started_heating</code>
+              </a>
+              <span class="tf-desc">当一个或多个恒温器开始制热时触发。</span>
+            </li>
+<li class="tf-item" data-title="climate.target_humidity_changed 恒温器目标湿度变化" data-desc="当一个或多个恒温器的湿度设定点发生变化时触发。">
+              <a href="/home-assistant/triggers/climate.target_humidity_changed/">
+                <span class="tf-title">恒温器目标湿度变化</span>
+                <code class="tf-fn">climate.target_humidity_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个恒温器的湿度设定点发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="climate.target_humidity_crossed_threshold 恒温器目标湿度越过阈值" data-desc="当一个或多个恒温器的湿度设定值越过阈值时触发。">
+              <a href="/home-assistant/triggers/climate.target_humidity_crossed_threshold/">
+                <span class="tf-title">恒温器目标湿度越过阈值</span>
+                <code class="tf-fn">climate.target_humidity_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个恒温器的湿度设定值越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="climate.target_temperature_changed 恒温器目标温度已更改" data-desc="当一个或多个恒温器的温度设定点发生更改时触发。">
+              <a href="/home-assistant/triggers/climate.target_temperature_changed/">
+                <span class="tf-title">恒温器目标温度已更改</span>
+                <code class="tf-fn">climate.target_temperature_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个恒温器的温度设定点发生更改时触发。</span>
+            </li>
+<li class="tf-item" data-title="climate.target_temperature_crossed_threshold 恒温器目标温度越过阈值" data-desc="当一个或多个恒温器的温度设定值越过阈值时触发。">
+              <a href="/home-assistant/triggers/climate.target_temperature_crossed_threshold/">
+                <span class="tf-title">恒温器目标温度越过阈值</span>
+                <code class="tf-fn">climate.target_temperature_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个恒温器的温度设定值越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="climate.turned_off 温控器已关闭" data-desc="当一个或多个温控器关闭时触发。">
+              <a href="/home-assistant/triggers/climate.turned_off/">
+                <span class="tf-title">温控器已关闭</span>
+                <code class="tf-fn">climate.turned_off</code>
+              </a>
+              <span class="tf-desc">当一个或多个温控器关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="climate.turned_on 恒温器已开启" data-desc="当一个或多个恒温器开启时触发，无论其模式如何。">
+              <a href="/home-assistant/triggers/climate.turned_on/">
+                <span class="tf-title">恒温器已开启</span>
+                <code class="tf-fn">climate.turned_on</code>
+              </a>
+              <span class="tf-desc">当一个或多个恒温器开启时触发，无论其模式如何。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="conversation">
+          <h3 id="conversation">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Conversation <a class="title-link" name="conversation" href="#conversation"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="conversation 句子" data-desc="当 assist 匹配到您说出或输入的句子时触发。">
+              <a href="/home-assistant/triggers/conversation/">
+                <span class="tf-title">句子</span>
+                <code class="tf-fn">conversation</code>
+              </a>
+              <span class="tf-desc">当 Assist 匹配到您说出或输入的句子时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="counter">
+          <h3 id="counter">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Counter <a class="title-link" name="counter" href="#counter"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="counter.decremented 计数器递减" data-desc="当一个或多个计数器递减时触发。">
+              <a href="/home-assistant/triggers/counter.decremented/">
+                <span class="tf-title">计数器递减</span>
+                <code class="tf-fn">counter.decremented</code>
+              </a>
+              <span class="tf-desc">当一个或多个计数器递减时触发。</span>
+            </li>
+<li class="tf-item" data-title="counter.incremented 计数器递增" data-desc="当一个或多个计数器递增时触发。">
+              <a href="/home-assistant/triggers/counter.incremented/">
+                <span class="tf-title">计数器递增</span>
+                <code class="tf-fn">counter.incremented</code>
+              </a>
+              <span class="tf-desc">当一个或多个计数器递增时触发。</span>
+            </li>
+<li class="tf-item" data-title="counter.maximum_reached 计数器达到最大值" data-desc="当一个或多个计数器达到其最大值时触发。">
+              <a href="/home-assistant/triggers/counter.maximum_reached/">
+                <span class="tf-title">计数器达到最大值</span>
+                <code class="tf-fn">counter.maximum_reached</code>
+              </a>
+              <span class="tf-desc">当一个或多个计数器达到其最大值时触发。</span>
+            </li>
+<li class="tf-item" data-title="counter.minimum_reached 计数器达到最小值" data-desc="当一个或多个计数器达到其最小值时触发。">
+              <a href="/home-assistant/triggers/counter.minimum_reached/">
+                <span class="tf-title">计数器达到最小值</span>
+                <code class="tf-fn">counter.minimum_reached</code>
+              </a>
+              <span class="tf-desc">当一个或多个计数器达到其最小值时触发。</span>
+            </li>
+<li class="tf-item" data-title="counter.reset 计数器重置" data-desc="当一个或多个计数器被重置时触发。">
+              <a href="/home-assistant/triggers/counter.reset/">
+                <span class="tf-title">计数器重置</span>
+                <code class="tf-fn">counter.reset</code>
+              </a>
+              <span class="tf-desc">当一个或多个计数器被重置时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="cover">
+          <h3 id="cover">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Cover <a class="title-link" name="cover" href="#cover"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="cover.awning_closed 遮阳篷已关闭" data-desc="在一个或多个遮阳篷关闭时触发。">
+              <a href="/home-assistant/triggers/cover.awning_closed/">
+                <span class="tf-title">遮阳篷已关闭</span>
+                <code class="tf-fn">cover.awning_closed</code>
+              </a>
+              <span class="tf-desc">在一个或多个遮阳篷关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="cover.awning_opened 遮阳篷已打开" data-desc="当一个或多个遮阳篷打开时触发。">
+              <a href="/home-assistant/triggers/cover.awning_opened/">
+                <span class="tf-title">遮阳篷已打开</span>
+                <code class="tf-fn">cover.awning_opened</code>
+              </a>
+              <span class="tf-desc">当一个或多个遮阳篷打开时触发。</span>
+            </li>
+<li class="tf-item" data-title="cover.blind_closed 百叶窗已关闭" data-desc="当一个或多个百叶窗关闭时触发。">
+              <a href="/home-assistant/triggers/cover.blind_closed/">
+                <span class="tf-title">百叶窗已关闭</span>
+                <code class="tf-fn">cover.blind_closed</code>
+              </a>
+              <span class="tf-desc">当一个或多个百叶窗关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="cover.blind_opened 百叶窗已打开" data-desc="当一个或多个百叶窗打开时触发。">
+              <a href="/home-assistant/triggers/cover.blind_opened/">
+                <span class="tf-title">百叶窗已打开</span>
+                <code class="tf-fn">cover.blind_opened</code>
+              </a>
+              <span class="tf-desc">当一个或多个百叶窗打开时触发。</span>
+            </li>
+<li class="tf-item" data-title="cover.curtain_closed 窗帘已关闭" data-desc="在一个或多个窗帘关闭时触发。">
+              <a href="/home-assistant/triggers/cover.curtain_closed/">
+                <span class="tf-title">窗帘已关闭</span>
+                <code class="tf-fn">cover.curtain_closed</code>
+              </a>
+              <span class="tf-desc">在一个或多个窗帘关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="cover.curtain_opened 窗帘已打开" data-desc="当一扇或多扇窗帘打开时触发。">
+              <a href="/home-assistant/triggers/cover.curtain_opened/">
+                <span class="tf-title">窗帘已打开</span>
+                <code class="tf-fn">cover.curtain_opened</code>
+              </a>
+              <span class="tf-desc">当一扇或多扇窗帘打开时触发。</span>
+            </li>
+<li class="tf-item" data-title="cover.shade_closed 窗帘已关闭" data-desc="在一个或多个窗帘关闭时触发。">
+              <a href="/home-assistant/triggers/cover.shade_closed/">
+                <span class="tf-title">窗帘已关闭</span>
+                <code class="tf-fn">cover.shade_closed</code>
+              </a>
+              <span class="tf-desc">在一个或多个窗帘关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="cover.shade_opened 窗帘打开" data-desc="当一个或多个窗帘打开时触发。">
+              <a href="/home-assistant/triggers/cover.shade_opened/">
+                <span class="tf-title">窗帘打开</span>
+                <code class="tf-fn">cover.shade_opened</code>
+              </a>
+              <span class="tf-desc">当一个或多个窗帘打开时触发。</span>
+            </li>
+<li class="tf-item" data-title="cover.shutter_closed 百叶窗已关闭" data-desc="在一个或多个百叶窗关闭时触发。">
+              <a href="/home-assistant/triggers/cover.shutter_closed/">
+                <span class="tf-title">百叶窗已关闭</span>
+                <code class="tf-fn">cover.shutter_closed</code>
+              </a>
+              <span class="tf-desc">在一个或多个百叶窗关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="cover.shutter_opened 百叶窗已打开" data-desc="当一个或多个百叶窗打开时触发。">
+              <a href="/home-assistant/triggers/cover.shutter_opened/">
+                <span class="tf-title">百叶窗已打开</span>
+                <code class="tf-fn">cover.shutter_opened</code>
+              </a>
+              <span class="tf-desc">当一个或多个百叶窗打开时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="device_automation">
+          <h3 id="device_automation">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Device automation <a class="title-link" name="device-automation" href="#device-automation"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="device 设备" data-desc="当设备上发生某些事情时触发，例如遥控器上的按钮被按下。">
+              <a href="/home-assistant/triggers/device/">
+                <span class="tf-title">设备</span>
+                <code class="tf-fn">device</code>
+              </a>
+              <span class="tf-desc">当设备上发生某些事情时触发，例如遥控器上的按钮被按下。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="door">
+          <h3 id="door">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Door <a class="title-link" name="door" href="#door"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="door.closed 门已关闭" data-desc="在一扇或多扇门关闭时触发。">
+              <a href="/home-assistant/triggers/door.closed/">
+                <span class="tf-title">门已关闭</span>
+                <code class="tf-fn">door.closed</code>
+              </a>
+              <span class="tf-desc">在一扇或多扇门关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="door.opened 门已打开" data-desc="当一个或多个门打开时触发。">
+              <a href="/home-assistant/triggers/door.opened/">
+                <span class="tf-title">门已打开</span>
+                <code class="tf-fn">door.opened</code>
+              </a>
+              <span class="tf-desc">当一个或多个门打开时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="doorbell">
+          <h3 id="doorbell">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Doorbell <a class="title-link" name="doorbell" href="#doorbell"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="doorbell.rang 门铃响铃" data-desc="当一个或多个门铃响铃时触发。">
+              <a href="/home-assistant/triggers/doorbell.rang/">
+                <span class="tf-title">门铃响铃</span>
+                <code class="tf-fn">doorbell.rang</code>
+              </a>
+              <span class="tf-desc">当一个或多个门铃响铃时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="event">
+          <h3 id="event">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Event <a class="title-link" name="event" href="#event"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="event.received 事件接收" data-desc="当一个或多个事件实体接收到匹配的事件类型时触发。">
+              <a href="/home-assistant/triggers/event.received/">
+                <span class="tf-title">事件接收</span>
+                <code class="tf-fn">event.received</code>
+              </a>
+              <span class="tf-desc">当一个或多个事件实体接收到匹配的事件类型时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="fan">
+          <h3 id="fan">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Fan <a class="title-link" name="fan" href="#fan"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="fan.turned_off 风扇已关闭" data-desc="当一个或多个风扇关闭时触发。">
+              <a href="/home-assistant/triggers/fan.turned_off/">
+                <span class="tf-title">风扇已关闭</span>
+                <code class="tf-fn">fan.turned_off</code>
+              </a>
+              <span class="tf-desc">当一个或多个风扇关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="fan.turned_on 风扇已开启" data-desc="当一个或多个风扇开启时触发。">
+              <a href="/home-assistant/triggers/fan.turned_on/">
+                <span class="tf-title">风扇已开启</span>
+                <code class="tf-fn">fan.turned_on</code>
+              </a>
+              <span class="tf-desc">当一个或多个风扇开启时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="fumis">
+          <h3 id="fumis">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Fumis <a class="title-link" name="fumis" href="#fumis"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="fumis.fuel_became_low 燃料不足" data-desc="当一台或多台 fumis 木质颗粒炉报告燃料即将耗尽时触发。">
+              <a href="/home-assistant/triggers/fumis.fuel_became_low/">
+                <span class="tf-title">燃料不足</span>
+                <code class="tf-fn">fumis.fuel_became_low</code>
+              </a>
+              <span class="tf-desc">当一台或多台 Fumis 木质颗粒炉报告燃料即将耗尽时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="garage_door">
+          <h3 id="garage_door">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Garage door <a class="title-link" name="garage-door" href="#garage-door"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="garage_door.closed 车库门已关闭" data-desc="当一个或多个车库门关闭时触发。">
+              <a href="/home-assistant/triggers/garage_door.closed/">
+                <span class="tf-title">车库门已关闭</span>
+                <code class="tf-fn">garage_door.closed</code>
+              </a>
+              <span class="tf-desc">当一个或多个车库门关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="garage_door.opened 车库门已打开" data-desc="当一个或多个车库门打开时触发。">
+              <a href="/home-assistant/triggers/garage_door.opened/">
+                <span class="tf-title">车库门已打开</span>
+                <code class="tf-fn">garage_door.opened</code>
+              </a>
+              <span class="tf-desc">当一个或多个车库门打开时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="gate">
+          <h3 id="gate">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Gate <a class="title-link" name="gate" href="#gate"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="gate.closed 大门已关闭" data-desc="当一扇或多扇大门关闭时触发。">
+              <a href="/home-assistant/triggers/gate.closed/">
+                <span class="tf-title">大门已关闭</span>
+                <code class="tf-fn">gate.closed</code>
+              </a>
+              <span class="tf-desc">当一扇或多扇大门关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="gate.opened 大门已打开" data-desc="当一扇或多扇大门打开时触发。">
+              <a href="/home-assistant/triggers/gate.opened/">
+                <span class="tf-title">大门已打开</span>
+                <code class="tf-fn">gate.opened</code>
+              </a>
+              <span class="tf-desc">当一扇或多扇大门打开时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="geo_location">
+          <h3 id="geo_location">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Geolocation <a class="title-link" name="geolocation" href="#geolocation"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="geo_location 地理位置" data-desc="当地理位置事件（如天气警报或地震）进入或离开某个区域时触发。">
+              <a href="/home-assistant/triggers/geo_location/">
+                <span class="tf-title">地理位置</span>
+                <code class="tf-fn">geo_location</code>
+              </a>
+              <span class="tf-desc">当地理位置事件（如天气警报或地震）进入或离开某个区域时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="humidifier">
+          <h3 id="humidifier">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Humidifier <a class="title-link" name="humidifier" href="#humidifier"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="humidifier.mode_changed 加湿器模式已更改" data-desc="当一个或多个加湿器的模式发生更改时触发。">
+              <a href="/home-assistant/triggers/humidifier.mode_changed/">
+                <span class="tf-title">加湿器模式已更改</span>
+                <code class="tf-fn">humidifier.mode_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个加湿器的模式发生更改时触发。</span>
+            </li>
+<li class="tf-item" data-title="humidifier.started_drying 加湿器开始除湿" data-desc="当一个或多个加湿器开始除湿时触发。">
+              <a href="/home-assistant/triggers/humidifier.started_drying/">
+                <span class="tf-title">加湿器开始除湿</span>
+                <code class="tf-fn">humidifier.started_drying</code>
+              </a>
+              <span class="tf-desc">当一个或多个加湿器开始除湿时触发。</span>
+            </li>
+<li class="tf-item" data-title="humidifier.started_humidifying 加湿器开始加湿" data-desc="当一个或多个加湿器开始加湿时触发。">
+              <a href="/home-assistant/triggers/humidifier.started_humidifying/">
+                <span class="tf-title">加湿器开始加湿</span>
+                <code class="tf-fn">humidifier.started_humidifying</code>
+              </a>
+              <span class="tf-desc">当一个或多个加湿器开始加湿时触发。</span>
+            </li>
+<li class="tf-item" data-title="humidifier.turned_off 加湿器已关闭" data-desc="在一个或多个加湿器关闭时触发。">
+              <a href="/home-assistant/triggers/humidifier.turned_off/">
+                <span class="tf-title">加湿器已关闭</span>
+                <code class="tf-fn">humidifier.turned_off</code>
+              </a>
+              <span class="tf-desc">在一个或多个加湿器关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="humidifier.turned_on 加湿器已开启" data-desc="当一个或多个加湿器开启时触发。">
+              <a href="/home-assistant/triggers/humidifier.turned_on/">
+                <span class="tf-title">加湿器已开启</span>
+                <code class="tf-fn">humidifier.turned_on</code>
+              </a>
+              <span class="tf-desc">当一个或多个加湿器开启时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="humidity">
+          <h3 id="humidity">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Humidity <a class="title-link" name="humidity" href="#humidity"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="humidity.changed 相对湿度变化" data-desc="当一个或多个相对湿度值发生变化时触发。">
+              <a href="/home-assistant/triggers/humidity.changed/">
+                <span class="tf-title">相对湿度变化</span>
+                <code class="tf-fn">humidity.changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个相对湿度值发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="humidity.crossed_threshold 相对湿度越过阈值" data-desc="当一个或多个相对湿度值越过阈值时触发。">
+              <a href="/home-assistant/triggers/humidity.crossed_threshold/">
+                <span class="tf-title">相对湿度越过阈值</span>
+                <code class="tf-fn">humidity.crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个相对湿度值越过阈值时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="illuminance">
+          <h3 id="illuminance">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Illuminance <a class="title-link" name="illuminance" href="#illuminance"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="illuminance.changed 照度变化" data-desc="当一个或多个照度值发生变化时触发。">
+              <a href="/home-assistant/triggers/illuminance.changed/">
+                <span class="tf-title">照度变化</span>
+                <code class="tf-fn">illuminance.changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个照度值发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="illuminance.cleared 光照解除" data-desc="当一个或多个光照传感器停止检测到光照时触发。">
+              <a href="/home-assistant/triggers/illuminance.cleared/">
+                <span class="tf-title">光照解除</span>
+                <code class="tf-fn">illuminance.cleared</code>
+              </a>
+              <span class="tf-desc">当一个或多个光照传感器停止检测到光照时触发。</span>
+            </li>
+<li class="tf-item" data-title="illuminance.crossed_threshold 照度越过阈值" data-desc="当一个或多个照度值越过阈值时触发。">
+              <a href="/home-assistant/triggers/illuminance.crossed_threshold/">
+                <span class="tf-title">照度越过阈值</span>
+                <code class="tf-fn">illuminance.crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个照度值越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="illuminance.detected 检测到光照" data-desc="当一个或多个光照传感器开始检测到光照时触发。">
+              <a href="/home-assistant/triggers/illuminance.detected/">
+                <span class="tf-title">检测到光照</span>
+                <code class="tf-fn">illuminance.detected</code>
+              </a>
+              <span class="tf-desc">当一个或多个光照传感器开始检测到光照时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="lawn_mower">
+          <h3 id="lawn_mower">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Lawn mower <a class="title-link" name="lawn-mower" href="#lawn-mower"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="lawn_mower.became_idle 割草机进入空闲状态" data-desc="当一台或多台割草机进入空闲状态时触发。">
+              <a href="/home-assistant/triggers/lawn_mower.became_idle/">
+                <span class="tf-title">割草机进入空闲状态</span>
+                <code class="tf-fn">lawn_mower.became_idle</code>
+              </a>
+              <span class="tf-desc">当一台或多台割草机进入空闲状态时触发。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.errored 割草机遇到错误" data-desc="当一台或多台割草机遇到错误时触发。">
+              <a href="/home-assistant/triggers/lawn_mower.errored/">
+                <span class="tf-title">割草机遇到错误</span>
+                <code class="tf-fn">lawn_mower.errored</code>
+              </a>
+              <span class="tf-desc">当一台或多台割草机遇到错误时触发。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.paused_mowing 割草机暂停割草" data-desc="当一台或多台割草机暂停割草时触发。">
+              <a href="/home-assistant/triggers/lawn_mower.paused_mowing/">
+                <span class="tf-title">割草机暂停割草</span>
+                <code class="tf-fn">lawn_mower.paused_mowing</code>
+              </a>
+              <span class="tf-desc">当一台或多台割草机暂停割草时触发。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.returned_to_dock 割草机返回充电座" data-desc="在一台或多台割草机返回充电座后触发。">
+              <a href="/home-assistant/triggers/lawn_mower.returned_to_dock/">
+                <span class="tf-title">割草机返回充电座</span>
+                <code class="tf-fn">lawn_mower.returned_to_dock</code>
+              </a>
+              <span class="tf-desc">在一台或多台割草机返回充电座后触发。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.started_mowing 割草机开始割草" data-desc="当一台或多台割草机开始割草时触发。">
+              <a href="/home-assistant/triggers/lawn_mower.started_mowing/">
+                <span class="tf-title">割草机开始割草</span>
+                <code class="tf-fn">lawn_mower.started_mowing</code>
+              </a>
+              <span class="tf-desc">当一台或多台割草机开始割草时触发。</span>
+            </li>
+<li class="tf-item" data-title="lawn_mower.started_returning 割草机开始返回充电座" data-desc="当一台或多台割草机开始返回充电座时触发。">
+              <a href="/home-assistant/triggers/lawn_mower.started_returning/">
+                <span class="tf-title">割草机开始返回充电座</span>
+                <code class="tf-fn">lawn_mower.started_returning</code>
+              </a>
+              <span class="tf-desc">当一台或多台割草机开始返回充电座时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="lg_netcast">
+          <h3 id="lg_netcast">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> LG Netcast <a class="title-link" name="lg-netcast" href="#lg-netcast"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="lg_netcast.turn_on 设备被请求打开" data-desc="当有请求要求 lg netcast 电视打开时触发。">
+              <a href="/home-assistant/triggers/lg_netcast.turn_on/">
+                <span class="tf-title">设备被请求打开</span>
+                <code class="tf-fn">lg_netcast.turn_on</code>
+              </a>
+              <span class="tf-desc">当有请求要求 LG Netcast 电视打开时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="light">
+          <h3 id="light">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Light <a class="title-link" name="light" href="#light"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="light.brightness_changed 灯光亮度变化" data-desc="当一个或多个灯的亮度发生变化时触发。">
+              <a href="/home-assistant/triggers/light.brightness_changed/">
+                <span class="tf-title">灯光亮度变化</span>
+                <code class="tf-fn">light.brightness_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个灯的亮度发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="light.brightness_crossed_threshold 灯光亮度越过阈值" data-desc="当一个或多个灯的亮度越过某个阈值时触发。">
+              <a href="/home-assistant/triggers/light.brightness_crossed_threshold/">
+                <span class="tf-title">灯光亮度越过阈值</span>
+                <code class="tf-fn">light.brightness_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个灯的亮度越过某个阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="light.turned_off 灯已关闭" data-desc="在一个或多个灯关闭时触发。">
+              <a href="/home-assistant/triggers/light.turned_off/">
+                <span class="tf-title">灯已关闭</span>
+                <code class="tf-fn">light.turned_off</code>
+              </a>
+              <span class="tf-desc">在一个或多个灯关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="light.turned_on 灯已打开" data-desc="在一个或多个灯打开时触发。">
+              <a href="/home-assistant/triggers/light.turned_on/">
+                <span class="tf-title">灯已打开</span>
+                <code class="tf-fn">light.turned_on</code>
+              </a>
+              <span class="tf-desc">在一个或多个灯打开时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="lock">
+          <h3 id="lock">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Lock <a class="title-link" name="lock" href="#lock"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="lock.jammed 锁卡住" data-desc="当一个或多个锁卡住时触发。">
+              <a href="/home-assistant/triggers/lock.jammed/">
+                <span class="tf-title">锁卡住</span>
+                <code class="tf-fn">lock.jammed</code>
+              </a>
+              <span class="tf-desc">当一个或多个锁卡住时触发。</span>
+            </li>
+<li class="tf-item" data-title="lock.locked 锁已上锁" data-desc="当一个或多个锁上锁时触发。">
+              <a href="/home-assistant/triggers/lock.locked/">
+                <span class="tf-title">锁已上锁</span>
+                <code class="tf-fn">lock.locked</code>
+              </a>
+              <span class="tf-desc">当一个或多个锁上锁时触发。</span>
+            </li>
+<li class="tf-item" data-title="lock.opened 锁已打开" data-desc="当一个或多个锁打开时触发。">
+              <a href="/home-assistant/triggers/lock.opened/">
+                <span class="tf-title">锁已打开</span>
+                <code class="tf-fn">lock.opened</code>
+              </a>
+              <span class="tf-desc">当一个或多个锁打开时触发。</span>
+            </li>
+<li class="tf-item" data-title="lock.unlocked 锁已解锁" data-desc="当一个或多个锁解锁时触发。">
+              <a href="/home-assistant/triggers/lock.unlocked/">
+                <span class="tf-title">锁已解锁</span>
+                <code class="tf-fn">lock.unlocked</code>
+              </a>
+              <span class="tf-desc">当一个或多个锁解锁时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="media_player">
+          <h3 id="media_player">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Media player <a class="title-link" name="media-player" href="#media-player"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="media_player.muted 媒体播放器静音" data-desc="当一个或多个媒体播放器被静音时触发。">
+              <a href="/home-assistant/triggers/media_player.muted/">
+                <span class="tf-title">媒体播放器静音</span>
+                <code class="tf-fn">media_player.muted</code>
+              </a>
+              <span class="tf-desc">当一个或多个媒体播放器被静音时触发。</span>
+            </li>
+<li class="tf-item" data-title="media_player.paused_playing 媒体播放器暂停播放" data-desc="当一个或多个媒体播放器暂停播放时触发。">
+              <a href="/home-assistant/triggers/media_player.paused_playing/">
+                <span class="tf-title">媒体播放器暂停播放</span>
+                <code class="tf-fn">media_player.paused_playing</code>
+              </a>
+              <span class="tf-desc">当一个或多个媒体播放器暂停播放时触发。</span>
+            </li>
+<li class="tf-item" data-title="media_player.started_playing 媒体播放器开始播放" data-desc="当一个或多个媒体播放器开始播放时触发。">
+              <a href="/home-assistant/triggers/media_player.started_playing/">
+                <span class="tf-title">媒体播放器开始播放</span>
+                <code class="tf-fn">media_player.started_playing</code>
+              </a>
+              <span class="tf-desc">当一个或多个媒体播放器开始播放时触发。</span>
+            </li>
+<li class="tf-item" data-title="media_player.stopped_playing 媒体播放器停止播放" data-desc="当一个或多个媒体播放器停止播放时触发。">
+              <a href="/home-assistant/triggers/media_player.stopped_playing/">
+                <span class="tf-title">媒体播放器停止播放</span>
+                <code class="tf-fn">media_player.stopped_playing</code>
+              </a>
+              <span class="tf-desc">当一个或多个媒体播放器停止播放时触发。</span>
+            </li>
+<li class="tf-item" data-title="media_player.turned_off 媒体播放器已关闭" data-desc="当一个或多个媒体播放器关闭时触发。">
+              <a href="/home-assistant/triggers/media_player.turned_off/">
+                <span class="tf-title">媒体播放器已关闭</span>
+                <code class="tf-fn">media_player.turned_off</code>
+              </a>
+              <span class="tf-desc">当一个或多个媒体播放器关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="media_player.turned_on 媒体播放器已开启" data-desc="当一个或多个媒体播放器开启时触发。">
+              <a href="/home-assistant/triggers/media_player.turned_on/">
+                <span class="tf-title">媒体播放器已开启</span>
+                <code class="tf-fn">media_player.turned_on</code>
+              </a>
+              <span class="tf-desc">当一个或多个媒体播放器开启时触发。</span>
+            </li>
+<li class="tf-item" data-title="media_player.unmuted 媒体播放器取消静音" data-desc="当一个或多个媒体播放器取消静音时触发。">
+              <a href="/home-assistant/triggers/media_player.unmuted/">
+                <span class="tf-title">媒体播放器取消静音</span>
+                <code class="tf-fn">media_player.unmuted</code>
+              </a>
+              <span class="tf-desc">当一个或多个媒体播放器取消静音时触发。</span>
+            </li>
+<li class="tf-item" data-title="media_player.volume_changed 媒体播放器音量变化" data-desc="当一个或多个媒体播放器的音量发生变化时触发。">
+              <a href="/home-assistant/triggers/media_player.volume_changed/">
+                <span class="tf-title">媒体播放器音量变化</span>
+                <code class="tf-fn">media_player.volume_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个媒体播放器的音量发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="media_player.volume_crossed_threshold 媒体播放器音量越过阈值" data-desc="当一个或多个媒体播放器的音量越过某个阈值时触发。">
+              <a href="/home-assistant/triggers/media_player.volume_crossed_threshold/">
+                <span class="tf-title">媒体播放器音量越过阈值</span>
+                <code class="tf-fn">media_player.volume_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个媒体播放器的音量越过某个阈值时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="moisture">
+          <h3 id="moisture">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Moisture <a class="title-link" name="moisture" href="#moisture"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="moisture.changed 湿度含量变化" data-desc="当一个或多个湿度含量值发生变化时触发。">
+              <a href="/home-assistant/triggers/moisture.changed/">
+                <span class="tf-title">湿度含量变化</span>
+                <code class="tf-fn">moisture.changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个湿度含量值发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="moisture.cleared 水浸解除" data-desc="当一个或多个水浸传感器停止检测到水浸时触发。">
+              <a href="/home-assistant/triggers/moisture.cleared/">
+                <span class="tf-title">水浸解除</span>
+                <code class="tf-fn">moisture.cleared</code>
+              </a>
+              <span class="tf-desc">当一个或多个水浸传感器停止检测到水浸时触发。</span>
+            </li>
+<li class="tf-item" data-title="moisture.crossed_threshold 湿度含量越过阈值" data-desc="当一个或多个湿度含量值越过阈值时触发。">
+              <a href="/home-assistant/triggers/moisture.crossed_threshold/">
+                <span class="tf-title">湿度含量越过阈值</span>
+                <code class="tf-fn">moisture.crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个湿度含量值越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="moisture.detected 检测到水汽" data-desc="当一个或多个水汽传感器开始检测到水汽时触发。">
+              <a href="/home-assistant/triggers/moisture.detected/">
+                <span class="tf-title">检测到水汽</span>
+                <code class="tf-fn">moisture.detected</code>
+              </a>
+              <span class="tf-desc">当一个或多个水汽传感器开始检测到水汽时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="moon">
+          <h3 id="moon">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Moon <a class="title-link" name="moon" href="#moon"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="moon.phase_changed 月相变化" data-desc="当月亮进入新月相时触发。">
+              <a href="/home-assistant/triggers/moon.phase_changed/">
+                <span class="tf-title">月相变化</span>
+                <code class="tf-fn">moon.phase_changed</code>
+              </a>
+              <span class="tf-desc">当月亮进入新月相时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="motion">
+          <h3 id="motion">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Motion <a class="title-link" name="motion" href="#motion"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="motion.cleared 运动解除" data-desc="当一个或多个运动传感器停止检测到运动时触发。">
+              <a href="/home-assistant/triggers/motion.cleared/">
+                <span class="tf-title">运动解除</span>
+                <code class="tf-fn">motion.cleared</code>
+              </a>
+              <span class="tf-desc">当一个或多个运动传感器停止检测到运动时触发。</span>
+            </li>
+<li class="tf-item" data-title="motion.detected 检测到移动" data-desc="当一个或多个移动传感器开始检测到移动时触发。">
+              <a href="/home-assistant/triggers/motion.detected/">
+                <span class="tf-title">检测到移动</span>
+                <code class="tf-fn">motion.detected</code>
+              </a>
+              <span class="tf-desc">当一个或多个移动传感器开始检测到移动时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="mqtt">
+          <h3 id="mqtt">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> MQTT <a class="title-link" name="mqtt" href="#mqtt"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="mqtt 收到 mqtt 消息" data-desc="当在某个 mqtt 主题上收到消息时触发。">
+              <a href="/home-assistant/triggers/mqtt/">
+                <span class="tf-title">收到 MQTT 消息</span>
+                <code class="tf-fn">mqtt</code>
+              </a>
+              <span class="tf-desc">当在某个 MQTT 主题上收到消息时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="occupancy">
+          <h3 id="occupancy">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Occupancy <a class="title-link" name="occupancy" href="#occupancy"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="occupancy.cleared 占用检测已清除" data-desc="当一个或多个占用传感器停止检测到占用时触发。">
+              <a href="/home-assistant/triggers/occupancy.cleared/">
+                <span class="tf-title">占用检测已清除</span>
+                <code class="tf-fn">occupancy.cleared</code>
+              </a>
+              <span class="tf-desc">当一个或多个占用传感器停止检测到占用时触发。</span>
+            </li>
+<li class="tf-item" data-title="occupancy.detected 检测到有人占用" data-desc="当一个或多个占用传感器开始检测到占用时触发。">
+              <a href="/home-assistant/triggers/occupancy.detected/">
+                <span class="tf-title">检测到有人占用</span>
+                <code class="tf-fn">occupancy.detected</code>
+              </a>
+              <span class="tf-desc">当一个或多个占用传感器开始检测到占用时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="persistent_notification">
+          <h3 id="persistent_notification">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Persistent Notification <a class="title-link" name="persistent-notification" href="#persistent-notification"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="persistent_notification 持久通知" data-desc="当添加、更新或移除持久通知时触发。">
+              <a href="/home-assistant/triggers/persistent_notification/">
+                <span class="tf-title">持久通知</span>
+                <code class="tf-fn">persistent_notification</code>
+              </a>
+              <span class="tf-desc">当添加、更新或移除持久通知时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="power">
+          <h3 id="power">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Power <a class="title-link" name="power" href="#power"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="power.changed 功率变化" data-desc="当一个或多个功率值发生变化时触发。">
+              <a href="/home-assistant/triggers/power.changed/">
+                <span class="tf-title">功率变化</span>
+                <code class="tf-fn">power.changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个功率值发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="power.crossed_threshold 功率越过阈值" data-desc="当一个或多个功率值越过阈值时触发。">
+              <a href="/home-assistant/triggers/power.crossed_threshold/">
+                <span class="tf-title">功率越过阈值</span>
+                <code class="tf-fn">power.crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个功率值越过阈值时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="remote">
+          <h3 id="remote">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Remote <a class="title-link" name="remote" href="#remote"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="remote.turned_off 遥控器已关闭" data-desc="在一个或多个遥控器关闭后触发。">
+              <a href="/home-assistant/triggers/remote.turned_off/">
+                <span class="tf-title">遥控器已关闭</span>
+                <code class="tf-fn">remote.turned_off</code>
+              </a>
+              <span class="tf-desc">在一个或多个遥控器关闭后触发。</span>
+            </li>
+<li class="tf-item" data-title="remote.turned_on 遥控器已打开" data-desc="在一个或多个遥控器打开后触发。">
+              <a href="/home-assistant/triggers/remote.turned_on/">
+                <span class="tf-title">遥控器已打开</span>
+                <code class="tf-fn">remote.turned_on</code>
+              </a>
+              <span class="tf-desc">在一个或多个遥控器打开后触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="samsungtv">
+          <h3 id="samsungtv">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Samsung Smart TV <a class="title-link" name="samsung-smart-tv" href="#samsung-smart-tv"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="samsungtv.turn_on 设备被请求打开" data-desc="当 samsung tv 设备被请求打开时触发。">
+              <a href="/home-assistant/triggers/samsungtv.turn_on/">
+                <span class="tf-title">设备被请求打开</span>
+                <code class="tf-fn">samsungtv.turn_on</code>
+              </a>
+              <span class="tf-desc">当 Samsung TV 设备被请求打开时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="scene">
+          <h3 id="scene">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Scenes <a class="title-link" name="scenes" href="#scenes"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="scene.activated 场景已激活" data-desc="在一个或多个场景被激活时触发。">
+              <a href="/home-assistant/triggers/scene.activated/">
+                <span class="tf-title">场景已激活</span>
+                <code class="tf-fn">scene.activated</code>
+              </a>
+              <span class="tf-desc">在一个或多个场景被激活时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="schedule">
+          <h3 id="schedule">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Schedule <a class="title-link" name="schedule" href="#schedule"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="schedule.block_ended 日程块结束" data-desc="在日程块结束时触发。">
+              <a href="/home-assistant/triggers/schedule.block_ended/">
+                <span class="tf-title">日程块结束</span>
+                <code class="tf-fn">schedule.block_ended</code>
+              </a>
+              <span class="tf-desc">在日程块结束时触发。</span>
+            </li>
+<li class="tf-item" data-title="schedule.block_started 日程块开始" data-desc="在日程块开始时触发。">
+              <a href="/home-assistant/triggers/schedule.block_started/">
+                <span class="tf-title">日程块开始</span>
+                <code class="tf-fn">schedule.block_started</code>
+              </a>
+              <span class="tf-desc">在日程块开始时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="select">
+          <h3 id="select">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Select <a class="title-link" name="select" href="#select"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="select.selection_changed 下拉选择已更改" data-desc="当一个或多个下拉菜单的所选选项发生更改时触发。">
+              <a href="/home-assistant/triggers/select.selection_changed/">
+                <span class="tf-title">下拉选择已更改</span>
+                <code class="tf-fn">select.selection_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个下拉菜单的所选选项发生更改时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="siren">
+          <h3 id="siren">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Siren <a class="title-link" name="siren" href="#siren"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="siren.turned_off 警报器已关闭" data-desc="当一个或多个警报器关闭时触发。">
+              <a href="/home-assistant/triggers/siren.turned_off/">
+                <span class="tf-title">警报器已关闭</span>
+                <code class="tf-fn">siren.turned_off</code>
+              </a>
+              <span class="tf-desc">当一个或多个警报器关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="siren.turned_on 警报器已开启" data-desc="当一个或多个警报器开启时触发。">
+              <a href="/home-assistant/triggers/siren.turned_on/">
+                <span class="tf-title">警报器已开启</span>
+                <code class="tf-fn">siren.turned_on</code>
+              </a>
+              <span class="tf-desc">当一个或多个警报器开启时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="sun">
+          <h3 id="sun">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Sun <a class="title-link" name="sun" href="#sun"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="sun.blue_hour_ended 蓝调时刻结束" data-desc="在蓝调时刻结束时触发，可以是早晨、傍晚，或两者中的任一时刻。">
+              <a href="/home-assistant/triggers/sun.blue_hour_ended/">
+                <span class="tf-title">蓝调时刻结束</span>
+                <code class="tf-fn">sun.blue_hour_ended</code>
+              </a>
+              <span class="tf-desc">在蓝调时刻结束时触发，可以是早晨、傍晚，或两者中的任一时刻。</span>
+            </li>
+<li class="tf-item" data-title="sun.blue_hour_started 蓝光时刻开始" data-desc="在早晨、傍晚或两者之一的蓝光时刻开始时触发。">
+              <a href="/home-assistant/triggers/sun.blue_hour_started/">
+                <span class="tf-title">蓝光时刻开始</span>
+                <code class="tf-fn">sun.blue_hour_started</code>
+              </a>
+              <span class="tf-desc">在早晨、傍晚或两者之一的蓝光时刻开始时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.dawn 黎明" data-desc="在黎明时触发，即民用、航海或天文晨光始开始之时。">
+              <a href="/home-assistant/triggers/sun.dawn/">
+                <span class="tf-title">黎明</span>
+                <code class="tf-fn">sun.dawn</code>
+              </a>
+              <span class="tf-desc">在黎明时触发，即民用、航海或天文晨光始开始之时。</span>
+            </li>
+<li class="tf-item" data-title="sun.dusk 黄昏" data-desc="在黄昏时触发，即民用、航海或天文暮色结束的时刻。">
+              <a href="/home-assistant/triggers/sun.dusk/">
+                <span class="tf-title">黄昏</span>
+                <code class="tf-fn">sun.dusk</code>
+              </a>
+              <span class="tf-desc">在黄昏时触发，即民用、航海或天文暮色结束的时刻。</span>
+            </li>
+<li class="tf-item" data-title="sun.elevation_changed 太阳高度角变化" data-desc="每当太阳高度角变化时触发，可选择限制在你设置的阈值或范围内。">
+              <a href="/home-assistant/triggers/sun.elevation_changed/">
+                <span class="tf-title">太阳高度角变化</span>
+                <code class="tf-fn">sun.elevation_changed</code>
+              </a>
+              <span class="tf-desc">每当太阳高度角变化时触发，可选择限制在你设置的阈值或范围内。</span>
+            </li>
+<li class="tf-item" data-title="sun.elevation_crossed_threshold 太阳高度角越过阈值" data-desc="当太阳高度角越过你设定的阈值时触发。">
+              <a href="/home-assistant/triggers/sun.elevation_crossed_threshold/">
+                <span class="tf-title">太阳高度角越过阈值</span>
+                <code class="tf-fn">sun.elevation_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当太阳高度角越过你设定的阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.golden_hour_ended 黄金时刻结束" data-desc="在早晨、傍晚或两者之一的黄金时刻结束时触发。">
+              <a href="/home-assistant/triggers/sun.golden_hour_ended/">
+                <span class="tf-title">黄金时刻结束</span>
+                <code class="tf-fn">sun.golden_hour_ended</code>
+              </a>
+              <span class="tf-desc">在早晨、傍晚或两者之一的黄金时刻结束时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.golden_hour_started 黄金时刻开始" data-desc="在黄金时刻开始时触发，可以是早晨、傍晚，或两者任一。">
+              <a href="/home-assistant/triggers/sun.golden_hour_started/">
+                <span class="tf-title">黄金时刻开始</span>
+                <code class="tf-fn">sun.golden_hour_started</code>
+              </a>
+              <span class="tf-desc">在黄金时刻开始时触发，可以是早晨、傍晚，或两者任一。</span>
+            </li>
+<li class="tf-item" data-title="sun.midnight_sun_ended 极昼结束" data-desc="在极昼期结束、太阳再次落下时触发。">
+              <a href="/home-assistant/triggers/sun.midnight_sun_ended/">
+                <span class="tf-title">极昼结束</span>
+                <code class="tf-fn">sun.midnight_sun_ended</code>
+              </a>
+              <span class="tf-desc">在极昼期结束、太阳再次落下时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.midnight_sun_started 极昼开始" data-desc="在极昼期开始、太阳不再落下时触发。">
+              <a href="/home-assistant/triggers/sun.midnight_sun_started/">
+                <span class="tf-title">极昼开始</span>
+                <code class="tf-fn">sun.midnight_sun_started</code>
+              </a>
+              <span class="tf-desc">在极昼期开始、太阳不再落下时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.polar_night_ended 极夜结束" data-desc="在极夜期结束、太阳重新升起时触发。">
+              <a href="/home-assistant/triggers/sun.polar_night_ended/">
+                <span class="tf-title">极夜结束</span>
+                <code class="tf-fn">sun.polar_night_ended</code>
+              </a>
+              <span class="tf-desc">在极夜期结束、太阳重新升起时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.polar_night_started 极夜开始" data-desc="在极夜期开始、太阳不再升起时触发。">
+              <a href="/home-assistant/triggers/sun.polar_night_started/">
+                <span class="tf-title">极夜开始</span>
+                <code class="tf-fn">sun.polar_night_started</code>
+              </a>
+              <span class="tf-desc">在极夜期开始、太阳不再升起时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.solar_midnight 太阳午夜" data-desc="当太阳到达其最低点时触发。">
+              <a href="/home-assistant/triggers/sun.solar_midnight/">
+                <span class="tf-title">太阳午夜</span>
+                <code class="tf-fn">sun.solar_midnight</code>
+              </a>
+              <span class="tf-desc">当太阳到达其最低点时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.solar_noon 太阳正午" data-desc="当太阳到达最高点时触发。">
+              <a href="/home-assistant/triggers/sun.solar_noon/">
+                <span class="tf-title">太阳正午</span>
+                <code class="tf-fn">sun.solar_noon</code>
+              </a>
+              <span class="tf-desc">当太阳到达最高点时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.sunrise 日出" data-desc="在太阳升起时触发。">
+              <a href="/home-assistant/triggers/sun.sunrise/">
+                <span class="tf-title">日出</span>
+                <code class="tf-fn">sun.sunrise</code>
+              </a>
+              <span class="tf-desc">在太阳升起时触发。</span>
+            </li>
+<li class="tf-item" data-title="sun.sunset 日落" data-desc="在太阳落下时触发。">
+              <a href="/home-assistant/triggers/sun.sunset/">
+                <span class="tf-title">日落</span>
+                <code class="tf-fn">sun.sunset</code>
+              </a>
+              <span class="tf-desc">在太阳落下时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="switch">
+          <h3 id="switch">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Switch <a class="title-link" name="switch" href="#switch"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="switch.turned_off 开关已关闭" data-desc="当一个或多个开关关闭时触发。">
+              <a href="/home-assistant/triggers/switch.turned_off/">
+                <span class="tf-title">开关已关闭</span>
+                <code class="tf-fn">switch.turned_off</code>
+              </a>
+              <span class="tf-desc">当一个或多个开关关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="switch.turned_on 开关已打开" data-desc="当一个或多个开关打开时触发。">
+              <a href="/home-assistant/triggers/switch.turned_on/">
+                <span class="tf-title">开关已打开</span>
+                <code class="tf-fn">switch.turned_on</code>
+              </a>
+              <span class="tf-desc">当一个或多个开关打开时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="tag">
+          <h3 id="tag">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Tags <a class="title-link" name="tags" href="#tags"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="tag 标签（tag）" data-desc="当标签被扫描时触发。">
+              <a href="/home-assistant/triggers/tag/">
+                <span class="tf-title">标签（Tag）</span>
+                <code class="tf-fn">tag</code>
+              </a>
+              <span class="tf-desc">当标签被扫描时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="temperature">
+          <h3 id="temperature">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Temperature <a class="title-link" name="temperature" href="#temperature"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="temperature.changed 温度变化" data-desc="当一个或多个温度读数发生变化时触发。">
+              <a href="/home-assistant/triggers/temperature.changed/">
+                <span class="tf-title">温度变化</span>
+                <code class="tf-fn">temperature.changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个温度读数发生变化时触发。</span>
+            </li>
+<li class="tf-item" data-title="temperature.crossed_threshold 温度越过阈值" data-desc="当一个或多个温度读数越过阈值时触发。">
+              <a href="/home-assistant/triggers/temperature.crossed_threshold/">
+                <span class="tf-title">温度越过阈值</span>
+                <code class="tf-fn">temperature.crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个温度读数越过阈值时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="text">
+          <h3 id="text">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Text <a class="title-link" name="text" href="#text"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="text.changed 文本已更改" data-desc="当一个或多个文本实体的值发生变化时触发。">
+              <a href="/home-assistant/triggers/text.changed/">
+                <span class="tf-title">文本已更改</span>
+                <code class="tf-fn">text.changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个文本实体的值发生变化时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="timer">
+          <h3 id="timer">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Timer <a class="title-link" name="timer" href="#timer"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="timer.cancelled 计时器已取消" data-desc="在一个或多个计时器被取消时触发。">
+              <a href="/home-assistant/triggers/timer.cancelled/">
+                <span class="tf-title">计时器已取消</span>
+                <code class="tf-fn">timer.cancelled</code>
+              </a>
+              <span class="tf-desc">在一个或多个计时器被取消时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer.finished 计时器结束" data-desc="在一个或多个计时器结束时触发。">
+              <a href="/home-assistant/triggers/timer.finished/">
+                <span class="tf-title">计时器结束</span>
+                <code class="tf-fn">timer.finished</code>
+              </a>
+              <span class="tf-desc">在一个或多个计时器结束时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer.paused 计时器已暂停" data-desc="当一个或多个计时器被暂停时触发。">
+              <a href="/home-assistant/triggers/timer.paused/">
+                <span class="tf-title">计时器已暂停</span>
+                <code class="tf-fn">timer.paused</code>
+              </a>
+              <span class="tf-desc">当一个或多个计时器被暂停时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer.remaining_time_reached 计时器剩余时间到达" data-desc="当一个或多个计时器的剩余时间到达指定值时触发。">
+              <a href="/home-assistant/triggers/timer.remaining_time_reached/">
+                <span class="tf-title">计时器剩余时间到达</span>
+                <code class="tf-fn">timer.remaining_time_reached</code>
+              </a>
+              <span class="tf-desc">当一个或多个计时器的剩余时间到达指定值时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer.restarted 计时器已重新启动" data-desc="当一个或多个计时器被重新启动时触发。">
+              <a href="/home-assistant/triggers/timer.restarted/">
+                <span class="tf-title">计时器已重新启动</span>
+                <code class="tf-fn">timer.restarted</code>
+              </a>
+              <span class="tf-desc">当一个或多个计时器被重新启动时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer.started 计时器已启动" data-desc="当一个或多个计时器启动时触发。">
+              <a href="/home-assistant/triggers/timer.started/">
+                <span class="tf-title">计时器已启动</span>
+                <code class="tf-fn">timer.started</code>
+              </a>
+              <span class="tf-desc">当一个或多个计时器启动时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="timer_list">
+          <h3 id="timer_list">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Timer list <a class="title-link" name="timer-list" href="#timer-list"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="timer_list.timer_cancelled 计时器已取消" data-desc="在计时器被取消时触发。">
+              <a href="/home-assistant/triggers/timer_list.timer_cancelled/">
+                <span class="tf-title">计时器已取消</span>
+                <code class="tf-fn">timer_list.timer_cancelled</code>
+              </a>
+              <span class="tf-desc">在计时器被取消时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer_list.timer_created 计时器已创建" data-desc="在创建计时器时触发。">
+              <a href="/home-assistant/triggers/timer_list.timer_created/">
+                <span class="tf-title">计时器已创建</span>
+                <code class="tf-fn">timer_list.timer_created</code>
+              </a>
+              <span class="tf-desc">在创建计时器时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer_list.timer_finished 计时器已结束" data-desc="当计时器结束时触发。">
+              <a href="/home-assistant/triggers/timer_list.timer_finished/">
+                <span class="tf-title">计时器已结束</span>
+                <code class="tf-fn">timer_list.timer_finished</code>
+              </a>
+              <span class="tf-desc">当计时器结束时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer_list.timer_paused 计时器已暂停" data-desc="在计时器被暂停时触发。">
+              <a href="/home-assistant/triggers/timer_list.timer_paused/">
+                <span class="tf-title">计时器已暂停</span>
+                <code class="tf-fn">timer_list.timer_paused</code>
+              </a>
+              <span class="tf-desc">在计时器被暂停时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer_list.timer_time_changed 计时器时间已更改" data-desc="当计时器的时间被增加或减少时触发。">
+              <a href="/home-assistant/triggers/timer_list.timer_time_changed/">
+                <span class="tf-title">计时器时间已更改</span>
+                <code class="tf-fn">timer_list.timer_time_changed</code>
+              </a>
+              <span class="tf-desc">当计时器的时间被增加或减少时触发。</span>
+            </li>
+<li class="tf-item" data-title="timer_list.timer_unpaused 计时器恢复" data-desc="当暂停的计时器恢复时触发。">
+              <a href="/home-assistant/triggers/timer_list.timer_unpaused/">
+                <span class="tf-title">计时器恢复</span>
+                <code class="tf-fn">timer_list.timer_unpaused</code>
+              </a>
+              <span class="tf-desc">当暂停的计时器恢复时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="todo">
+          <h3 id="todo">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> To-do list <a class="title-link" name="to-do-list" href="#to-do-list"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="todo.item_added 待办事项已添加" data-desc="当一个或多个待办事项被添加到列表时触发。">
+              <a href="/home-assistant/triggers/todo.item_added/">
+                <span class="tf-title">待办事项已添加</span>
+                <code class="tf-fn">todo.item_added</code>
+              </a>
+              <span class="tf-desc">当一个或多个待办事项被添加到列表时触发。</span>
+            </li>
+<li class="tf-item" data-title="todo.item_completed 待办事项已完成" data-desc="当一个或多个待办事项被标记为完成时触发。">
+              <a href="/home-assistant/triggers/todo.item_completed/">
+                <span class="tf-title">待办事项已完成</span>
+                <code class="tf-fn">todo.item_completed</code>
+              </a>
+              <span class="tf-desc">当一个或多个待办事项被标记为完成时触发。</span>
+            </li>
+<li class="tf-item" data-title="todo.item_removed 待办事项已移除" data-desc="当一个或多个待办事项从列表中移除时触发。">
+              <a href="/home-assistant/triggers/todo.item_removed/">
+                <span class="tf-title">待办事项已移除</span>
+                <code class="tf-fn">todo.item_removed</code>
+              </a>
+              <span class="tf-desc">当一个或多个待办事项从列表中移除时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="update">
+          <h3 id="update">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Update <a class="title-link" name="update" href="#update"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="update.became_available 有可用更新" data-desc="在一个或多个更新可用后触发。">
+              <a href="/home-assistant/triggers/update.became_available/">
+                <span class="tf-title">有可用更新</span>
+                <code class="tf-fn">update.became_available</code>
+              </a>
+              <span class="tf-desc">在一个或多个更新可用后触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="vacuum">
+          <h3 id="vacuum">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Vacuum <a class="title-link" name="vacuum" href="#vacuum"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="vacuum.errored 吸尘器遇到错误" data-desc="当一个或多个吸尘器遇到错误时触发。">
+              <a href="/home-assistant/triggers/vacuum.errored/">
+                <span class="tf-title">吸尘器遇到错误</span>
+                <code class="tf-fn">vacuum.errored</code>
+              </a>
+              <span class="tf-desc">当一个或多个吸尘器遇到错误时触发。</span>
+            </li>
+<li class="tf-item" data-title="vacuum.paused_cleaning 吸尘器暂停清扫" data-desc="当一个或多个吸尘器暂停清扫时触发。">
+              <a href="/home-assistant/triggers/vacuum.paused_cleaning/">
+                <span class="tf-title">吸尘器暂停清扫</span>
+                <code class="tf-fn">vacuum.paused_cleaning</code>
+              </a>
+              <span class="tf-desc">当一个或多个吸尘器暂停清扫时触发。</span>
+            </li>
+<li class="tf-item" data-title="vacuum.returned_to_dock 吸尘器返回充电座" data-desc="当吸尘器返回充电座时触发。">
+              <a href="/home-assistant/triggers/vacuum.returned_to_dock/">
+                <span class="tf-title">吸尘器返回充电座</span>
+                <code class="tf-fn">vacuum.returned_to_dock</code>
+              </a>
+              <span class="tf-desc">当吸尘器返回充电座时触发。</span>
+            </li>
+<li class="tf-item" data-title="vacuum.started_cleaning 吸尘器开始清扫" data-desc="当一个或多个吸尘器开始清扫时触发。">
+              <a href="/home-assistant/triggers/vacuum.started_cleaning/">
+                <span class="tf-title">吸尘器开始清扫</span>
+                <code class="tf-fn">vacuum.started_cleaning</code>
+              </a>
+              <span class="tf-desc">当一个或多个吸尘器开始清扫时触发。</span>
+            </li>
+<li class="tf-item" data-title="vacuum.started_returning 吸尘器开始返回充电座" data-desc="当一个或多个吸尘器开始返回充电座时触发。">
+              <a href="/home-assistant/triggers/vacuum.started_returning/">
+                <span class="tf-title">吸尘器开始返回充电座</span>
+                <code class="tf-fn">vacuum.started_returning</code>
+              </a>
+              <span class="tf-desc">当一个或多个吸尘器开始返回充电座时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="valve">
+          <h3 id="valve">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Valve <a class="title-link" name="valve" href="#valve"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="valve.closed 阀门已关闭" data-desc="当一个或多个阀门关闭时触发。">
+              <a href="/home-assistant/triggers/valve.closed/">
+                <span class="tf-title">阀门已关闭</span>
+                <code class="tf-fn">valve.closed</code>
+              </a>
+              <span class="tf-desc">当一个或多个阀门关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="valve.opened 阀门已打开" data-desc="当一个或多个阀门打开时触发。">
+              <a href="/home-assistant/triggers/valve.opened/">
+                <span class="tf-title">阀门已打开</span>
+                <code class="tf-fn">valve.opened</code>
+              </a>
+              <span class="tf-desc">当一个或多个阀门打开时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="vibration">
+          <h3 id="vibration">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Vibration <a class="title-link" name="vibration" href="#vibration"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="vibration.cleared 振动清除" data-desc="当一个或多个振动传感器停止检测到振动时触发。">
+              <a href="/home-assistant/triggers/vibration.cleared/">
+                <span class="tf-title">振动清除</span>
+                <code class="tf-fn">vibration.cleared</code>
+              </a>
+              <span class="tf-desc">当一个或多个振动传感器停止检测到振动时触发。</span>
+            </li>
+<li class="tf-item" data-title="vibration.detected 检测到振动" data-desc="当一个或多个振动传感器开始检测到振动时触发。">
+              <a href="/home-assistant/triggers/vibration.detected/">
+                <span class="tf-title">检测到振动</span>
+                <code class="tf-fn">vibration.detected</code>
+              </a>
+              <span class="tf-desc">当一个或多个振动传感器开始检测到振动时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="water_heater">
+          <h3 id="water_heater">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Water heater <a class="title-link" name="water-heater" href="#water-heater"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="water_heater.operation_mode_changed 热水器运行模式改变" data-desc="当一个或多个热水器的运行模式改变为特定模式时触发。">
+              <a href="/home-assistant/triggers/water_heater.operation_mode_changed/">
+                <span class="tf-title">热水器运行模式改变</span>
+                <code class="tf-fn">water_heater.operation_mode_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个热水器的运行模式改变为特定模式时触发。</span>
+            </li>
+<li class="tf-item" data-title="water_heater.target_temperature_changed 热水器目标温度已更改" data-desc="当一个或多个热水器的温度设定点发生更改时触发。">
+              <a href="/home-assistant/triggers/water_heater.target_temperature_changed/">
+                <span class="tf-title">热水器目标温度已更改</span>
+                <code class="tf-fn">water_heater.target_temperature_changed</code>
+              </a>
+              <span class="tf-desc">当一个或多个热水器的温度设定点发生更改时触发。</span>
+            </li>
+<li class="tf-item" data-title="water_heater.target_temperature_crossed_threshold 热水器目标温度越过阈值" data-desc="当一个或多个热水器的温度设定值越过阈值时触发。">
+              <a href="/home-assistant/triggers/water_heater.target_temperature_crossed_threshold/">
+                <span class="tf-title">热水器目标温度越过阈值</span>
+                <code class="tf-fn">water_heater.target_temperature_crossed_threshold</code>
+              </a>
+              <span class="tf-desc">当一个或多个热水器的温度设定值越过阈值时触发。</span>
+            </li>
+<li class="tf-item" data-title="water_heater.turned_off 热水器已关闭" data-desc="当一个或多个热水器关闭时触发。">
+              <a href="/home-assistant/triggers/water_heater.turned_off/">
+                <span class="tf-title">热水器已关闭</span>
+                <code class="tf-fn">water_heater.turned_off</code>
+              </a>
+              <span class="tf-desc">当一个或多个热水器关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="water_heater.turned_on 热水器已开启" data-desc="当一个或多个热水器开启时触发，无论其运行模式如何。">
+              <a href="/home-assistant/triggers/water_heater.turned_on/">
+                <span class="tf-title">热水器已开启</span>
+                <code class="tf-fn">water_heater.turned_on</code>
+              </a>
+              <span class="tf-desc">当一个或多个热水器开启时触发，无论其运行模式如何。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="webostv">
+          <h3 id="webostv">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> LG webOS TV <a class="title-link" name="lg-webos-tv" href="#lg-webos-tv"></a>
+</h3>
+<ul class="tf-list"><li class="tf-item" data-title="webostv.turn_on 请求打开电视" data-desc="当一台或多台 lg webos 电视被请求打开时触发。">
+              <a href="/home-assistant/triggers/webostv.turn_on/">
+                <span class="tf-title">请求打开电视</span>
+                <code class="tf-fn">webostv.turn_on</code>
+              </a>
+              <span class="tf-desc">当一台或多台 LG webOS 电视被请求打开时触发。</span>
+            </li></ul>
+        </div>
+<div class="tf-category" data-category="window">
+          <h3 id="window">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Window <a class="title-link" name="window" href="#window"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="window.closed 窗户已关闭" data-desc="当一个或多个窗户关闭时触发。">
+              <a href="/home-assistant/triggers/window.closed/">
+                <span class="tf-title">窗户已关闭</span>
+                <code class="tf-fn">window.closed</code>
+              </a>
+              <span class="tf-desc">当一个或多个窗户关闭时触发。</span>
+            </li>
+<li class="tf-item" data-title="window.opened 窗户打开" data-desc="当一个或多个窗户打开时触发。">
+              <a href="/home-assistant/triggers/window.opened/">
+                <span class="tf-title">窗户打开</span>
+                <code class="tf-fn">window.opened</code>
+              </a>
+              <span class="tf-desc">当一个或多个窗户打开时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="zone">
+          <h3 id="zone">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Zone <a class="title-link" name="zone" href="#zone"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="zone.entered 进入地理位置区域" data-desc="当一个或多个人员或设备追踪器进入某个地理位置区域（zone）时触发。">
+              <a href="/home-assistant/triggers/zone.entered/">
+                <span class="tf-title">进入地理位置区域</span>
+                <code class="tf-fn">zone.entered</code>
+              </a>
+              <span class="tf-desc">当一个或多个人员或设备追踪器进入某个地理位置区域（zone）时触发。</span>
+            </li>
+<li class="tf-item" data-title="zone.left 离开地理位置区域" data-desc="当一个或多个人员或设备跟踪器离开某个地理位置区域（zone）时触发。">
+              <a href="/home-assistant/triggers/zone.left/">
+                <span class="tf-title">离开地理位置区域</span>
+                <code class="tf-fn">zone.left</code>
+              </a>
+              <span class="tf-desc">当一个或多个人员或设备跟踪器离开某个地理位置区域（zone）时触发。</span>
+            </li>
+<li class="tf-item" data-title="zone.occupancy_cleared 地理位置区域无人占用" data-desc="当一个或多个地理位置区域（zone）从有人占用变为无人占用时触发。">
+              <a href="/home-assistant/triggers/zone.occupancy_cleared/">
+                <span class="tf-title">地理位置区域无人占用</span>
+                <code class="tf-fn">zone.occupancy_cleared</code>
+              </a>
+              <span class="tf-desc">当一个或多个地理位置区域（zone）从有人占用变为无人占用时触发。</span>
+            </li>
+<li class="tf-item" data-title="zone.occupancy_detected 地理位置区域有人被检测到" data-desc="当一个或多个地理位置区域变为有人时触发。">
+              <a href="/home-assistant/triggers/zone.occupancy_detected/">
+                <span class="tf-title">地理位置区域有人被检测到</span>
+                <code class="tf-fn">zone.occupancy_detected</code>
+              </a>
+              <span class="tf-desc">当一个或多个地理位置区域变为有人时触发。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-category" data-category="zwave_js">
+          <h3 id="zwave_js">
+<iconify-icon inline icon="mdi:puzzle-outline"></iconify-icon> Z-Wave <a class="title-link" name="z-wave" href="#z-wave"></a>
+</h3>
+<ul class="tf-list">
+<li class="tf-item" data-title="zwave_js.event 收到 z-wave js 事件" data-desc="在 z-wave js 控制器、驱动或节点事件上触发，包括 home assistant 不会自动处理的事件。">
+              <a href="/home-assistant/triggers/zwave_js.event/">
+                <span class="tf-title">收到 Z-Wave JS 事件</span>
+                <code class="tf-fn">zwave_js.event</code>
+              </a>
+              <span class="tf-desc">在 Z-Wave JS 控制器、驱动或节点事件上触发，包括 Home Assistant 不会自动处理的事件。</span>
+            </li>
+<li class="tf-item" data-title="zwave_js.value_updated z-wave js 值更新" data-desc="当 z-wave 值更新时触发，包括未作为 home assistant 实体暴露的值。">
+              <a href="/home-assistant/triggers/zwave_js.value_updated/">
+                <span class="tf-title">Z-Wave JS 值更新</span>
+                <code class="tf-fn">zwave_js.value_updated</code>
+              </a>
+              <span class="tf-desc">当 Z-Wave 值更新时触发，包括未作为 Home Assistant 实体暴露的值。</span>
+            </li>
+</ul>
+        </div>
+<div class="tf-no-results" style="display:none">
+        <div class="alert alert-note"><p class="alert-content">没有与您的搜索匹配的触发器。</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var searchEl = document.getElementById('search');
+  var categories = document.querySelectorAll('.tf-category');
+  var noResults = document.querySelector('.tf-no-results');
+
+  function applyFilter() {
+    var search = searchEl.value.toLowerCase().trim();
+    var visibleCount = 0;
+
+    categories.forEach(function (cat) {
+      var catVisible = false;
+
+      cat.querySelectorAll('.tf-item').forEach(function (row) {
+        var title = row.getAttribute('data-title');
+        var desc = row.getAttribute('data-desc');
+
+        if (!search || title.indexOf(search) !== -1 || desc.indexOf(search) !== -1) {
+          row.classList.remove('hidden');
+          catVisible = true;
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      if (catVisible) {
+        cat.classList.remove('hidden');
+      } else {
+        cat.classList.add('hidden');
+      }
+    });
+
+    noResults.style.display = visibleCount === 0 ? '' : 'none';
+  }
+
+  var debounceTimer;
+  searchEl.addEventListener('input', function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(applyFilter, 200);
+  });
+
+  setTimeout(function () { searchEl.focus(); }, 1);
+})();
+</script>
+
+<noscript>
+  <ul>
+<li>
+<a href="/home-assistant/triggers/air_quality.co2_changed/"><code>air_quality.co2_changed</code></a> - 当一个或多个二氧化碳浓度发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.co2_crossed_threshold/"><code>air_quality.co2_crossed_threshold</code></a> - 当一个或多个二氧化碳浓度超过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.co_changed/"><code>air_quality.co_changed</code></a> - 当一个或多个一氧化碳浓度发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.co_cleared/"><code>air_quality.co_cleared</code></a> - 当一个或多个一氧化碳传感器停止检测到一氧化碳时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.co_crossed_threshold/"><code>air_quality.co_crossed_threshold</code></a> - 当一个或多个一氧化碳浓度超过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.co_detected/"><code>air_quality.co_detected</code></a> - 当一个或多个一氧化碳传感器开始检测到一氧化碳时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.gas_cleared/"><code>air_quality.gas_cleared</code></a> - 当一个或多个燃气传感器停止检测到燃气时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.gas_detected/"><code>air_quality.gas_detected</code></a> - 当一个或多个燃气传感器开始检测到燃气时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.n2o_changed/"><code>air_quality.n2o_changed</code></a> - 当一个或多个一氧化二氮水平发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.n2o_crossed_threshold/"><code>air_quality.n2o_crossed_threshold</code></a> - 当一个或多个一氧化二氮水平超过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.no2_changed/"><code>air_quality.no2_changed</code></a> - 当一个或多个二氧化氮水平发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.no2_crossed_threshold/"><code>air_quality.no2_crossed_threshold</code></a> - 当一个或多个二氧化氮水平越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.no_changed/"><code>air_quality.no_changed</code></a> - 当一个或多个一氧化氮水平发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.no_crossed_threshold/"><code>air_quality.no_crossed_threshold</code></a> - 当一个或多个一氧化氮浓度超过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.ozone_changed/"><code>air_quality.ozone_changed</code></a> - 当一个或多个臭氧浓度发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.ozone_crossed_threshold/"><code>air_quality.ozone_crossed_threshold</code></a> - 当一个或多个臭氧浓度超过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.pm10_changed/"><code>air_quality.pm10_changed</code></a> - 当一个或多个 PM10 水平发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.pm10_crossed_threshold/"><code>air_quality.pm10_crossed_threshold</code></a> - 当一个或多个 PM10 浓度超过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.pm1_changed/"><code>air_quality.pm1_changed</code></a> - 当一个或多个 PM1 水平发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.pm1_crossed_threshold/"><code>air_quality.pm1_crossed_threshold</code></a> - 当一个或多个 PM1 浓度超过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.pm25_changed/"><code>air_quality.pm25_changed</code></a> - 当一个或多个 PM2.5 浓度发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.pm25_crossed_threshold/"><code>air_quality.pm25_crossed_threshold</code></a> - 当一个或多个 PM2.5 浓度越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.pm4_changed/"><code>air_quality.pm4_changed</code></a> - 当一个或多个 PM4 水平发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.pm4_crossed_threshold/"><code>air_quality.pm4_crossed_threshold</code></a> - 当一个或多个 PM4 浓度越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.radon_changed/"><code>air_quality.radon_changed</code></a> - 当一个或多个氡浓度发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.radon_crossed_threshold/"><code>air_quality.radon_crossed_threshold</code></a> - 当一个或多个氡浓度超过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.smoke_cleared/"><code>air_quality.smoke_cleared</code></a> - 当一个或多个烟雾传感器停止检测到烟雾时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.smoke_detected/"><code>air_quality.smoke_detected</code></a> - 当一个或多个烟雾传感器开始检测到烟雾时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.so2_changed/"><code>air_quality.so2_changed</code></a> - 当一个或多个二氧化硫水平发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.so2_crossed_threshold/"><code>air_quality.so2_crossed_threshold</code></a> - 当一个或多个二氧化硫水平越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.voc_changed/"><code>air_quality.voc_changed</code></a> - 当一个或多个挥发性有机化合物浓度发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.voc_crossed_threshold/"><code>air_quality.voc_crossed_threshold</code></a> - 当一个或多个挥发性有机化合物浓度超过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.voc_ratio_changed/"><code>air_quality.voc_ratio_changed</code></a> - 当一个或多个挥发性有机化合物比率发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/air_quality.voc_ratio_crossed_threshold/"><code>air_quality.voc_ratio_crossed_threshold</code></a> - 当一个或多个挥发性有机化合物比率越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/alarm_control_panel.armed/"><code>alarm_control_panel.armed</code></a> - 当一个或多个警报布防时触发，无论布防模式如何。</li>
+<li>
+<a href="/home-assistant/triggers/alarm_control_panel.armed_away/"><code>alarm_control_panel.armed_away</code></a> - 当一个或多个警报切换为离家布防模式时触发。</li>
+<li>
+<a href="/home-assistant/triggers/alarm_control_panel.armed_home/"><code>alarm_control_panel.armed_home</code></a> - 当一个或多个警报进入在家布防模式时触发。</li>
+<li>
+<a href="/home-assistant/triggers/alarm_control_panel.armed_night/"><code>alarm_control_panel.armed_night</code></a> - 当一个或多个报警控制器进入夜间布防状态时触发。</li>
+<li>
+<a href="/home-assistant/triggers/alarm_control_panel.armed_vacation/"><code>alarm_control_panel.armed_vacation</code></a> - 当一个或多个警报切换到度假模式布防状态时触发。</li>
+<li>
+<a href="/home-assistant/triggers/alarm_control_panel.disarmed/"><code>alarm_control_panel.disarmed</code></a> - 当一个或多个警报被撤防时触发。</li>
+<li>
+<a href="/home-assistant/triggers/alarm_control_panel.triggered/"><code>alarm_control_panel.triggered</code></a> - 当一个或多个警报被触发时触发。</li>
+<li>
+<a href="/home-assistant/triggers/assist_satellite.idle/"><code>assist_satellite.idle</code></a> - 当一个或多个 Assist 卫星在处理完命令后变为空闲时触发。</li>
+<li>
+<a href="/home-assistant/triggers/assist_satellite.listening/"><code>assist_satellite.listening</code></a> - 在一个或多个 Assist 卫星开始聆听语音命令后触发。</li>
+<li>
+<a href="/home-assistant/triggers/assist_satellite.processing/"><code>assist_satellite.processing</code></a> - 在一个或多个 Assist 卫星开始处理语音命令后触发。</li>
+<li>
+<a href="/home-assistant/triggers/assist_satellite.responding/"><code>assist_satellite.responding</code></a> - 在一个或多个 Assist 卫星开始播放响应后触发。</li>
+<li>
+<a href="/home-assistant/triggers/battery.became_low/"><code>battery.became_low</code></a> - 在一个或多个电池传感器报告电池电量低后触发。</li>
+<li>
+<a href="/home-assistant/triggers/battery.level_changed/"><code>battery.level_changed</code></a> - 当一个或多个电池的电量发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/battery.level_crossed_threshold/"><code>battery.level_crossed_threshold</code></a> - 在一个或多个电池电量读数越过阈值后触发。</li>
+<li>
+<a href="/home-assistant/triggers/battery.no_longer_low/"><code>battery.no_longer_low</code></a> - 在一个或多个电池传感器停止报告电池电量低之后触发。</li>
+<li>
+<a href="/home-assistant/triggers/battery.started_charging/"><code>battery.started_charging</code></a> - 当一个或多个电池开始充电时触发。</li>
+<li>
+<a href="/home-assistant/triggers/battery.stopped_charging/"><code>battery.stopped_charging</code></a> - 当一个或多个电池供电的设备停止充电时触发。</li>
+<li>
+<a href="/home-assistant/triggers/button.held/"><code>button.held</code></a> - 当一个或多个按钮被长按时触发，并可在按钮保持按住期间按设定的间隔重复触发。</li>
+<li>
+<a href="/home-assistant/triggers/button.hold_ended/"><code>button.hold_ended</code></a> - 当一个或多个按钮在长按后被释放时触发。</li>
+<li>
+<a href="/home-assistant/triggers/button.pressed/"><code>button.pressed</code></a> - 当一个或多个按钮被按下时触发。</li>
+<li>
+<a href="/home-assistant/triggers/calendar.event_ended/"><code>calendar.event_ended</code></a> - 在一个或多个日历事件结束时触发。</li>
+<li>
+<a href="/home-assistant/triggers/calendar.event_started/"><code>calendar.event_started</code></a> - 在一个或多个日历事件开始时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.hvac_mode_changed/"><code>climate.hvac_mode_changed</code></a> - 当一个或多个恒温器的模式发生改变时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.started_cooling/"><code>climate.started_cooling</code></a> - 当一个或多个恒温器开始制冷时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.started_drying/"><code>climate.started_drying</code></a> - 当一个或多个恒温器开始除湿时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.started_heating/"><code>climate.started_heating</code></a> - 当一个或多个恒温器开始制热时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.target_humidity_changed/"><code>climate.target_humidity_changed</code></a> - 当一个或多个恒温器的湿度设定点发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.target_humidity_crossed_threshold/"><code>climate.target_humidity_crossed_threshold</code></a> - 当一个或多个恒温器的湿度设定值越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.target_temperature_changed/"><code>climate.target_temperature_changed</code></a> - 当一个或多个恒温器的温度设定点发生更改时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.target_temperature_crossed_threshold/"><code>climate.target_temperature_crossed_threshold</code></a> - 当一个或多个恒温器的温度设定值越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.turned_off/"><code>climate.turned_off</code></a> - 当一个或多个温控器关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/climate.turned_on/"><code>climate.turned_on</code></a> - 当一个或多个恒温器开启时触发，无论其模式如何。</li>
+<li>
+<a href="/home-assistant/triggers/conversation/"><code>conversation</code></a> - 当 Assist 匹配到您说出或输入的句子时触发。</li>
+<li>
+<a href="/home-assistant/triggers/counter.decremented/"><code>counter.decremented</code></a> - 当一个或多个计数器递减时触发。</li>
+<li>
+<a href="/home-assistant/triggers/counter.incremented/"><code>counter.incremented</code></a> - 当一个或多个计数器递增时触发。</li>
+<li>
+<a href="/home-assistant/triggers/counter.maximum_reached/"><code>counter.maximum_reached</code></a> - 当一个或多个计数器达到其最大值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/counter.minimum_reached/"><code>counter.minimum_reached</code></a> - 当一个或多个计数器达到其最小值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/counter.reset/"><code>counter.reset</code></a> - 当一个或多个计数器被重置时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.awning_closed/"><code>cover.awning_closed</code></a> - 在一个或多个遮阳篷关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.awning_opened/"><code>cover.awning_opened</code></a> - 当一个或多个遮阳篷打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.blind_closed/"><code>cover.blind_closed</code></a> - 当一个或多个百叶窗关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.blind_opened/"><code>cover.blind_opened</code></a> - 当一个或多个百叶窗打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.curtain_closed/"><code>cover.curtain_closed</code></a> - 在一个或多个窗帘关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.curtain_opened/"><code>cover.curtain_opened</code></a> - 当一扇或多扇窗帘打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.shade_closed/"><code>cover.shade_closed</code></a> - 在一个或多个窗帘关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.shade_opened/"><code>cover.shade_opened</code></a> - 当一个或多个窗帘打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.shutter_closed/"><code>cover.shutter_closed</code></a> - 在一个或多个百叶窗关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/cover.shutter_opened/"><code>cover.shutter_opened</code></a> - 当一个或多个百叶窗打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/device/"><code>device</code></a> - 当设备上发生某些事情时触发，例如遥控器上的按钮被按下。</li>
+<li>
+<a href="/home-assistant/triggers/door.closed/"><code>door.closed</code></a> - 在一扇或多扇门关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/door.opened/"><code>door.opened</code></a> - 当一个或多个门打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/doorbell.rang/"><code>doorbell.rang</code></a> - 当一个或多个门铃响铃时触发。</li>
+<li>
+<a href="/home-assistant/triggers/event/"><code>event</code></a> - 当 Home Assistant 事件总线上触发某个事件时触发。</li>
+<li>
+<a href="/home-assistant/triggers/event.received/"><code>event.received</code></a> - 当一个或多个事件实体接收到匹配的事件类型时触发。</li>
+<li>
+<a href="/home-assistant/triggers/fan.turned_off/"><code>fan.turned_off</code></a> - 当一个或多个风扇关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/fan.turned_on/"><code>fan.turned_on</code></a> - 当一个或多个风扇开启时触发。</li>
+<li>
+<a href="/home-assistant/triggers/fumis.fuel_became_low/"><code>fumis.fuel_became_low</code></a> - 当一台或多台 Fumis 木质颗粒炉报告燃料即将耗尽时触发。</li>
+<li>
+<a href="/home-assistant/triggers/garage_door.closed/"><code>garage_door.closed</code></a> - 当一个或多个车库门关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/garage_door.opened/"><code>garage_door.opened</code></a> - 当一个或多个车库门打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/gate.closed/"><code>gate.closed</code></a> - 当一扇或多扇大门关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/gate.opened/"><code>gate.opened</code></a> - 当一扇或多扇大门打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/geo_location/"><code>geo_location</code></a> - 当地理位置事件（如天气警报或地震）进入或离开某个区域时触发。</li>
+<li>
+<a href="/home-assistant/triggers/homeassistant/"><code>homeassistant</code></a> - 在 Home Assistant 启动或关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/homeassistant.host_reboot_required/"><code>homeassistant.host_reboot_required</code></a> - 当主机需要重启以应用已安装的更新或更改的设置时触发。</li>
+<li>
+<a href="/home-assistant/triggers/homeassistant.restart_required/"><code>homeassistant.restart_required</code></a> - 当 Home Assistant 需要重启以应用已安装的更新或更改的设置时触发。</li>
+<li>
+<a href="/home-assistant/triggers/homeassistant.updated/"><code>homeassistant.updated</code></a> - 在 Home Assistant 以与之前不同的版本启动后触发一次。</li>
+<li>
+<a href="/home-assistant/triggers/humidifier.mode_changed/"><code>humidifier.mode_changed</code></a> - 当一个或多个加湿器的模式发生更改时触发。</li>
+<li>
+<a href="/home-assistant/triggers/humidifier.started_drying/"><code>humidifier.started_drying</code></a> - 当一个或多个加湿器开始除湿时触发。</li>
+<li>
+<a href="/home-assistant/triggers/humidifier.started_humidifying/"><code>humidifier.started_humidifying</code></a> - 当一个或多个加湿器开始加湿时触发。</li>
+<li>
+<a href="/home-assistant/triggers/humidifier.turned_off/"><code>humidifier.turned_off</code></a> - 在一个或多个加湿器关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/humidifier.turned_on/"><code>humidifier.turned_on</code></a> - 当一个或多个加湿器开启时触发。</li>
+<li>
+<a href="/home-assistant/triggers/humidity.changed/"><code>humidity.changed</code></a> - 当一个或多个相对湿度值发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/humidity.crossed_threshold/"><code>humidity.crossed_threshold</code></a> - 当一个或多个相对湿度值越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/illuminance.changed/"><code>illuminance.changed</code></a> - 当一个或多个照度值发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/illuminance.cleared/"><code>illuminance.cleared</code></a> - 当一个或多个光照传感器停止检测到光照时触发。</li>
+<li>
+<a href="/home-assistant/triggers/illuminance.crossed_threshold/"><code>illuminance.crossed_threshold</code></a> - 当一个或多个照度值越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/illuminance.detected/"><code>illuminance.detected</code></a> - 当一个或多个光照传感器开始检测到光照时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lawn_mower.became_idle/"><code>lawn_mower.became_idle</code></a> - 当一台或多台割草机进入空闲状态时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lawn_mower.errored/"><code>lawn_mower.errored</code></a> - 当一台或多台割草机遇到错误时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lawn_mower.paused_mowing/"><code>lawn_mower.paused_mowing</code></a> - 当一台或多台割草机暂停割草时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lawn_mower.returned_to_dock/"><code>lawn_mower.returned_to_dock</code></a> - 在一台或多台割草机返回充电座后触发。</li>
+<li>
+<a href="/home-assistant/triggers/lawn_mower.started_mowing/"><code>lawn_mower.started_mowing</code></a> - 当一台或多台割草机开始割草时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lawn_mower.started_returning/"><code>lawn_mower.started_returning</code></a> - 当一台或多台割草机开始返回充电座时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lg_netcast.turn_on/"><code>lg_netcast.turn_on</code></a> - 当有请求要求 LG Netcast 电视打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/light.brightness_changed/"><code>light.brightness_changed</code></a> - 当一个或多个灯的亮度发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/light.brightness_crossed_threshold/"><code>light.brightness_crossed_threshold</code></a> - 当一个或多个灯的亮度越过某个阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/light.turned_off/"><code>light.turned_off</code></a> - 在一个或多个灯关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/light.turned_on/"><code>light.turned_on</code></a> - 在一个或多个灯打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lock.jammed/"><code>lock.jammed</code></a> - 当一个或多个锁卡住时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lock.locked/"><code>lock.locked</code></a> - 当一个或多个锁上锁时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lock.opened/"><code>lock.opened</code></a> - 当一个或多个锁打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/lock.unlocked/"><code>lock.unlocked</code></a> - 当一个或多个锁解锁时触发。</li>
+<li>
+<a href="/home-assistant/triggers/media_player.muted/"><code>media_player.muted</code></a> - 当一个或多个媒体播放器被静音时触发。</li>
+<li>
+<a href="/home-assistant/triggers/media_player.paused_playing/"><code>media_player.paused_playing</code></a> - 当一个或多个媒体播放器暂停播放时触发。</li>
+<li>
+<a href="/home-assistant/triggers/media_player.started_playing/"><code>media_player.started_playing</code></a> - 当一个或多个媒体播放器开始播放时触发。</li>
+<li>
+<a href="/home-assistant/triggers/media_player.stopped_playing/"><code>media_player.stopped_playing</code></a> - 当一个或多个媒体播放器停止播放时触发。</li>
+<li>
+<a href="/home-assistant/triggers/media_player.turned_off/"><code>media_player.turned_off</code></a> - 当一个或多个媒体播放器关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/media_player.turned_on/"><code>media_player.turned_on</code></a> - 当一个或多个媒体播放器开启时触发。</li>
+<li>
+<a href="/home-assistant/triggers/media_player.unmuted/"><code>media_player.unmuted</code></a> - 当一个或多个媒体播放器取消静音时触发。</li>
+<li>
+<a href="/home-assistant/triggers/media_player.volume_changed/"><code>media_player.volume_changed</code></a> - 当一个或多个媒体播放器的音量发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/media_player.volume_crossed_threshold/"><code>media_player.volume_crossed_threshold</code></a> - 当一个或多个媒体播放器的音量越过某个阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/moisture.changed/"><code>moisture.changed</code></a> - 当一个或多个湿度含量值发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/moisture.cleared/"><code>moisture.cleared</code></a> - 当一个或多个水浸传感器停止检测到水浸时触发。</li>
+<li>
+<a href="/home-assistant/triggers/moisture.crossed_threshold/"><code>moisture.crossed_threshold</code></a> - 当一个或多个湿度含量值越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/moisture.detected/"><code>moisture.detected</code></a> - 当一个或多个水汽传感器开始检测到水汽时触发。</li>
+<li>
+<a href="/home-assistant/triggers/moon.phase_changed/"><code>moon.phase_changed</code></a> - 当月亮进入新月相时触发。</li>
+<li>
+<a href="/home-assistant/triggers/motion.cleared/"><code>motion.cleared</code></a> - 当一个或多个运动传感器停止检测到运动时触发。</li>
+<li>
+<a href="/home-assistant/triggers/motion.detected/"><code>motion.detected</code></a> - 当一个或多个移动传感器开始检测到移动时触发。</li>
+<li>
+<a href="/home-assistant/triggers/mqtt/"><code>mqtt</code></a> - 当在某个 MQTT 主题上收到消息时触发。</li>
+<li>
+<a href="/home-assistant/triggers/numeric_state/"><code>numeric_state</code></a> - 当数值越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/occupancy.cleared/"><code>occupancy.cleared</code></a> - 当一个或多个占用传感器停止检测到占用时触发。</li>
+<li>
+<a href="/home-assistant/triggers/occupancy.detected/"><code>occupancy.detected</code></a> - 当一个或多个占用传感器开始检测到占用时触发。</li>
+<li>
+<a href="/home-assistant/triggers/persistent_notification/"><code>persistent_notification</code></a> - 当添加、更新或移除持久通知时触发。</li>
+<li>
+<a href="/home-assistant/triggers/power.changed/"><code>power.changed</code></a> - 当一个或多个功率值发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/power.crossed_threshold/"><code>power.crossed_threshold</code></a> - 当一个或多个功率值越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/remote.turned_off/"><code>remote.turned_off</code></a> - 在一个或多个遥控器关闭后触发。</li>
+<li>
+<a href="/home-assistant/triggers/remote.turned_on/"><code>remote.turned_on</code></a> - 在一个或多个遥控器打开后触发。</li>
+<li>
+<a href="/home-assistant/triggers/samsungtv.turn_on/"><code>samsungtv.turn_on</code></a> - 当 Samsung TV 设备被请求打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/scene.activated/"><code>scene.activated</code></a> - 在一个或多个场景被激活时触发。</li>
+<li>
+<a href="/home-assistant/triggers/schedule.block_ended/"><code>schedule.block_ended</code></a> - 在日程块结束时触发。</li>
+<li>
+<a href="/home-assistant/triggers/schedule.block_started/"><code>schedule.block_started</code></a> - 在日程块开始时触发。</li>
+<li>
+<a href="/home-assistant/triggers/select.selection_changed/"><code>select.selection_changed</code></a> - 当一个或多个下拉菜单的所选选项发生更改时触发。</li>
+<li>
+<a href="/home-assistant/triggers/siren.turned_off/"><code>siren.turned_off</code></a> - 当一个或多个警报器关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/siren.turned_on/"><code>siren.turned_on</code></a> - 当一个或多个警报器开启时触发。</li>
+<li>
+<a href="/home-assistant/triggers/state/"><code>state</code></a> - 当状态或某个属性发生更改时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.blue_hour_ended/"><code>sun.blue_hour_ended</code></a> - 在蓝调时刻结束时触发，可以是早晨、傍晚，或两者中的任一时刻。</li>
+<li>
+<a href="/home-assistant/triggers/sun.blue_hour_started/"><code>sun.blue_hour_started</code></a> - 在早晨、傍晚或两者之一的蓝光时刻开始时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.dawn/"><code>sun.dawn</code></a> - 在黎明时触发，即民用、航海或天文晨光始开始之时。</li>
+<li>
+<a href="/home-assistant/triggers/sun.dusk/"><code>sun.dusk</code></a> - 在黄昏时触发，即民用、航海或天文暮色结束的时刻。</li>
+<li>
+<a href="/home-assistant/triggers/sun.elevation_changed/"><code>sun.elevation_changed</code></a> - 每当太阳高度角变化时触发，可选择限制在你设置的阈值或范围内。</li>
+<li>
+<a href="/home-assistant/triggers/sun.elevation_crossed_threshold/"><code>sun.elevation_crossed_threshold</code></a> - 当太阳高度角越过你设定的阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.golden_hour_ended/"><code>sun.golden_hour_ended</code></a> - 在早晨、傍晚或两者之一的黄金时刻结束时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.golden_hour_started/"><code>sun.golden_hour_started</code></a> - 在黄金时刻开始时触发，可以是早晨、傍晚，或两者任一。</li>
+<li>
+<a href="/home-assistant/triggers/sun.midnight_sun_ended/"><code>sun.midnight_sun_ended</code></a> - 在极昼期结束、太阳再次落下时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.midnight_sun_started/"><code>sun.midnight_sun_started</code></a> - 在极昼期开始、太阳不再落下时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.polar_night_ended/"><code>sun.polar_night_ended</code></a> - 在极夜期结束、太阳重新升起时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.polar_night_started/"><code>sun.polar_night_started</code></a> - 在极夜期开始、太阳不再升起时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.solar_midnight/"><code>sun.solar_midnight</code></a> - 当太阳到达其最低点时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.solar_noon/"><code>sun.solar_noon</code></a> - 当太阳到达最高点时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.sunrise/"><code>sun.sunrise</code></a> - 在太阳升起时触发。</li>
+<li>
+<a href="/home-assistant/triggers/sun.sunset/"><code>sun.sunset</code></a> - 在太阳落下时触发。</li>
+<li>
+<a href="/home-assistant/triggers/switch.turned_off/"><code>switch.turned_off</code></a> - 当一个或多个开关关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/switch.turned_on/"><code>switch.turned_on</code></a> - 当一个或多个开关打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/tag/"><code>tag</code></a> - 当标签被扫描时触发。</li>
+<li>
+<a href="/home-assistant/triggers/temperature.changed/"><code>temperature.changed</code></a> - 当一个或多个温度读数发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/temperature.crossed_threshold/"><code>temperature.crossed_threshold</code></a> - 当一个或多个温度读数越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/template/"><code>template</code></a> - 当模板从 false 变为 true 时触发。</li>
+<li>
+<a href="/home-assistant/triggers/text.changed/"><code>text.changed</code></a> - 当一个或多个文本实体的值发生变化时触发。</li>
+<li>
+<a href="/home-assistant/triggers/time/"><code>time</code></a> - 在特定时间，或根据日期/时间辅助元素或时间戳样式的传感器触发。</li>
+<li>
+<a href="/home-assistant/triggers/time_pattern/"><code>time_pattern</code></a> - 按定义的时间间隔周期性触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer.cancelled/"><code>timer.cancelled</code></a> - 在一个或多个计时器被取消时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer.finished/"><code>timer.finished</code></a> - 在一个或多个计时器结束时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer.paused/"><code>timer.paused</code></a> - 当一个或多个计时器被暂停时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer.remaining_time_reached/"><code>timer.remaining_time_reached</code></a> - 当一个或多个计时器的剩余时间到达指定值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer.restarted/"><code>timer.restarted</code></a> - 当一个或多个计时器被重新启动时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer.started/"><code>timer.started</code></a> - 当一个或多个计时器启动时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer_list.timer_cancelled/"><code>timer_list.timer_cancelled</code></a> - 在计时器被取消时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer_list.timer_created/"><code>timer_list.timer_created</code></a> - 在创建计时器时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer_list.timer_finished/"><code>timer_list.timer_finished</code></a> - 当计时器结束时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer_list.timer_paused/"><code>timer_list.timer_paused</code></a> - 在计时器被暂停时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer_list.timer_time_changed/"><code>timer_list.timer_time_changed</code></a> - 当计时器的时间被增加或减少时触发。</li>
+<li>
+<a href="/home-assistant/triggers/timer_list.timer_unpaused/"><code>timer_list.timer_unpaused</code></a> - 当暂停的计时器恢复时触发。</li>
+<li>
+<a href="/home-assistant/triggers/todo.item_added/"><code>todo.item_added</code></a> - 当一个或多个待办事项被添加到列表时触发。</li>
+<li>
+<a href="/home-assistant/triggers/todo.item_completed/"><code>todo.item_completed</code></a> - 当一个或多个待办事项被标记为完成时触发。</li>
+<li>
+<a href="/home-assistant/triggers/todo.item_removed/"><code>todo.item_removed</code></a> - 当一个或多个待办事项从列表中移除时触发。</li>
+<li>
+<a href="/home-assistant/triggers/update.became_available/"><code>update.became_available</code></a> - 在一个或多个更新可用后触发。</li>
+<li>
+<a href="/home-assistant/triggers/vacuum.errored/"><code>vacuum.errored</code></a> - 当一个或多个吸尘器遇到错误时触发。</li>
+<li>
+<a href="/home-assistant/triggers/vacuum.paused_cleaning/"><code>vacuum.paused_cleaning</code></a> - 当一个或多个吸尘器暂停清扫时触发。</li>
+<li>
+<a href="/home-assistant/triggers/vacuum.returned_to_dock/"><code>vacuum.returned_to_dock</code></a> - 当吸尘器返回充电座时触发。</li>
+<li>
+<a href="/home-assistant/triggers/vacuum.started_cleaning/"><code>vacuum.started_cleaning</code></a> - 当一个或多个吸尘器开始清扫时触发。</li>
+<li>
+<a href="/home-assistant/triggers/vacuum.started_returning/"><code>vacuum.started_returning</code></a> - 当一个或多个吸尘器开始返回充电座时触发。</li>
+<li>
+<a href="/home-assistant/triggers/valve.closed/"><code>valve.closed</code></a> - 当一个或多个阀门关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/valve.opened/"><code>valve.opened</code></a> - 当一个或多个阀门打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/vibration.cleared/"><code>vibration.cleared</code></a> - 当一个或多个振动传感器停止检测到振动时触发。</li>
+<li>
+<a href="/home-assistant/triggers/vibration.detected/"><code>vibration.detected</code></a> - 当一个或多个振动传感器开始检测到振动时触发。</li>
+<li>
+<a href="/home-assistant/triggers/water_heater.operation_mode_changed/"><code>water_heater.operation_mode_changed</code></a> - 当一个或多个热水器的运行模式改变为特定模式时触发。</li>
+<li>
+<a href="/home-assistant/triggers/water_heater.target_temperature_changed/"><code>water_heater.target_temperature_changed</code></a> - 当一个或多个热水器的温度设定点发生更改时触发。</li>
+<li>
+<a href="/home-assistant/triggers/water_heater.target_temperature_crossed_threshold/"><code>water_heater.target_temperature_crossed_threshold</code></a> - 当一个或多个热水器的温度设定值越过阈值时触发。</li>
+<li>
+<a href="/home-assistant/triggers/water_heater.turned_off/"><code>water_heater.turned_off</code></a> - 当一个或多个热水器关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/water_heater.turned_on/"><code>water_heater.turned_on</code></a> - 当一个或多个热水器开启时触发，无论其运行模式如何。</li>
+<li>
+<a href="/home-assistant/triggers/webhook/"><code>webhook</code></a> - 当 Home Assistant 收到发送到 webhook 地址的网络请求时触发。</li>
+<li>
+<a href="/home-assistant/triggers/webostv.turn_on/"><code>webostv.turn_on</code></a> - 当一台或多台 LG webOS 电视被请求打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/window.closed/"><code>window.closed</code></a> - 当一个或多个窗户关闭时触发。</li>
+<li>
+<a href="/home-assistant/triggers/window.opened/"><code>window.opened</code></a> - 当一个或多个窗户打开时触发。</li>
+<li>
+<a href="/home-assistant/triggers/zone.entered/"><code>zone.entered</code></a> - 当一个或多个人员或设备追踪器进入某个地理位置区域（zone）时触发。</li>
+<li>
+<a href="/home-assistant/triggers/zone.left/"><code>zone.left</code></a> - 当一个或多个人员或设备跟踪器离开某个地理位置区域（zone）时触发。</li>
+<li>
+<a href="/home-assistant/triggers/zone.occupancy_cleared/"><code>zone.occupancy_cleared</code></a> - 当一个或多个地理位置区域（zone）从有人占用变为无人占用时触发。</li>
+<li>
+<a href="/home-assistant/triggers/zone.occupancy_detected/"><code>zone.occupancy_detected</code></a> - 当一个或多个地理位置区域变为有人时触发。</li>
+<li>
+<a href="/home-assistant/triggers/zwave_js.event/"><code>zwave_js.event</code></a> - 在 Z-Wave JS 控制器、驱动或节点事件上触发，包括 Home Assistant 不会自动处理的事件。</li>
+<li>
+<a href="/home-assistant/triggers/zwave_js.value_updated/"><code>zwave_js.value_updated</code></a> - 当 Z-Wave 值更新时触发，包括未作为 Home Assistant 实体暴露的值。</li>
+</ul>
+</noscript>
+
+
+  
+
+
+
+  
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+  <ul>
+    <li>
+      <iconify-icon inline icon='mdi:sign-direction' title='Sign direction'></iconify-icon> <a  href='/home-assistant/docs/automation/which-tool-to-use/'>使用哪种工具 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> <a  href='/home-assistant/docs/automation/basics/'>了解自动化 </a>
+      
+      <ul>
+        <li><a  href='/home-assistant/docs/automation/editor/'>自动化编辑器 </a></li>
+        <li>
+          <a  href='/home-assistant/docs/automation/trigger/'>触发器 </a>
+          <ul>
+            <li><a class='active' href='/home-assistant/triggers/'>所有触发器 </a></li>
+          </ul>
+        </li>
+        <li>
+          <a  href='/home-assistant/docs/automation/condition/'>条件 </a>
+          <ul>
+            <li><a  href='/home-assistant/conditions/'>所有条件 </a></li>
+          </ul>
+        </li>
+        <li>
+          <a  href='/home-assistant/docs/automation/action/'>动作 </a>
+          <ul>
+            <li><a  href='/home-assistant/actions/'>所有动作 </a></li>
+            <li>
+              <a  href='/home-assistant/docs/automation/building-blocks/'>构建块 </a>
+              <ul>
+                <li><a  href='/home-assistant/building-blocks/'>所有构建块 </a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a  href='/home-assistant/docs/automation/targets/'>目标 </a></li>
+        <li><a  href='/home-assistant/docs/automation/durations/'>时长 </a></li>
+        <li><a  href='/home-assistant/docs/automation/how-automations-react-to-changes/'>自动化如何响应变化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/modes/'>自动化模式 </a></li>
+        <li><a  href='/home-assistant/docs/automation/yaml/'>YAML 中的自动化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/trigger-data/'>模板中的触发器数据 </a></li>
+        <li><a  href='/home-assistant/docs/automation/testing/'>测试自动化 </a></li>
+        <li><a  href='/home-assistant/docs/automation/troubleshooting/'>自动化故障排除 </a></li>
+      </ul>
+      
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/scene/'>场景 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:script-text-play' title='Script text play'></iconify-icon> <a  href='/home-assistant/docs/script/'>脚本 </a>
+    </li>
+    <li>
+      <iconify-icon inline icon='mdi:palette-swatch' title='Palette swatch'></iconify-icon> <a  href='/home-assistant/docs/blueprint/'>蓝图 </a>
+      
+    </li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#homeassistant"> 通用</a></li>
+<li class="toc-entry toc-h3"><a href="#air_quality"> Air quality</a></li>
+<li class="toc-entry toc-h3"><a href="#alarm_control_panel"> Alarm control panel</a></li>
+<li class="toc-entry toc-h3"><a href="#assist_satellite"> Assist Satellite</a></li>
+<li class="toc-entry toc-h3"><a href="#battery"> Battery</a></li>
+<li class="toc-entry toc-h3"><a href="#button"> Button</a></li>
+<li class="toc-entry toc-h3"><a href="#calendar"> Calendar</a></li>
+<li class="toc-entry toc-h3"><a href="#climate"> Climate</a></li>
+<li class="toc-entry toc-h3"><a href="#conversation"> Conversation</a></li>
+<li class="toc-entry toc-h3"><a href="#counter"> Counter</a></li>
+<li class="toc-entry toc-h3"><a href="#cover"> Cover</a></li>
+<li class="toc-entry toc-h3"><a href="#device_automation"> Device automation</a></li>
+<li class="toc-entry toc-h3"><a href="#door"> Door</a></li>
+<li class="toc-entry toc-h3"><a href="#doorbell"> Doorbell</a></li>
+<li class="toc-entry toc-h3"><a href="#event"> Event</a></li>
+<li class="toc-entry toc-h3"><a href="#fan"> Fan</a></li>
+<li class="toc-entry toc-h3"><a href="#fumis"> Fumis</a></li>
+<li class="toc-entry toc-h3"><a href="#garage_door"> Garage door</a></li>
+<li class="toc-entry toc-h3"><a href="#gate"> Gate</a></li>
+<li class="toc-entry toc-h3"><a href="#geo_location"> Geolocation</a></li>
+<li class="toc-entry toc-h3"><a href="#humidifier"> Humidifier</a></li>
+<li class="toc-entry toc-h3"><a href="#humidity"> Humidity</a></li>
+<li class="toc-entry toc-h3"><a href="#illuminance"> Illuminance</a></li>
+<li class="toc-entry toc-h3"><a href="#lawn_mower"> Lawn mower</a></li>
+<li class="toc-entry toc-h3"><a href="#lg_netcast"> LG Netcast</a></li>
+<li class="toc-entry toc-h3"><a href="#light"> Light</a></li>
+<li class="toc-entry toc-h3"><a href="#lock"> Lock</a></li>
+<li class="toc-entry toc-h3"><a href="#media_player"> Media player</a></li>
+<li class="toc-entry toc-h3"><a href="#moisture"> Moisture</a></li>
+<li class="toc-entry toc-h3"><a href="#moon"> Moon</a></li>
+<li class="toc-entry toc-h3"><a href="#motion"> Motion</a></li>
+<li class="toc-entry toc-h3"><a href="#mqtt"> MQTT</a></li>
+<li class="toc-entry toc-h3"><a href="#occupancy"> Occupancy</a></li>
+<li class="toc-entry toc-h3"><a href="#persistent_notification"> Persistent Notification</a></li>
+<li class="toc-entry toc-h3"><a href="#power"> Power</a></li>
+<li class="toc-entry toc-h3"><a href="#remote"> Remote</a></li>
+<li class="toc-entry toc-h3"><a href="#samsungtv"> Samsung Smart TV</a></li>
+<li class="toc-entry toc-h3"><a href="#scene"> Scenes</a></li>
+<li class="toc-entry toc-h3"><a href="#schedule"> Schedule</a></li>
+<li class="toc-entry toc-h3"><a href="#select"> Select</a></li>
+<li class="toc-entry toc-h3"><a href="#siren"> Siren</a></li>
+<li class="toc-entry toc-h3"><a href="#sun"> Sun</a></li>
+<li class="toc-entry toc-h3"><a href="#switch"> Switch</a></li>
+<li class="toc-entry toc-h3"><a href="#tag"> Tags</a></li>
+<li class="toc-entry toc-h3"><a href="#temperature"> Temperature</a></li>
+<li class="toc-entry toc-h3"><a href="#text"> Text</a></li>
+<li class="toc-entry toc-h3"><a href="#timer"> Timer</a></li>
+<li class="toc-entry toc-h3"><a href="#timer_list"> Timer list</a></li>
+<li class="toc-entry toc-h3"><a href="#todo"> To-do list</a></li>
+<li class="toc-entry toc-h3"><a href="#update"> Update</a></li>
+<li class="toc-entry toc-h3"><a href="#vacuum"> Vacuum</a></li>
+<li class="toc-entry toc-h3"><a href="#valve"> Valve</a></li>
+<li class="toc-entry toc-h3"><a href="#vibration"> Vibration</a></li>
+<li class="toc-entry toc-h3"><a href="#water_heater"> Water heater</a></li>
+<li class="toc-entry toc-h3"><a href="#webostv"> LG webOS TV</a></li>
+<li class="toc-entry toc-h3"><a href="#window"> Window</a></li>
+<li class="toc-entry toc-h3"><a href="#zone"> Zone</a></li>
+<li class="toc-entry toc-h3"><a href="#zwave_js"> Z-Wave</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

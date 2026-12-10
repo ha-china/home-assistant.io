@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: User-Stories | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/user-stories/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[使用 NodeMCU 和 Home Assistant 打造洗衣房传感器]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/08/03/laundry-automation-update/"/>
+    <updated>2016-08-03T17:22:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/08/03/laundry-automation-update</id>
+    <content type="html"><![CDATA[<p><em>这是 Home Assistant 用户兼贡献者 <a href="https://github.com/nkgilley">Nolan Gilley</a> 的客座文章。</em></p>
+<p>今天我将向你展示如何使用 Home Assistant、一块 NodeMCU（ESP8266）和两个加速度计来自动化我们的洗衣房。这是对<a href="/home-assistant/blog/2015/08/26/laundry-automation-with-moteino-mqtt-and-home-assistant/">一篇旧文章</a>的重写，当时我使用 Moteino 和 Raspberry Pi 实现了同样的功能。而这个版本只需要一块 NodeMCU。</p>
+<p>我们有一台较旧的洗衣机和烘干机，它们在任何洗涤程序完成时都没有任何形式的通知。Home Assistant 显然是解决方案，我只需要为洗衣机和烘干机创建传感器。我尝试过使用声音传感器，但发现它们不可靠。最终我在每台电器的背面安装了一个加速度计。我还在洗衣机和烘干机的门上安装了磁簧开关，用于检测门是开着还是关着。我将加速度计和磁簧开关连接到一块 NodeMCU 上，它会把数据转发到我的 MQTT 服务器。</p>
+<p class='img'>
+  <img src='/home-assistant/images/blog/2016-07-laundry-automation/block-diagram.png' />
+  电路原理框图
+</p>
+<!--more-->
+<p>在每台电器运行时从加速度计采集了一些样本数据后，我决定将数据绘制成图，以帮助确定设备运行或停止的合适阈值。我必须这样做才能获得精确的范围，以免烘干机传感器被洗衣机误触发，反之亦然。在下面的图表中，你可以看到连接到烘干机的加速度计在各个方向上的加速度。很容易看出烘干机何时在运行。我对洗衣机的加速度计使用了同样的方法。</p>
+<p class='img'>
+  <img src='/home-assistant/images/blog/2016-07-laundry-automation/data-graph.png' />
+  显示加速度计数据的图表
+</p>
+<p>接下来就是将所有东西与 Home Assistant 集成。我能够使用 <a href="/home-assistant/integrations/mqtt/">MQTT 组件</a>从 Moteino 读取洗衣机和烘干机的状态，并在 Home Assistant 中显示。</p>
+<p class='img'>
+  <img src='/home-assistant/images/blog/2016-07-laundry-automation/screenshot-ha.png' />
+  Home Assistant 中烘干机和洗衣机的状态
+</p>
+<p>接着我编写了<a href="/home-assistant/integrations/script/">脚本</a>，每当洗衣机或烘干机完成一次洗涤时就会运行。这是由<a href="/home-assistant/getting-started/automation/">自动化组件</a>触发的。当洗衣完成时，我会让家里的灯光变红，并<a href="/home-assistant/integrations/joaoapps_join">通过 Join 通知我</a>。一旦门被打开、衣物被取出，另一个脚本就会运行，将灯光恢复为正常。到目前为止，它一直非常有用且非常可靠。</p>
+<p class='img'>
+  <a href='/home-assistant/images/blog/2016-07-laundry-automation/protoboard.jpg'>
+    <img src='/home-assistant/images/blog/2016-07-laundry-automation/protoboard.jpg' />
+  </a>
+  连接到 MPU-6050 加速度计的 NodeMCU。
+</p>
+<p>所用材料：</p>
+<ul>
+<li><a href="https://www.amazon.com/dp/B010O1G1ES">NodeMCU</a></li>
+<li><a href="https://www.amazon.com/dp/B008BOPN40">2 个加速度计</a></li>
+<li><a href="https://www.amazon.com/dp/B01IU7NWMM">2 个磁簧开关</a></li>
+</ul>
+<p><a href="https://github.com/nkgilley/nodemcu-laundry/blob/master/nodemcu-laundry.ino">NodeMCU 的 Sketch 可在此处获取。</a></p>
+<p>Home Assistant 配置：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">mqtt</span><span class="pi">:</span>
+  <span class="na">broker</span><span class="pi">:</span> <span class="s">192.168.1.100</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="m">1883</span>
+  <span class="na">keepalive</span><span class="pi">:</span> <span class="m">60</span>
+  <span class="na">qos</span><span class="pi">:</span> <span class="m">0</span>
+
+<span class="na">sensor</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">mqtt</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Dryer</span><span class="nv"> </span><span class="s">Status"</span>
+    <span class="na">state_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">sensor/dryer"</span>
+    <span class="na">unit_of_measurement</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">mqtt</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Washer</span><span class="nv"> </span><span class="s">Status"</span>
+    <span class="na">state_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">sensor/washer"</span>
+    <span class="na">unit_of_measurement</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+
+<span class="na">automation</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Washer</span><span class="nv"> </span><span class="s">complete"</span>
+    <span class="na">trigger</span><span class="pi">:</span>
+      <span class="na">platform</span><span class="pi">:</span> <span class="s">state</span>
+      <span class="na">entity_id</span><span class="pi">:</span> <span class="s">sensor.washer_status</span>
+      <span class="na">from</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Running"</span>
+      <span class="na">to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Complete"</span>
+    <span class="na">action</span><span class="pi">:</span>
+      <span class="na">service</span><span class="pi">:</span> <span class="s">script.turn_on</span>
+      <span class="na">target</span><span class="pi">:</span>
+        <span class="na">entity_id</span><span class="pi">:</span> <span class="s">script.washer_complete</span>
+
+  <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Washer</span><span class="nv"> </span><span class="s">emptied"</span>
+    <span class="na">trigger</span><span class="pi">:</span>
+      <span class="na">platform</span><span class="pi">:</span> <span class="s">state</span>
+      <span class="na">entity_id</span><span class="pi">:</span> <span class="s">sensor.washer_status</span>
+      <span class="na">from</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Complete"</span>
+      <span class="na">to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Empty"</span>
+    <span class="na">action</span><span class="pi">:</span>
+      <span class="na">service</span><span class="pi">:</span> <span class="s">scene.turn_on</span>
+      <span class="na">target</span><span class="pi">:</span>
+        <span class="na">entity_id</span><span class="pi">:</span> <span class="s">scene.normal</span>
+
+<span class="na">script</span><span class="pi">:</span>
+  <span class="na">washer_complete</span><span class="pi">:</span>
+    <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Washer</span><span class="nv"> </span><span class="s">Complete"</span>
+    <span class="na">sequence</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Join</span><span class="nv"> </span><span class="s">Notification"</span>
+        <span class="na">service</span><span class="pi">:</span> <span class="s">notify.join</span>
+        <span class="na">data</span><span class="pi">:</span>
+          <span class="na">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">The</span><span class="nv"> </span><span class="s">washing</span><span class="nv"> </span><span class="s">machine</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">finished</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">cycle,</span><span class="nv"> </span><span class="s">please</span><span class="nv"> </span><span class="s">empty</span><span class="nv"> </span><span class="s">it!"</span>
+      <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Living</span><span class="nv"> </span><span class="s">Room</span><span class="nv"> </span><span class="s">Lights</span><span class="nv"> </span><span class="s">Blue"</span>
+        <span class="na">service</span><span class="pi">:</span> <span class="s">scene.turn_on</span>
+        <span class="na">target</span><span class="pi">:</span>
+          <span class="na">entity_id</span><span class="pi">:</span> <span class="s">scene.blue</span>
+</code></pre></div></div>
+<p>所用资源：</p>
+<ul>
+<li><a href="http://www.instructables.com/id/Uber-Home-Automation-w-Arduino-Pi/step13/Washer-Dryer-Smartifier-Water-Leak-Sensor/">Arduino 代码的灵感与帮助</a></li>
+</ul>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[洗衣自动化：洞察与通知]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2015/08/26/laundry-automation-with-moteino-mqtt-and-home-assistant/"/>
+    <updated>2015-08-26T15:12:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2015/08/26/laundry-automation-with-moteino-mqtt-and-home-assistant</id>
+    <content type="html"><![CDATA[<p><em>这是一篇由 Home Assistant 用户及贡献者 <a href="https://github.com/nkgilley">Nolan Gilley</a> 撰写的客座文章。</em></p>
+<p>在我们家，洗衣服这件事已经困扰我们相当长一段时间了。我们的洗衣机和烘干机都没有蜂鸣器，这导致衣物常常被遗忘，进而变成需要重新清洗的臭烘烘的一团。我决定用一些廉价的电子元件自己来监控洗衣机和烘干机，以此打造一个解决方案。</p>
+<p>作为 Home Assistant 的忠实用户，我认为它是管理界面和通知系统的完美应用。现在我只差一种监控洗衣机和烘干机的方法。我尝试过使用声音传感器，但发现它们不可靠。最终我选择在每台电器的背面安装一个加速度计。我还在洗衣机和烘干机的门上加了磁簧开关，用来检测门是开着还是关着。我把加速度计和磁簧开关连接到一个 <a href="https://lowpowerlab.com/moteino/">Moteino</a> 上，这是一款带有射频收发器的 Arduino 兼容板。Moteino 可以执行逻辑来判断电器处于哪种状态，并通过无线方式将这些数据传给另一个通过串口连接到我的 Raspberry Pi 的 Moteino。Raspberry Pi 读取串口数据，并通过 MQTT 转发出去供 Home Assistant 使用。这很棒，因为我不必在 Raspberry Pi 上运行 Home Assistant。我可以把它运行在一台更快的机器上，并将 <a href="/home-assistant/integrations/mqtt/">MQTT 组件</a> 指向我的 Raspberry Pi。</p>
+<p>在每台电器运行期间采集了一些加速度计样本数据后，我决定把数据绘制成图，以帮助确定设备处于运行还是关闭状态时的合适阈值。我必须这样做才能得到精确的范围，从而避免烘干机传感器被洗衣机误触发，反之亦然。在下面的图表中，你可以看到连接到洗衣机的加速度计在 x 方向上的加速度。在这里很容易看出洗衣机何时在运行。我对烘干机的加速度计也采用了同样的方法。</p>
+<p class='img'>
+  <a href='/home-assistant/images/blog/2015-08-laundry-automation/data-graph.png'>
+    <img src='/home-assistant/images/blog/2015-08-laundry-automation/data-graph.png' />
+  </a>
+  显示加速度计数据的图表
+</p>
+<!--more-->
+<p>接下来就只是把所有东西与 Home Assistant 集成起来的问题了。我能够使用 <a href="/home-assistant/integrations/mqtt/">MQTT 组件</a> 从 Moteino 读取洗衣机和烘干机的状态，并在 Home Assistant 中显示出来。</p>
+<p class='img'>
+  <img src='/home-assistant/images/blog/2015-08-laundry-automation/screenshot-ha.png' />
+  Home Assistant 中烘干机和洗衣机的状态
+</p>
+<p>接着我编写了 <a href="/home-assistant/integrations/script/">脚本</a>，每当洗衣机或烘干机完成一次洗涤周期时就会运行。这由 <a href="/home-assistant/getting-started/automation/">自动化组件</a> 触发。当洗衣完成时，我会让屋里的灯变成红色，并<a href="/home-assistant/integrations/pushbullet">通过 PushBullet 通知我</a>。一旦衣物得到处理，另一个脚本就会运行，把灯光恢复正常。到目前为止，它非常有用，也非常可靠。</p>
+<p class='img'>
+  <a href='/home-assistant/images/blog/2015-08-laundry-automation/moteino-and-sensors.jpg'>
+    <img src='/home-assistant/images/blog/2015-08-laundry-automation/moteino-and-sensors.jpg' />
+  </a>
+  左上：磁簧开关。左下：Moteino。右：加速度计。
+</p>
+<p>使用的材料：</p>
+<ul>
+<li><a href="https://lowpowerlab.com/moteino/">Moteino</a></li>
+<li><a href="https://www.amazon.com/dp/B008BOPN40">2 个加速度计</a></li>
+<li><a href="https://www.amazon.com/dp/B01IU7NWMM">2 个磁簧开关</a></li>
+<li><a href="/home-assistant/">Home Assistant</a></li>
+</ul>
+<p><a href="https://codebender.cc/sketch:144743">Moteino 的草图可在此处获取。</a></p>
+<p>Home Assistant 配置：</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon='mdi:information-outline'></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>此处的自动化和脚本语法使用的是已弃用且不再支持的格式。</p>
+  </div>
+</div>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">mqtt</span><span class="pi">:</span>
+  <span class="na">broker</span><span class="pi">:</span> <span class="s">192.168.1.100</span>
+  <span class="na">port</span><span class="pi">:</span> <span class="m">1883</span>
+  <span class="na">keepalive</span><span class="pi">:</span> <span class="m">60</span>
+  <span class="na">qos</span><span class="pi">:</span> <span class="m">0</span>
+
+<span class="na">sensor</span><span class="pi">:</span>
+  <span class="na">platform</span><span class="pi">:</span> <span class="s">mqtt</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Dryer</span><span class="nv"> </span><span class="s">Status"</span>
+  <span class="na">state_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">sensor/dryer"</span>
+  <span class="na">unit_of_measurement</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+
+<span class="na">sensor 2</span><span class="pi">:</span>
+  <span class="na">platform</span><span class="pi">:</span> <span class="s">mqtt</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Washer</span><span class="nv"> </span><span class="s">Status"</span>
+  <span class="na">state_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">sensor/washer"</span>
+  <span class="na">unit_of_measurement</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+
+<span class="na">automation</span><span class="pi">:</span>
+  <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Dryer</span><span class="nv"> </span><span class="s">complete"</span>
+
+  <span class="na">platform</span><span class="pi">:</span> <span class="s">state</span>
+  <span class="na">state_entity_id</span><span class="pi">:</span> <span class="s">sensor.dryer_status</span>
+  <span class="na">state_from</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Running"</span>
+  <span class="na">state_to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Complete"</span>
+
+  <span class="na">execute_service</span><span class="pi">:</span> <span class="s">script.turn_on</span>
+  <span class="na">service_entity_id</span><span class="pi">:</span> <span class="s">script.dryer_complete</span>
+
+<span class="na">automation 2</span><span class="pi">:</span>
+  <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Dryer</span><span class="nv"> </span><span class="s">emptied"</span>
+
+  <span class="na">platform</span><span class="pi">:</span> <span class="s">state</span>
+  <span class="na">state_entity_id</span><span class="pi">:</span> <span class="s">sensor.dryer_status</span>
+  <span class="na">state_from</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Complete"</span>
+  <span class="na">state_to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Empty"</span>
+
+  <span class="na">execute_service</span><span class="pi">:</span> <span class="s">script.turn_on</span>
+  <span class="na">service_entity_id</span><span class="pi">:</span> <span class="s">script.dryer_cleared</span>
+
+<span class="na">script</span><span class="pi">:</span>
+  <span class="na">dryer_complete</span><span class="pi">:</span>
+    <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Dryer</span><span class="nv"> </span><span class="s">Complete</span><span class="nv"> </span><span class="s">Script"</span>
+    <span class="na">sequence</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Pushbullet</span><span class="nv"> </span><span class="s">Notification"</span>
+        <span class="na">execute_service</span><span class="pi">:</span> <span class="s">notify.notify</span>
+        <span class="na">service_data</span><span class="pi">:</span>
+          <span class="na">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">The</span><span class="nv"> </span><span class="s">dryer</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">finished</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">cycle,</span><span class="nv"> </span><span class="s">please</span><span class="nv"> </span><span class="s">empty</span><span class="nv"> </span><span class="s">it!"</span>
+      <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Living</span><span class="nv"> </span><span class="s">Room</span><span class="nv"> </span><span class="s">Lights</span><span class="nv"> </span><span class="s">Red"</span>
+        <span class="na">execute_service</span><span class="pi">:</span> <span class="s">scene.turn_on</span>
+        <span class="na">service_data</span><span class="pi">:</span>
+          <span class="na">entity_id</span><span class="pi">:</span> <span class="s">scene.red</span>
+      <span class="pi">-</span> <span class="na">delay</span><span class="pi">:</span>
+          <span class="na">seconds</span><span class="pi">:</span> <span class="m">1</span>
+      <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Living</span><span class="nv"> </span><span class="s">Room</span><span class="nv"> </span><span class="s">Lights</span><span class="nv"> </span><span class="s">Off"</span>
+        <span class="na">execute_service</span><span class="pi">:</span> <span class="s">light.turn_off</span>
+        <span class="na">service_data</span><span class="pi">:</span>
+          <span class="na">entity_id</span><span class="pi">:</span> <span class="s">group.living_room</span>
+      <span class="pi">-</span> <span class="na">delay</span><span class="pi">:</span>
+          <span class="na">seconds</span><span class="pi">:</span> <span class="m">1</span>
+      <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Living</span><span class="nv"> </span><span class="s">Room</span><span class="nv"> </span><span class="s">Lights</span><span class="nv"> </span><span class="s">Red"</span>
+        <span class="na">execute_service</span><span class="pi">:</span> <span class="s">scene.turn_on</span>
+        <span class="na">service_data</span><span class="pi">:</span>
+          <span class="na">entity_id</span><span class="pi">:</span> <span class="s">scene.red</span>
+
+  <span class="na">dryer_cleared</span><span class="pi">:</span>
+    <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Dryer</span><span class="nv"> </span><span class="s">Cleared</span><span class="nv"> </span><span class="s">Script"</span>
+    <span class="na">sequence</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Living</span><span class="nv"> </span><span class="s">Room</span><span class="nv"> </span><span class="s">Lights</span><span class="nv"> </span><span class="s">Off"</span>
+        <span class="na">execute_service</span><span class="pi">:</span> <span class="s">light.turn_off</span>
+        <span class="na">service_data</span><span class="pi">:</span>
+          <span class="na">entity_id</span><span class="pi">:</span> <span class="s">group.living_room</span>
+      <span class="pi">-</span> <span class="na">delay</span><span class="pi">:</span>
+          <span class="na">seconds</span><span class="pi">:</span> <span class="m">1</span>
+      <span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Living</span><span class="nv"> </span><span class="s">Room</span><span class="nv"> </span><span class="s">Lights</span><span class="nv"> </span><span class="s">Normal"</span>
+        <span class="na">execute_service</span><span class="pi">:</span> <span class="s">scene.turn_on</span>
+        <span class="na">service_data</span><span class="pi">:</span>
+          <span class="na">entity_id</span><span class="pi">:</span> <span class="s">scene.normal</span>
+</code></pre></div></div>
+<p>使用的资源：</p>
+<ul>
+<li><a href="http://www.instructables.com/id/Uber-Home-Automation-w-Arduino-Pi/step13/Washer-Dryer-Smartifier-Water-Leak-Sensor/">Arduino 代码的灵感与帮助</a></li>
+<li><a href="https://github.com/LowPowerLab/RFM69/">Moteino 代码</a></li>
+</ul>
+]]></content>
+  </entry>
+  
+</feed>

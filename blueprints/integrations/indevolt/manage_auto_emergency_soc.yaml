@@ -1,0 +1,45 @@
+blueprint:
+  name: 电池管理（基于天气的紧急 SOC）
+  description: 根据即将到来的最低温度并按照建议设置紧急 SOC
+  domain: automation
+  input:
+    upcoming_low_temp:
+      name: 即将到来的最低温度
+      description: 表示最低温度（今天/明天）的传感器或 input_number
+      selector:
+        entity:
+          domain:
+            - sensor
+            - input_number
+
+    soc_target:
+      name: SOC 目标实体
+      selector:
+        entity:
+          domain: number
+
+trigger:
+  - platform: state
+    entity_id: !input upcoming_low_temp
+
+condition: []
+
+action:
+  - variables:
+      min_temp: "{{ states(!input upcoming_low_temp) | float(0) }}"
+      new_soc: >-
+        {% if min_temp < 0 %}
+          50
+        {% elif min_temp < 5 %}
+          30
+        {% else %}
+          10
+        {% endif %}
+
+  - service: number.set_value
+    target:
+      entity_id: !input soc_target
+    data:
+      value: "{{ new_soc }}"
+
+mode: single

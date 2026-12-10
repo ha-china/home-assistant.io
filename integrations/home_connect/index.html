@@ -1,0 +1,4322 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Home Connect - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="在 Home Assistant 中设置 Home Connect 集成的说明。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/home_connect/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Home Connect">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/home_connect/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="在 Home Assistant 中设置 Home Connect 集成的说明。">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fhome_connect%2F">
+
+
+
+<meta property="og:image:installs" content="5.5%">
+
+
+<meta property="og:image:codeowners" content="@DavidMStraub, @Diegorro98, @MartinHjelmare">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Home Connect">
+<meta name="twitter:description" content="在 Home Assistant 中设置 Home Connect 集成的说明。">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fhome_connect%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF">使用场景</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E8%AE%BE%E5%A4%87">支持的设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6">前提条件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E5%8A%9F%E8%83%BD">支持的功能</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8">二进制传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8C%89%E9%92%AE">按钮</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A9%BA%E8%B0%83climate">空调（Climate）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%A3%8E%E6%89%87">风扇</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AF%E5%85%89">灯光</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%95%B0%E5%AD%97number">数字（Number）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%80%89%E6%8B%A9select">选择（Select）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8sensor">传感器（Sensor）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%85%B3switch">开关（Switch）</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A4%BA%E4%BE%8B">自动化示例</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%BD%93%E7%94%B5%E5%99%A8%E7%BB%93%E6%9D%9F%E7%A8%8B%E5%BA%8F%E6%97%B6%E5%8F%91%E9%80%81%E9%80%9A%E7%9F%A5">当电器结束程序时发送通知</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%9C%A8%E7%94%B5%E4%BB%B7%E4%BE%BF%E5%AE%9C%E6%97%B6%E5%90%AF%E5%8A%A8%E7%A8%8B%E5%BA%8F">在电价便宜时启动程序</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0">数据更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6">已知限制</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%88%91%E6%97%A0%E6%B3%95%E9%85%8D%E7%BD%AE-home-connect-%E9%9B%86%E6%88%90">我无法配置 Home Connect 集成</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BD%93%E5%89%8D%E7%A8%8B%E5%BA%8F%E5%92%8C%E5%B7%B2%E9%80%89%E7%A8%8B%E5%BA%8F%E5%AE%9E%E4%BD%93%E7%BC%BA%E5%B0%91%E9%80%89%E9%A1%B9">“当前程序”和“已选程序”实体缺少选项</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E7%9A%84%E5%AE%9E%E4%BD%93%E4%B8%8D%E5%8F%AF%E7%94%A8">设备的实体不可用</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Home Connect",
+            "item": "https://www.hasscn.top/home-assistant/integrations/home_connect/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        Home Connect
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p><strong>Home Connect</strong> <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 集成允许用户通过<a rel="external nofollow" target="_blank" href="https://developer.home-connect.com">官方云 API</a> 接入支持 Bosch 和 Siemens Home Connect 标准的家用电器。</p>
+<h2>使用场景 <a class="title-link" name="" href="#"></a>
+</h2>
+<ul>
+<li>监控家电的多个传感器，并基于这些传感器触发自动化。</li>
+<li>从仪表盘启动家电上的程序。</li>
+<li>监控家电的程序状态。</li>
+<li>控制家电的灯光。</li>
+<li>调整家电设置。</li>
+</ul>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>请注意，支持哪些功能取决于家电本身以及 API 权限。</p>
+  </div>
+</div>
+<h2>支持的设备 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>你可以在 <a rel="external nofollow" target="_blank" href="https://www.home-connect.com/global/smart-home-appliances">Home Connect 网站</a>上找到有关支持设备的信息。</p>
+<h2>前提条件 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<ol>
+<li>访问 <a rel="external nofollow" target="_blank" href="https://developer.home-connect.com">https://developer.home-connect.com</a> 并注册开发者账户。</li>
+<li>在注册过程中，在“Default Home Connect User Account for Testing”下输入你用于 Bosch/Siemens 原 Home Connect 应用的登录邮箱。</li>
+<li>前往 <a rel="external nofollow" target="_blank" href="https://developer.home-connect.com/applications">Applications</a> 页面并选择 <a rel="external nofollow" target="_blank" href="https://developer.home-connect.com/application/add">Register Application</a>：</li>
+</ol>
+<ul>
+<li>Application ID：Home Assistant（或任何对你有意义的名称）</li>
+<li>OAuth Flow：Authorization Code Grant Flow</li>
+<li>Redirect URI：<code>https://my.home-assistant.io/redirect/oauth</code>
+</li>
+<li>前往 <code>https://my.home-assistant.io/</code> 并确保你的 Home Assistant URL 已在那里设置。例如：<code>http://homeassistant:8123/</code> 或 <code>http://homeassistant.local:8123</code>
+</li>
+</ul>
+<ol start="4">
+<li>成功后，你将被重定向到 <strong>Applications</strong> 页面。为你的应用选择 <strong>Details</strong>。记下 client ID 和 secret——下一步会用到它们。然后退出 Home Connect 开发者门户。</li>
+<li>在 Home Assistant 中，找到 Home Connect 集成并启动它。系统会提示你创建<a href="/home-assistant/integrations/application_credentials">应用凭据（Application Credential）</a>。除了上一步的 Client ID 和 Secret 之外，你还需要提供一个名称（可以是任意名称）。然后，按照 UI 中的步骤完成设置。</li>
+</ol>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<ul>
+<li>
+<p>要更新家电程序列表，你可以在家电开启时重新加载 Home Connect 集成。如果重新加载未触发重新初始化过程，请在家电开启时重启 Home Assistant。</p>
+</li>
+<li>
+<p>执行上述步骤后，请<a rel="external nofollow" target="_blank" href="https://developer.home-connect.com/user/logout">退出登录</a>你的 Home Connect 开发者账户。如果不这样做，下面的配置步骤将在 OAuth 认证期间失败，并显示消息 <code>“error”: “unauthorized_client”</code>。</p>
+</li>
+<li>
+<p>提供的 Home Connect 用户账户邮箱地址<strong>必须</strong>全部为小写；否则将导致认证失败。</p>
+</li>
+<li>
+<p>开发者门户中的所有更改需要 15 分钟才会生效。</p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>I have manually disabled My Home Assistant</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<p>如果你的安装中没有 <a href="/home-assistant/integrations/my">My Home Assistant</a>，
+你可以使用 <code>&lt;HOME_ASSISTANT_URL&gt;/auth/external/callback</code> 作为重定向 URI。</p>
+<p><code>&lt;HOME_ASSISTANT_URL&gt;</code> 必须与配置/认证过程中使用的 URL 相同。</p>
+<p>内部示例：<code>http://192.168.0.2:8123/auth/external/callback</code>、<code>http://homeassistant.local:8123/auth/external/callback</code>。”</p>
+</div>
+  </details>
+</div>
+<h2>配置 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>要将 Home Connect hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start?domain=home_connect" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/config_flow_start.svg"></a></p>
+<p>Home Connect 可以被 Home Assistant 自动发现。如果发现了一个实例，
+它将显示为 <strong>已发现</strong>。然后您就可以立即进行设置。</p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span><iconify-icon inline icon="mdi:cursor-hand"></iconify-icon> Manual configuration steps</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_1">
+<p>如果没有被自动发现，别担心！您可以设置一个
+手动集成条目：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><iconify-icon inline icon="mdi:devices"></iconify-icon> Settings &gt; Devices &amp; services</a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start?domain=home_connect" class="my" target="_blank"><iconify-icon inline icon="mdi:plus"></iconify-icon> Add Integration</a> 按钮。</p>
+</li>
+<li>
+<p>Search for <strong>Home Connect</strong> and select it.</p>
+</li>
+<li>
+<p>Follow the instructions on screen to complete the setup.</p>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<p>集成配置将要求输入上面创建的 <em>Client ID</em> 和 <em>Client Secret</em>。详情请参阅<a href="/home-assistant/integrations/application_credentials">应用凭据（Application Credentials）</a>。</p>
+<h2>支持的功能 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<ul>
+<li>
+<p>实体的可用性取决于家电类型，但家电可能不支持其类型下的所有实体。</p>
+</li>
+<li>
+<p>在所选或活动程序中可用之前，集成不会提供程序选项实体。</p>
+</li>
+<li>
+<p>有些家电在关闭时不报告数据，因此在加载后，相应的实体不会出现在 Home Connect 集成中，直到家电被开启。</p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<h3>二进制传感器 <a class="title-link" name="-5" href="#-5"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>List of binary sensors</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_1">
+<ul>
+<li>
+<strong>Connectivity</strong>：
+<ul>
+<li>
+<strong>描述</strong>：显示家电的连接状态。</li>
+<li>
+<strong>可用性</strong>：所有家电</li>
+</ul>
+</li>
+<li>
+<strong>Remote control</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示远程控制是否已启用。</li>
+<li>
+<strong>可用性</strong>：灶台、油烟机、烤箱、保温抽屉、洗碗机、洗衣机、干衣机、洗烘一体机</li>
+</ul>
+</li>
+<li>
+<strong>Remote start</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示是否可以远程启动程序。</li>
+<li>
+<strong>可用性</strong>：咖啡机、油烟机、烤箱、保温抽屉、洗碗机、洗衣机、干衣机、洗烘一体机</li>
+</ul>
+</li>
+<li>
+<strong>Local control</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示家电当前是否正被用户物理控制。</li>
+<li>
+<strong>可用性</strong>：咖啡机、灶台、油烟机、烤箱、保温抽屉、洗衣机、干衣机、洗烘一体机</li>
+</ul>
+</li>
+<li>
+<strong>Bottle cooler door</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示奶瓶冷藏室门是否打开。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Common chiller door</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示公共冷藏室门是否打开。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Chiller door</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示冷藏室门是否打开。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Left chiller door</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示左侧冷藏室门是否打开。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Right chiller door</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示右侧冷藏室门是否打开。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Flex compartment door</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示 flex 冷藏室门是否打开。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱</li>
+</ul>
+</li>
+<li>
+<strong>Freezer door</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示冷冻室门是否打开。</li>
+<li>
+<strong>可用性</strong>：冷冻箱、冷藏冷冻箱</li>
+</ul>
+</li>
+<li>
+<strong>Refrigerator door</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示冰箱门是否打开。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Wine compartment door</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示酒柜室门是否打开。</li>
+<li>
+<strong>可用性</strong>：酒柜</li>
+</ul>
+</li>
+<li>
+<strong>Battery charging state</strong>：
+<ul>
+<li>
+<strong>描述</strong>：描述家电是在充电还是放电。</li>
+<li>
+<strong>可用性</strong>：清洁机器人</li>
+</ul>
+</li>
+<li>
+<strong>Charging connection</strong>：
+<ul>
+<li>
+<strong>描述</strong>：指示家电是已连接还是已断开。</li>
+<li>
+<strong>可用性</strong>：清洁机器人</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h3>按钮 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>List of buttons</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_2">
+<ul>
+<li>
+<strong>Stop program</strong>：
+<ul>
+<li>
+<strong>描述</strong>：停止活动程序。</li>
+<li>
+<strong>可用性</strong>：所有带程序的家电</li>
+</ul>
+</li>
+<li>
+<strong>Pause program</strong>
+<ul>
+<li>
+<strong>描述</strong>：暂停活动程序。</li>
+<li>
+<strong>可用性</strong>：烤箱、清洁机器人、洗衣机、干衣机、洗烘一体机</li>
+</ul>
+</li>
+<li>
+<strong>Resume program</strong>
+<ul>
+<li>
+<strong>描述</strong>：恢复已暂停的程序。</li>
+<li>
+<strong>可用性</strong>：烤箱、清洁机器人、洗碗机、洗衣机、干衣机、洗烘一体机</li>
+</ul>
+</li>
+<li>
+<strong>Open door</strong>
+<ul>
+<li>
+<strong>描述</strong>：打开家电的门。</li>
+<li>
+<strong>可用性</strong>：烤箱、冷冻箱、冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Partial open door</strong>
+<ul>
+<li>
+<strong>描述</strong>：部分打开家电的门。</li>
+<li>
+<strong>可用性</strong>：烤箱</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h3>空调（Climate） <a class="title-link" name="climate" href="#climate"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>List of climate entities</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_3">
+<ul>
+<li>
+<strong>Air conditioner</strong>：
+<ul>
+<li>
+<strong>描述</strong>：控制空调设备。</li>
+<li>
+<strong>可用性</strong>：空调</li>
+<li>
+<strong>控制项</strong>：
+<ul>
+<li>目标温度</li>
+<li>活动程序：HVAC 模式 + 预设模式</li>
+<li>风速模式：风扇速度</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h3>风扇 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>List of fan entities</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_4">
+<ul>
+<li>
+<strong>Air conditioner</strong>：
+<ul>
+<li>
+<strong>描述</strong>：控制空调设备的风扇速度。</li>
+<li>
+<strong>可用性</strong>：空调</li>
+<li>
+<strong>控制项</strong>：风扇速度百分比、风扇速度模式</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h3>灯光 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>List of light entities</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_5">
+<ul>
+<li>
+<strong>Internal light</strong>：
+<ul>
+<li>
+<strong>描述</strong>：控制制冷设备的内部灯光。</li>
+<li>
+<strong>可用性</strong>：冷冻箱、冷藏冷冻箱、冰箱、酒柜</li>
+<li>
+<strong>控制项</strong>：开/关、亮度</li>
+</ul>
+</li>
+<li>
+<strong>External light</strong>：
+<ul>
+<li>
+<strong>描述</strong>：控制制冷设备的外部灯光。</li>
+<li>
+<strong>可用性</strong>：冷冻箱、冷藏冷冻箱、冰箱、酒柜</li>
+<li>
+<strong>控制项</strong>：开/关、亮度</li>
+</ul>
+</li>
+<li>
+<strong>Functional light</strong>：
+<ul>
+<li>
+<strong>描述</strong>：控制油烟机的功能照明。</li>
+<li>
+<strong>可用性</strong>：油烟机</li>
+<li>
+<strong>控制项</strong>：开/关、亮度</li>
+</ul>
+</li>
+<li>
+<strong>Ambient light</strong>：
+<ul>
+<li>
+<strong>描述</strong>：控制家电的环境照明。</li>
+<li>
+<strong>可用性</strong>：油烟机、洗碗机</li>
+<li>
+<strong>控制项</strong>：开/关、亮度、HSV、RGB</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h3>数字（Number） <a class="title-link" name="number" href="#number"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>List of number entities</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_6">
+<h4>设置 <a class="title-link" name="-9" href="#-9"></a>
+</h4>
+<ul>
+<li>
+<strong>Alarm clock</strong>
+<ul>
+<li>
+<strong>描述</strong>：设置闹钟。</li>
+<li>
+<strong>可用性</strong>：灶台、烤箱</li>
+</ul>
+</li>
+<li>
+<strong>Refrigerator setpoint temperature</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置冰箱温度。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Freezer setpoint temperature</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置冷冻室温度。</li>
+<li>
+<strong>可用性</strong>：冷冻箱、冷藏冷冻箱</li>
+</ul>
+</li>
+<li>
+<strong>Bottle cooler setpoint temperature</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置奶瓶冷藏室温度。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Chiller setpoint temperature</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置冷藏室温度。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Left Chiller setpoint temperature</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置左侧冷藏室温度。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Right Chiller setpoint temperature</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置右侧冷藏室温度。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻箱、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>Wine compartment setpoint temperature</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置酒柜室温度。</li>
+<li>
+<strong>可用性</strong>：酒柜</li>
+</ul>
+</li>
+<li>
+<strong>Wine compartment 2 setpoint temperature</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置第二个酒柜室温度。</li>
+<li>
+<strong>可用性</strong>：酒柜</li>
+</ul>
+</li>
+<li>
+<strong>Wine compartment 3 setpoint temperature</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置第三个酒柜室温度。</li>
+<li>
+<strong>可用性</strong>：酒柜</li>
+</ul>
+</li>
+<li>
+<strong>Color temperature percent</strong>：
+<ul>
+<li>
+<strong>描述</strong>：以百分比设置功能照明的色温（暖光：0 %，冷光：100 %）。要使用它，必须将色温选择实体设置为 <code>custom</code>。</li>
+<li>
+<strong>可用性</strong>：油烟机</li>
+</ul>
+</li>
+<li>
+<strong>i-Dos 1 Base Level</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置 i-Dos 内容 1 的基础投放量。</li>
+<li>
+<strong>可用性</strong>：洗衣机、洗烘一体机</li>
+</ul>
+</li>
+<li>
+<strong>i-Dos 2 Base Level</strong>：
+<ul>
+<li>
+<strong>描述</strong>：设置 i-Dos 内容 2 的基础投放量。</li>
+<li>
+<strong>可用性</strong>：洗衣机、洗烘一体机</li>
+</ul>
+</li>
+</ul>
+<h4>程序选项 <a class="title-link" name="-10" href="#-10"></a>
+</h4>
+<ul>
+<li>
+<strong>Duration</strong>：
+<ul>
+<li>
+<strong>描述</strong>：定义程序的运行时间。之后，家电将停止。</li>
+<li>
+<strong>可用性</strong>：烤箱</li>
+</ul>
+</li>
+<li>
+<strong>Start in relative</strong>：
+<ul>
+<li>
+<strong>描述</strong>：定义程序应何时启动，以从现在起的秒数表示。</li>
+<li>
+<strong>可用性</strong>：烤箱、洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>Finish in relative</strong>：
+<ul>
+<li>
+<strong>描述</strong>：定义程序应何时结束，以从现在起的秒数表示。</li>
+<li>
+<strong>可用性</strong>：干衣机、洗衣机、洗烘一体机</li>
+</ul>
+</li>
+<li>
+<strong>Fill quantity</strong>：
+<ul>
+<li>
+<strong>描述</strong>：描述咖啡机程序中使用的水量（毫升）。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>Setpoint temperature</strong>（烤箱）：
+<ul>
+<li>
+<strong>描述</strong>：定义目标腔体温度，烤箱将保持该温度。</li>
+<li>
+<strong>可用性</strong>：烤箱</li>
+</ul>
+</li>
+<li>
+<strong>Setpoint temperature</strong>（空调）：
+<ul>
+<li>
+<strong>描述</strong>：定义目标温度，空调将保持该温度。</li>
+<li>
+<strong>可用性</strong>：空调</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h3>选择（Select） <a class="title-link" name="select" href="#select"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>List of select entities</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_8">
+<h4>程序 <a class="title-link" name="-11" href="#-11"></a>
+</h4>
+<ul>
+<li>
+<strong>Active program</strong>：
+<ul>
+<li>
+<strong>描述</strong>：表示家电的活动程序，选择一个选项将启动该程序。</li>
+<li>
+<strong>可用性</strong>：所有带程序的家电</li>
+</ul>
+</li>
+<li>
+<strong>Selected program</strong>：
+<ul>
+<li>
+<strong>描述</strong>：表示家电的所选程序，选择一个选项将选中该程序。</li>
+<li>
+<strong>可用性</strong>：所有带程序的家电</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>Program options</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_7">
+两个实体都可以使用这些选项，但这些选项的可用性取决于家电。
+<ul>
+<li>
+<strong>Clean all</strong>：<code>consumer_products_cleaning_robot_program_cleaning_clean_all</code>
+</li>
+<li>
+<strong>Clean map</strong>：<code>consumer_products_cleaning_robot_program_cleaning_clean_map</code>
+</li>
+<li>
+<strong>Go home</strong>：<code>consumer_products_cleaning_robot_program_basic_go_home</code>
+</li>
+<li>
+<strong>Ristretto</strong>：<code>consumer_products_coffee_maker_program_beverage_ristretto</code>
+</li>
+<li>
+<strong>Espresso</strong>：<code>consumer_products_coffee_maker_program_beverage_espresso</code>
+</li>
+<li>
+<strong>Espresso doppio</strong>：<code>consumer_products_coffee_maker_program_beverage_espresso_doppio</code>
+</li>
+<li>
+<strong>Coffee</strong>：<code>consumer_products_coffee_maker_program_beverage_coffee</code>
+</li>
+<li>
+<strong>Coffee pot</strong>：<code>consumer_products_coffee_maker_program_beverage_coffee_pot</code>
+</li>
+<li>
+<strong>XL coffee</strong>：<code>consumer_products_coffee_maker_program_beverage_x_l_coffee</code>
+</li>
+<li>
+<strong>Caffe grande</strong>：<code>consumer_products_coffee_maker_program_beverage_caffe_grande</code>
+</li>
+<li>
+<strong>Espresso macchiato</strong>：<code>consumer_products_coffee_maker_program_beverage_espresso_macchiato</code>
+</li>
+<li>
+<strong>Cappuccino</strong>：<code>consumer_products_coffee_maker_program_beverage_cappuccino</code>
+</li>
+<li>
+<strong>Latte macchiato</strong>：<code>consumer_products_coffee_maker_program_beverage_latte_macchiato</code>
+</li>
+<li>
+<strong>Caffe latte</strong>：<code>consumer_products_coffee_maker_program_beverage_caffe_latte</code>
+</li>
+<li>
+<strong>Milk froth</strong>：<code>consumer_products_coffee_maker_program_beverage_milk_froth</code>
+</li>
+<li>
+<strong>Warm milk</strong>：<code>consumer_products_coffee_maker_program_beverage_warm_milk</code>
+</li>
+<li>
+<strong>Kleiner brauner</strong>：<code>consumer_products_coffee_maker_program_coffee_world_kleiner_brauner</code>
+</li>
+<li>
+<strong>Grosser brauner</strong>：<code>consumer_products_coffee_maker_program_coffee_world_grosser_brauner</code>
+</li>
+<li>
+<strong>Verlaengerter</strong>：<code>consumer_products_coffee_maker_program_coffee_world_verlaengerter</code>
+</li>
+<li>
+<strong>Verlaengerter braun</strong>：<code>consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun</code>
+</li>
+<li>
+<strong>Wiener melange</strong>：<code>consumer_products_coffee_maker_program_coffee_world_wiener_melange</code>
+</li>
+<li>
+<strong>Flat white</strong>：<code>consumer_products_coffee_maker_program_coffee_world_flat_white</code>
+</li>
+<li>
+<strong>Cortado</strong>：<code>consumer_products_coffee_maker_program_coffee_world_cortado</code>
+</li>
+<li>
+<strong>Cafe cortado</strong>：<code>consumer_products_coffee_maker_program_coffee_world_cafe_cortado</code>
+</li>
+<li>
+<strong>Cold brew</strong>：<code>consumer_products_coffee_maker_program_coffee_world_cold_brew</code>
+</li>
+<li>
+<strong>Cold brew macchiato</strong>：<code>consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato</code>
+</li>
+<li>
+<strong>Cafe con leche</strong>：<code>consumer_products_coffee_maker_program_coffee_world_cafe_con_leche</code>
+</li>
+<li>
+<strong>Cafe au lait</strong>：<code>consumer_products_coffee_maker_program_coffee_world_cafe_au_lait</code>
+</li>
+<li>
+<strong>Doppio</strong>：<code>consumer_products_coffee_maker_program_coffee_world_doppio</code>
+</li>
+<li>
+<strong>Kaapi</strong>：<code>consumer_products_coffee_maker_program_coffee_world_kaapi</code>
+</li>
+<li>
+<strong>Koffie verkeerd</strong>：<code>consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd</code>
+</li>
+<li>
+<strong>Galao</strong>：<code>consumer_products_coffee_maker_program_coffee_world_galao</code>
+</li>
+<li>
+<strong>Garoto</strong>：<code>consumer_products_coffee_maker_program_coffee_world_garoto</code>
+</li>
+<li>
+<strong>Americano</strong>：<code>consumer_products_coffee_maker_program_coffee_world_americano</code>
+</li>
+<li>
+<strong>Red eye</strong>：<code>consumer_products_coffee_maker_program_coffee_world_red_eye</code>
+</li>
+<li>
+<strong>Slow brew</strong>：<code>consumer_products_coffee_maker_program_coffee_world_slow_brew</code>
+</li>
+<li>
+<strong>Black eye</strong>：<code>consumer_products_coffee_maker_program_coffee_world_black_eye</code>
+</li>
+<li>
+<strong>Dead eye</strong>：<code>consumer_products_coffee_maker_program_coffee_world_dead_eye</code>
+</li>
+<li>
+<strong>My coffee 1</strong>：<code>consumer_products_coffee_maker_program_my_coffee_my_coffee_1</code>
+</li>
+<li>
+<strong>My coffee 2</strong>：<code>consumer_products_coffee_maker_program_my_coffee_my_coffee_2</code>
+</li>
+<li>
+<strong>My coffee 3</strong>：<code>consumer_products_coffee_maker_program_my_coffee_my_coffee_3</code>
+</li>
+<li>
+<strong>My coffee 4</strong>：<code>consumer_products_coffee_maker_program_my_coffee_my_coffee_4</code>
+</li>
+<li>
+<strong>My coffee 5</strong>：<code>consumer_products_coffee_maker_program_my_coffee_my_coffee_5</code>
+</li>
+<li>
+<strong>My coffee 6</strong>：<code>consumer_products_coffee_maker_program_my_coffee_my_coffee_6</code>
+</li>
+<li>
+<strong>My coffee 7</strong>：<code>consumer_products_coffee_maker_program_my_coffee_my_coffee_7</code>
+</li>
+<li>
+<strong>My coffee 8</strong>：<code>consumer_products_coffee_maker_program_my_coffee_my_coffee_8</code>
+</li>
+<li>
+<strong>Hot water</strong>：<code>consumer_products_coffee_maker_program_beverage_hot_water</code>
+</li>
+<li>
+<strong>Appliance off rinsing</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing</code>
+</li>
+<li>
+<strong>Appliance on rinsing</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing</code>
+</li>
+<li>
+<strong>Auto clean</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_auto_clean</code>
+</li>
+<li>
+<strong>Auto descale</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_auto_descale</code>
+</li>
+<li>
+<strong>Calc’N’Clean</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean</code>
+</li>
+<li>
+<strong>Clean</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_clean</code>
+</li>
+<li>
+<strong>Clean brewing unit manually</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually</code>
+</li>
+<li>
+<strong>Clean brewing unit manually detailed</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed</code>
+</li>
+<li>
+<strong>Clean outlet manually</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually</code>
+</li>
+<li>
+<strong>Descale</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_descale</code>
+</li>
+<li>
+<strong>Frost protection</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_frost_protection</code>
+</li>
+<li>
+<strong>Remove water filter</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter</code>
+</li>
+<li>
+<strong>Replace water filter</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter</code>
+</li>
+<li>
+<strong>Rinse milk system</strong>：<code>consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system</code>
+</li>
+<li>
+<strong>Pre_rinse</strong>：<code>dishcare_dishwasher_program_pre_rinse</code>
+</li>
+<li>
+<strong>Auto 1</strong>：<code>dishcare_dishwasher_program_auto_1</code>
+</li>
+<li>
+<strong>Auto 2</strong>：<code>dishcare_dishwasher_program_auto_2</code>
+</li>
+<li>
+<strong>Auto 3</strong>：<code>dishcare_dishwasher_program_auto_3</code>
+</li>
+<li>
+<strong>Eco 50ºC</strong>：<code>dishcare_dishwasher_program_eco_50</code>
+</li>
+<li>
+<strong>Quick 45ºC</strong>：<code>dishcare_dishwasher_program_quick_45</code>
+</li>
+<li>
+<strong>Intensive 70ºC</strong>：<code>dishcare_dishwasher_program_intensiv_70</code>
+</li>
+<li>
+<strong>Normal 65ºC</strong>：<code>dishcare_dishwasher_program_normal_65</code>
+</li>
+<li>
+<strong>Glass 40ºC</strong>：<code>dishcare_dishwasher_program_glas_40</code>
+</li>
+<li>
+<strong>Glass care</strong>：<code>dishcare_dishwasher_program_glass_care</code>
+</li>
+<li>
+<strong>Glass shine</strong>：<code>dishcare_dishwasher_program_glass_shine</code>
+</li>
+<li>
+<strong>Night wash</strong>：<code>dishcare_dishwasher_program_night_wash</code>
+</li>
+<li>
+<strong>Quick 65ºC</strong>：<code>dishcare_dishwasher_program_quick_65</code>
+</li>
+<li>
+<strong>Quick D</strong>：<code>dishcare_dishwasher_program_quick_d</code>
+</li>
+<li>
+<strong>Normal 45ºC</strong>：<code>dishcare_dishwasher_program_normal_45</code>
+</li>
+<li>
+<strong>Intensive 45ºC</strong>：<code>dishcare_dishwasher_program_intensiv_45</code>
+</li>
+<li>
+<strong>Auto half load</strong>：<code>dishcare_dishwasher_program_auto_half_load</code>
+</li>
+<li>
+<strong>Intensive power</strong>：<code>dishcare_dishwasher_program_intensiv_power</code>
+</li>
+<li>
+<strong>Intensive fixed zone</strong>：<code>dishcare_dishwasher_program_intensive_fixed_zone</code>
+</li>
+<li>
+<strong>Magic daily</strong>：<code>dishcare_dishwasher_program_magic_daily</code>
+</li>
+<li>
+<strong>Super 60ºC</strong>：<code>dishcare_dishwasher_program_super_60</code>
+</li>
+<li>
+<strong>Kurz 60ºC</strong>：<code>dishcare_dishwasher_program_kurz_60</code>
+</li>
+<li>
+<strong>Intelligent</strong>：<code>dishcare_dishwasher_program_learning_dishwasher</code>
+</li>
+<li>
+<strong>Express sparkle 65ºC</strong>：<code>dishcare_dishwasher_program_express_sparkle_65</code>
+</li>
+<li>
+<strong>Machine care</strong>：<code>dishcare_dishwasher_program_machine_care</code>
+</li>
+<li>
+<strong>Max efficient</strong>：<code>dishcare_dishwasher_program_max_efficient</code>
+</li>
+<li>
+<strong>Steam fresh</strong>：<code>dishcare_dishwasher_program_steam_fresh</code>
+</li>
+<li>
+<strong>Maximum cleaning</strong>：<code>dishcare_dishwasher_program_maximum_cleaning</code>
+</li>
+<li>
+<strong>Mixed load</strong>：<code>dishcare_dishwasher_program_mixed_load</code>
+</li>
+<li>
+<strong>Active clean</strong>：<code>heating_ventilation_air_conditioning_air_conditioner_program_active_clean</code>
+</li>
+<li>
+<strong>Auto</strong>：<code>heating_ventilation_air_conditioning_air_conditioner_program_auto</code>
+</li>
+<li>
+<strong>Cool</strong>：<code>heating_ventilation_air_conditioning_air_conditioner_program_cool</code>
+</li>
+<li>
+<strong>Dry</strong>：<code>heating_ventilation_air_conditioning_air_conditioner_program_dry</code>
+</li>
+<li>
+<strong>Fan</strong>：<code>heating_ventilation_air_conditioning_air_conditioner_program_fan</code>
+</li>
+<li>
+<strong>Heat</strong>：<code>heating_ventilation_air_conditioning_air_conditioner_program_heat</code>
+</li>
+<li>
+<strong>Cotton</strong>：<code>laundry_care_dryer_program_cotton</code>
+</li>
+<li>
+<strong>Synthetic</strong>：<code>laundry_care_dryer_program_synthetic</code>
+</li>
+<li>
+<strong>Mix</strong>：<code>laundry_care_dryer_program_mix</code>
+</li>
+<li>
+<strong>Blankets</strong>：<code>laundry_care_dryer_program_blankets</code>
+</li>
+<li>
+<strong>Business shirts</strong>：<code>laundry_care_dryer_program_business_shirts</code>
+</li>
+<li>
+<strong>Down feathers</strong>：<code>laundry_care_dryer_program_down_feathers</code>
+</li>
+<li>
+<strong>Hygiene</strong>：<code>laundry_care_dryer_program_hygiene</code>
+</li>
+<li>
+<strong>Jeans</strong>：<code>laundry_care_dryer_program_jeans</code>
+</li>
+<li>
+<strong>Outdoor</strong>：<code>laundry_care_dryer_program_outdoor</code>
+</li>
+<li>
+<strong>Synthetic refresh</strong>：<code>laundry_care_dryer_program_synthetic_refresh</code>
+</li>
+<li>
+<strong>Towels</strong>：<code>laundry_care_dryer_program_towels</code>
+</li>
+<li>
+<strong>Delicates</strong>：<code>laundry_care_dryer_program_delicates</code>
+</li>
+<li>
+<strong>Super 40ºC</strong>：<code>laundry_care_dryer_program_super_40</code>
+</li>
+<li>
+<strong>Shirts 15ºC</strong>：<code>laundry_care_dryer_program_shirts_15</code>
+</li>
+<li>
+<strong>Pillow</strong>：<code>laundry_care_dryer_program_pillow</code>
+</li>
+<li>
+<strong>Anti shrink</strong>：<code>laundry_care_dryer_program_anti_shrink</code>
+</li>
+<li>
+<strong>My drying time</strong>：<code>laundry_care_dryer_program_my_time_my_drying_time</code>
+</li>
+<li>
+<strong>Cold (variable time)</strong>：<code>laundry_care_dryer_program_time_cold</code>
+</li>
+<li>
+<strong>Warm (variable time)</strong>：<code>laundry_care_dryer_program_time_warm</code>
+</li>
+<li>
+<strong>In basket</strong>：<code>laundry_care_dryer_program_in_basket</code>
+</li>
+<li>
+<strong>Cold (20 min)</strong>：<code>laundry_care_dryer_program_time_cold_fix_time_cold_20</code>
+</li>
+<li>
+<strong>Cold (30 min)</strong>：<code>laundry_care_dryer_program_time_cold_fix_time_cold_30</code>
+</li>
+<li>
+<strong>Cold (60 min)</strong>：<code>laundry_care_dryer_program_time_cold_fix_time_cold_60</code>
+</li>
+<li>
+<strong>Warm (30 min)</strong>：<code>laundry_care_dryer_program_time_warm_fix_time_warm_30</code>
+</li>
+<li>
+<strong>Warm (40 min)</strong>：<code>laundry_care_dryer_program_time_warm_fix_time_warm_40</code>
+</li>
+<li>
+<strong>Warm (60 min)</strong>：<code>laundry_care_dryer_program_time_warm_fix_time_warm_60</code>
+</li>
+<li>
+<strong>Dessous</strong>：<code>laundry_care_dryer_program_dessous</code>
+</li>
+<li>
+<strong>Air fluff</strong>：<code>laundry_care_dryer_program_time_cold_air_fluff</code>
+</li>
+<li>
+<strong>Bed linens</strong>：<code>laundry_care_dryer_program_bedlinens</code>
+</li>
+<li>
+<strong>Business shirts - Easy iron</strong>：<code>laundry_care_dryer_program_business_shirts_easy_iron</code>
+</li>
+<li>
+<strong>Cold refresh</strong>：<code>laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh</code>
+</li>
+<li>
+<strong>Cold refresh - 1 piece</strong>：<code>laundry_care_dryer_program_cold_refresh_1_piece</code>
+</li>
+<li>
+<strong>Cold refresh - 5 pieces</strong>：<code>laundry_care_dryer_program_cold_refresh_5_piece</code>
+</li>
+<li>
+<strong>Cold refresh - Business</strong>：<code>laundry_care_dryer_program_cold_refresh_business</code>
+</li>
+<li>
+<strong>Connected dry</strong>：<code>laundry_care_dryer_program_connected_dry</code>
+</li>
+<li>
+<strong>Cotton eco</strong>：<code>laundry_care_dryer_program_cotton_cotton_eco</code>
+</li>
+<li>
+<strong>Cotton eco 40/60ºC</strong>：<code>laundry_care_dryer_program_cotton_eco_4060</code>
+</li>
+<li>
+<strong>Depth care</strong>：<code>laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care</code>
+</li>
+<li>
+<strong>Easy care</strong>：<code>laundry_care_dryer_program_easy_care_easy_care</code>
+</li>
+<li>
+<strong>Quick care</strong>：<code>laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care</code>
+</li>
+<li>
+<strong>Sportswear</strong>：<code>laundry_care_dryer_program_outdoor_sportswear</code>
+</li>
+<li>
+<strong>Wool basket</strong>：<code>laundry_care_dryer_program_in_basket_wool_basket</code>
+</li>
+<li>
+<strong>Wool finish</strong>：<code>laundry_care_dryer_program_wool_finish</code>
+</li>
+<li>
+<strong>Automatic</strong>：<code>cooking_common_program_hood_automatic</code>
+</li>
+<li>
+<strong>Venting</strong>：<code>cooking_common_program_hood_venting</code>
+</li>
+<li>
+<strong>Delayed shut off</strong>：<code>cooking_common_program_hood_delayed_shut_off</code>
+</li>
+<li>
+<strong>Interval</strong>：<code>cooking_common_program_hood_interval</code>
+</li>
+<li>
+<strong>Frying sensor mode</strong>：<code>cooking_hob_program_frying_sensor_mode</code>
+</li>
+<li>
+<strong>Power level mode</strong>：<code>cooking_hob_program_power_level_mode</code>
+</li>
+<li>
+<strong>Power move mode</strong>：<code>cooking_hob_program_power_move_mode</code>
+</li>
+<li>
+<strong>2D hot air</strong>：<code>cooking_oven_program_heating_mode_2_d_hot_air</code>
+</li>
+<li>
+<strong>3D hot air</strong>：<code>cooking_oven_program_heating_mode_3_d_hot_air</code>
+</li>
+<li>
+<strong>Air fry</strong>：<code>cooking_oven_program_heating_mode_air_fry</code>
+</li>
+<li>
+<strong>Grill (large area)</strong>：<code>cooking_oven_program_heating_mode_grill_large_area</code>
+</li>
+<li>
+<strong>Full surface grill</strong>：<code>cooking_oven_program_heating_mode_full_surface_grill</code>
+</li>
+<li>
+<strong>Grill (small area)</strong>：<code>cooking_oven_program_heating_mode_grill_small_area</code>
+</li>
+<li>
+<strong>预热</strong>：<code>cooking_oven_program_heating_mode_pre_heating</code>
+</li>
+<li>
+<strong>热风</strong>：<code>cooking_oven_program_heating_mode_hot_air</code>
+</li>
+<li>
+<strong>热风节能</strong>：<code>cooking_oven_program_heating_mode_hot_air_eco</code>
+</li>
+<li>
+<strong>热风轻柔</strong>：<code>cooking_oven_program_heating_mode_hot_air_gentle</code>
+</li>
+<li>
+<strong>热风烧烤</strong>：<code>cooking_oven_program_heating_mode_hot_air_grilling</code>
+</li>
+<li>
+<strong>上下加热</strong>：<code>cooking_oven_program_heating_mode_top_bottom_heating</code>
+</li>
+<li>
+<strong>上下加热节能</strong>：<code>cooking_oven_program_heating_mode_top_bottom_heating_eco</code>
+</li>
+<li>
+<strong>底部加热</strong>：<code>cooking_oven_program_heating_mode_bottom_heating</code>
+</li>
+<li>
+<strong>面包烘焙</strong>：<code>cooking_oven_program_heating_mode_bread_baking</code>
+</li>
+<li>
+<strong>披萨模式</strong>：<code>cooking_oven_program_heating_mode_pizza_setting</code>
+</li>
+<li>
+<strong>慢烤</strong>：<code>cooking_oven_program_heating_mode_slow_cook</code>
+</li>
+<li>
+<strong>加强热</strong>：<code>cooking_oven_program_heating_mode_intensive_heat</code>
+</li>
+<li>
+<strong>保温</strong>：<code>cooking_oven_program_heating_mode_keep_warm</code>
+</li>
+<li>
+<strong>静置</strong>：<code>cooking_oven_program_heating_mode_let_rest</code>
+</li>
+<li>
+<strong>预热烤盘</strong>：<code>cooking_oven_program_heating_mode_preheat_ovenware</code>
+</li>
+<li>
+<strong>冷冻食品专用升温</strong>：<code>cooking_oven_program_heating_mode_frozen_heatup_special</code>
+</li>
+<li>
+<strong>干燥</strong>：<code>cooking_oven_program_heating_mode_desiccation</code>
+</li>
+<li>
+<strong>解冻</strong>：<code>cooking_oven_program_heating_mode_defrost</code>
+</li>
+<li>
+<strong>面团发酵</strong>（加热模式）：<code>cooking_oven_program_heating_mode_dough_proving</code>
+</li>
+<li>
+<strong>发酵</strong>：<code>cooking_oven_program_heating_mode_proof</code>
+</li>
+<li>
+<strong>热风 + 30 RH</strong>：<code>cooking_oven_program_heating_mode_hot_air_30_steam</code>
+</li>
+<li>
+<strong>热风 + 60 RH</strong>：<code>cooking_oven_program_heating_mode_hot_air_60_steam</code>
+</li>
+<li>
+<strong>热风 + 80 RH</strong>：<code>cooking_oven_program_heating_mode_hot_air_80_steam</code>
+</li>
+<li>
+<strong>热风 + 100 RH</strong>：<code>cooking_oven_program_heating_mode_hot_air_100_steam</code>
+</li>
+<li>
+<strong>安息日程序</strong>：<code>cooking_oven_program_heating_mode_sabbath_programme</code>
+</li>
+<li>
+<strong>90 瓦</strong>：<code>cooking_oven_program_microwave_90_watt</code>
+</li>
+<li>
+<strong>180 瓦</strong>：<code>cooking_oven_program_microwave_180_watt</code>
+</li>
+<li>
+<strong>360 瓦</strong>：<code>cooking_oven_program_microwave_360_watt</code>
+</li>
+<li>
+<strong>450 瓦</strong>：<code>cooking_oven_program_microwave_450_watt</code>
+</li>
+<li>
+<strong>600 瓦</strong>：<code>cooking_oven_program_microwave_600_watt</code>
+</li>
+<li>
+<strong>900 瓦</strong>：<code>cooking_oven_program_microwave_900_watt</code>
+</li>
+<li>
+<strong>1000 瓦</strong>：<code>cooking_oven_program_microwave_1000_watt</code>
+</li>
+<li>
+<strong>最大</strong>：<code>cooking_oven_program_microwave_max</code>
+</li>
+<li>
+<strong>蒸汽模式</strong>：<code>cooking_oven_program_steam_modes_steam</code>
+</li>
+<li>
+<strong>面团发酵</strong>（蒸汽模式）：<code>cooking_oven_program_steam_modes_dough_proving</code>
+</li>
+<li>
+<strong>再加热</strong>：<code>cooking_oven_program_steam_modes_reheat</code>
+</li>
+<li>
+<strong>保温抽屉</strong>：<code>cooking_oven_program_heating_mode_warming_drawer</code>
+</li>
+<li>
+<strong>排水</strong>：<code>cooking_oven_program_cleaning_draining</code>
+</li>
+<li>
+<strong>烘干</strong>：<code>cooking_oven_program_cleaning_drying</code>
+</li>
+<li>
+<strong>生态分解（Ecolysis）</strong>：<code>cooking_oven_program_cleaning_ecolysis</code>
+</li>
+<li>
+<strong>自动蒸汽校准</strong>：<code>cooking_oven_program_cleaning_modes_auto_steam_calibration</code>
+</li>
+<li>
+<strong>高温分解（Pyrolysis）</strong>：<code>cooking_oven_program_cleaning_pyrolysis</code>
+</li>
+<li>
+<strong>去骨猪颈肉</strong>：<code>cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint</code>
+</li>
+<li>
+<strong>禽肉解冻</strong>：<code>cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen</code>
+</li>
+<li>
+<strong>鸡肉块</strong>：<code>cooking_oven_program_dish_automatic_microwave_haehnchenteile</code>
+</li>
+<li>
+<strong>炸薯条</strong>：<code>cooking_oven_program_dish_automatic_microwave_pommes_frites</code>
+</li>
+<li>
+<strong>鹅胸</strong>：<code>cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast</code>
+</li>
+<li>
+<strong>去骨猪颈肉（推荐）</strong>：<code>cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint</code>
+</li>
+<li>
+<strong>火鸡胸</strong>：<code>cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast</code>
+</li>
+<li>
+<strong>半熟面包卷或法棍</strong>：<code>cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette</code>
+</li>
+<li>
+<strong>西兰花</strong>：<code>cooking_oven_program_dish_recommendation_full_steam_broccoli</code>
+</li>
+<li>
+<strong>续煮</strong>：<code>cooking_oven_program_dish_subsequent_cooking</code>
+</li>
+<li>
+<strong>继续烹饪</strong>：<code>cooking_oven_program_subsequent_mode_continue_cooking</code>
+</li>
+<li>
+<strong>保温（后续）</strong>：<code>cooking_oven_program_subsequent_mode_keep_warm</code>
+</li>
+<li>
+<strong>静置</strong>：<code>cooking_oven_program_subsequent_mode_leave_to_rest</code>
+</li>
+<li>
+<strong>微波（后续）</strong>：<code>cooking_oven_program_subsequent_mode_microwave</code>
+</li>
+<li>
+<strong>自动 30ºC</strong>：<code>laundry_care_washer_program_auto_30</code>
+</li>
+<li>
+<strong>自动 40ºC</strong>：<code>laundry_care_washer_program_auto_40</code>
+</li>
+<li>
+<strong>自动 60ºC</strong>：<code>laundry_care_washer_program_auto_60</code>
+</li>
+<li>
+<strong>雪纺</strong>：<code>laundry_care_washer_program_chiffon</code>
+</li>
+<li>
+<strong>棉织物</strong>：<code>laundry_care_washer_program_cotton</code>
+</li>
+<li>
+<strong>棉织物彩色</strong>：<code>laundry_care_washer_program_cotton_colour</code>
+</li>
+<li>
+<strong>棉织物节能</strong>：<code>laundry_care_washer_program_cotton_cotton_eco</code>
+</li>
+<li>
+<strong>棉织物节能 40/60ºC</strong>：<code>laundry_care_washer_program_cotton_eco_4060</code>
+</li>
+<li>
+<strong>窗帘</strong>：<code>laundry_care_washer_program_curtains</code>
+</li>
+<li>
+<strong>深色衣物</strong>：<code>laundry_care_washer_program_dark_wash</code>
+</li>
+<li>
+<strong>精细丝绸</strong>：<code>laundry_care_washer_program_delicates_silk</code>
+</li>
+<li>
+<strong>内衣</strong>：<code>laundry_care_washer_program_dessous</code>
+</li>
+<li>
+<strong>羽绒被</strong>：<code>laundry_care_washer_program_down_duvet_duvet</code>
+</li>
+<li>
+<strong>滚筒清洁</strong>：<code>laundry_care_washer_program_drum_clean</code>
+</li>
+<li>
+<strong>免烫</strong>：<code>laundry_care_washer_program_easy_care</code>
+</li>
+<li>
+<strong>卫生洗</strong>：<code>laundry_care_washer_program_hygiene_plus</code>
+</li>
+<li>
+<strong>混合</strong>：<code>laundry_care_washer_program_mix</code>
+</li>
+<li>
+<strong>混合夜间洗</strong>：<code>laundry_care_washer_program_mix_night_wash</code>
+</li>
+<li>
+<strong>防雨（Monsoon）</strong>：<code>laundry_care_washer_program_monsoon</code>
+</li>
+<li>
+<strong>我的时间（My time）</strong>：<code>laundry_care_washer_program_my_time</code>
+</li>
+<li>
+<strong>户外</strong>：<code>laundry_care_washer_program_outdoor</code>
+</li>
+<li>
+<strong>毛绒玩具</strong>：<code>laundry_care_washer_program_plush_toy</code>
+</li>
+<li>
+<strong>强力快速 &lt;59 分钟</strong>：<code>laundry_care_washer_program_power_speed_59</code>
+</li>
+<li>
+<strong>漂洗</strong>：<code>laundry_care_washer_program_rinse</code>
+</li>
+<li>
+<strong>漂洗/脱水/排水</strong>：<code>laundry_care_washer_program_rinse_rinse_spin_drain</code>
+</li>
+<li>
+<strong>敏感洗</strong>：<code>laundry_care_washer_program_sensitive</code>
+</li>
+<li>
+<strong>衬衫/罩衫</strong>：<code>laundry_care_washer_program_shirts_blouses</code>
+</li>
+<li>
+<strong>脱水/排水</strong>：<code>laundry_care_washer_program_spin_drain</code>
+</li>
+<li>
+<strong>蒸汽护理</strong>：<code>laundry_care_washer_program_steaming_steaming</code>
+</li>
+<li>
+<strong>运动健身</strong>：<code>laundry_care_washer_program_sport_fitness</code>
+</li>
+<li>
+<strong>运动鞋</strong>：<code>laundry_care_washer_program_sport_shoes</code>
+</li>
+<li>
+<strong>毛巾</strong>：<code>laundry_care_washer_program_towels</code>
+</li>
+<li>
+<strong>超快 15 分钟</strong>：<code>laundry_care_washer_program_super_153045_super_15</code>
+</li>
+<li>
+<strong>超快 15/30 分钟</strong>：<code>laundry_care_washer_program_super_153045_super_1530</code>
+</li>
+<li>
+<strong>超快 30 分钟</strong>：<code>laundry_care_washer_program_super_153045_super_30</code>
+</li>
+<li>
+<strong>洗烘一体（60 分钟）</strong>：<code>laundry_care_washer_program_wash_and_dry_60</code>
+</li>
+<li>
+<strong>洗烘一体（90 分钟）</strong>：<code>laundry_care_washer_program_wash_and_dry_90</code>
+</li>
+<li>
+<strong>防水</strong>：<code>laundry_care_washer_program_water_proof</code>
+</li>
+<li>
+<strong>羊毛</strong>：<code>laundry_care_washer_program_wool</code>
+</li>
+<li>
+<strong>棉织物</strong>：<code>laundry_care_washer_dryer_program_cotton</code>
+</li>
+<li>
+<strong>棉织物节能 40/60ºC</strong>：<code>laundry_care_washer_dryer_program_cotton_eco_4060</code>
+</li>
+<li>
+<strong>精细丝绸</strong>：<code>laundry_care_washer_dryer_program_delicates_silk</code>
+</li>
+<li>
+<strong>滚筒护理</strong>：<code>laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care</code>
+</li>
+<li>
+<strong>混合</strong>：<code>laundry_care_washer_dryer_program_mix</code>
+</li>
+<li>
+<strong>免烫</strong>：<code>laundry_care_washer_dryer_program_easy_care</code>
+</li>
+<li>
+<strong>漂洗</strong>：<code>laundry_care_washer_dryer_program_rinse</code>
+</li>
+<li>
+<strong>敏感洗</strong>：<code>laundry_care_washer_dryer_program_sensitive</code>
+</li>
+<li>
+<strong>脱水</strong>：<code>laundry_care_washer_dryer_program_spin</code>
+</li>
+<li>
+<strong>洗烘一体（60 分钟）</strong>：<code>laundry_care_washer_dryer_program_wash_and_dry_60</code>
+</li>
+<li>
+<strong>洗烘一体（90 分钟）</strong>：<code>laundry_care_washer_dryer_program_wash_and_dry_90</code>
+</li>
+<li>
+<strong>羊毛</strong>：<code>laundry_care_washer_dryer_program_wool</code>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h4>设置 <a class="title-link" name="-12" href="#-12"></a>
+</h4>
+<ul>
+<li>
+<strong>当前地图</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：表示清洁机器人当前选定的地图。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：清洁机器人</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>临时地图</strong>：<code>consumer_products_cleaning_robot_option_reference_map_id_temp_map</code>
+</li>
+<li>
+<strong>地图 1</strong>：<code>consumer_products_cleaning_robot_option_reference_map_id_map_1</code>
+</li>
+<li>
+<strong>地图 2</strong>：<code>consumer_products_cleaning_robot_option_reference_map_id_map_2</code>
+</li>
+<li>
+<strong>地图 3</strong>：<code>consumer_products_cleaning_robot_option_reference_map_id_map_3</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>功能灯色温</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：表示功能灯的色温。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：抽油烟机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>自定义</strong>：<code>cooking_hood_enum_type_color_temperature_custom</code>
+</li>
+<li>
+<strong>暖</strong>：<code>cooking_hood_enum_type_color_temperature_warm</code>
+</li>
+<li>
+<strong>暖至中性</strong>：<code>cooking_hood_enum_type_color_temperature_warm_to_neutral</code>
+</li>
+<li>
+<strong>中性</strong>：<code>cooking_hood_enum_type_color_temperature_neutral</code>
+</li>
+<li>
+<strong>中性至冷</strong>：<code>cooking_hood_enum_type_color_temperature_neutral_to_cold</code>
+</li>
+<li>
+<strong>冷</strong>：<code>cooking_hood_enum_type_color_temperature_cold</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>氛围灯颜色</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：表示氛围灯的颜色。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：抽油烟机、洗碗机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>自定义</strong>：<code>b_s_h_common_enum_type_ambient_light_color_custom_color</code>
+</li>
+<li>
+<strong>1</strong>：<code>b_s_h_common_enum_type_ambient_light_color_color_1</code>
+</li>
+<li>…</li>
+<li>
+<strong>99</strong>：<code>b_s_h_common_enum_type_ambient_light_color_color_99</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+</ul>
+<h4>程序选项 <a class="title-link" name="-13" href="#-13"></a>
+</h4>
+<ul>
+<li>
+<strong>参考地图 ID</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义要使用的参考地图。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：清洁机器人</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>临时地图</strong>：<code>consumer_products_cleaning_robot_option_reference_map_id_temp_map</code>
+</li>
+<li>
+<strong>地图 1</strong>：<code>consumer_products_cleaning_robot_option_reference_map_id_map_1</code>
+</li>
+<li>
+<strong>地图 2</strong>：<code>consumer_products_cleaning_robot_option_reference_map_id_map_2</code>
+</li>
+<li>
+<strong>地图 3</strong>：<code>consumer_products_cleaning_robot_option_reference_map_id_map_3</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>清洁模式</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义首选的清洁模式。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：清洁机器人</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>静音</strong>：<code>consumer_products_cleaning_robot_enum_type_cleaning_modes_silent</code>
+</li>
+<li>
+<strong>标准</strong>：<code>consumer_products_cleaning_robot_enum_type_cleaning_modes_standard</code>
+</li>
+<li>
+<strong>强力</strong>：<code>consumer_products_cleaning_robot_enum_type_cleaning_modes_power</code>
+</li>
+<li>
+<strong>智能模式</strong>：<code>consumer_products_cleaning_robot_enum_type_cleaning_mode_intelligent_mode</code>
+</li>
+<li>
+<strong>仅吸尘</strong>：<code>consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_only</code>
+</li>
+<li>
+<strong>仅拖地</strong>：<code>consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_only</code>
+</li>
+<li>
+<strong>吸尘并拖地</strong>：<code>consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_and_mop</code>
+</li>
+<li>
+<strong>吸尘后拖地</strong>：<code>consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_after_vacuum</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>吸力</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义吸力大小。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：清洁机器人</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>静音</strong>：<code>consumer_products_cleaning_robot_enum_type_suction_power_silent</code>
+</li>
+<li>
+<strong>标准</strong>：<code>consumer_products_cleaning_robot_enum_type_suction_power_standard</code>
+</li>
+<li>
+<strong>最大</strong>：<code>consumer_products_cleaning_robot_enum_type_suction_power_max</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>咖啡豆用量</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：表示咖啡机程序中使用的咖啡豆用量。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：咖啡机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>非常淡</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_very_mild</code>
+</li>
+<li>
+<strong>淡</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_mild</code>
+</li>
+<li>
+<strong>淡 +</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_mild_plus</code>
+</li>
+<li>
+<strong>正常</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_normal</code>
+</li>
+<li>
+<strong>正常 +</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_normal_plus</code>
+</li>
+<li>
+<strong>浓</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_strong</code>
+</li>
+<li>
+<strong>浓 +</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_strong_plus</code>
+</li>
+<li>
+<strong>非常浓</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_very_strong</code>
+</li>
+<li>
+<strong>非常浓 +</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_very_strong_plus</code>
+</li>
+<li>
+<strong>特浓</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_extra_strong</code>
+</li>
+<li>
+<strong>双份</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_double_shot</code>
+</li>
+<li>
+<strong>双份 +</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus</code>
+</li>
+<li>
+<strong>双份 ++</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus_plus</code>
+</li>
+<li>
+<strong>三份</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_triple_shot</code>
+</li>
+<li>
+<strong>三份 +</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_triple_shot_plus</code>
+</li>
+<li>
+<strong>咖啡粉</strong>：<code>consumer_products_coffee_maker_enum_type_bean_amount_coffee_ground</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>咖啡温度</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：表示咖啡机程序中使用的咖啡温度。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：咖啡机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>88ºC</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_temperature_88_c</code>
+</li>
+<li>
+<strong>90ºC</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_temperature_90_c</code>
+</li>
+<li>
+<strong>92ºC</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_temperature_92_c</code>
+</li>
+<li>
+<strong>94ºC</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_temperature_94_c</code>
+</li>
+<li>
+<strong>95ºC</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_temperature_95_c</code>
+</li>
+<li>
+<strong>96ºC</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_temperature_96_c</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>咖啡豆容器</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义首选的咖啡豆容器。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：咖啡机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>左</strong>：<code>consumer_products_coffee_maker_enum_type_bean_container_selection_right</code>
+</li>
+<li>
+<strong>右</strong>：<code>consumer_products_coffee_maker_enum_type_bean_container_selection_left</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>水流速率</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义水与咖啡的接触时间。时长越长，咖啡浓度越高。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：咖啡机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>正常</strong>：<code>consumer_products_coffee_maker_enum_type_flow_rate_normal</code>
+</li>
+<li>
+<strong>浓郁</strong>：<code>consumer_products_coffee_maker_enum_type_flow_rate_intense</code>
+</li>
+<li>
+<strong>特浓郁</strong>：<code>consumer_products_coffee_maker_enum_type_flow_rate_intense_plus</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>咖啡牛奶比例</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义牛奶的用量。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：咖啡机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>10%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_10_percent</code>
+</li>
+<li>
+<strong>20%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_20_percent</code>
+</li>
+<li>
+<strong>25%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_25_percent</code>
+</li>
+<li>
+<strong>30%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_30_percent</code>
+</li>
+<li>
+<strong>40%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_40_percent</code>
+</li>
+<li>
+<strong>50%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_50_percent</code>
+</li>
+<li>
+<strong>55%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_55_percent</code>
+</li>
+<li>
+<strong>60%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_60_percent</code>
+</li>
+<li>
+<strong>65%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_65_percent</code>
+</li>
+<li>
+<strong>67%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_67_percent</code>
+</li>
+<li>
+<strong>70%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_70_percent</code>
+</li>
+<li>
+<strong>75%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_75_percent</code>
+</li>
+<li>
+<strong>80%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_80_percent</code>
+</li>
+<li>
+<strong>85%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_85_percent</code>
+</li>
+<li>
+<strong>90%</strong>：<code>consumer_products_coffee_maker_enum_type_coffee_milk_ratio_90_percent</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>热水温度</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义适合茶叶类型的水温。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：咖啡机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>白茶</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_white_tea</code>
+</li>
+<li>
+<strong>绿茶</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_green_tea</code>
+</li>
+<li>
+<strong>红茶</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_black_tea</code>
+</li>
+<li>
+<strong>50ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_50_c</code>
+</li>
+<li>
+<strong>55ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_55_c</code>
+</li>
+<li>
+<strong>60ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_60_c</code>
+</li>
+<li>
+<strong>65ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_65_c</code>
+</li>
+<li>
+<strong>70ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_70_c</code>
+</li>
+<li>
+<strong>75ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_75_c</code>
+</li>
+<li>
+<strong>80ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_80_c</code>
+</li>
+<li>
+<strong>85ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_85_c</code>
+</li>
+<li>
+<strong>90ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_90_c</code>
+</li>
+<li>
+<strong>95ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_95_c</code>
+</li>
+<li>
+<strong>97ºC</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_97_c</code>
+</li>
+<li>
+<strong>122ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_122_f</code>
+</li>
+<li>
+<strong>131ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_131_f</code>
+</li>
+<li>
+<strong>140ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_140_f</code>
+</li>
+<li>
+<strong>149ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_149_f</code>
+</li>
+<li>
+<strong>158ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_158_f</code>
+</li>
+<li>
+<strong>167ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_167_f</code>
+</li>
+<li>
+<strong>176ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_176_f</code>
+</li>
+<li>
+<strong>185ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_185_f</code>
+</li>
+<li>
+<strong>194ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_194_f</code>
+</li>
+<li>
+<strong>203ºF</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_203_f</code>
+</li>
+<li>
+<strong>最大</strong>：<code>consumer_products_coffee_maker_enum_type_hot_water_temperature_max</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>烘干目标</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：描述烘干机程序的烘干目标。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：烘干机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>熨烫干</strong>：<code>laundry_care_dryer_enum_type_drying_target_iron_dry</code>
+</li>
+<li>
+<strong>轻柔干</strong>：<code>laundry_care_dryer_enum_type_drying_target_gentle_dry</code>
+</li>
+<li>
+<strong>收纳干</strong>：<code>laundry_care_dryer_enum_type_drying_target_cupboard_dry</code>
+</li>
+<li>
+<strong>收纳干加强</strong>：<code>laundry_care_dryer_enum_type_drying_target_cupboard_dry_plus</code>
+</li>
+<li>
+<strong>特别干</strong>：<code>laundry_care_dryer_enum_type_drying_target_extra_dry</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>排风档位</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义所需的风扇设置。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：抽油烟机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>风扇关闭</strong> <code>cooking_hood_enum_type_stage_fan_off</code>
+</li>
+<li>
+<strong>风扇档位 1</strong> <code>cooking_hood_enum_type_stage_fan_stage_01</code>
+</li>
+<li>
+<strong>风扇档位 2</strong> <code>cooking_hood_enum_type_stage_fan_stage_02</code>
+</li>
+<li>
+<strong>风扇档位 3</strong> <code>cooking_hood_enum_type_stage_fan_stage_03</code>
+</li>
+<li>
+<strong>风扇档位 4</strong> <code>cooking_hood_enum_type_stage_fan_stage_04</code>
+</li>
+<li>
+<strong>风扇档位 5</strong> <code>cooking_hood_enum_type_stage_fan_stage_05</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>强排档位</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义强排（intensive）设置。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：抽油烟机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>强排关闭</strong>：<code>cooking_hood_enum_type_intensive_stage_intensive_stage_off</code>
+</li>
+<li>
+<strong>强排档位 1</strong>：<code>cooking_hood_enum_type_intensive_stage_intensive_stage1</code>
+</li>
+<li>
+<strong>强排档位 2</strong>：<code>cooking_hood_enum_type_intensive_stage_intensive_stage2</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>保温档位</strong>：
+<ul>
+<li>
+<p><strong>描述</strong>：定义保温抽屉的档位。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：烤箱</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>低</strong>：<code>cooking_oven_enum_type_warming_level_low</code>
+</li>
+<li>
+<strong>中</strong>：<code>cooking_oven_enum_type_warming_level_medium</code>
+</li>
+<li>
+<strong>高</strong>：<code>cooking_oven_enum_type_warming_level_high</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+</ul>
+
+- **温度**（Temperature）:
+  - **描述**：定义洗涤程序的温度。
+  - **可用性**：洗衣机、洗烘一体机
+  - <details>
+    <summary><b>选项：</b>（点击查看）</summary>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>- **冷水**：`laundry_care_washer_enum_type_temperature_cold`
+- **20ºC 衣物**：`laundry_care_washer_enum_type_temperature_g_c_20`
+- **30ºC 衣物**：`laundry_care_washer_enum_type_temperature_g_c_30`
+- **40ºC 衣物**：`laundry_care_washer_enum_type_temperature_g_c_40`
+- **50ºC 衣物**：`laundry_care_washer_enum_type_temperature_g_c_50`
+- **60ºC 衣物**：`laundry_care_washer_enum_type_temperature_g_c_60`
+- **70ºC 衣物**：`laundry_care_washer_enum_type_temperature_g_c_70`
+- **80ºC 衣物**：`laundry_care_washer_enum_type_temperature_g_c_80`
+- **90ºC 衣物**：`laundry_care_washer_enum_type_temperature_g_c_90`
+- **冷水**：`laundry_care_washer_enum_type_temperature_ul_cold`
+- **温水**：`laundry_care_washer_enum_type_temperature_ul_warm`
+- **热水**：`laundry_care_washer_enum_type_temperature_ul_hot`
+- **特热水**：`laundry_care_washer_enum_type_temperature_ul_extra_hot`
+
+&lt;/details&gt;
+</code></pre></div></div>
+<ul>
+<li>
+<strong>脱水转速</strong>（Spin speed）:
+<ul>
+<li>
+<p><strong>描述</strong>：定义洗衣机程序的脱水转速。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：洗衣机、洗烘一体机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>关闭</strong>：<code>laundry_care_washer_enum_type_spin_speed_off</code>
+</li>
+<li>
+<strong>400 rpm</strong>：<code>laundry_care_washer_enum_type_spin_speed_r_p_m_400</code>
+</li>
+<li>
+<strong>600 rpm</strong>：<code>laundry_care_washer_enum_type_spin_speed_r_p_m_600</code>
+</li>
+<li>
+<strong>700 rpm</strong>：<code>laundry_care_washer_enum_type_spin_speed_r_p_m_700</code>
+</li>
+<li>
+<strong>800 rpm</strong>：<code>laundry_care_washer_enum_type_spin_speed_r_p_m_800</code>
+</li>
+<li>
+<strong>900 rpm</strong>：<code>laundry_care_washer_enum_type_spin_speed_r_p_m_900</code>
+</li>
+<li>
+<strong>1000 rpm</strong>：<code>laundry_care_washer_enum_type_spin_speed_r_p_m_1000</code>
+</li>
+<li>
+<strong>1200 rpm</strong>：<code>laundry_care_washer_enum_type_spin_speed_r_p_m_1200</code>
+</li>
+<li>
+<strong>1400 rpm</strong>：<code>laundry_care_washer_enum_type_spin_speed_r_p_m_1400</code>
+</li>
+<li>
+<strong>1600 rpm</strong>：<code>laundry_care_washer_enum_type_spin_speed_r_p_m_1600</code>
+</li>
+<li>
+<strong>关闭</strong>：<code>laundry_care_washer_enum_type_spin_speed_ul_off</code>
+</li>
+<li>
+<strong>低速</strong>：<code>laundry_care_washer_enum_type_spin_speed_ul_low</code>
+</li>
+<li>
+<strong>中速</strong>：<code>laundry_care_washer_enum_type_spin_speed_ul_medium</code>
+</li>
+<li>
+<strong>高速</strong>：<code>laundry_care_washer_enum_type_spin_speed_ul_high</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>Vario perfect</strong>:
+<ul>
+<li>
+<p><strong>描述</strong>：定义程序是节能（Eco Perfect）还是省时（Speed Perfect）。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：洗衣机</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>关闭</strong>：<code>laundry_care_common_enum_type_vario_perfect_off</code>
+</li>
+<li>
+<strong>Eco perfect</strong>：<code>laundry_care_common_enum_type_vario_perfect_eco_perfect</code>
+</li>
+<li>
+<strong>Speed perfect</strong>：<code>laundry_care_common_enum_type_vario_perfect_speed_perfect</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+</ul>
+</details>
+</div>
+  </details>
+</div>
+<h3>传感器（Sensor） <a class="title-link" name="sensor" href="#sensor"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>传感器列表</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_10">
+<ul>
+<li>
+<strong>结束时间</strong>（Finish time）:
+<ul>
+<li>
+<strong>描述</strong>：表示程序将结束的时间。</li>
+<li>
+<strong>可用性</strong>：咖啡机、抽油烟机、烤箱、洗碗机、烘干机、洗衣机、洗烘一体机</li>
+</ul>
+</li>
+</ul>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>仅当程序正在运行时，此传感器才可用</p>
+  </div>
+</div>
+<ul>
+<li>
+<strong>程序运行时间</strong>（Program running time）:
+<ul>
+<li>
+<strong>描述</strong>：表示当前程序已运行多长时间（以分钟为单位），由家电设备报告。程序暂停期间的时间不计入。家电设备大约每分钟报告一次运行时间。</li>
+<li>
+<strong>可用性</strong>：抽油烟机、烤箱</li>
+</ul>
+</li>
+</ul>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>仅当程序正在运行或暂停时，此传感器才可用。</p>
+  </div>
+</div>
+<ul>
+<li>
+<strong>程序进度</strong>（Program progress）:
+<ul>
+<li>
+<strong>描述</strong>：表示程序的进度。</li>
+<li>
+<strong>可用性</strong>：咖啡机、抽油烟机、烤箱、保温抽屉、洗碗机、烘干机、洗衣机、洗烘一体机</li>
+</ul>
+</li>
+</ul>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>仅当程序正在运行时，此传感器才可用</p>
+  </div>
+</div>
+<ul>
+<li>
+<strong>运行状态</strong>（Operation state）:
+<ul>
+<li>
+<p><strong>描述</strong>：表示设备当前的运行状态。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：所有带程序的家电设备</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>未激活</strong>：<code>inactive</code>
+</li>
+<li>
+<strong>就绪</strong>：<code>ready</code>
+</li>
+<li>
+<strong>延迟启动</strong>：<code>delayedstart</code>
+</li>
+<li>
+<strong>运行中</strong>：<code>run</code>
+</li>
+<li>
+<strong>暂停</strong>：<code>pause</code>
+</li>
+<li>
+<strong>需要操作</strong>：<code>actionrequired</code>
+</li>
+<li>
+<strong>已完成</strong>：<code>finished</code>
+</li>
+<li>
+<strong>错误</strong>：<code>error</code>
+</li>
+<li>
+<strong>正在中止</strong>：<code>aborting</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>门状态</strong>（Door state）:
+<ul>
+<li>
+<p><strong>描述</strong>：表示门当前的状态。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：烤箱、洗碗机、烘干机、洗衣机、洗烘一体机、冷冻柜、冷藏冷冻柜、冰箱、酒柜</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>已关闭</strong>：<code>closed</code>
+</li>
+<li>
+<strong>已上锁</strong>：<code>locked</code>
+</li>
+<li>
+<strong>打开</strong>：<code>open</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>咖啡计数器</strong>（Coffee counter）:
+<ul>
+<li>
+<strong>描述</strong>：表示已制作的咖啡数量。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>粉状咖啡计数器</strong>（Powder coffee counter）:
+<ul>
+<li>
+<strong>描述</strong>：表示已制作的粉状咖啡数量。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>热水计数器</strong>（Hot water counter）:
+<ul>
+<li>
+<strong>描述</strong>：表示已放出的热水量（毫升）。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>热水杯数</strong>（Hot water cups）:
+<ul>
+<li>
+<strong>描述</strong>：表示已放出的热水杯数。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>热牛奶计数器</strong>（Hot milk counter）:
+<ul>
+<li>
+<strong>描述</strong>：表示已放出的热牛奶杯数。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>奶泡计数器</strong>（Frothy milk counter）:
+<ul>
+<li>
+<strong>描述</strong>：表示已放出的奶泡杯数。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>牛奶计数器</strong>（Milk counter）:
+<ul>
+<li>
+<strong>描述</strong>：表示已放出的牛奶杯数。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>咖啡牛奶计数器</strong>（Coffee and milk counter）:
+<ul>
+<li>
+<strong>描述</strong>：表示已放出的咖啡牛奶杯数。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>Ristretto Espresso 计数器</strong>（Ristretto Espresso counter）:
+<ul>
+<li>
+<strong>描述</strong>：表示已放出的 Ristretto Espresso 杯数。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>电池电量</strong>（Battery level）:
+<ul>
+<li>
+<strong>描述</strong>：表示电池的电量。</li>
+<li>
+<strong>可用性</strong>：清洁机器人</li>
+</ul>
+</li>
+<li>
+<strong>摄像头状态</strong>（Camera state）:
+<ul>
+<li>
+<p><strong>描述</strong>：表示摄像头的状态。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：清洁机器人</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>已禁用</strong>：<code>disabled</code>
+</li>
+<li>
+<strong>休眠中</strong>：<code>sleeping</code>
+</li>
+<li>
+<strong>就绪</strong>：<code>ready</code>
+</li>
+<li>
+<strong>本地串流</strong>：<code>streaminglocal</code>
+</li>
+<li>
+<strong>云端串流</strong>：<code>streamingcloud</code>
+</li>
+<li>
+<strong>本地和云端串流</strong>：<code>streaminglocalancloud</code>
+</li>
+<li>
+<strong>错误</strong>：<code>error</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>上次选择的地图</strong>（Last selected map）:
+<ul>
+<li>
+<p><strong>描述</strong>：表示清洁机器人上次选择的地图。</p>
+</li>
+<li>
+<p><strong>可用性</strong>：清洁机器人</p>
+</li>
+<li>
+<details>
+<summary><b>选项：</b>（点击查看）</summary>
+<ul>
+<li>
+<strong>临时地图</strong>：<code>tempmap</code>
+</li>
+<li>
+<strong>地图 1</strong>：<code>map1</code>
+</li>
+<li>
+<strong>地图 2</strong>：<code>map2</code>
+</li>
+<li>
+<strong>地图 3</strong>：<code>map3</code>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<strong>当前腔体温度</strong>（Current cavity temperature）:
+<ul>
+<li>
+<strong>描述</strong>：表示当前的腔体温度。</li>
+<li>
+<strong>可用性</strong>：烤箱</li>
+</ul>
+</li>
+</ul>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p>不建议使用<strong>当前腔体温度</strong>传感器，因为该温度可能无法提供足够的精度。</p>
+  </div>
+</div>
+<h4>事件传感器（Event sensors） <a class="title-link" name="event-sensors" href="#event-sensors"></a>
+</h4>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p>该集成会添加家电类型支持的所有事件传感器，但由于并非每台家电都支持所有事件传感器，它们<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity">默认处于禁用状态</a>。</p>
+  </div>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>事件传感器选项</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_9">
+所有事件传感器都将具有以下可能的值：
+<ul>
+<li>
+<strong>已确认</strong>：<code>confirmed</code>
+</li>
+<li>
+<strong>存在</strong>：<code>present</code>
+</li>
+<li>
+<strong>关闭</strong>：<code>off</code>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<ul>
+<li>
+<strong>程序已中止</strong>（Program aborted）:
+<ul>
+<li>
+<strong>描述</strong>：每次程序成功取消时触发的事件。</li>
+<li>
+<strong>可用性</strong>：烹饪料理机、清洁机器人、洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>程序已完成</strong>（Program finished）:
+<ul>
+<li>
+<strong>描述</strong>：每次程序运行成功完成时触发的事件。</li>
+<li>
+<strong>可用性</strong>：烹饪料理机、灶具、抽油烟机、烤箱、清洁机器人、洗碗机、洗衣机、洗烘一体机</li>
+</ul>
+</li>
+<li>
+<strong>闹钟已到时</strong>（Alarm clock elapsed）:
+<ul>
+<li>
+<strong>描述</strong>：闹钟到时后触发的事件。</li>
+<li>
+<strong>可用性</strong>：灶具、烤箱</li>
+</ul>
+</li>
+<li>
+<strong>收藏短按</strong>（Favorite short press）:
+<ul>
+<li>
+<strong>描述</strong>：用户短按<strong>收藏</strong>（Favorite）按钮时触发的事件。</li>
+<li>
+<strong>可用性</strong>：灶具、抽油烟机</li>
+</ul>
+</li>
+<li>
+<strong>收藏长按</strong>（Favorite long press）:
+<ul>
+<li>
+<strong>描述</strong>：用户长按<strong>收藏</strong>（Favorite）按钮时触发的事件。</li>
+<li>
+<strong>可用性</strong>：灶具、抽油烟机</li>
+</ul>
+</li>
+<li>
+<strong>预热完成</strong>（Pre-heat finished）:
+<ul>
+<li>
+<strong>描述</strong>：当<strong>快速预热</strong>程序选项处于激活状态且预热阶段完成时触发的事件。</li>
+<li>
+<strong>可用性</strong>：灶具、烤箱</li>
+</ul>
+</li>
+<li>
+<strong>常规预热完成</strong>（Regular pre-heat finished）:
+<ul>
+<li>
+<strong>描述</strong>：当预热阶段完成时触发的事件（且<strong>快速预热</strong>选项未激活也不受支持）。</li>
+<li>
+<strong>可用性</strong>：烤箱</li>
+</ul>
+</li>
+<li>
+<strong>烘干过程完成</strong>（Drying process finished）:
+<ul>
+<li>
+<strong>描述</strong>：烘干过程完成时触发的事件。</li>
+<li>
+<strong>可用性</strong>：烘干机</li>
+</ul>
+</li>
+<li>
+<strong>机身保养和滤网清洁提醒</strong>（Machine care and filter cleaning reminder）:
+<ul>
+<li>
+<strong>描述</strong>：当家电需要运行机身清洁程序并清洁滤网和喷淋臂时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>机身保养和低维护滤网清洁提醒</strong>（Machine care and low maintenance filter cleaning reminder）:
+<ul>
+<li>
+<strong>描述</strong>：当建议运行机身清洁程序且清洁滤网和喷淋臂为可选操作时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>机身保养</strong>（Machine care）:
+<ul>
+<li>
+<strong>描述</strong>：当需要运行机身清洁程序时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>程序受阻 - 缺盐</strong>（Program blocked - salt lack）:
+<ul>
+<li>
+<strong>描述</strong>：当家电因盐供应不足而报告程序受阻时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>缺盐</strong>（Salt lack）:
+<ul>
+<li>
+<strong>描述</strong>：当盐已用尽时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>盐即将用尽</strong>（Salt nearly empty）:
+<ul>
+<li>
+<strong>描述</strong>：当盐即将用尽时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>缺漂洗剂</strong>（Rinse aid lack）:
+<ul>
+<li>
+<strong>描述</strong>：当漂洗剂已用尽时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>漂洗剂即将用尽</strong>（Rinse aid nearly empty）:
+<ul>
+<li>
+<strong>描述</strong>：当漂洗剂即将用尽时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>智能滤网清洁提醒</strong>（Smart filter cleaning reminder）:
+<ul>
+<li>
+<strong>描述</strong>：当滤网系统可能被堵塞、建议清洁滤网时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗碗机</li>
+</ul>
+</li>
+<li>
+<strong>豆仓已空</strong>（Bean container empty）:
+<ul>
+<li>
+<strong>描述</strong>：当咖啡豆容器已空时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>水箱已空</strong>（Water tank empty）:
+<ul>
+<li>
+<strong>描述</strong>：当水箱已空时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>接水盘已满</strong>（Drip tray full）:
+<ul>
+<li>
+<strong>描述</strong>：当接水盘已满时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>保持奶罐低温</strong>（Keep milk tank cool）:
+<ul>
+<li>
+<strong>描述</strong>：当用户应取出牛奶容器并放置于阴凉处以保持牛奶新鲜时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>20 杯后需除垢</strong>（Descaling in 20 cups）:
+<ul>
+<li>
+<strong>描述</strong>：当距离需要除垢还剩 20 杯时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>15 杯后需除垢</strong>（Descaling in 15 cups）:
+<ul>
+<li>
+<strong>描述</strong>：当距离需要除垢还剩 15 杯时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>10 杯后需除垢</strong>（Descaling in 10 cups）:
+<ul>
+<li>
+<strong>描述</strong>：当距离需要除垢还剩 10 杯时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>5 杯后需除垢</strong>（Descaling in 5 cups）:
+<ul>
+<li>
+<strong>描述</strong>：当距离需要除垢还剩 5 杯时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>设备需要除垢</strong>（Device should be descaled）:
+<ul>
+<li>
+<strong>描述</strong>：当设备需要除垢时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>设备除垢已逾期</strong>（Device descaling overdue）:
+<ul>
+<li>
+<strong>描述</strong>：当设备除垢已逾期时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>设备除垢受阻</strong>（Device descaling blockage）:
+<ul>
+<li>
+<strong>描述</strong>：当设备除垢被阻塞时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>设备需要清洁</strong>（Device should be cleaned）:
+<ul>
+<li>
+<strong>描述</strong>：当设备需要清洁时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>设备清洁已逾期</strong>（Device cleaning overdue）:
+<ul>
+<li>
+<strong>描述</strong>：当设备清洁已逾期时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>20 杯后需 Calc’N’Clean</strong>（Calc’N’Clean in 20 cups）:
+<ul>
+<li>
+<strong>描述</strong>：当距离需要 Calc’N’Clean 还剩 20 杯时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>15 杯后需 Calc’N’Clean</strong>（Calc’N’Clean in 15 cups）:
+<ul>
+<li>
+<strong>描述</strong>：当距离需要 Calc’N’Clean 还剩 15 杯时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>10 杯后需 Calc’N’Clean</strong>（Calc’N’Clean in 10 cups）:
+<ul>
+<li>
+<strong>描述</strong>：当距离需要 Calc’N’Clean 还剩 10 杯时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>5 杯后需 Calc’N’Clean</strong>（Calc’N’Clean in 5 cups）:
+<ul>
+<li>
+<strong>描述</strong>：当距离需要 Calc’N’Clean 还剩 5 杯时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>设备需要 Calc’N’Clean</strong>（Device should be Calc’N’Cleaned）:
+<ul>
+<li>
+<strong>描述</strong>：当设备需要 Calc’N’Clean 时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>设备 Calc’N’Clean 已逾期</strong>（Device Calc’N’Clean overdue）:
+<ul>
+<li>
+<strong>描述</strong>：当设备 Calc’N’Clean 已逾期时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>设备 Calc’N’Clean 受阻</strong>（Device Calc’N’Clean blockage）:
+<ul>
+<li>
+<strong>描述</strong>：当设备 Calc’N’Clean 被阻塞时触发的事件。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>冷冻柜门报警</strong>（Freezer door alarm）:
+<ul>
+<li>
+<strong>描述</strong>：当冷冻柜门长时间未关时触发的事件。</li>
+<li>
+<strong>可用性</strong>：冷冻柜、冷藏冷冻柜</li>
+</ul>
+</li>
+<li>
+<strong>冰箱门报警</strong>（Refrigerator door alarm）:
+<ul>
+<li>
+<strong>描述</strong>：当冰箱门长时间未关时触发的事件。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻柜、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>冷冻柜温度报警</strong>（Freezer temperature alarm）:
+<ul>
+<li>
+<strong>描述</strong>：当冷冻柜温度过高时触发的事件。</li>
+<li>
+<strong>可用性</strong>：冷冻柜、冷藏冷冻柜</li>
+</ul>
+</li>
+<li>
+<strong>清空集尘盒并清洁滤网</strong>（Empty dust box and clean filter）:
+<ul>
+<li>
+<strong>描述</strong>：当用户需要清空集尘盒并清洁滤网时触发的事件。</li>
+<li>
+<strong>可用性</strong>：清洁机器人</li>
+</ul>
+</li>
+<li>
+<strong>清洁机器人被卡住</strong>（Cleaning robot is stuck）:
+<ul>
+<li>
+<strong>描述</strong>：当清洁机器人被卡住且无法继续清扫时触发的事件。</li>
+<li>
+<strong>可用性</strong>：清洁机器人</li>
+</ul>
+</li>
+<li>
+<strong>未找到充电座</strong>（Docking station not found）:
+<ul>
+<li>
+<strong>描述</strong>：当清洁机器人无法找到充电座时触发的事件。</li>
+<li>
+<strong>可用性</strong>：清洁机器人</li>
+</ul>
+</li>
+<li>
+<strong>i-Dos 1 液量不足</strong>（Poor i-Dos 1 fill level）:
+<ul>
+<li>
+<strong>描述</strong>：当 i-Dos 内容物 1 不足时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗衣机</li>
+</ul>
+</li>
+<li>
+<strong>i-Dos 2 液量不足</strong>（Poor i-Dos 2 fill level）:
+<ul>
+<li>
+<strong>描述</strong>：当 i-Dos 内容物 2 不足时触发的事件。</li>
+<li>
+<strong>可用性</strong>：洗衣机</li>
+</ul>
+</li>
+<li>
+<strong>油脂滤网即将达到最大饱和度</strong>（Grease filter max saturation nearly reached）:
+<ul>
+<li>
+<strong>描述</strong>：当油脂滤网即将需要清洁时触发的事件</li>
+<li>
+<strong>可用性</strong>：抽油烟机</li>
+</ul>
+</li>
+<li>
+<strong>油脂滤网已达到最大饱和度</strong>（Grease filter max saturation reached）:
+<ul>
+<li>
+<strong>描述</strong>：当油脂滤网已饱和时触发的事件</li>
+<li>
+<strong>可用性</strong>：抽油烟机</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h3>开关（Switch） <a class="title-link" name="switch" href="#switch"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>开关实体列表</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_11">
+<ul>
+<li>
+<strong>电源（Power）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：打开和关闭设备，或将设备设置为待机模式。</li>
+<li>
+<strong>可用性</strong>：所有电器</li>
+</ul>
+</li>
+</ul>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>某些设备只有 <code>on</code> 状态，电器不支持关闭操作，更多信息请查看 <a rel="external nofollow" target="_blank" href="https://api-docs.home-connect.com/settings/#power-state">Home Connect API 文档中的电源状态可用性</a>。</p>
+  </div>
+</div>
+<ul>
+<li>
+<strong>童锁（Child lock）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：表示童锁的状态。</li>
+<li>
+<strong>可用性</strong>：咖啡机、灶具、烤箱、保温抽屉、洗碗机、烘干机、洗衣机、洗烘一体机、冷冻柜、冷藏冷冻柜、冰箱、酒柜</li>
+</ul>
+</li>
+<li>
+<strong>杯保温器（Cup warmer）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：启用/禁用杯保温器。</li>
+<li>
+<strong>可用性</strong>：咖啡机</li>
+</ul>
+</li>
+<li>
+<strong>冷冻柜速冷模式（Freezer super mode）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：将冷冻室冷却至最低温度，直到被禁用或超时。</li>
+<li>
+<strong>可用性</strong>：冷冻柜、冷藏冷冻柜</li>
+</ul>
+</li>
+<li>
+<strong>冰箱速冷模式（Refrigerator super mode）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：将冷藏室冷却至最低温度，直到被禁用或超时。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻柜、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>节能模式（Eco mode）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：启用/禁用环保节能模式。</li>
+<li>
+<strong>可用性</strong>：冷冻柜、冷藏冷冻柜、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>安息日模式（Sabbath mode）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：启用/禁用安息日模式，该模式会禁用多种功能（例如照明、声音提示），以确保信奉犹太教的人可以在安息日使用电器。</li>
+<li>
+<strong>可用性</strong>：烤箱、冷冻柜、冷藏冷冻柜、冰箱、酒柜</li>
+</ul>
+</li>
+<li>
+<strong>度假模式（Vacation mode）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：启用/禁用度假模式，该模式通过将冷藏室温度切换为 +14ºC 来降低电器的能耗。冷冻室的温度则按照设置保持不变。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻柜、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>保鲜模式（Fresh mode）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：启用/禁用保鲜模式，该模式会自动将冷藏室温度降低至 2ºC。冷冻室保持不变。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻柜、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>分配器启用（Dispenser enabled）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：启用/禁用冰水分配器。</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻柜、冰箱</li>
+</ul>
+</li>
+<li>
+<strong>冷冻柜门辅助（Freezer door assistant）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：启用/禁用冷冻室的自动开门功能</li>
+<li>
+<strong>可用性</strong>：冷冻柜、冷藏冷冻柜</li>
+</ul>
+</li>
+<li>
+<strong>冰箱门辅助（Fridge door assistant）</strong>：
+<ul>
+<li>
+<strong>描述</strong>：启用/禁用冷藏室/冷冻室的自动开门功能</li>
+<li>
+<strong>可用性</strong>：冷藏冷冻柜、冰箱</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<h2>动作列表 <a class="title-link" name="-14" href="#-14"></a>
+</h2>
+<p>Home Connect <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 提供以下动作。下方每个链接都会打开一个专门的页面，其中包含示例、参数以及分步的 UI 操作指南。</p>
+<ul>
+<li>
+<p><a href="/home-assistant/actions/home_connect.change_setting/">更改设置</a>（<code>home_connect.change_setting</code>）
+更改 Home Connect 电器上的某项设置。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/home_connect.set_program_and_options/">设置程序和选项</a>（<code>home_connect.set_program_and_options</code>）
+在 Home Connect 家电上启动或选择一个程序，或为当前活动或已选程序设置选项。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/home_connect.start_selected_program/">启动已选程序</a>（<code>home_connect.start_selected_program</code>）
+启动 Home Connect 家电上已选择的程序。</p>
+</li>
+</ul>
+<p>有关所有集成中全部动作的概览，请参阅<a href="/home-assistant/actions/">动作参考</a>。</p>
+<h2>自动化示例 <a class="title-link" name="-15" href="#-15"></a>
+</h2>
+<p>通过这些自动化示例开始使用</p>
+<h3>当电器结束程序时发送通知 <a class="title-link" name="-16" href="#-16"></a>
+</h3>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>YAML 配置示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_12">
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Notify</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">program</span><span class="nv"> </span><span class="s">ends"</span>
+<span class="na">triggers</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">state</span>
+    <span class="na">entity_id</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">sensor.appliance_operation_state</span>
+    <span class="na">to</span><span class="pi">:</span> <span class="s">finished</span>
+<span class="na">actions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">notify.notify</span>
+    <span class="na">data</span><span class="pi">:</span>
+      <span class="na">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">The</span><span class="nv"> </span><span class="s">appliance</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">finished</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">program."</span>
+</code></pre></div></div>
+</div>
+  </details>
+</div>
+<h3>在电价便宜时启动程序 <a class="title-link" name="-17" href="#-17"></a>
+</h3>
+<p>由于夜间电价通常较低，此自动化会在夜间启动程序时激活静音模式。</p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>YAML 配置示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_13">
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Start</span><span class="nv"> </span><span class="s">program</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">electricity</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">cheap"</span>
+<span class="na">triggers</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">state</span>
+    <span class="na">entity_id</span><span class="pi">:</span> <span class="s">sensor.electricity_price</span>
+    <span class="na">to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">0.10"</span>
+<span class="na">conditions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+    <span class="na">entity_id</span><span class="pi">:</span> <span class="s">sensor.diswasher_door</span>
+    <span class="na">state</span><span class="pi">:</span> <span class="s">closed</span>
+<span class="na">actions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">if</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">time</span>
+        <span class="na">after</span><span class="pi">:</span> <span class="s1">'</span><span class="s">22:00:00'</span>
+        <span class="na">before</span><span class="pi">:</span> <span class="s1">'</span><span class="s">06:00:00'</span>
+    <span class="na">then</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">home_connect.set_program_and_options</span>
+        <span class="na">data</span><span class="pi">:</span>
+          <span class="na">device_id</span><span class="pi">:</span> <span class="s2">"</span><span class="s">your_device_id"</span>
+          <span class="na">affects_to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">active_program"</span>
+          <span class="na">program</span><span class="pi">:</span> <span class="s2">"</span><span class="s">dishcare_dishwasher_program_eco_50"</span>
+          <span class="na">dishcare_dishwasher_option_silence_on_demand</span><span class="pi">:</span> <span class="kc">true</span>
+    <span class="na">else</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">home_connect.set_program_and_options</span>
+        <span class="na">data</span><span class="pi">:</span>
+          <span class="na">device_id</span><span class="pi">:</span> <span class="s2">"</span><span class="s">your_device_id"</span>
+          <span class="na">affects_to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">active_program"</span>
+          <span class="na">program</span><span class="pi">:</span> <span class="s2">"</span><span class="s">dishcare_dishwasher_program_eco_50"</span>
+</code></pre></div></div>
+</div>
+  </details>
+</div>
+<h2>数据更新 <a class="title-link" name="-18" href="#-18"></a>
+</h2>
+<p>此集成使用来自 Home Connect API 的服务器推送事件（server-sent events）来接收电器的实时更新。
+当配置条目被加载时，或在流式传输出错后（例如断开连接后），集成将为所有电器请求所有数据（例如电器信息、可用命令、程序、设置和状态）。
+如果账户中添加了新电器，集成将为新电器请求数据并自动公开相关实体。</p>
+<h2>已知限制 <a class="title-link" name="-19" href="#-19"></a>
+</h2>
+<ul>
+<li>Home Connect API 与 Home Connect 应用并不完全一致。应用中可用的某些程序、选项或设置可能无法通过 API 访问或使用。</li>
+<li>此集成仅支持一个集成条目，因为 Home Connect API 不允许对账户进行唯一标识。</li>
+</ul>
+<h2>故障排除 <a class="title-link" name="-20" href="#-20"></a>
+</h2>
+<h3>我无法配置 Home Connect 集成 <a class="title-link" name="-home-connect-" href="#-home-connect-"></a>
+</h3>
+<h4>症状：我尝试配置 Home Connect 集成，但失败了，并显示消息 <code>Error while obtaining access token.</code> <a class="title-link" name="-home-connect--error-while-obtaining-access-token" href="#-home-connect--error-while-obtaining-access-token"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-21" href="#-21"></a>
+</h5>
+<p>当应用程序凭据未正确配置时，可能会出现此问题。</p>
+<h5>解决方案 <a class="title-link" name="-22" href="#-22"></a>
+</h5>
+<p>要解决上述问题，请按照以下步骤操作：</p>
+<ol>
+<li>
+<p>前往 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>设置</strong> &gt; <strong>设备与服务</strong></a>。</p>
+</li>
+<li>
+<p>在右上角，选择三个点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单，然后选择<strong>应用程序凭据</strong>。</p>
+<p><img src="/home-assistant/images/integrations/application_credentials/devices-and-services-menu.png" alt="设备和服务溢出菜单"></p>
+<p><img src="/home-assistant/images/integrations/application_credentials/application-credentials.png" alt="应用程序凭据列表"></p>
+</li>
+<li>
+<p>从您为 Home Connect 集成创建的应用程序凭据中选择三个点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单，然后选择<strong>删除</strong>。</p>
+</li>
+<li>
+<p>在 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>设置</strong> &gt; <strong>设备与服务</strong></a> 下重新添加 Home Connect 集成</p>
+</li>
+</ol>
+<h3>“当前程序”和“已选程序”实体缺少选项 <a class="title-link" name="-23" href="#-23"></a>
+</h3>
+<h4>症状：“虽然我有选项，但应用中可用的某些程序不在‘当前程序’和‘已选程序’实体的选项列表中，或者这些实体没有显示” <a class="title-link" name="-24" href="#-24"></a>
+</h4>
+<p>在应用、物理设备或设备的诊断文件中可以选择的某些程序，在“当前程序”和“已选程序”实体中缺失。</p>
+<h5>描述 <a class="title-link" name="-25" href="#-25"></a>
+</h5>
+<p>如果您在应用或物理设备中看到集成中缺失的程序，请首先检查它们是否存在于<a href="/home-assistant/docs/configuration/troubleshooting/#download-diagnostics">诊断文件</a>中。如果它们在诊断文件中，说明 API 可以将它们发送给集成，但集成无法识别它们。</p>
+<h5>解决方案 <a class="title-link" name="-26" href="#-26"></a>
+</h5>
+<p>需要将程序键添加到集成中。为此，您可以在 <a rel="external nofollow" target="_blank" href="https://github.com/MartinHjelmare/aiohomeconnect">aiohomeconnect</a> 上针对缺失的程序键提交一个 issue。</p>
+<h4>症状：“集成未提供‘当前程序’和‘已选程序’实体” <a class="title-link" name="-27" href="#-27"></a>
+</h4>
+<p>集成未提供“当前程序”和“已选程序”实体，并且下载的设备诊断文件中未列出任何程序。</p>
+<h5>描述 <a class="title-link" name="-28" href="#-28"></a>
+</h5>
+<p>Home Connect API 未向集成发送任何程序。</p>
+<h5>解决方案 <a class="title-link" name="-29" href="#-29"></a>
+</h5>
+<p>此问题没有解决方案。唯一能做的是通过以下渠道向 Home Connect 报告该问题：</p>
+<ul>
+<li><a rel="external nofollow" target="_blank" href="https://www.home-connect.com/us/en/support/contact-and-service">Home Connect 服务与联系</a></li>
+<li><a rel="external nofollow" target="_blank" href="https://developer.home-connect.com/support/contact">Home Connect 开发者帮助与支持</a></li>
+</ul>
+<h3>设备的实体不可用 <a class="title-link" name="-30" href="#-30"></a>
+</h3>
+<h4>症状：“与某电器相关的实体曾经可用，但现在不再可用” <a class="title-link" name="-31" href="#-31"></a>
+</h4>
+<p>重新加载 Home Connect 集成后，与某电器相关的实体曾经可用，但现在不再可用。
+此外，在从设备条目下载诊断数据时，会获得以下数据：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="json"><span class="p">{</span><span class="w">
+  </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"connected"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+    </span><span class="nl">"programs"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+<h5>描述 <a class="title-link" name="-32" href="#-32"></a>
+</h5>
+<p>实体不可用可能有多种原因：</p>
+<ul>
+<li>电器已关闭。当电器关闭时，它会断开连接，API 无法检索有关该电器的信息。</li>
+<li>电器遇到网络问题。</li>
+<li>Home Connect API 出现问题。</li>
+</ul>
+<h5>解决方案 <a class="title-link" name="-33" href="#-33"></a>
+</h5>
+<p>要尝试解决上述问题，请按照以下步骤操作：</p>
+<ol>
+<li>打开电器并重新加载 Home Connect 集成。</li>
+<li>如果电器已打开但问题仍然存在，请检查电器的网络连接，并对电器执行软重置。</li>
+<li>如果问题仍然存在，请在 Home Connect 应用中检查电器与 Home Connect API 的连接。
+<ol>
+<li>打开 Home Connect 应用。</li>
+<li>前往遇到问题的电器。</li>
+<li>在屏幕底部，打开设置菜单。</li>
+<li>前往<strong>网络</strong>部分。</li>
+<li>检查电器是否已连接到云端：
+<ul>
+<li>如果电器与云端之间的连线是红色的，并带有红色警告图标 <iconify-icon inline icon="mdi:alert-outline" title="Alert outline"></iconify-icon>，则电器未连接到 Home Connect API。</li>
+<li>如果电器与云端之间的连线是绿色的，则电器已连接到云端。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>如果一切正常但问题仍然存在，请联系 Home Connect 支持。
+<ul>
+<li><a rel="external nofollow" target="_blank" href="https://www.home-connect.com/us/en/support/contact-and-service">Home Connect 服务与联系</a></li>
+<li><a rel="external nofollow" target="_blank" href="https://developer.home-connect.com/support/contact">Home Connect 开发者帮助与支持</a></li>
+</ul>
+</li>
+</ol>
+<h2>移除集成 <a class="title-link" name="-34" href="#-34"></a>
+</h2>
+<p>此集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3>从 Home Assistant 中移除集成实例 <a class="title-link" name="-home-assistant-" href="#-home-assistant-"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+<p>删除集成后，前往 <a rel="external nofollow" target="_blank" href="https://developer.home-connect.com/applications">Home Connect 开发者门户中的您的应用程序</a>，找到您用于 Home Assistant 的应用程序，点击详情，然后点击“Delete Application”。</p>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/home_connect.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Fhome_connect%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20home_connect" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+home_connect%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/home_connect//logo.png' srcset='https://brands.home-assistant.io/_/home_connect/logo@2x.png 2x' /><a href='https://my.home-assistant.io/redirect/config_flow_start?domain=home_connect' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/config_flow_start.svg' /></a></div>
+
+  <div class='section'>Home Connect  hub 于 Home Assistant 0.110 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          占活跃安装的 5.5%</a>。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:cloud-download'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Cloud Push。</a>
+    </div>
+  <div class='section'>
+    <a href='/home-assistant/docs/quality_scale/#-platinum'>🏆 铂金质量</a><br /></div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/home_connect" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+home_connect%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+home_connect%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+        
+        
+
+          
+          <div class="section">
+            我们非常感谢以下目前维护此集成的贡献者：<br />
+          </div>
+          <div class="section"><a rel="external nofollow" href="https://github.com/DavidMStraub" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/DavidMStraub?size=96" alt="@DavidMStraub"/> @DavidMStraub</a><br /><a rel="external nofollow" href="https://github.com/Diegorro98" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/Diegorro98?size=96" alt="@Diegorro98"/> @Diegorro98</a><br /><a rel="external nofollow" href="https://github.com/MartinHjelmare" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/MartinHjelmare?size=96" alt="@MartinHjelmare"/> @MartinHjelmare</a><br /></div>
+        
+    
+  </div>
+</section>
+
+
+<section id="category-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> 分类</h2>
+        <p class="integration-categories-intro">Home Connect 列在以下分类下：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/integrations/category/appliances_cleaning/'>
+              <iconify-icon icon='mdi:washing-machine'></iconify-icon>
+              <span>Appliances & cleaning</span>
+            </a>
+          </li>
+          <li>
+            <a href='/home-assistant/integrations/category/climate/'>
+              <iconify-icon icon='mdi:thermostat'></iconify-icon>
+              <span>Climate</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/climate/heat_pumps_air_conditioning/'>
+                  <iconify-icon icon='mdi:heat-pump'></iconify-icon>
+                  <span>Heat pumps & air conditioning</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section><section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接性</h2>
+        <p class="integration-categories-intro">Home Connect 通过以下方式连接：</p>
+        <ul class="integration-categories">
+          <li>
+            <iconify-icon icon='mdi:cloud'></iconify-icon>
+            <span>Cloud</span>
+          </li>
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF">使用场景</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E8%AE%BE%E5%A4%87">支持的设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6">前提条件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E5%8A%9F%E8%83%BD">支持的功能</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8">二进制传感器</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8C%89%E9%92%AE">按钮</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A9%BA%E8%B0%83climate">空调（Climate）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%A3%8E%E6%89%87">风扇</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%81%AF%E5%85%89">灯光</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%95%B0%E5%AD%97number">数字（Number）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%80%89%E6%8B%A9select">选择（Select）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8sensor">传感器（Sensor）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BC%80%E5%85%B3switch">开关（Switch）</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A4%BA%E4%BE%8B">自动化示例</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%BD%93%E7%94%B5%E5%99%A8%E7%BB%93%E6%9D%9F%E7%A8%8B%E5%BA%8F%E6%97%B6%E5%8F%91%E9%80%81%E9%80%9A%E7%9F%A5">当电器结束程序时发送通知</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%9C%A8%E7%94%B5%E4%BB%B7%E4%BE%BF%E5%AE%9C%E6%97%B6%E5%90%AF%E5%8A%A8%E7%A8%8B%E5%BA%8F">在电价便宜时启动程序</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0">数据更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6">已知限制</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%88%91%E6%97%A0%E6%B3%95%E9%85%8D%E7%BD%AE-home-connect-%E9%9B%86%E6%88%90">我无法配置 Home Connect 集成</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%BD%93%E5%89%8D%E7%A8%8B%E5%BA%8F%E5%92%8C%E5%B7%B2%E9%80%89%E7%A8%8B%E5%BA%8F%E5%AE%9E%E4%BD%93%E7%BC%BA%E5%B0%91%E9%80%89%E9%A1%B9">“当前程序”和“已选程序”实体缺少选项</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87%E7%9A%84%E5%AE%9E%E4%BD%93%E4%B8%8D%E5%8F%AF%E7%94%A8">设备的实体不可用</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

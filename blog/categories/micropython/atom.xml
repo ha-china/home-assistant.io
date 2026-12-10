@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Micropython | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/micropython/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[Grazer Linuxtage 2017：Python 无处不在]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2017/05/07/grazer-linuxtage-2017-talk-python-everywhere/"/>
+    <updated>2017-05-07T02:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2017/05/07/grazer-linuxtage-2017-talk-python-everywhere</id>
+    <content type="html"><![CDATA[<p>我喜欢 Python。它是一门简洁、易读、易学的语言。即使使用了一段时间，你仍然会发现更多可以改进编码的特性。关于 Python，我最喜欢的可能是它的社区以及已有的优秀库。解决问题往往意味着引入一个现成的库，然后编写一些胶水代码。这让事情能够快速搭建并运行起来。</p>
+<p>我刚刚做了一场演讲，介绍如何运行 Python 来实现家庭自动化（是的，使用 Home-Assistant），也可以使用 <a href="https://micropython.org">MicroPython</a>。Micropython 让你可以在家中的 DIY 传感器和开关上运行 Python。Python 无处不在——甚至在那些为 Home-Assistant 提供数据、使其变得出色的芯片上也是如此。</p>
+<div class='videoWrapper'>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/KNFZSSCPUyM" frameborder="0" allowfullscreen></iframe>
+</div>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[ESP8266 与 MicroPython - 第 2 部分]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/08/31/esp8266-and-micropython-part2/"/>
+    <updated>2016-08-31T04:17:25+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/08/31/esp8266-and-micropython-part2</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
+好吧，[ESP8266 与 MicroPython](/home-assistant/blog/2016/07/28/esp8266-and-micropython-part1/) 的第 1 部分确实有点无聊，对吧？这次我们不再从 Home Assistant 中获取信息，而是更进一步，创建我们自己的传感器，并将其状态详情发送到 Home Assistant 实例。
+<!--more-->
+<p>除了 <a href="https://en.wikipedia.org/wiki/POST_(HTTP)">HTTP POST</a> 请求之外，MQTT 是（从作者的角度来看）使用 DIY 设备发布信息的最快方式。</p>
+<p>你必须做出一个决定：你是想拉取还是<a href="https://en.wikipedia.org/wiki/Polling_(computer_science)">轮询</a>传感器的信息？对于像温度这样变化缓慢的数值，等待几秒钟来获取数值完全没有问题。但如果是运动探测器，状态变化就应该立即在 Home Assistant 中可用，否则可能会被错过。这意味着传感器必须主动将数据发送到 Home Assistant。</p>
+<p>拉取的一个例子是 <a href="/home-assistant/integrations/arest#sensor">aREST</a>。这是使用基于 ESP8266 的设备和 Arduino IDE 的一种绝佳方式。</p>
+<h2>MQTT</h2>
+<p>你可以在 <a href="https://github.com/micropython/micropython-lib">MicroPython</a> 库概览的 <a href="https://github.com/micropython/micropython-lib/tree/master/micropython/umqtt.simple">umqtt</a> 部分找到使用 MQTT 进行发布和订阅的简单示例。</p>
+<p>下面的示例改编自 <a href="https://github.com/davea">@davea</a> 的成果，因为我们不想重复造轮子。其配置功能非常巧妙，通过使用一个名为 <code>/config.json</code> 的文件来存储配置细节，从而简化了代码。ESP8266 设备将每 5 秒发送一次引脚的值。</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="python"><span class="kn">import</span> <span class="n">machine</span>
+<span class="kn">import</span> <span class="n">time</span>
+<span class="kn">import</span> <span class="n">ubinascii</span>
+<span class="kn">import</span> <span class="n">webrepl</span>
+
+<span class="kn">from</span> <span class="n">umqtt.simple</span> <span class="kn">import</span> <span class="n">MQTTClient</span>
+
+<span class="c1"># These defaults are overwritten with the contents of /config.json by load_config()
+</span><span class="n">CONFIG</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="sh">"</span><span class="s">broker</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">192.168.1.19</span><span class="sh">"</span><span class="p">,</span>
+    <span class="sh">"</span><span class="s">sensor_pin</span><span class="sh">"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="sh">"</span><span class="s">client_id</span><span class="sh">"</span><span class="p">:</span> <span class="sa">b</span><span class="sh">"</span><span class="s">esp8266_</span><span class="sh">"</span> <span class="o">+</span> <span class="n">ubinascii</span><span class="p">.</span><span class="nf">hexlify</span><span class="p">(</span><span class="n">machine</span><span class="p">.</span><span class="nf">unique_id</span><span class="p">()),</span>
+    <span class="sh">"</span><span class="s">topic</span><span class="sh">"</span><span class="p">:</span> <span class="sa">b</span><span class="sh">"</span><span class="s">home</span><span class="sh">"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="bp">None</span>
+<span class="n">sensor_pin</span> <span class="o">=</span> <span class="bp">None</span>
+
+<span class="k">def</span> <span class="nf">setup_pins</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">sensor_pin</span>
+    <span class="n">sensor_pin</span> <span class="o">=</span> <span class="n">machine</span><span class="p">.</span><span class="nc">ADC</span><span class="p">(</span><span class="n">CONFIG</span><span class="p">[</span><span class="sh">'</span><span class="s">sensor_pin</span><span class="sh">'</span><span class="p">])</span>
+
+<span class="k">def</span> <span class="nf">load_config</span><span class="p">():</span>
+    <span class="kn">import</span> <span class="n">ujson</span> <span class="k">as</span> <span class="n">json</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nf">open</span><span class="p">(</span><span class="sh">"</span><span class="s">/config.json</span><span class="sh">"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">json</span><span class="p">.</span><span class="nf">loads</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="nf">read</span><span class="p">())</span>
+    <span class="nf">except </span><span class="p">(</span><span class="nb">OSError</span><span class="p">,</span> <span class="nb">ValueError</span><span class="p">):</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Couldn</span><span class="sh">'</span><span class="s">t load /config.json</span><span class="sh">"</span><span class="p">)</span>
+        <span class="nf">save_config</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">CONFIG</span><span class="p">.</span><span class="nf">update</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Loaded config from /config.json</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">save_config</span><span class="p">():</span>
+    <span class="kn">import</span> <span class="n">ujson</span> <span class="k">as</span> <span class="n">json</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nf">open</span><span class="p">(</span><span class="sh">"</span><span class="s">/config.json</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">w</span><span class="sh">"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="n">json</span><span class="p">.</span><span class="nf">dumps</span><span class="p">(</span><span class="n">CONFIG</span><span class="p">))</span>
+    <span class="k">except</span> <span class="nb">OSError</span><span class="p">:</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Couldn</span><span class="sh">'</span><span class="s">t save /config.json</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="nc">MQTTClient</span><span class="p">(</span><span class="n">CONFIG</span><span class="p">[</span><span class="sh">'</span><span class="s">client_id</span><span class="sh">'</span><span class="p">],</span> <span class="n">CONFIG</span><span class="p">[</span><span class="sh">'</span><span class="s">broker</span><span class="sh">'</span><span class="p">])</span>
+    <span class="n">client</span><span class="p">.</span><span class="nf">connect</span><span class="p">()</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Connected to {}</span><span class="sh">"</span><span class="p">.</span><span class="nf">format</span><span class="p">(</span><span class="n">CONFIG</span><span class="p">[</span><span class="sh">'</span><span class="s">broker</span><span class="sh">'</span><span class="p">]))</span>
+    <span class="k">while</span> <span class="bp">True</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">sensor_pin</span><span class="p">.</span><span class="nf">read</span><span class="p">()</span>
+        <span class="n">client</span><span class="p">.</span><span class="nf">publish</span><span class="p">(</span><span class="sh">'</span><span class="s">{}/{}</span><span class="sh">'</span><span class="p">.</span><span class="nf">format</span><span class="p">(</span><span class="n">CONFIG</span><span class="p">[</span><span class="sh">'</span><span class="s">topic</span><span class="sh">'</span><span class="p">],</span>
+                                          <span class="n">CONFIG</span><span class="p">[</span><span class="sh">'</span><span class="s">client_id</span><span class="sh">'</span><span class="p">]),</span>
+                                          <span class="nf">bytes</span><span class="p">(</span><span class="nf">str</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="sh">'</span><span class="s">utf-8</span><span class="sh">'</span><span class="p">))</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">Sensor state: {}</span><span class="sh">'</span><span class="p">.</span><span class="nf">format</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+        <span class="n">time</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">__name__</span> <span class="o">==</span> <span class="sh">'</span><span class="s">__main__</span><span class="sh">'</span><span class="p">:</span>
+    <span class="nf">load_config</span><span class="p">()</span>
+    <span class="nf">setup_pins</span><span class="p">()</span>
+    <span class="nf">main</span><span class="p">()</span>
+</code></pre></div></div>
+<p>订阅主题 <code>home/#</code> 或创建一个 <a href="/home-assistant/integrations/sensor.mqtt/">MQTT 传感器</a>，以检查传感器数值是否已发布。</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="bash">mosquitto_sub <span class="nt">-h</span> 192.168.1.19 <span class="nt">-v</span> <span class="nt">-t</span> <span class="s2">"home/#"</span>
+</code></pre></div></div>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">sensor</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">mqtt</span>
+    <span class="na">state_topic</span><span class="pi">:</span> <span class="s2">"</span><span class="s">home/esp8266_[last</span><span class="nv"> </span><span class="s">part</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">MAC</span><span class="nv"> </span><span class="s">address]"</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">MicroPython"</span>
+</code></pre></div></div>
+<p><a href="https://github.com/davea">@davea</a> 创建了 <a href="https://github.com/davea/sonoff-mqtt">sonoff-mqtt</a>。这段代码同样可以在基于 ESP8622 的设备上运行，并展示了如何使用按钮来控制继电器。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[ESP8266 与 MicroPython - 第 1 部分]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/07/28/esp8266-and-micropython-part1/"/>
+    <updated>2016-07-28T04:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/07/28/esp8266-and-micropython-part1</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
+几周前，Micropython for ESP8266 发布了第一个版本。[文档](http://docs.micropython.org/en/latest/)涵盖了非常多的内容。本文仅提供一个简短的总结，帮助你入门。
+<p>直到几周前，ESP8266 的预编译 MicroPython 二进制文件仅向 Kickstarter 众筹活动的支持者开放。现在情况已经改变，任何人都可以<a href="https://micropython.org/download/#esp8266">下载</a>。</p>
+<!--more-->
+<p>最简单的方法是使用 <a href="https://github.com/espressif/esptool">esptool.py</a> 来处理固件相关任务。首先擦除闪存：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="bash"><span class="nv">$ </span><span class="nb">sudo </span>python esptool.py <span class="nt">--port</span> /dev/ttyUSB0 erase_flash
+esptool.py v1.0.2-dev
+Connecting...
+Erasing flash <span class="o">(</span>this may take a <span class="k">while</span><span class="o">)</span>...
+</code></pre></div></div>
+<p>然后加载固件。你可以调整固件二进制文件的文件名。</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="bash"><span class="nv">$ </span><span class="nb">sudo </span>python esptool.py <span class="nt">--port</span> /dev/ttyUSB0 <span class="nt">--baud</span> 460800 write_flash <span class="nt">--flash_size</span><span class="o">=</span>8m 0 esp8266-2016-07-10-v1.8.2.bin
+esptool.py v1.2-dev
+Connecting...
+Running Cesanta flasher stub...
+Flash params <span class="nb">set </span>to 0x0020
+Writing 540672 @ 0x0... 540672 <span class="o">(</span>100 %<span class="o">)</span>
+Wrote 540672 bytes at 0x0 <span class="k">in </span>13.1 seconds <span class="o">(</span>330.8 kbit/s<span class="o">)</span>...
+Leaving...
+</code></pre></div></div>
+<p>现在重置设备。之后你应该就能使用 <a href="http://docs.micropython.org/en/latest/esp8266/esp8266/tutorial/repl.html#getting-a-micropython-repl-prompt">REPL（Read Evaluate Print Loop，读取-求值-打印循环）</a>了。在 Linux 上有 <code>minicom</code> 或 <code>picocom</code>，在 Mac 上可以使用 <code>screen</code>（例如 <code>screen /dev/tty.SLAB_USBtoUART 115200</code>），在 Windows 上可以使用 Putty 打开串口连接并获取 REPL 提示符。</p>
+<p><a href="http://docs.micropython.org/en/latest/esp8266/esp8266/tutorial/repl.html#webrepl-a-prompt-over-wifi">WebREPL</a> 通过无线连接工作，让你可以在浏览器中轻松访问提示符。WebREPL 客户端的一个实例托管在 <a href="http://micropython.org/webrepl">http://micropython.org/webrepl</a>。或者，你也可以在本地克隆他们的 <a href="https://github.com/micropython/webrepl">GitHub 仓库</a>。如果你想使用本文后面提到的命令行工具 <code>webrepl_cli.py</code>，这样做是必要的。</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="bash"><span class="nv">$ </span><span class="nb">sudo </span>minicom <span class="nt">-D</span> /dev/ttyUSB0
+<span class="c">#4 ets_task(4020e374, 29, 3fff70e8, 10)</span>
+WebREPL daemon started on ws://192.168.4.1:8266
+Started webrepl <span class="k">in </span>setup mode
+could not open file <span class="s1">'main.py'</span> <span class="k">for </span>reading
+
+<span class="c">#5 ets_task(4010035c, 3, 3fff6360, 4)</span>
+MicroPython v1.8.2-9-g805c2b9 on 2016-07-10<span class="p">;</span> ESP module with ESP8266
+Type <span class="s2">"help()"</span> <span class="k">for </span>more information.
+<span class="o">&gt;&gt;&gt;</span>
+</code></pre></div></div>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon='mdi:information-outline'></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>公开构建的固件可能与分发给 Kickstarter 众筹活动支持者的固件有所不同，尤其是在<a href="http://docs.micropython.org/en/latest/esp8266/quickref.html">可用模块</a>、开启的调试消息等方面。此外，WebREPL 可能默认不会启动。</p>
+  </div>
+</div>
+<p>将一个 LED 连接到引脚 5（或你选择的其他引脚），以检查 ESP8266 是否按预期工作。</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="python"><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span> <span class="n">machine</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">pin</span> <span class="o">=</span> <span class="n">machine</span><span class="p">.</span><span class="nc">Pin</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">machine</span><span class="p">.</span><span class="n">Pin</span><span class="p">.</span><span class="n">OUT</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">pin</span><span class="p">.</span><span class="nf">high</span><span class="p">()</span>
+</code></pre></div></div>
+<p>你可以通过 <code>pin.high()</code> 和 <code>pin.low()</code> 改变其状态来切换 LED 的开关。</p>
+<p>许多 ESP8266 开发板都带有板载光电池或连接到 ESP8266 模拟引脚的光敏电阻（LDR），检查一下你是否能获取到数值。</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="python"><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span> <span class="n">machine</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">brightness</span> <span class="o">=</span> <span class="n">machine</span><span class="p">.</span><span class="nc">ADC</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">brightness</span><span class="p">.</span><span class="nf">read</span><span class="p">()</span>
+</code></pre></div></div>
+<p>请确保你熟悉 REPL 和 WebREPL，因为很快就会用到。记住 WebREPL 访问的密码。</p>
+<p>阅读关于如何设置无线连接的<a href="http://docs.micropython.org/en/latest/esp8266/esp8266/tutorial/network_basics.html">说明</a>。基本上，你需要向微控制器上传一个 <code>boot.py</code> 文件，由该文件负责连接设置。下面是一个示例，它与<a href="http://docs.micropython.org/en/latest/esp8266/esp8266/tutorial/network_basics.html#configuration-of-the-wifi">文档</a>中展示的内容大致相同。</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="python"><span class="k">def</span> <span class="nf">do_connect</span><span class="p">():</span>
+    <span class="kn">import</span> <span class="n">network</span>
+
+    <span class="n">SSID</span> <span class="o">=</span> <span class="sh">'</span><span class="s">SSID</span><span class="sh">'</span>
+    <span class="n">PASSWORD</span> <span class="o">=</span> <span class="sh">'</span><span class="s">PASSWORD</span><span class="sh">'</span>
+
+    <span class="n">sta_if</span> <span class="o">=</span> <span class="n">network</span><span class="p">.</span><span class="nc">WLAN</span><span class="p">(</span><span class="n">network</span><span class="p">.</span><span class="n">STA_IF</span><span class="p">)</span>
+    <span class="n">ap_if</span> <span class="o">=</span> <span class="n">network</span><span class="p">.</span><span class="nc">WLAN</span><span class="p">(</span><span class="n">network</span><span class="p">.</span><span class="n">AP_IF</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ap_if</span><span class="p">.</span><span class="nf">active</span><span class="p">():</span>
+        <span class="n">ap_if</span><span class="p">.</span><span class="nf">active</span><span class="p">(</span><span class="bp">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sta_if</span><span class="p">.</span><span class="nf">isconnected</span><span class="p">():</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">connecting to network...</span><span class="sh">'</span><span class="p">)</span>
+        <span class="n">sta_if</span><span class="p">.</span><span class="nf">active</span><span class="p">(</span><span class="bp">True</span><span class="p">)</span>
+        <span class="n">sta_if</span><span class="p">.</span><span class="nf">connect</span><span class="p">(</span><span class="n">SSID</span><span class="p">,</span> <span class="n">PASSWORD</span><span class="p">)</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">sta_if</span><span class="p">.</span><span class="nf">isconnected</span><span class="p">():</span>
+            <span class="k">pass</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">Network configuration:</span><span class="sh">'</span><span class="p">,</span> <span class="n">sta_if</span><span class="p">.</span><span class="nf">ifconfig</span><span class="p">())</span>
+</code></pre></div></div>
+<p>使用 <code>webrepl_cli.py</code> 或 WebREPL 上传此文件：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="bash">python webrepl_cli.py boot.py 192.168.4.1:/boot.py
+</code></pre></div></div>
+<p>重启后，你应该能在终端中看到你当前的 IP 地址。</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="bash"><span class="o">&gt;&gt;&gt;</span> Network configuration: <span class="o">(</span><span class="s1">'192.168.0.10'</span>, <span class="s1">'255.255.255.0'</span>, <span class="s1">'192.168.0.1'</span>, <span class="s1">'192.168.0.1'</span><span class="o">)</span>
+</code></pre></div></div>
+<p>首先，让我们为 Home Assistant 传感器的状态创建一个简单的消费者。放入 <code>main.py</code> 的代码是上面代码与 Home Assistant <a href="https://developers.home-assistant.io/docs/api/rest/">RESTful API</a> 的混合。如果厨房的温度高于 20 °C，则连接到引脚 5 的 LED 将被点亮。</p>
+<div class="alert alert-warning">
+  <p class="alert-title"><iconify-icon inline icon='mdi:alert-outline'></iconify-icon> Warning</p>
+  <div class="alert-content">
+<p>如果缺少某个模块，你需要从 <a href="https://github.com/micropython/micropython-lib">MicroPython Library overview</a> 下载它，并使用 <code>webrepl_cli.py</code> 手动上传到 ESP8266。</p>
+  </div>
+</div>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="python"><span class="c1"># Sample code to request the state of a Home Assistant entity.
+</span>
+<span class="n">API_PASSWORD</span> <span class="o">=</span> <span class="sh">'</span><span class="s">YOUR_PASSWORD</span><span class="sh">'</span>
+<span class="n">URL</span> <span class="o">=</span> <span class="sh">'</span><span class="s">http://192.168.0.5:8123/api/states/</span><span class="sh">'</span>
+<span class="n">ENTITY</span> <span class="o">=</span> <span class="sh">'</span><span class="s">sensor.kitchen_temperature</span><span class="sh">'</span>
+<span class="n">TIMEOUT</span> <span class="o">=</span> <span class="mi">30</span>
+<span class="n">PIN</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="k">def</span> <span class="nf">get_data</span><span class="p">():</span>
+    <span class="kn">import</span> <span class="n">urequests</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="sh">'</span><span class="s">{}{}</span><span class="sh">'</span><span class="p">.</span><span class="nf">format</span><span class="p">(</span><span class="n">URL</span><span class="p">,</span> <span class="n">ENTITY</span><span class="p">)</span>
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="sh">'</span><span class="s">x-ha-access</span><span class="sh">'</span><span class="p">:</span> <span class="n">API_PASSWORD</span><span class="p">,</span>
+               <span class="sh">'</span><span class="s">content-type</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">application/json</span><span class="sh">'</span><span class="p">}</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="n">urequests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="n">URL</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">resp</span><span class="p">.</span><span class="nf">json</span><span class="p">()[</span><span class="sh">'</span><span class="s">state</span><span class="sh">'</span><span class="p">]</span>
+
+<span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="kn">import</span> <span class="n">machine</span>
+    <span class="kn">import</span> <span class="n">time</span>
+
+    <span class="n">pin</span> <span class="o">=</span> <span class="n">machine</span><span class="p">.</span><span class="nc">Pin</span><span class="p">(</span><span class="n">PIN</span><span class="p">,</span> <span class="n">machine</span><span class="p">.</span><span class="n">Pin</span><span class="p">.</span><span class="n">OUT</span><span class="p">)</span>
+    <span class="k">while</span> <span class="bp">True</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nf">int</span><span class="p">(</span><span class="nf">get_data</span><span class="p">())</span> <span class="o">&gt;=</span> <span class="mi">20</span><span class="p">:</span>
+                <span class="n">pin</span><span class="p">.</span><span class="nf">high</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">pin</span><span class="p">.</span><span class="nf">low</span><span class="p">()</span>
+        <span class="k">except</span> <span class="nb">TypeError</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">time</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="n">TIMEOUT</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">__name__</span> <span class="o">==</span> <span class="sh">'</span><span class="s">__main__</span><span class="sh">'</span><span class="p">:</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">Get the state of {}</span><span class="sh">'</span><span class="p">.</span><span class="nf">format</span><span class="p">(</span><span class="n">ENTITY</span><span class="p">))</span>
+    <span class="nf">main</span><span class="p">()</span>
+</code></pre></div></div>
+<p>按照与 <code>boot.py</code> 相同的方式上传 <code>main.py</code>。重启（<code>&gt;&gt;&gt; import machine</code> 和 <code>&gt;&gt;&gt; machine.reboot()</code>）或重新上电后，你的物理通知器就准备好了。</p>
+<p>如果遇到问题，请在 REPL 中按 “Ctrl+c” 停止代码执行，输入 <code>&gt;&gt;&gt; import webrepl</code> 和 <code>&gt;&gt;&gt; webrepl.start()</code>，然后上传你修复后的文件。</p>
+]]></content>
+  </entry>
+  
+</feed>

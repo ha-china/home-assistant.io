@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Talks | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/talks/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[演讲：使用 Home Assistant 实现家庭自动化（OpenIoT Summit）]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/05/06/open-iot-summit-talk/"/>
+    <updated>2016-05-06T14:09:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/05/06/open-iot-summit-talk</id>
+    <content type="html"><![CDATA[四月初，我在圣迭戈的 OpenIoT 峰会上发表了关于 Home Assistant 的演讲。我介绍了 Home Assistant 的架构，并讲解了如何开始集成你的设备。非常感谢我的雇主 AppFolio（[我们正在招聘！]）允许我参加这次活动。[幻灯片。]
+
+<div class='videoWrapper'>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/4-6rTwKl6ww" frameborder="0" allowfullscreen></iframe>
+</div>
+
+
+[幻灯片。]: https://docs.google.com/presentation/d/1P2WsmwGSSni4gAriY5IA0-m-FUGO1kno3gIkRYz20Kw/edit#slide=id.p
+[我们正在招聘！]: http://www.appfolioinc.com/jobs-openings
+]]></content>
+  </entry>
+  
+</feed>

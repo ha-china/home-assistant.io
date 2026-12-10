@@ -1,0 +1,1472 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Plex Media Server - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="将 Plex 集成到 Home Assistant 的说明。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/plex/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Plex Media Server">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/plex/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="将 Plex 集成到 Home Assistant 的说明。">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fplex%2F">
+
+
+
+<meta property="og:image:installs" content="3.4%">
+
+
+<meta property="og:image:codeowners" content="@jjlawren">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Plex Media Server">
+<meta name="twitter:description" content="将 Plex 集成到 Home Assistant 的说明。">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fplex%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%9B%86%E6%88%90%E9%80%89%E9%A1%B9">集成选项</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%89%8B%E5%8A%A8%E9%85%8D%E7%BD%AE">手动配置</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B7%BB%E5%8A%A0%E6%96%B0%E5%AA%92%E4%BD%93%E6%97%B6%E9%80%9A%E7%9F%A5">自动化：添加新媒体时通知</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%8C%89%E9%92%AE">按钮</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%84%9A%E6%9C%AC%E5%9C%A8%E7%94%B5%E8%A7%86%E4%B8%8A%E6%92%AD%E6%94%BE-plex">脚本：在电视上播放 Plex</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E6%96%B0">更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%92%AD%E6%94%BE%E5%99%A8">媒体播放器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%9C%A8%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%AD%E6%92%AD%E6%94%BE-plex-%E5%AA%92%E4%BD%93">在自动化中播放 Plex 媒体</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%85%BC%E5%AE%B9%E6%80%A7">兼容性</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#sonos-%E6%92%AD%E6%94%BE">Sonos 播放</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%8A%A8%E4%BD%9C%E5%9C%A8-sonos-%E6%89%AC%E5%A3%B0%E5%99%A8%E4%B8%8A%E6%92%AD%E6%94%BE-plex-%E6%9B%B2%E7%9B%AE">动作：在 Sonos 扬声器上播放 Plex 曲目</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%8A%A8%E4%BD%9C%E5%9C%A8-sonos-%E6%89%AC%E5%A3%B0%E5%99%A8%E4%B8%8A%E6%92%AD%E6%94%BE-plex-%E6%92%AD%E6%94%BE%E5%88%97%E8%A1%A8">动作：在 Sonos 扬声器上播放 Plex 播放列表</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">注意事项</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Plex Media Server",
+            "item": "https://www.hasscn.top/home-assistant/integrations/plex/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        Plex Media Server
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p><strong>Plex Media Server</strong> <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 允许您将 Home Assistant 连接到 <a rel="external nofollow" target="_blank" href="https://plex.tv">Plex Media Server</a>。配置完成后，正在播放的 <a rel="external nofollow" target="_blank" href="https://www.plex.tv/apps-devices/">Plex 客户端</a> 会作为<a href="/home-assistant/integrations/media_player/">媒体播放器</a>显示，并通过 Home Assistant 中的<a href="/home-assistant/integrations/sensor/">传感器</a>报告播放状态和媒体库大小。媒体播放器允许您控制媒体播放并查看当前正在播放的项目。</p>
+<p>在关联的 <a href="/home-assistant/integrations/sonos/">Sonos</a> 扬声器上直接播放音乐的支持，请参见 <a href="#sonos-playback">Sonos 播放</a> 部分。</p>
+<p>目前 Home Assistant 支持以下设备类型：</p>
+<ul>
+<li><a href="#sensor">传感器</a></li>
+<li><a href="#button">按钮</a></li>
+<li><a href="#update">更新</a></li>
+<li><a href="#media-player">媒体播放器</a></li>
+</ul>
+<p>如果 Plex 服务器已通过<a rel="external nofollow" target="_blank" href="https://plex.tv/claim">认领界面</a>被某个 Plex 账户认领，Home Assistant 将需要身份验证才能连接。</p>
+<h2>配置 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>要将 Plex Media Server service 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start?domain=plex" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/config_flow_start.svg"></a></p>
+<p>Plex Media Server 可以被 Home Assistant 自动发现。如果发现了一个实例，
+它将显示为 <strong>已发现</strong>。然后您就可以立即进行设置。</p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span><iconify-icon inline icon="mdi:cursor-hand"></iconify-icon> Manual configuration steps</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<p>如果没有被自动发现，别担心！您可以设置一个
+手动集成条目：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><iconify-icon inline icon="mdi:devices"></iconify-icon> Settings &gt; Devices &amp; services</a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start?domain=plex" class="my" target="_blank"><iconify-icon inline icon="mdi:plus"></iconify-icon> Add Integration</a> 按钮。</p>
+</li>
+<li>
+<p>Search for <strong>Plex Media Server</strong> and select it.</p>
+</li>
+<li>
+<p>Follow the instructions on screen to complete the setup.</p>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<p>在设置过程中，您需要以服务器管理员身份登录。该集成会检查连接到您的 Plex 服务器的所有可能方式，即本地或公共地址、HTTP 或 HTTPS、通过 IP 或使用 <code>plex.direct</code> 的子域名，或者在所有其他方法都失败时使用 Plex 中继。集成会优先选择本地而非公共、安全而非不安全，按此顺序。所选地址显示在集成页面的 Plex 卡片上。</p>
+<p>如果您的路由器启用了 DNS 重绑定保护，连接到本地 <code>plex.direct</code> 主机名可能会失败（参见 <a rel="external nofollow" target="_blank" href="https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/#dnsrebinding">Plex 文档</a>）。为避免此问题，请按照文档链接中的说明配置路由器，允许对 <code>plex.direct</code> 进行 DNS 重绑定。</p>
+<h3>集成选项 <a class="title-link" name="-1" href="#-1"></a>
+</h3>
+<p>提供了多个选项来调整 <code>media_player</code> 实体的行为。可以在集成页面的 <strong>Plex</strong> &gt; <strong>选项</strong> 中进行更改。</p>
+<p><strong>使用剧集图片</strong>：显示电视剧集图片而不是电视节目图片。</p>
+<p><strong>受监控的用户</strong>：有权访问 Plex 服务器的账户列表。只有选中的用户才会创建 <code>media_player</code> 实体。</p>
+<p><strong>忽略新的受管/共享用户</strong>：启用后将忽略被授予服务器访问权限的新 Plex 账户。</p>
+<p><strong>忽略 Plex Web 客户端</strong>：不为 Plex Web 客户端创建 <code>media_player</code> 实体。</p>
+<h3>手动配置 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<p>或者，您可以在配置 Plex 集成时选择“手动配置 Plex 服务器”来手动配置 Plex 服务器连接。这将允许您指定服务器连接选项，这些选项将在设置完成前进行验证。可用选项如下所述：</p>
+<p><strong>主机</strong>：您的 Plex 服务器的 IP 地址或主机名。如果提供了“Token”则为可选。</p>
+<p><strong>端口</strong>：您的 Plex 服务器的端口。</p>
+<p><strong>使用 SSL</strong>：使用 HTTPS 连接到 Plex 服务器。</p>
+<p><strong>验证 SSL 证书</strong>：验证您的 Plex 服务器的 SSL 证书。在使用 IP 连接或使用自签名证书时可能会用到。</p>
+<p><strong>Token</strong>：您的 Plex 服务器的有效授权令牌。如果在不提供“主机”的情况下提供，将从 Plex 获取连接 URL。</p>
+<h2>传感器 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>活动传感器提供当前正在从 Plex 服务器观看媒体的用户数量。选择该传感器可查看活动用户和媒体流的详细信息。</p>
+<p>媒体库传感器显示每个媒体库中的项目数量。根据媒体库的内容，传感器会在其属性中显示额外的详细信息。例如，电视节目的媒体库传感器将表示媒体库中剧集的总数，其属性还会报告所包含的节目数和季数。每个媒体库传感器还会提供最后添加的媒体项目（电影、专辑或剧集）以及显示其添加时间的时间戳。</p>
+<p>除了项目数量外，每个媒体库传感器还会提供最后添加的媒体项目（电影、专辑或剧集）以及显示其添加时间的时间戳。</p>
+<h3>自动化：添加新媒体时通知 <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<p>您可以使用媒体库传感器上的 <code>last_added_item</code> 属性，在添加新媒体时通知您。</p>
+<p>要在 UI 中创建此自动化：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations" class="my" target="_blank"><strong>设置</strong> &gt; <strong>自动化与场景</strong></a>。</li>
+<li>选择 <strong>创建自动化</strong> &gt; <strong>创建新的自动化</strong>。</li>
+<li>添加三个 <strong>状态改变</strong> 触发器：
+<ul>
+<li>
+<strong>实体</strong>：电影媒体库传感器，例如 <code>sensor.plex_library_movies</code>
+</li>
+<li>
+<strong>实体</strong>：音乐媒体库传感器，例如 <code>sensor.plex_library_music</code>
+</li>
+<li>
+<strong>实体</strong>：电视节目媒体库传感器，例如 <code>sensor.plex_library_tv_shows</code>
+</li>
+</ul>
+</li>
+<li>在 <strong>然后执行</strong> 部分，选择 <strong>添加动作</strong>。</li>
+<li>选择 <strong>发送通知消息</strong>。
+<ul>
+<li>
+<strong>目标</strong>：我的设备（<code>notify.my_device</code>）</li>
+</ul>
+</li>
+<li>输入通知标题和消息。</li>
+<li>选择 <strong>保存</strong>。</li>
+</ol>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>新媒体通知的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">alias: "Notify when Plex adds new media"
+triggers:
+  - trigger: state
+    entity_id: sensor.plex_library_movies
+    id: movie
+  - trigger: state
+    entity_id: sensor.plex_library_music
+    id: album
+  - trigger: state
+    entity_id: sensor.plex_library_tv_shows
+    id: episode
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      title: "New {{ trigger.id }} added"
+      message: "{{ trigger.to_state.attributes.last_added_item }}"</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p>媒体库传感器<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity">默认禁用</a>，但可以在 Plex 集成页面上启用。启用传感器后，您可能需要向媒体库添加一个新项目，最后添加的媒体属性才会被填充。</p>
+  </div>
+</div>
+<h2>按钮 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p><code>button.scan_clients</code> 实体可用于发现新的可控制的 Plex 客户端。在控制 Plex 客户端应用程序的脚本或自动化中，如果底层设备必须先打开，则可能需要此功能。此按钮优于旧版的 <code>plex.scan_for_clients</code> 动作。</p>
+<h3>脚本：在电视上播放 Plex <a class="title-link" name="-plex" href="#-plex"></a>
+</h3>
+<p>您可以在脚本中使用扫描客户端按钮，该脚本会在电视上打开 Plex，扫描 Plex 客户端，然后开始播放。</p>
+<p>要在 UI 中创建此脚本：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/scripts" class="my" target="_blank"><strong>设置</strong> &gt; <strong>自动化与场景</strong></a>。</li>
+<li>选择 <strong>创建脚本</strong>。</li>
+<li>为您的电视媒体播放器添加一个 <strong>选择媒体播放器源</strong> 动作，并选择 <strong>Plex</strong> 作为源。</li>
+<li>添加一个等待，直到电视媒体播放器打开。</li>
+<li>为 Plex 扫描客户端按钮添加一个 <strong>按下按钮</strong> 动作。
+<ul>
+<li>
+<strong>目标</strong>：扫描客户端 Plex（<code>button.scan_clients_plex</code>）</li>
+</ul>
+</li>
+<li>添加一个等待模板，检查 Plex 媒体播放器是否可用。</li>
+<li>为 Plex 媒体播放器添加一个 <strong>播放指定媒体</strong> 动作。
+<ul>
+<li>
+<strong>目标</strong>：Plex 智能电视（<code>media_player.plex_smart_tv</code>）</li>
+</ul>
+</li>
+<li>选择 <strong>保存</strong>。</li>
+</ol>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>在电视上播放 Plex 的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_1">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:script-text-outline"></iconify-icon> <span class="terminology">Script<span class="terminology-tooltip">脚本是一组已保存的步骤列表，在您启动它时运行，例如从仪表盘、通过 Assist 或从自动化中启动。与自动化不同，脚本没有触发器，因此不会自行启动。<a class="terminology-link" href="/home-assistant/docs/script/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">play_plex_on_tv:
+  sequence:
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.smart_tv
+      data:
+        source: "Plex"
+    - wait_for_trigger:
+        - trigger: state
+          entity_id: media_player.smart_tv
+          to: "on"
+      timeout:
+        seconds: 10
+    - action: button.press
+      target:
+        entity_id: button.scan_clients_plex
+    - wait_template: &gt;-
+        {{ not is_state('media_player.plex_smart_tv', 'unavailable') }}
+      timeout: "00:00:10"
+      continue_on_timeout: false
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.plex_smart_tv
+      data:
+        media_content_id: &gt;
+          {"library_name": "Movies", "title": "Zoolander"}
+        media_content_type: movie</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h2>更新 <a class="title-link" name="-6" href="#-6"></a>
+</h2>
+<p>Plex Media Server 新版本的发布通知通过更新实体显示。并提供详细的发布说明。</p>
+<p>对于某些安装类型（例如 Windows 和某些 NAS 设备），可以触发 Plex Media Server 的自动升级。</p>
+<h2>媒体播放器 <a class="title-link" name="-7" href="#-7"></a>
+</h2>
+<p>Plex 媒体播放器平台将为每个已连接的客户端设备创建媒体播放器实体。这些实体将显示媒体信息、播放进度和播放控制（如果流媒体设备支持）。</p>
+<p>默认情况下，Plex 集成将为 Plex 服务器上的所有本地、受管和共享用户创建媒体播放器实体。要自定义要监控的用户或客户端类型，请调整<a href="#integration-options">集成选项</a>下描述的“<em>受监控的用户</em>”、“<em>忽略新的受管/共享用户</em>”和“<em>忽略 Plex Web 客户端</em>”选项。</p>
+<h3>在自动化中播放 Plex 媒体 <a class="title-link" name="-plex-" href="#-plex-"></a>
+</h3>
+<p>要播放 Plex 服务器上托管的媒体，请使用<a href="/home-assistant/actions/media_player.play_media/"><strong>播放指定媒体</strong></a>动作，并选择您的 Plex 媒体播放器作为目标。您可以播放音乐、播放列表、电视剧集、电影以及来自 Plex 媒体库的搜索结果。</p>
+<p>要在自动化或脚本中使用此动作：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations" class="my" target="_blank"><strong>设置</strong> &gt; <strong>自动化与场景</strong></a>。</li>
+<li>打开现有的自动化或脚本，或选择 <strong>创建自动化</strong> &gt; <strong>创建新的自动化</strong>。</li>
+<li>如果您正在设置新的自动化，请在 <strong>当</strong> 部分添加触发器。脚本不需要触发器。它们在被其他东西调用时运行。</li>
+<li>在 <strong>然后执行</strong> 部分，选择 <strong>添加动作</strong>。</li>
+<li>选择您要控制的内容。在 <strong>按目标</strong> 下，选择 Plex 媒体播放器。</li>
+<li>从该目标显示的动作中，选择 <strong>播放指定媒体</strong>。</li>
+<li>从媒体浏览器中选择媒体，或输入 <strong>媒体内容 ID</strong> 和 <strong>媒体内容类型</strong>。</li>
+<li>选择 <strong>保存</strong>。</li>
+</ol>
+<p><code>media_content_id</code> 值可以是一个标识要播放的 Plex 媒体的 JSON 载荷。该载荷可以包含以下常用搜索参数：</p>
+<ul>
+<li>
+<code>library_name</code>：要搜索的 Plex 媒体库。大多数搜索都需要。</li>
+<li>
+<code>shuffle</code>：打乱媒体的播放顺序。使用 <code>true</code> 启用。</li>
+<li>
+<code>resume</code>：如果可用，从上次部分观看的位置恢复播放。否则，从头开始播放。对于电视节目，播放从 Plex 中该节目的 On Deck 剧集开始。这是您正在观看的剧集，位于您停止的位置，或者是下一个未观看的剧集。如果该节目没有 On Deck 剧集，则从第一集开始播放。</li>
+<li>
+<code>offset</code>：以秒为单位的播放起始位置。</li>
+<li>
+<code>allow_multiple</code>：允许搜索中的多个匹配项，并将所有找到的项目加入播放队列。使用 <code>true</code> 启用。</li>
+<li>
+<code>username</code>：要使用的本地 Plex 用户账户。仅当 Plex 服务器有多个用户且您想为特定用户播放媒体时才需要。</li>
+<li>
+<code>continuous</code>：自动播放该系列的下一集。使用 <code>true</code> 启用。</li>
+</ul>
+<p>搜索会尝试根据搜索中最具体的媒体类型来查找媒体类型。例如，使用 <code>artist.title</code> 和 <code>album.year</code> 的搜索会查找该艺术家在那一年发行的专辑。如果您添加 <code>track.title</code>，搜索则会查找曲目。要直接选择媒体类型，请添加 <code>libtype</code>，其值可以是：<code>movie</code>、<code>episode</code>、<code>season</code>、<code>show</code>、<code>track</code>、<code>album</code> 或 <code>artist</code>。</p>
+<p>对于音乐，JSON 载荷可以包含 <code>artist_name</code>、<code>artist.title</code>、<code>album_name</code>、<code>album.title</code>、<code>track_name</code>、<code>track.title</code>、<code>track_number</code> 和 <code>track.index</code>。</p>
+<p>对于播放列表，JSON 载荷可以包含 <code>playlist_name</code>。</p>
+<p>对于电视剧集，JSON 载荷可以包含 <code>show_name</code>、<code>show.title</code>、<code>season_number</code>、<code>season.index</code>、<code>episode_number</code> 和 <code>episode.index</code>。</p>
+<p>对于电影，JSON 载荷可以包含 <code>title</code>。</p>
+<p>对于更具体的搜索，JSON 载荷还可以包含 Plex 支持的过滤器，例如 <code>actor</code>、<code>collection</code>、<code>contentRating</code>、<code>decade</code>、<code>director</code>、<code>genre</code>、<code>resolution</code>、<code>sort</code>、<code>unwatched</code> 和 <code>year</code>。某些搜索可能需要 <code>maxresults</code> 来将结果限制为单个项目。</p>
+<p>更多搜索参数可在 <a rel="external nofollow" target="_blank" href="https://python-plexapi.readthedocs.io/en/latest/modules/library.html#plexapi.library.LibrarySection.search"><code>plexapi</code> 库文档</a>中找到。</p>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p>必须使用令牌配置集成，播放命令才能生效。如果您使用 Plex 服务器的 <strong>List of IP addresses and networks that are allowed without auth</strong> 选项，请在该选项临时禁用的情况下配置集成。</p>
+  </div>
+</div>
+<h4>动作：从 Plex 媒体库播放电影 <a class="title-link" name="-plex--1" href="#-plex--1"></a>
+</h4>
+<p>此示例在 Plex 媒体播放器上播放 Plex 媒体库中的一部电影。</p>
+<ul>
+<li>
+<strong>动作</strong>：播放指定媒体
+<ul>
+<li>
+<strong>目标</strong>：Plex 播放器（<code>media_player.plex_player</code>）</li>
+<li>
+<strong>媒体内容类型</strong>：movie</li>
+<li>
+<strong>媒体内容 ID</strong>：<code>{"library_name": "Movies", "title": "Blade"}</code>
+</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>从 Plex 媒体库播放电影的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_2">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:play-circle-outline"></iconify-icon> <span class="terminology">Action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">action: media_player.play_media
+target:
+  entity_id: media_player.plex_player
+data:
+  media_content_type: movie
+  media_content_id: &gt;
+    {"library_name": "Movies", "title": "Blade"}</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h4>动作：从 Plex 媒体库播放随机电视剧集 <a class="title-link" name="-plex--2" href="#-plex--2"></a>
+</h4>
+<p>此示例在 Plex 媒体播放器上播放 Plex 媒体库中的一个随机电视剧集。</p>
+<ul>
+<li>
+<strong>动作</strong>：播放指定媒体
+<ul>
+<li>
+<strong>目标</strong>：Plex 播放器（<code>media_player.plex_player</code>）</li>
+<li>
+<strong>媒体内容类型</strong>：episode</li>
+<li>
+<strong>媒体内容 ID</strong>：包含 <code>library_name</code>、<code>show_name</code> 和 <code>shuffle</code> 的 JSON 载荷</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>播放随机电视剧集的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_3">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:play-circle-outline"></iconify-icon> <span class="terminology">Action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">action: media_player.play_media
+target:
+  entity_id: media_player.plex_player
+data:
+  media_content_type: episode
+  media_content_id: &gt;
+    {
+      "library_name": "Kids TV",
+      "show_name": "Sesame Street",
+      "shuffle": true
+    }</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h4>动作：从 Plex 合集播放最早的未观看电影 <a class="title-link" name="-plex--3" href="#-plex--3"></a>
+</h4>
+<p>此示例在 Plex 媒体播放器上播放 Plex 合集中最早的未观看电影。</p>
+<ul>
+<li>
+<strong>动作</strong>：播放指定媒体
+<ul>
+<li>
+<strong>目标</strong>：Plex 播放器（<code>media_player.plex_player</code>）</li>
+<li>
+<strong>媒体内容类型</strong>：movie</li>
+<li>
+<strong>媒体内容 ID</strong>：包含 <code>library_name</code>、<code>collection</code>、<code>unwatched</code>、<code>sort</code> 和 <code>maxresults</code> 的 JSON 载荷</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>播放最早的未观看电影的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_4">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:play-circle-outline"></iconify-icon> <span class="terminology">Action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">action: media_player.play_media
+target:
+  entity_id: media_player.plex_player
+data:
+  media_content_type: movie
+  media_content_id: &gt;
+    {
+      "library_name": "Movies",
+      "collection": "Back to the Future",
+      "unwatched": true,
+      "sort": "year:asc",
+      "maxresults": 1
+    }</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h3>兼容性 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>客户端</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>远程客户端</td>
+<td>控制不可用</td>
+</tr>
+<tr>
+<td>Apple TV</td>
+<td>无</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td>无</td>
+</tr>
+<tr>
+<td>NVidia Shield</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Plexamp</td>
+<td>无（仅音乐播放）</td>
+</tr>
+<tr>
+<td>Plex Desktop &amp; Web</td>
+<td>控制不可用（截至 2022 年 6 月）</td>
+</tr>
+<tr>
+<td>Plex HTPC</td>
+<td>无</td>
+</tr>
+</tbody>
+</table>
+<h2>Sonos 播放 <a class="title-link" name="sonos-" href="#sonos-"></a>
+</h2>
+<p>要将 Plex 音乐直接播放到 Sonos 扬声器，必须满足以下要求：</p>
+<ol>
+<li>您的 Plex 服务器已启用远程访问。</li>
+<li>Sonos 扬声器已链接到您的 Plex 账户。有关设置说明，请参阅<a rel="external nofollow" target="_blank" href="https://support.plex.tv/articles/control-sonos-playback-with-a-plex-app/">使用 Plex 应用控制 Sonos 播放</a>。</li>
+<li>已配置 <a href="/home-assistant/integrations/sonos/">Sonos</a> 集成。</li>
+</ol>
+<p>调用<a href="/home-assistant/actions/media_player.play_media/">播放指定媒体</a>动作，使用 Sonos 集成设备的 <code>entity_id</code>，并将 <code>media_content_type</code> 以 <code>plex://</code> 为前缀。有效的 <code>media_content_type</code> 值为 <code>music</code> 和 <code>playlist</code>。</p>
+<h3>动作：在 Sonos 扬声器上播放 Plex 曲目 <a class="title-link" name="-sonos--plex-" href="#-sonos--plex-"></a>
+</h3>
+<p>此示例直接在 Sonos 扬声器上播放一首曲目。</p>
+<ul>
+<li>
+<strong>动作</strong>：播放指定媒体
+<ul>
+<li>
+<strong>目标</strong>：Sonos 扬声器（<code>media_player.sonos_speaker</code>）</li>
+<li>
+<strong>媒体内容类型</strong>：<code>plex://music</code>
+</li>
+<li>
+<strong>媒体内容 ID</strong>：包含 <code>library_name</code>、<code>artist_name</code>、<code>album_name</code> 和 <code>track_name</code> 的 JSON 载荷</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>在 Sonos 上播放 Plex 曲目的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_5">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:play-circle-outline"></iconify-icon> <span class="terminology">Action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">action: media_player.play_media
+target:
+  entity_id: media_player.sonos_speaker
+data:
+  media_content_type: plex://music
+  media_content_id: &gt;
+    {
+      "library_name": "Music",
+      "artist_name": "Adele",
+      "album_name": "25",
+      "track_name": "Hello"
+    }</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h3>动作：在 Sonos 扬声器上播放 Plex 播放列表 <a class="title-link" name="-sonos--plex--1" href="#-sonos--plex--1"></a>
+</h3>
+<p>此示例直接在 Sonos 扬声器上播放一个 Plex 播放列表。</p>
+<ul>
+<li>
+<strong>动作</strong>：播放指定媒体
+<ul>
+<li>
+<strong>目标</strong>：Sonos 扬声器（<code>media_player.sonos_speaker</code>）</li>
+<li>
+<strong>媒体内容类型</strong>：<code>plex://playlist</code>
+</li>
+<li>
+<strong>媒体内容 ID</strong>：<code>{"playlist_name": "Party Mix"}</code>
+</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>在 Sonos 上播放 Plex 播放列表的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_6">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:play-circle-outline"></iconify-icon> <span class="terminology">Action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">action: media_player.play_media
+target:
+  entity_id: media_player.sonos_speaker
+data:
+  media_content_type: plex://playlist
+  media_content_id: &gt;
+    {"playlist_name": "Party Mix"}</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h2>动作列表 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<p>Plex Media Server <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 提供以下动作。下方每个链接都会打开一个专门的页面，其中包含示例、参数以及分步的 UI 操作指南。</p>
+<ul>
+<li>
+<a href="/home-assistant/actions/plex.refresh_library/">刷新媒体库</a>（<code>plex.refresh_library</code>）
+刷新 Plex 媒体库，扫描新增和更新的媒体。</li>
+</ul>
+<p>有关所有集成中全部动作的概览，请参阅<a href="/home-assistant/actions/">动作参考</a>。</p>
+<h2>注意事项 <a class="title-link" name="-10" href="#-10"></a>
+</h2>
+<ul>
+<li>Plex 集成支持多个 Plex 服务器。可以在 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>设置</strong> &gt; <strong>设备与服务</strong></a> 下配置其他连接。</li>
+<li>电影必须位于 Plex 媒体库的“Movies”部分下，才能正确显示“正在播放”状态。</li>
+</ul>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/plex.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Fplex%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20plex" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+plex%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/plex//logo.png' srcset='https://brands.home-assistant.io/_/plex/logo@2x.png 2x' /><a href='https://my.home-assistant.io/redirect/config_flow_start?domain=plex' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/config_flow_start.svg' /></a></div>
+
+  <div class='section'>Plex Media Server  service 于 Home Assistant 0.7.4 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          占活跃安装的 3.4%</a>。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:upload-network-outline'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Local Push。</a>
+    </div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/plex" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+plex%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+plex%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+        
+        
+
+          
+          <div class="section">
+            我们非常感谢以下目前维护此集成的贡献者：<br />
+          </div>
+          <div class="section"><a rel="external nofollow" href="https://github.com/jjlawren" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/jjlawren?size=96" alt="@jjlawren"/> @jjlawren</a><br /></div>
+        
+    
+  </div>
+</section>
+
+
+<section id="category-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> 分类</h2>
+        <p class="integration-categories-intro">Plex Media Server 列在以下分类下：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/integrations/category/media_entertainment/'>
+              <iconify-icon icon='mdi:television-play'></iconify-icon>
+              <span>Media & entertainment</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/media_entertainment/tv_streaming/'>
+                  <iconify-icon icon='mdi:television'></iconify-icon>
+                  <span>TV & streaming</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section><section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接性</h2>
+        <p class="integration-categories-intro">Plex Media Server 通过以下方式连接：</p>
+        <ul class="integration-categories">
+          <li>
+            <iconify-icon icon='mdi:lan'></iconify-icon>
+            <span>Local network</span>
+          </li>
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%9B%86%E6%88%90%E9%80%89%E9%A1%B9">集成选项</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%89%8B%E5%8A%A8%E9%85%8D%E7%BD%AE">手动配置</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B7%BB%E5%8A%A0%E6%96%B0%E5%AA%92%E4%BD%93%E6%97%B6%E9%80%9A%E7%9F%A5">自动化：添加新媒体时通知</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%8C%89%E9%92%AE">按钮</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%84%9A%E6%9C%AC%E5%9C%A8%E7%94%B5%E8%A7%86%E4%B8%8A%E6%92%AD%E6%94%BE-plex">脚本：在电视上播放 Plex</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E6%96%B0">更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%92%AD%E6%94%BE%E5%99%A8">媒体播放器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%9C%A8%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%AD%E6%92%AD%E6%94%BE-plex-%E5%AA%92%E4%BD%93">在自动化中播放 Plex 媒体</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%85%BC%E5%AE%B9%E6%80%A7">兼容性</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#sonos-%E6%92%AD%E6%94%BE">Sonos 播放</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%8A%A8%E4%BD%9C%E5%9C%A8-sonos-%E6%89%AC%E5%A3%B0%E5%99%A8%E4%B8%8A%E6%92%AD%E6%94%BE-plex-%E6%9B%B2%E7%9B%AE">动作：在 Sonos 扬声器上播放 Plex 曲目</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%8A%A8%E4%BD%9C%E5%9C%A8-sonos-%E6%89%AC%E5%A3%B0%E5%99%A8%E4%B8%8A%E6%92%AD%E6%94%BE-plex-%E6%92%AD%E6%94%BE%E5%88%97%E8%A1%A8">动作：在 Sonos 扬声器上播放 Plex 播放列表</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">注意事项</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

@@ -1,0 +1,2658 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Home Assistant Voice Preview Edition - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="为语音带来选择——开启语音体验的最佳方式">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/voice-pe/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Home Assistant Voice Preview Edition">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/voice-pe/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="为语音带来选择——开启语音体验的最佳方式">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/voice-pe/og.jpg">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Home Assistant Voice Preview Edition">
+<meta name="twitter:description" content="为语音带来选择——开启语音体验的最佳方式">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/voice-pe/og.jpg">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  id="landingpage" class="   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="active" href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          
+
+          
+          
+
+          
+          <div class="grid__item one-whole">
+          
+
+            
+              <article class="page">
+  
+  
+
+
+<div class="content"><link rel="preload" fetchpriority="high" as="image" href="/home-assistant/images/voice-pe/gradient.webp" type="image/webp">
+<link rel="stylesheet" href="/home-assistant/voice-pe/styles.css" />
+<div class="vpe-main">
+  <div class="grid"></div>
+  <div class="vpe-nav">
+    <div class="wrapper nav-inner">
+      <div class="nav-logo-wrapper">
+        <div class="nav-logo">
+          <img src="/home-assistant/images/voice-pe/voice-logo.svg" width="280" height="34" alt="Home Assistant Voice Preview Edition">
+          <img src="/home-assistant/images/voice-pe/voice-logo-dark.svg" width="280" height="34"
+            alt="Home Assistant Voice Preview Edition">
+        </div>
+        <div class="badge">预览版</div>
+      </div>
+      <div class="nav-links">
+        <a href="#features">功能</a>
+        <a href="#specs">规格</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://support.nabucasa.com/hc/categories/24451727188125"
+          target="_blank" rel="noopener">文档</a>
+        <a href="#" class="cta buy">立即购买</a>
+      </div>
+      <a href="#" class="cta buy mobile-buy" data-context="navbar">立即购买</a>
+      <div class="burger">
+        <div class="burger__icon"></div>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <div class="wrapper">
+        <div class="nav-links">
+          <a href="#features">功能</a>
+          <a href="#specs">规格</a>
+          <a href="#faq">常见问题</a>
+          <a href="https://support.nabucasa.com/hc/categories/24451727188125"
+            target="_blank" rel="noopener">文档</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section id="hero">
+    <div class="wrapper outer">
+      <div class="bg-gradient">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper tall" id="hero">
+        <div class="hero-inner">
+          <div class="hero-h1">
+            <h1>
+              <span class="large"><span class="f-in">让</span><br> <span class="f-in">语音</span></span>
+              <span class="small"><span class="hero-c-in">拥有</span> <span class="hero-c-in">选择</span></span>
+            </h1>
+            <div class="tagline">
+              <span>开启语音体验的最佳方式</span>
+            </div>
+          </div>
+
+          <div class="product">
+            <div class="etarget"></div>
+            <div class="text-mask"><span class="f-in">让</span> <span class="f-in">语音</span></div>
+            <img src="/home-assistant/images/voice-pe/vpe-top.webp" fetchpriority="high"
+              alt="Home Assistant Voice Preview Edition 俯视图">
+          </div>
+        </div>
+
+        <div class="logos">
+          <div class="collaboration-badge">
+    <span>由以下公司设计和制造</span>
+    <div class="collaborators">
+        <div class="collaborator">
+            <img src="/home-assistant/images/collaboration/nabu-casa.svg" alt="Nabu Casa 标志">
+        </div>
+    </div>
+</div>
+
+        </div>
+      </div>
+      
+    </div>
+  </section>
+  <section id="timeline" data-event="0">
+    <div class="wrapper-outer">
+      <div class="bg-blue-gradient">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <div class="timeline-wrapper">
+          <div class="timeline-content">
+            <div class="h1">我们的愿景</div>
+            <div class="subtitle-medium">让开放、本地且私密的语音助手成为现实</div>
+            <div class="video">
+              <video data-src="/home-assistant/images/voice-pe/vision.mp4" muted autoplay loop playsinline>
+                <track default kind="captions" srclang="en" src="/home-assistant/images/voice-pe/vision.vtt" />
+              </video>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="track">
+              <div class="icon"></div>
+              <div class="event f-in">
+                <div class="event-details">
+                  <div class="when">2023年1月</div>
+                  <div class="title h4">语音之年</div>
+                </div>
+                <div class="event-content">Home Assistant 宣布 2023 年为语音之年；社区和 Nabu
+                  Casa
+专注于快速开发。Assist 被添加到 Home Assistant 中。</div>
+              </div>
+              <div class="event">
+                <div class="event-details">
+                  <div class="when">2023年4月</div>
+                  <div class="title h4">Home Assistant Link 获得语音功能</div>
+                </div>
+                <div class="event-content">
+                  Home Assistant Link 增加了语音转文字和文字转语音功能，使低功耗硬件
+                  也能运行
+                  Assist。更多语言和功能陆续推出。
+                </div>
+              </div>
+              <div class="event">
+                <div class="event-details">
+                  <div class="when">2024年12月</div>
+                  <div class="title h4">Voice Preview Edition 正式发布</div>
+                </div>
+                <div class="event-content">
+                  专用的高品质硬件让您能够体验并开发这款由社区驱动且注重隐私的
+                  语音助手。
+                </div>
+              </div>
+              <div class="event">
+                <div class="event-details">
+                  <div class="when">未来</div>
+                  <div class="title h4">为每个人提供完全本地的语音</div>
+                </div>
+                <div class="event-content">
+                  我们将追平并超越其他语音助手。支持大科技公司所忽视的语言——
+                  同时保持私密、开放且完全可定制。在本地硬件上以低成本运行。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="overview">
+    <div class="wrapper-outer">
+      <div class="bg-blue">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <div class="cols">
+          <div class="col">
+            <span class="fs-medium">简而言之</span>
+            <a href="#features" class="card">
+              <span>先进的音频处理</span>
+            </a>
+          </div>
+          <div class="col">
+            <a href="#controls" class="card">
+              <span>为 Home Assistant 而生</span>
+            </a>
+            <div class="c-image">
+              <img loading="lazy"
+                src="/home-assistant/images/voice-pe/community-images/44ba887d-441c-4fc6-859b-3599bead705b_voice-pe_top_MrDarrenGriffin_1731705184980.webp"
+                alt="一张社区提供的 Voice Preview Edition 图片，它摆放在电脑桌上，桌面上整齐地摆放着键盘、鼠标和两个游戏手柄。">
+              <div class="attribution">图片来源：MrDarrenGriffin</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="carousel-images" data-slide="0">
+              <div class="slides">
+                <div class="slide">
+                  <img loading="lazy" src="/home-assistant/images/voice-pe/carousel/1.webp"
+                    alt="Voice Preview Edition 与 Home Assistant Green 设备并排放置">
+                </div>
+                <div class="slide">
+                  <img loading="lazy" src="/home-assistant/images/voice-pe/carousel/2.webp"
+                    alt="Voice Preview Edition 上旋转音量旋钮和按钮的特写照片">
+                </div>
+                <div class="slide">
+                  <img loading="lazy" src="/home-assistant/images/voice-pe/carousel/3.webp"
+                    alt="Voice Preview Edition 上物理静音开关的特写照片">
+                </div>
+                <div class="slide">
+                  <img loading="lazy" src="/home-assistant/images/voice-pe/carousel/4.webp"
+                    alt="Voice Preview Edition 两个麦克风之一的特写照片">
+                </div>
+                <div class="slide">
+<img loading="lazy" src="/home-assistant/images/voice-pe/carousel/5.webp"
+                    alt="Voice Preview Edition 扬声器开孔的特写照片">
+                </div>
+              </div>
+              <div class="controls">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <a href="#choice-to-voice" class="card">
+              <span>本地运行或云端运行</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="pricing">
+    <div class="bg-none">
+      <div class="grid"></div>
+    </div>
+    <div class="wrapper-outer">
+      <div class="bg-secondary"></div>
+      <div class="wrapper">
+        <div class="content">
+          <div class="subtitle-medium">抢先体验语音的未来，仅需</div>
+          <div class="fs-price"><sub class="currency-symbol">&dollar;</sub>69 / 59<sub class="currency-symbol">&euro;</sub> <span>*</span></div>
+        </div>
+      </div>
+      <div class="wrapper outer">
+        <div class="image-overlay">
+          <img src="/home-assistant/images/voice-pe/vpe-overlay-bg.webp" loading="lazy"
+            alt="Voice Preview Edition 正面视图，展示扬声器开孔">
+          <div class="wrapper">
+            <a class="button secondary buy">立即购买</a>
+            <small>* 建议零售价。美元价格不含税，欧元价格已含适用税费。
+              由于各地市场成本与状况不同，价格因地区而异，具体以各零售商为准。</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collaboration">
+    <div class="bg-none">
+      <div class="grid"></div>
+    </div>
+    <div class="container">
+        <div class="collaboration-card">
+            <div class="collaboration-card-inner">
+                <div class="partner"><img src="/home-assistant/images/collaboration/nabu-casa--dark.svg" alt="Nabu Casa 标志"><img src="/home-assistant/images/collaboration/open-home-foundation--dark.svg" alt="Open Home Foundation 标志"></div>
+                <h3>每一次购买都支持 Open Home</h3>
+                <p class="body-medium">作为 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的商业合作伙伴，<a target="_blank" href="https://www.nabucasa.com/">Nabu Casa</a> 将授权 Home Assistant 产品的大部分净利润用于支持该基金会及其旗下项目，例如 Home Assistant、ESPHome 和 Music Assistant。</p>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  
+
+
+
+
+
+
+
+
+<section class="press-cards community-cards press-cards--voice-pe" id="press">
+  <div class="content-intro">
+    <h2 class="sub-title">来自社区的真实声音</h2>
+    <p class="lead">了解用户和评测者对 Home Assistant Voice Preview Edition 的评价</p>
+  </div>
+
+  <div class="masonry">
+    
+      
+      <div class="masonry__col masonry__col--1">
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://arstechnica.com/gadgets/2024/12/home-assistants-voice-preview-edition-is-a-little-box-with-big-privacy-powers/" class="community-card__link" style="--source-order: 0;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card">
+                <div class="community-card__content">
+                  <p>Home Assistant 的 Voice Preview Edition 是一个拥有强大隐私保护能力的小盒子</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/ars-technica-logo.webp" alt="Ars Technica 标志">
+                    <span>Ars Technica</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=Jtxw6cWn2eg" class="community-card__link" style="--source-order: 3;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>如何设置 Home Assistant Voice（预览版）：分步指南</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/diy-made-easy.webp" alt="DIY Made Easy 标志">
+                    <span>DIY Made Easy</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=L4ONmyjG6ec" class="community-card__link" style="--source-order: 6;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video">
+                <div class="community-card__content">
+                  <p>这款全新的智能音箱将改变一切！</p>
+                  <p class="community-card__meta">
+                    
+                    <span>Smart Home Solver</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                <video class="community-card__video" loop muted playsinline loading="lazy" poster="/home-assistant/images/community-cards/this-new-smart-speaker-will-change-everything.webp"><source src="/home-assistant/video/community-cards/this-new-smart-speaker-will-change-everything.webm" type="video/webm"></video>
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://haade.fr/en/blog/home-assistant-unveils-home-assistant-voice-preview-edition" class="community-card__link" style="--source-order: 9;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--quote">
+                <div class="community-card__content">
+                  <p>"这是一款通过语音控制家庭自动化的超棒产品，而且完全在本地运行"</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/haade.webp" alt="Haade 标志">
+                    <span>Haade</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+      </div>
+    
+      
+      <div class="masonry__col masonry__col--2">
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.xda-developers.com/replaced-smart-speakers-cheaper-open-source-alternatives/" class="community-card__link" style="--source-order: 1;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card">
+                <div class="community-card__content">
+                  <p>我用更便宜的开源替代品换掉了智能音箱，再也不想回去了</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/xda.webp" alt="XDA 标志">
+                    <span>XDA</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=w9BbjUowmnE" class="community-card__link" style="--source-order: 4;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video">
+                <div class="community-card__content">
+                  <p>"本地智能家居语音控制太惊艳了"</p>
+                  <p class="community-card__meta">
+                    
+                    <span>Everything Smart Home</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                <video class="community-card__video" loop muted playsinline loading="lazy" poster="/home-assistant/images/community-cards/local-smart-home-voice-control-is-amazing.webp"><source src="/home-assistant/video/community-cards/local-smart-home-voice-control-is-amazing.webm" type="video/webm"></video>
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.juanmtech.com/home-assistant-voice-pe-first-look-and-setup/" class="community-card__link" style="--source-order: 7;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card">
+                <div class="community-card__content">
+                  <p>Home Assistant Voice PE 初体验与设置</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/juan-m-tech.webp" alt="JuanMTech 标志">
+                    <span>JuanMTech</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=cNnYSMPPDh8" class="community-card__link" style="--source-order: 10;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>Home Assistant Voice Preview Edition —— 它到底好不好用？</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/project-smart-home.webp" alt="Project Smart Home 标志">
+                    <span>Project Smart Home</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+      </div>
+    
+      
+      <div class="masonry__col masonry__col--3">
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=An4IapvutzM" class="community-card__link" style="--source-order: 2;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video">
+                <div class="community-card__content">
+                  <p>"Home Assistant 做出了自己的 Alexa！！"</p>
+                  <p class="community-card__meta">
+                    
+                    <span>NetworkChuck</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                <video class="community-card__video" loop muted playsinline loading="lazy" poster="/home-assistant/images/community-cards/home-assistant-made-their-own-alexa.webp"><source src="/home-assistant/video/community-cards/home-assistant-made-their-own-alexa.webm" type="video/webm"></video>
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.theverge.com/2024/12/19/24325101/home-assistant-voice-preview-edition-smart-home-voice-assistant-hardware" class="community-card__link" style="--source-order: 5;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card">
+                <div class="community-card__content">
+                  <p>Home Assistant 的新语音助手会响应“Hey Jarvis”</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/the-verge-logo.webp" alt="The Verge 标志">
+                    <span>The Verge</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=2VO-HM08EeA" class="community-card__link" style="--source-order: 8;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>你需要这个！用于本地语音控制的 Home Assistant Voice Preview Edition 硬件。</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/mostly-chris.webp" alt="mostlychris 标志">
+                    <span>mostlychris</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+      </div>
+    
+  </div>
+</section>
+
+<script>
+  (function () {
+    const cards = document.querySelectorAll('.community-card--video');
+    if (!cards.length) return;
+
+    const supportsHover = window.matchMedia('(hover: hover)').matches;
+
+    if (supportsHover) {
+      // Desktop: play on hover
+      cards.forEach(card => {
+        const video = card.querySelector('.community-card__video');
+        if (!video) return;
+        card.addEventListener('mouseenter', () => {
+          video.play().catch(() => {});
+        });
+        card.addEventListener('mouseleave', () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+    } else if ('IntersectionObserver' in window) {
+      // Mobile/touch: play when the card is in view
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const video = entry.target.querySelector('.community-card__video');
+          if (!video) return;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: [0, 0.6, 1] });
+
+      cards.forEach(card => observer.observe(card));
+    }
+  })();
+</script>
+
+
+
+  <section id="controls" data-index="0">
+    <div class="wrapper-outer">
+      <div class="bg-navy-gradient">
+        <div class="grid"></div>
+      </div>
+      <svg width="0" height="0" style="position:absolute">
+        <symbol fill="none" viewBox="0 0 791 68" id="line" xmlns="http://www.w3.org/2000/svg">
+          <path class="aline" d="M2.5 65.5h743c22.091 0 40-17.909 40-40V5" stroke="#008BC6" />
+          <path class="aline-active" d="M2.5 65.5h743c22.091 0 40-17.909 40-40V5" stroke="#EAA088" stroke-width="2"
+            style="--length:826.3406982421875;stroke-dasharray:var(--length);stroke-dashoffset:calc((-1*var(--length))*(var(--draw,0) - 1));transition:stroke-dashoffset .5s ease-out .2s" />
+          <circle cx="2.5" cy="65.5" r="2.5" fill="#008BC6" class="adot-start" />
+          <circle cx="785.5" cy="5.5" r="5.5" fill="#008BC6" class="adot-end"
+            style="r:calc(2.5 + (var(--draw,0)*3));transition:r .2s ease-out calc(var(--draw,0)*.6s),fill .2s ease-out calc(var(--draw,0)*.6s);fill:color-mix(in srgb,#eaa088 calc(var(--draw,0)*100%),#008bc6 calc((1 - var(--draw,0))*100%))" />
+        </symbol>
+        <symbol fill="none" viewBox="0 0 12 230" id="line-mobile" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 230V6" stroke="#008BC6"></path>
+          <path d="M6 230V6" stroke="#EAA088" stroke-width="2"
+            style="--length:224;stroke-dasharray:var(--length);stroke-dashoffset:calc(var(--length)*(var(--draw,2) - 1));transition:stroke-dashoffset .5s ease-out .2s">
+          </path>
+          <circle cx="6" cy="6" r="6" fill="#000"
+            style="r:calc((2.5 + (2.5 * (-2 + var(--draw, 2)))));transition:r .2s ease-out calc((-1 * ((-2 + var(--draw,2)) - 1))*.6s),fill .2s ease-out calc((-1 * ((-2 + var(--draw,2)) - 1 ))*.6s);fill:color-mix(in srgb,#eaa088 calc((-2 + var(--draw,2))*100%),#008bc6 calc((1 - (-2 + var(--draw,2)))*100%))">
+          </circle>
+        </symbol>
+      </svg>
+      <div class="wrapper">
+        <div class="controls-heading">
+          <div class="cable">
+            <svg class="desktop" width="176" height="723" viewBox="0 0 176 723" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M8 0V460C8 471.046 16.9543 480 28 480V480C39.0457 480 48 471.046 48 460V300C48 288.954 56.9543 280 68 280V280C79.0457 280 88 288.954 88 300V460C88 471.046 96.9543 480 108 480V480C119.046 480 128 471.046 128 460V340C128 328.954 136.954 320 148 320V320C159.046 320 168 328.954 168 340V723"
+                stroke="#16F3BE" stroke-width="16"
+                style="--length: 1534.364013671875;stroke-dasharray: var(--length);stroke-dashoffset: calc((-1*var(--length))*(var(--draw,0) - 1));transition: stroke-dashoffset 1.25s ease-out;" />
+            </svg>
+            <svg class="mobile" xmlns="http://www.w3.org/2000/svg" width="92" height="502" viewBox="0 0 92 502"
+              fill="none">
+              <path
+                d="M86 0C86 206.492 86 310.889 86 341.68C86 347.203 81.5228 351.618 76 351.618V351.618C70.4772 351.618 66 347.141 66 341.618V242.858C66 237.335 61.5228 232.858 56 232.858V232.858C50.4772 232.858 46 237.335 46 242.858V341.868C46 347.252 41.6348 351.618 36.25 351.618V351.618C30.8652 351.618 26.5 347.252 26.5 341.868V296.794C26.5 291.133 21.9109 286.544 16.25 286.544V286.544C10.5891 286.544 6 291.133 6 296.794L6 501.286"
+                stroke="#16F3BE" stroke-width="12"
+                style="--length: 914.6564331054688;stroke-dasharray: var(--length);stroke-dashoffset: calc((-1*var(--length))*(var(--draw,0) - 1));transition: stroke-dashoffset 1.25s ease-out;" />
+            </svg>
+          </div>
+          <div class="heading-wrapper">
+            <div class="fs-medium">专为 Home Assistant 打造</div>
+            <div class="subtitle">轻松设置 - 只需一根 USB-C 线缆和设置向导，无需组装。</div>
+          </div>
+        </div>
+        <div class="flow-wrapper">
+          <div class="vpe-wrapper">
+            <div class="etarget"></div>
+            <img loading="lazy" src="/home-assistant/images/voice-pe/controls/vpe.svg" class="vpe-image"
+              alt="Voice Preview Edition 的线框图">
+            <div class="conversation">
+              <svg class="line mobile">
+                <use xlink:href="#line-mobile"></use>
+              </svg>
+              <div class="waveform active">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="bubbles">
+                <div class="request">
+                  <span data-controls="light">打开灯。</span>
+                  <span data-controls="tv">打开电视。</span>
+                  <span data-controls="thermostat">现在温度是多少？</span>
+                  <span data-controls="timer">设置一个 5 分钟的计时器。</span>
+                  <span data-controls="fan">打开风扇。</span>
+                  <span data-controls="list">把牛奶加到我的购物清单里。</span>
+                </div>
+<div class="response">
+                  <span data-controls="light">已打开灯。</span>
+                  <span data-controls="tv">已打开媒体播放器。</span>
+                  <span data-controls="thermostat">现在是 24 度。</span>
+                  <span data-controls="timer">计时器已启动。</span>
+                  <span data-controls="fan">已打开风扇。</span>
+                  <span data-controls="list">已添加牛奶。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="controls-wrapper">
+            <div class="controls" data-index="0">
+              <div class="control light">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/light.svg" alt="灯泡图标（已关闭）">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/light-active.svg" class="active"
+                  alt="灯泡图标（已打开）">
+                <svg class="line desktop">
+                  <use xlink:href="#line"></use>
+                </svg>
+              </div>
+              <div class="control tv">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/tv.svg" alt="电视图标（已关闭）">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/tv-active.svg" class="active"
+                  alt="电视图标（已打开）">
+                <svg class="line desktop">
+                  <use xlink:href="#line"></use>
+                </svg>
+              </div>
+              <div class="control thermostat">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/thermostat.svg" alt="恒温器图标（已关闭）">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/thermostat-active.svg" class="active"
+                  alt="恒温器图标（已打开）">
+                <svg class="line desktop">
+                  <use xlink:href="#line"></use>
+                </svg>
+              </div>
+              <div class="control timer">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/timer.svg" alt="计时器图标（未激活）">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/timer-active.svg" class="active"
+                  alt="计时器图标（激活）">
+                <svg class="line desktop">
+                  <use xlink:href="#line"></use>
+                </svg>
+              </div>
+              <div class="control fan">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/fan.svg" alt="风扇图标（已关闭）">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/fan-active.svg" class="active"
+                  alt="风扇图标（已打开）">
+                <svg class="line desktop">
+                  <use xlink:href="#line"></use>
+                </svg>
+              </div>
+              <div class="control list">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/list.svg" alt="列表图标（未激活）">
+                <img loading="lazy" src="/home-assistant/images/voice-pe/controls/list-active.svg" class="active"
+                  alt="列表图标（激活）">
+                <svg class="line desktop">
+                  <use xlink:href="#line"></use>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrapper outer">
+      <div class="bg-none">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <div class="heading-wrapper">
+          <div class="fs-medium">先进的音频处理</div>
+          <div class="subtitle-medium">在家庭中即可运行</div>
+        </div>
+        <div class="product-features">
+          <div class="product" data-side="right" data-feature="microphones">
+            <div class="product-toggles" data-bg-image-lazy>
+              <div class="etarget"></div>
+<div class="feature-toggle button-more active" data-feature="microphones" data-side="right">
+                <div class="plus"></div>
+              </div>
+              <div class="feature-toggle button-more" data-feature="case" data-side="right">
+                <div class="plus"></div>
+              </div>
+              <div class="feature-toggle button-more" data-feature="mute" data-side="right">
+                <div class="plus"></div>
+              </div>
+              <div class="feature-toggle button-more" data-feature="speaker" data-side="right">
+                <div class="plus"></div>
+              </div>
+              <div class="feature-toggle button-more" data-feature="controls" data-side="left">
+                <div class="plus"></div>
+              </div>
+              <div class="feature-toggle button-more" data-feature="led-ring" data-side="left">
+                <div class="plus"></div>
+              </div>
+              <div class="feature-toggle button-more" data-feature="audio-jack" data-side="left">
+                <div class="plus"></div>
+              </div>
+            </div>
+            <div class="button clear clear-navy">点击旋转</div>
+          </div>
+          <div class="product-feature-cards">
+            <div class="product-feature-card" id="feature-microphones">
+              <div class="card-image"><img loading="lazy" src="/home-assistant/images/voice-pe/features/microphones.webp"
+                  alt="特写照片，展示 Voice Preview Edition 上两个麦克风之一"></div>
+              <div class="card-title h3">穿透噪音</div>
+              <div class="card-description">双麦克风和 XMOS 音频芯片可在大多数环境中听到您的声音</div>
+            </div>
+            <div class="product-feature-card" id="feature-mute">
+              <div class="card-image"><img loading="lazy" src="/home-assistant/images/voice-pe/features/mute-switch-muted.webp"
+                  alt="Voice Preview Edition 上物理静音开关（处于静音状态）的特写照片">
+              </div>
+              <div class="card-title h3">静音开关</div>
+              <div class="card-description">物理切断麦克风电源，确保隐私</div>
+            </div>
+            <div class="product-feature-card" id="feature-controls">
+              <div class="card-image"><img loading="lazy" src="/home-assistant/images/voice-pe/features/controls.webp"
+                  alt="Voice Preview Edition 上旋转音量旋钮、按钮和点亮的（蓝色）LED 环的特写照片">
+              </div>
+              <div class="card-title h3">物理控制</div>
+              <div class="card-description">按钮和旋转音量旋钮，手感出色、触感清晰</div>
+            </div>
+            <div class="product-feature-card" id="feature-speaker">
+              <div class="card-image"><img loading="lazy" src="/home-assistant/images/voice-pe/features/speaker.webp"
+                  alt="Voice Preview Edition 上扬声器开孔的特写照片"></div>
+              <div class="card-title h3">扬声器</div>
+              <div class="card-description">在房间另一头也能听到的音频反馈</div>
+            </div>
+            <div class="product-feature-card" id="feature-led-ring">
+              <div class="card-image"><img loading="lazy" src="/home-assistant/images/voice-pe/features/led-ring.webp"
+                  alt="Voice Preview Edition 上点亮的（蓝色）LED 环的特写照片"></div>
+              <div class="card-title h3">视觉反馈</div>
+              <div class="card-description">多彩 LED 环可显示聆听状态、音量大小等更多信息
+              </div>
+            </div>
+            <div class="product-feature-card" id="feature-audio-jack">
+              <div class="card-image"><img loading="lazy" src="/home-assistant/images/voice-pe/features/audio-jack.webp"
+alt="Voice Preview Edition 上 3.5mm 音频插孔的特写照片"></div>
+              <div class="card-title h3">音频输出</div>
+              <div class="card-description">立体声 3.5mm 插孔可通过专用 DAC 流式传输无损品质的音乐
+              </div>
+            </div>
+            <div class="product-feature-card" id="feature-case">
+              <div class="card-image"><img loading="lazy" src="/home-assistant/images/voice-pe/features/case.webp"
+                  alt="Voice Preview Edition 注塑外壳的特写照片"></div>
+              <div class="card-title h3">注塑外壳</div>
+              <div class="card-description">小巧低调的设计，可完美融入家居环境</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="choice-to-voice">
+    <div class="wrapper-outer">
+      <div class="bg-blue">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <div class="fs-medium">为语音<br>带来选择</div>
+        <div class="subtitle">可完全在本地运行语音，或将语音处理卸载至 Home Assistant Link——我们隐私优先的在线服务。</div>
+      </div>
+    </div>
+  </section>
+  <section id="local-cloud">
+    <div class="wrapper-outer">
+      <div class="bg-blue">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <img src="/home-assistant/images/voice-pe/local-cloud/house.svg" class="house-bg" loading="lazy">
+        <div class="graphic-wapper-revised">
+          <div class="graphic">
+            <div class="sides">
+              <div class="side local">
+                <div class="cards">
+                  <div class="graphic-card">
+                    <span>聚焦本地处理</span>
+                    <p>仅限于一系列常用的家居控制短语，即使是低功耗硬件系统也能在本地离线处理语音。</p>
+                    <div class="line">
+                      <span>
+                        <span></span>
+                        <span></span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="graphic-card">
+                    <span>完全本地处理</span>
+                    <p>完整的语音处理均在本地完成，需要较高的处理能力才能保证足够的速度和准确性。</p>
+                    <div class="line">
+                      <span>
+                        <span></span>
+                        <span></span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="devices">
+                  <div class="device device--voice-pe">
+                    <div class="etarget"></div>
+                    <img loading="lazy" src="/home-assistant/images/voice-pe/local-cloud/vpe-graphic.svg"
+                      alt="Voice Preview Edition 的通用轮廓图">
+                  </div>
+                  <div class="line-dashed"></div>
+                  <div class="device device--ha">
+                    <img loading="lazy" src="/home-assistant/images/voice-pe/local-cloud/ha-instance.svg"
+                      alt="Voice Preview Edition 的通用轮廓图">
+                  </div>
+                </div>
+              </div>
+              <div class="side cloud">
+                <div class="cards">
+                  <div class="graphic-card">
+                    <div class="h-line"></div>
+                    <span>Home Assistant Link</span>
+                    <p>您的语音将在 Home Assistant Link 上私密处理，使 Assist 能够在低功耗硬件上以极高的准确度运行。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="language-support">
+    <div class="wrapper-outer">
+      <div class="bg-blue">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <div class="language-card">
+          <div class="h2">查看支持的语言</div>
+          <div class="subtitle">Assist 的目标是支持比其他语音助手更多的语言，但这仍是一项进行中的工作，我们需要您的帮助。</div>
+          <div class="input-wrapper">
+            <select id="language-select">
+              <option data-display="Select">选择您的语言</option>
+              <option value="af-ZA">南非荷兰语（南非）</option>
+              <option value="ar-JO">阿拉伯语（约旦）</option>
+              <option value="bg-BG">保加利亚语（保加利亚）</option>
+              <option value="bn-BD">孟加拉语（孟加拉国）</option>
+              <option value="bn-IN">孟加拉语（印度）</option>
+              <option value="ca-ES">加泰罗尼亚语（西班牙）</option>
+              <option value="cs-CZ">捷克语（捷克共和国）</option>
+              <option value="da-DK">丹麦语（丹麦）</option>
+              <option value="de-DE">德语（德国）</option>
+              <option value="de-CH">德语（瑞士）</option>
+              <option value="el-GR">希腊语（希腊）</option>
+              <option value="en-US">英语（美国）</option>
+              <option value="en-GB">英语（英国）</option>
+              <option value="es-ES">西班牙语（西班牙）</option>
+              <option value="es-MX">西班牙语（墨西哥）</option>
+              <option value="et-EE">爱沙尼亚语（爱沙尼亚）</option>
+              <option value="eu-ES">巴斯克语（西班牙）</option>
+              <option value="fa-IR">波斯语（伊朗）</option>
+              <option value="fi-FI">芬兰语（芬兰）</option>
+              <option value="fr-FR">法语（法国）</option>
+              <option value="ga-IE">爱尔兰语（爱尔兰）</option>
+              <option value="gl-ES">加利西亚语（西班牙）</option>
+              <option value="gu-IN">古吉拉特语（印度）</option>
+              <option value="he-IL">希伯来语（以色列）</option>
+              <option value="hi-IN">印地语（印度）</option>
+              <option value="hr-HR">克罗地亚语（克罗地亚）</option>
+              <option value="hu-HU">匈牙利语（匈牙利）</option>
+              <option value="id-ID">印尼语（印度尼西亚）</option>
+              <option value="is-IS">冰岛语（冰岛）</option>
+              <option value="it-IT">意大利语（意大利）</option>
+              <option value="ka-GE">格鲁吉亚语（格鲁吉亚）</option>
+              <option value="kn-IN">卡纳达语（印度）</option>
+              <option value="ko-KR">韩语（韩国）</option>
+              <option value="lb-LU">卢森堡语（卢森堡）</option>
+              <option value="lt-LT">立陶宛语（立陶宛）</option>
+              <option value="lv-LV">拉脱维亚语（拉脱维亚）</option>
+              <option value="ml-IN">马拉雅拉姆语（印度）</option>
+              <option value="mn-MN">蒙古语（蒙古）</option>
+              <option value="mr-IN">马拉地语（印度）</option>
+              <option value="ms-MY">马来语（马来西亚）</option>
+              <option value="nb-NO">书面挪威语（挪威）</option>
+              <option value="ne-NP">尼泊尔语（尼泊尔）</option>
+              <option value="nl-BE">荷兰语（比利时）</option>
+              <option value="nl-NL">荷兰语（荷兰）</option>
+              <option value="pl-PL">波兰语（波兰）</option>
+              <option value="pt-PT">葡萄牙语（葡萄牙）</option>
+              <option value="pt-BR">葡萄牙语（巴西）</option>
+              <option value="ro-RO">罗马尼亚语（罗马尼亚）</option>
+              <option value="ru-RU">俄语（俄罗斯）</option>
+              <option value="sk-SK">斯洛伐克语（斯洛伐克）</option>
+              <option value="sl-SI">斯洛文尼亚语（斯洛文尼亚）</option>
+<option value="sr-RS">塞尔维亚语（塞尔维亚）</option>
+              <option value="sv-SE">瑞典语（瑞典）</option>
+              <option value="sw-KE">斯瓦希里语（肯尼亚）</option>
+              <option value="te-IN">泰卢固语（印度）</option>
+              <option value="th-TH">泰语（泰国）</option>
+              <option value="tr-TR">土耳其语（土耳其）</option>
+              <option value="uk-UA">乌克兰语（乌克兰）</option>
+              <option value="ur-IN">乌尔都语（印度）</option>
+              <option value="vi-VN">越南语（越南）</option>
+              <option value="zh-CN">中文（中国）</option>
+              <option value="zh-HK">中文（香港）</option>
+              <option value="zh-TW">中文（台湾）</option>
+            </select>
+
+          </div>
+          <div class="supported-cards">
+            <div class="supported-card local warning" data-state="-1">
+              <div class="heading">
+                <span>本地处理</span>
+              </div>
+              <div class="description">
+              </div>
+            </div>
+            <div class="supported-card cloud warning" data-state="-1">
+              <div class="heading">
+                <span>Home Assistant Link</span>
+              </div>
+              <div class="description"></div>
+            </div>
+          </div>
+          <a href="https://www.home-assistant.io/voice_control/contribute-voice" target="_blank" rel="noopener"
+            class="button secondary">帮助改进语言支持</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="ai">
+    <div class="wrapper-outer">
+      <div class="bg-blue">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <div class="h2">开始体验 AI</div>
+        <div class="subtitle-small">将您的 Voice Preview Edition 连接到热门 AI 提供商或本地 LLM，用自然语言控制您的家。</div>
+        <div class="logos">
+          <img loading="lazy" src="/home-assistant/images/voice-pe/logos/google.svg" class="logo" alt="Google 标志">
+          <img loading="lazy" src="/home-assistant/images/voice-pe/logos/openai.svg" class="logo" alt="OpenAI 标志">
+          <img loading="lazy" src="/home-assistant/images/voice-pe/logos/anthropic.svg" class="logo" alt="Anthropic 标志">
+          <img loading="lazy" src="/home-assistant/images/voice-pe/logos/llama.svg" class="logo" alt="Llama 标志">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="community-image">
+    <div class="wrapper outer">
+      <div class="bg-vpe-family" data-bg-image-lazy>
+        <div class="etarget"></div>
+        <div class="grid"></div>
+      </div>
+    </div>
+  </section>
+  <section id="community-info">
+    <div class="wrapper outer">
+      <div class="bg-blue-alt">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <div class="content-wrapper">
+          <div class="h1">完全开源，由社区驱动</div>
+          <p class="subtitle">完全开放的软件、固件和硬件，让您可以按照自己的需求让它发挥最佳效果。
+            它包含一个用于连接传感器的 Grove 接口和一个用于连接外部扬声器的 3.5mm 耳机插孔。
+            还有专注的社区不断进行定制并添加功能。</p>
+          <p class="subtitle">参与构建 Assist，预览家庭语音控制的未来。</p>
+        </div>
+        <div class="buttons">
+          <a target="_blank" href="https://support.nabucasa.com/hc/sections/24980381645213" rel="noopener"
+            class="button clear clear-secondary">探索资源</a>
+          <a target="_blank" href="https://community.home-assistant.io/" rel="noopener"
+            class="button clear clear-navy">加入我们的社区</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="specs">
+    <div class="wrapper outer">
+<div class="bg-navy-gradient-alt">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <div class="fs-large">规格</div>
+        <div class="images">
+          <div class="row">
+            <div class="top">
+              <div class="etarget"></div>
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/top.webp"
+                alt="Voice Preview Edition 俯视图">
+            </div>
+            <div class="side2">
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/side2.webp" class="mobile"
+                alt="Voice Preview Edition 侧视图（静音开关）">
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/side2-v.webp" class="desktop"
+                alt="Voice Preview Edition 侧视图（静音开关）">
+            </div>
+            <div class="back">
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/back.webp"
+                alt="Voice Preview Edition 底部视图，展示产品标签和 Grove 端口">
+            </div>
+          </div>
+          <div class="row">
+            <div class="side4">
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/side4.webp"
+                alt="Voice Preview Edition 侧视图（扬声器）">
+            </div>
+            <div class="side1">
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/side1.webp"
+                alt="Voice Preview Edition 背面视图（音频和电源）">
+            </div>
+          </div>
+        </div>
+        <div class="specs">
+          <div class="row">
+            <div class="group">
+              <div class="group-heading h3">尺寸和重量</div>
+              <div class="list">
+                <div class="list-heading">设备</div>
+                <ul>
+                  <li>84x84x21 mm</li>
+                  <li>96 g</li>
+                </ul>
+              </div>
+              <div class="list">
+                <div class="list-heading">含包装盒</div>
+                <ul>
+                  <li>94x94x30 mm</li>
+                  <li>120 g</li>
+                </ul>
+              </div>
+            </div>
+            <div class="group">
+              <div class="group-heading h3">材质</div>
+              <div class="list">
+                <div class="list-heading">外壳</div>
+                <ul>
+                  <li>注塑成型聚碳酸酯塑料</li>
+                </ul>
+              </div>
+              <div class="list">
+                <div class="list-heading">颜色</div>
+                <ul>
+                  <li>白色和半透明</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="cols">
+            <div class="col diagram">
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/top.svg"
+                alt="Voice Preview Edition 顶盖技术图纸">
+              <div class="controls-wrapper">
+                <div class="etarget"></div>
+                <img loading="lazy" src="/home-assistant/images/voice-pe/specs/controls.svg"
+                  alt="Voice Preview Edition 旋钮和按钮组件技术图纸">
+              </div>
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/pcb.svg"
+                alt="Voice Preview Edition PCB 技术图纸">
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/speaker.svg"
+                alt="Voice Preview Edition 扬声器技术图纸">
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/case.svg"
+                alt="Voice Preview Edition 外壳技术图纸">
+              <img loading="lazy" src="/home-assistant/images/voice-pe/specs/feet.svg"
+                alt="Voice Preview Edition 橡胶脚垫技术图纸">
+            </div>
+<div class="col">
+              <div class="row-heading h3">外部</div>
+              <div class="row">
+                <div class="group">
+                  <div class="list">
+                    <div class="list-heading">物理控制</div>
+                    <ul>
+                      <li>多功能按钮</li>
+                      <li>用于音量调节和其他输入的旋转拨盘</li>
+                      <li>可物理切断麦克风供电的静音开关</li>
+                    </ul>
+                  </div>
+                  <div class="list">
+                    <div class="list-heading">麦克风和扬声器</div>
+                    <ul>
+                      <li>内置扬声器</li>
+                      <li>内置双麦克风阵列</li>
+                      <li>3.5mm 音频输出</li>
+                    </ul>
+                  </div>
+                  <div class="list">
+                    <div class="list-heading">扩展性</div>
+                    <ul>
+                      <li>Grove 端口，用于连接传感器或其他配件</li>
+                      <li>易于打开——没有卡扣，只需拧下螺丝即可接触内部组件</li>
+                      <li>PCB 上设有外露焊盘，便于改装</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="row-heading h3">内部</div>
+              <div class="row">
+                <div class="group">
+                  <div class="list">
+                    <div class="list-heading">SoC</div>
+                    <ul>
+                      <li>ESP32-S3 SoC，配备 16 MB FLASH 存储</li>
+                      <li>8 MB 八线 PSRAM</li>
+                    </ul>
+                  </div>
+                  <div class="list">
+                    <div class="list-heading">音频处理</div>
+                    <ul>
+                      <li>XMOS XU316</li>
+                      <li>功能包括：<br>
+                        回声消除<br>
+                        稳态噪声消除<br>
+                        自动增益控制</li>
+                      <li>专用的 I2S 音频输入和输出线路</li>
+                    </ul>
+                  </div>
+                  <div class="list">
+                    <div class="list-heading">电源 / 数据</div>
+                    <ul>
+                      <li>USB-C，5 V DC，2 A</li>
+                    </ul>
+                  </div>
+                  <div class="list">
+                    <div class="list-heading">无线模块</div>
+                    <ul>
+                      <li>2.4 GHz Wi-Fi</li>
+                      <li>蓝牙 5.0</li>
+                      </uPl>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="group">
+                  <div class="list">
+                    <div class="list-heading">音频输出</div>
+                    <ul>
+                      <li>3.5 mm（&#x215B;&#x201D;）立体声耳机插孔</li>
+                      <li>数模转换器（DAC）：<br>
+                        TI AIC3204<br>
+                        48 kHz 采样率</li>
+                    </ul>
+                  </div>
+                  <div class="list">
+                    <div class="list-heading">软件</div>
+                    <ul>
+                      <li>预装 ESPHome</li>
+                      <li>ESP32 和 XMOS 芯片均采用完全 <a href="https://github.com/esphome/home-assistant-voice-pe" target="_blank"
+                          rel="noopener external nofollow">开源</a> 的固件</li>
+                    </ul>
+                  </div>
+                  <div class="list">
+                    <div class="list-heading">工作环境条件</div>
+                    <ul>
+                      <li>仅限室内使用<br>
+O &#xB0;C 至 30 &#xB0;C | 32 &#xB0;F 至 86 &#xB0;F</li>
+                      <li>
+                        湿度：非冷凝<br>
+                        请置于干燥、粉尘不过多的环境中，否则可能会损坏设备
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrapper outer">
+      <div class="bg-grey">
+        <div class="grid"></div>
+      </div>
+      <div class="wrapper">
+        <div class="fs-large">有<br>疑问吗？</div>
+        <div class="faq-items">
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">为什么它被称为预览版？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>我们的愿景是让开放、本地且注重隐私的语音助手以任何语言成为现实。
+                      虽然我们在实现这一愿景方面已取得长足进展，但这是一项极其浩大的工程，
+                      需要我们全球社区的共同参与和开发。社区推动项目向前发展的一个关键要素，
+                      是一个从零开始为 Home Assistant 打造的标准化语音硬件平台：
+                      Home Assistant Voice Preview Edition。</p>
+                    <p>对某些人来说，
+                      我们语音助手的现状或许已经足以满足他们的需求，但我们认为，
+                      在它准备好走进每个国家的每个家庭之前，还有更多工作要做。在那之前，
+                      我们将持续销售这款语音助手未来愿景的预览版。夺回隐私并不适合每个人——这是一段旅程——
+                      我们希望尽可能多的人加入我们，一起让它变得更好。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">我能否完全在本地运行这个语音助手？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>可以，前提是您的语言受支持。对于某些语言，您可以将 Assist 和您的
+                      Voice Preview Edition 设置为使用 Focused Local 模型，该模型使用 Speech-to-Phrase 应用（以前称为加载项）。通过专门为您的
+                      Home Assistant 安装生成一个本地语音转文本模型，它可以在低功耗硬件上本地、准确地运行。
+                      它仅限于旨在控制您家居的预定义语句，无法处理一般性语音。例如，
+                      它可以打开一台设备，但无法将某样东西添加到您的购物清单中。</p>
+<p>对于其他语言，Speech-to-Phrase 可能不受支持，这将需要完全本地的语音转文本解决方案，例如
+                      Whisper 应用（以前称为加载项）。完全本地的语音转文本需要强大的硬件才能做到准确且响应迅速。如果您想使用
+                      OpenAI 的 Whisper，我们建议至少使用 Intel N100 或同等性能的处理器。这将让您能够在本地使用
+                      Whisper Base 模型进行语音转文本。对于拥有大量公开数据集可用于训练的语言（例如英语和西班牙语），该模型的运行速度相当快。但是，对于可用数据较少的语言，您将需要
+                      Whisper 的 Small 或 Large 模型，而这些模型需要强大得多的硬件才能运行。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">我需要 Home Assistant Link 吗？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>您不需要 Home Assistant Link。但是，对于某些语言，我们认为 Home Assistant Link
+                      能提供最佳体验。有些语言不受我们所使用的本地语音转文本模型的支持（无论是我们专注的本地
+                      Speech-to-Phrase 模型，还是 OpenAI 的完全本地 Whisper），但 Home Assistant Link
+                      所使用的语音处理能很好地支持这些语言。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">Home Assistant Link 如何在语音方面保护我的隐私？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>Home Assistant Link 从一开始就是为秉承 Home Assistant 项目的核心价值观而设计的，隐私是我们最优先考虑的事项之一。Home
+                      Assistant Link 利用 Microsoft Azure 的企业服务来实现其业界领先的语音处理，与许多面向消费者的产品不同，该服务受商业条款和条件的约束，并且 <a
+                        href="https://learn.microsoft.com/en-us/legal/cognitive-services/speech-service/speech-to-text/data-privacy-security#data-storage-and-retention"
+                        target="_blank" rel="noopener external nofollow">不会保留或存储您的数据</a>。此外，Home
+                      Assistant Link 本身不会保留您的语音、数据或命令的任何记录。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item" id="faq-language-not-supported">
+            <div class="faq-item-heading">
+<div class="faq-item-heading-title">为什么我的语言在本地被列为"不支持"？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>一种语言要在本地运行中得到支持，需要三个独立的部分。必须有可靠的本地语音转文本模型，将所说的话转换成可以发送给 Home Assistant 的文本命令。然后，Home Assistant 需要支持该语言的句子，这样它才知道每条命令应执行哪些操作。</p>
+                    <p>最后，还必须有适用于您的语言的本地文本转语音模型，这样它才能回复您。如果这三个部分中有任何一个在本地不可用，那么您的语言尚不受支持。目前，有一个部分比其他部分更严重地阻碍了我们的语言支持，那就是本地语音转文本。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item" id="faq-language-not-supported-cloud">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">为什么我的语言被 Home Assistant Link 列为"不支持"？
+              </div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>一种语言不被 Home Assistant Link 支持可能有多种原因，但最常见的是因为 <a
+                        href="https://contributors.home-assistant.io/translate/voice/languages/"
+                        target="_blank" rel="noopener">句子</a> 尚未由我们社区的成员翻译。如果您想帮助翻译这些句子并让您的语言被添加进来，请 <a href="https://contributors.home-assistant.io/translate/voice/contributing/"
+                        target="_blank" rel="noopener">访问这里</a>。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">我可以做些什么来让我的语言获得本地支持，或改进支持？
+              </div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>我们需要您的帮助来改进或为您的语言添加支持。在全球社区的帮助下，我们的最终目标是支持所有可能的语言。在我们的 <a
+                        href="https://home-assistant.io/voice_control/contribute-voice" target="_blank"
+rel="noopener">文档</a>，我们列出了
+                      多种方式，您可以通过这些方式帮助我们推进开放、本地且私密的语音助手。
+                      感谢您帮助我们让语音在您的语言中变得更好。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">我可以使用 OpenAI 的 Whisper 以外的语音转文本模型吗？
+              </div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>是的，Home Assistant 可以配置为使用任何支持 Wyoming 协议的语音转文本集成。Home
+                      Assistant 用户可用的最常用的完全本地语音转文本应用是 OpenAI 的 Whisper。其效果参差不齐；具体来说，它缺乏对某些语言的支持，并且对硬件要求较高。</p>
+                    <p>我们的替代语音转文本模型 <a href="https://github.com/OHF-Voice/speech-to-phrase"
+                        target="_blank" rel="noopener external nofollow">Speech-To-Phrase</a> 可以在低功耗硬件上本地、准确地运行，但它并不提供完整的语音转文本功能。它基于
+                      <a href="https://github.com/rhasspy/rhasspy" target="_blank" rel="noopener external nofollow">Rhasspy 项目</a>，能够创建聚焦式的本地语音转文本模型，仅限于用于控制您家居的预定义句子，但无法处理一般语音。例如，它可以打开一台设备，但无法将某项内容添加到您的购物清单中。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">我可以选择哪些唤醒词？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>开箱即用，设备可以监听 "Okay Nabu"、"Hey Jarvis" 或 "Hey Mycroft" 作为唤醒词。这由名为
+                      microWakeWord 的设备端唤醒词引擎提供。创建这些唤醒词需要非常强大的硬件和大型数据集来进行训练，这对大多数用户来说并不现实。</p>
+                    <p>今后我们将与社区合作创建更多唤醒词，但目前我们专注于改进现有唤醒词，使其能够适用于各种口音和音域。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">为什么你们选择这些默认唤醒词，而不是像
+                "computer" 或 "okay assist" 这样的词？</div>
+<div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>唤醒词应当在家中的日常对话或媒体（如音乐或电视）中不常见，以最大限度地降低设备被意外激活的风险。"Nabu"、"Jarvis"和"Mycroft"是相当独特的词，不同于"computer"或"assist"这类通用词汇。这使得这些 microWakeWord 模型对大多数用户都有良好的表现。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">它能取代我的 Google Mini、Apple HomePod、Amazon Echo 或其他大型科技公司的设备吗？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>未来，我们打算赶上并超越大型科技公司的语音助手，但目前，这个预览版还无法做到那些设备能做的一切。对某些人来说，我们语音助手当前的功能已经足以满足需求；尤其是那些只想设置定时器、管理购物清单和控制最常用设备的人。对另一些人来说，我们理解他们想让语音助手发出鲸鱼的叫声，或者告诉他们 Taylor Swift 有多高——我们的语音助手还不能做到这些……暂时还不能。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">我可以在这个设备上播放音乐吗？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>可以，只要你将外部音箱插入 3.5mm 音频接口。内置扬声器专为语音反馈而设计，并未针对听音乐进行优化，但随附的 DAC 能够在合适的外部音箱上播放无损音频。我们推荐使用 <a
+                        href="https://music-assistant.io/" target="_blank" rel="noopener">Music Assistant</a> 来控制音乐播放。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">我可以使用 AI 模型或 LLM 作为我的语音助手吗？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+</div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>是的，如果您付费使用受支持的云端 LLM，或者在合适的硬件上运行本地 LLM，则可以完全用 LLM 替换我们语音助手的
+                      对话代理，或者将其作为 Home Assistant 原生无法理解的命令的后备方案。</p>
+                    <p>这样做的好处是，您几乎可以提出任何想到的问题，并用自然语言说出命令。请注意，我们认为在智能家居中使用 AI
+                      属于<a
+                        href="https://www.home-assistant.io/blog/2024/06/07/ai-agents-for-the-smart-home/"
+                        target="_blank" rel="noopener">实验性</a>做法，建议在让它控制家中重要方面时保持谨慎。<a
+                        href="https://www.home-assistant.io/voice_control/assist_create_open_ai_personality/"
+                        target="_blank" rel="noopener">开始使用 AI 和 Assist</a>。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">该设备是否附带 USB-C 充电器和数据线？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>不，该设备不附带 USB-C 充电器和数据线。可持续发展是 Home Assistant 项目的核心价值观，在大多数用户已经
+                      拥有足够多的充电器和数据线的情况下，我们不希望再向世界上投放更多此类产品。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item-heading">
+              <div class="faq-item-heading-title">我可以控制哪些设备，可以对 Voice Preview
+                Edition 说什么？</div>
+              <div class="faq-item-heading-icon">
+                <div class="button-more">
+                  <div class="plus"></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item-content-animation-wrapper">
+              <div class="faq-item-content-animation">
+                <div class="faq-item-content-transform-wrapper">
+                  <div class="faq-item-content">
+                    <p>您可以在我们的<a
+                        href="https://www.home-assistant.io/voice_control/builtin_sentences/" target="_blank"
+                        rel="noopener">文档</a>中找到可以对设备说的所有内容的概览。您可能
+                      需要向 Assist<a href="https://www.home-assistant.io/voice_control/voice_remote_expose_devices/"
+                        target="_blank" rel="noopener">手动公开某些设备</a>，才能
+                      让此设备控制它们。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="video-modal">
+    <div class="video-wrapper">
+<div class="close" role="button"></div>
+      <video controls data-src="/home-assistant/images/voice-pe/vision.mp4" class="video-preview" playsinline>
+        <track default kind="captions" srclang="en" src="/home-assistant/images/voice-pe/vision.vtt" />
+      </video>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="ha-buy-dialog">
+    <div class="ha-buy-dialog-inner">
+        <div class="ha-buy-dialog-header">
+            <div class="product-name"><strong>Home Assistant Voice</strong> 预览版</div>
+            <div class="close">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path
+                      d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                  </svg>
+            </div>
+        </div>
+        
+        <div class="ha-buy-dialog-content">
+            <div class="ha-buy-dialog-sidebar">
+                <div class="ha-buy-dialog-sidebar-label">配送至</div>
+                <div class="ha-buy-dialog-sidebar-tabs">
+                    
+                    <div class="ha-buy-dialog-sidebar-tab active" aria-role="tab" aria-selected="true" aria-controls="#北美洲" data-tab="#北美洲">
+                        北美洲
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#亚洲" data-tab="#亚洲">
+                        亚洲
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#澳大利亚" data-tab="#澳大利亚">
+                        澳大利亚
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#欧洲" data-tab="#欧洲">
+                        欧洲
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#非洲" data-tab="#非洲">
+                        非洲
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="ha-buy-dialog-tab-content-wrapper">
+                
+                <div class="ha-buy-dialog-tab-content active" id="北美洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://ameridroid.com/products/home-assistant-voice-preview-edition/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/ameridroid.webp" alt="ameriDroid logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://cloudfree.shop/products/home-assistant-voice-preview-edition" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/cloudfree.webp" alt="CloudFree logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.seeedstudio.com/Home-Assistant-Voice-p-6998.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/seeed-studio.webp" alt="Seeed Studio logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a href="https://apolloautomation.com/products/home-assistant-voice" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/apollo.webp" alt="Apollo Automation logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国和加拿大 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="亚洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://www.seeedstudio.com/Home-Assistant-Voice-p-6998.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/seeed-studio.webp" alt="Seeed Studio logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 中国 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="澳大利亚">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a href="https://apolloautomation.com/products/home-assistant-voice" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/apollo.webp" alt="Apollo Automation logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.ozsmartthings.com.au/products/ha-voice-preview-edition" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/oz-smart-things.webp" alt="OZ Smart Things logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smartguys.com.au/product/home-assistant-voice-preview-edition/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smart-guys.webp" alt="Smart Guys logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="欧洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://raspberrypi.dk/en/product/home-assistant-voice-preview-edition/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/raspberrypi-dk.webp" alt="RaspberryPi.dk logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 丹麦 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.okosotthon.bolt.hu/home-assistant-hangvezerlo-szatelit-modul-nc-vk-9727" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/okosotthon.png" alt="OkosOtthon Bolt logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 匈牙利 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://nettop.gr/index.php/smart-home/home-assistant/home-assistant-voice.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/nettop.webp" alt="Nettop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 希腊 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.berrybase.de/detail/019a8294e0e872c6a26a43c31d66e37a" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/berrybase.webp" alt="BerryBase logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://mediarath.de/products/home-assistant-voice-preview-edition-open-source-privacy-focused-voice-assistant-with-esphome" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/mediarath.de.webp" alt="mediarath logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.reichelt.com/shop/product/home_assistant_voice_pe-441683" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/reichelt.webp" alt="Reichelt logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.seeedstudio.com/Home-Assistant-Voice-p-6998.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/seeed-studio.webp" alt="Seeed Studio logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smartdomo.de/products/home-assistant-voice-preview-edition-sprachassistent-nabu-casa-nc-vk-9727" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smartdomo.webp" alt="SmartDomo logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://dinamotech.it/products/home-assistant-voice" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/dinamo-tech.webp" alt="Dinamotech logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 意大利 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.alza.cz/home-assistant-voice-preview-edition-d12741248.htm" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/alza-cz.webp" alt="Alza.cz logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 捷克 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smarterhome.sk/sk/hlasovi-asistenti/home-assistant-voice-preview-edition-1714.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smarter-home.png" alt="SmarterHOME logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 斯洛伐克 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.domadoo.fr/fr/box-domotique/7558-nabu-casa-home-assistant-voice-preview-edition-0860011789727.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/domadoo.jpg" alt="Domadoo logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 法国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.kubii.com/en/embedded-boards/5288-home-assistant-voice-preview-edition-0860011789727.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/kubii.webp" alt="Kubii logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 法国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://botland.com.pl/asystenci-glosowi/25872-home-assistant-voice-preview-edition-asystent-glosowy-860011789727.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/botland.webp" alt="Botland logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 波兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.inet.se/produkt/8310094/home-assistant-voice-preview-edition" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/inet.webp" alt="Inet.se logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.kjell.com/se/produkter/smarta-hem/smarta-hogtalare/nabu-casa-home-assistant-voice-preview-edition-p88436" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/kjell-company.webp" alt="Kjell logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.webhallen.com/377166" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/webhallen.webp" alt="Webhallen logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.pi-shop.ch/home-assistant-voice-preview-edition" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/pi-shop.webp" alt="Pi-Shop.ch logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞士 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://shop.swiss-domotique.ch/de/sound/2667-nabu-casa-home-assistant-voice-preview-edition.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/swiss-domotique.webp" alt="Swiss-Domotique logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞士 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.wifishop.ro/cumpara/home-assistant-voice-preview-edition-530" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/wifishop.webp" alt="WIFIShop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 罗马尼亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://verkkokauppa.nurkantakaa.fi/tuote/nabu-casa-home-assistant-voice-preview-edition/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/nurkantakaa.webp" alt="Nurkan takaa logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 芬兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.verkkokauppa.com/fi/product/1055506" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/verkkokauppa.webp" alt="Verkkokauppa.com logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 芬兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://shop.everythingsmart.io/products/home-assistant-voice-preview-edition" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/est.webp" alt="Everything Smart Technology logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 英国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://shop.pimoroni.com/products/home-assistant-voice" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/pimoroni.webp" alt="Pimoroni logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 英国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://thepihut.com/products/home-assistant-voice-preview-edition" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/pi-hut.webp" alt="The Pi Hut logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 英国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.robbshop.nl/home-assistant-voice-preview-edition" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/robb.webp" alt="ROBBshop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 荷兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://mauser.pt/catalog/product_info.php?products_id=095-4747" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/mauser.webp" alt="Mauser.pt logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 葡萄牙 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="非洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://smart-homes.co.za/products/home-assistant-voice-pe" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smarthomes.webp" alt="Smarthomes logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 南非 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet" href="/home-assistant/stylesheets/nice-select2.css" />
+<script src="/home-assistant/javascripts/nice-select2.js" defer></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let dialog = document.querySelector('.ha-buy-dialog');
+        let tabs = dialog.querySelectorAll('.ha-buy-dialog-sidebar-tab');
+        let tabContents = dialog.querySelectorAll('.ha-buy-dialog-tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                tabs = dialog.querySelectorAll('.ha-buy-dialog-sidebar-tab');
+
+                tabs.forEach(tab => tab.classList.remove('active'));
+                tabContents.forEach(tabContent => tabContent.classList.remove('active'));
+
+                let tabContent = dialog.querySelector(tab.getAttribute('data-tab'));
+                if(!tabContent) return;
+
+                tab.classList.add('active');
+                tabContent.classList.add('active');
+            })
+        });
+
+        let close = dialog.querySelector('.close');
+        close.addEventListener('click', function () {
+            dialog.classList.remove('open');
+            document.documentElement.style.overflow = "";
+        });
+
+        function openDialog(context) {
+            dialog.classList.add('open');
+            document.documentElement.style.overflow = "hidden";
+            focusDistributors(dialog);
+
+            if (typeof window.plausible === "function") {
+                if (context) window.plausible("Buy Dialog", { props: { context } });
+                else window.plausible("Buy Dialog");
+            }
+        }
+
+        let openTargets = document.querySelectorAll('.buy');
+        openTargets.forEach(target => {
+            target.addEventListener('click', function (e) {
+                e.preventDefault();
+                openDialog(target.dataset.context);
+            });
+        });
+
+        if (window.location.hash === '#buy') {
+            openDialog('fragment');
+        }
+
+        dialog.addEventListener('click', function (e) {
+            if (!e.target.closest('.ha-buy-dialog-inner')) {
+                dialog.classList.remove('open');
+                document.documentElement.style.overflow = "";
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                dialog.classList.remove('open');
+                document.documentElement.style.overflow = "";
+            }
+        });
+
+    });
+
+    function focusDistributors(dialog){
+        let tabs = dialog.querySelectorAll('.ha-buy-dialog-sidebar-tab');
+        let tabContents = dialog.querySelectorAll('.ha-buy-dialog-tab-content');
+        let timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        let region = timezone.split('/')[0].toLowerCase();
+        
+        let defaultTab = dialog.querySelector(`.ha-buy-dialog-sidebar-tab[data-tab="#${region}"]`);
+        if (defaultTab) {
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabContents.forEach(tabContent => tabContent.classList.remove('active'));
+
+            defaultTab.classList.add('active');
+            let tabContent = document.querySelector(defaultTab.getAttribute('data-tab'));
+            tabContent.classList.add('active');
+        }
+    }
+</script>
+
+
+<script>
+  window.language_scores = {"af-ZA":{"cloud":2,"focused_local":0,"full_local":0},"ar-JO":{"cloud":2,"focused_local":0,"full_local":0},"bg-BG":{"cloud":3,"focused_local":0,"full_local":3},"bn-BD":{"cloud":0,"focused_local":0,"full_local":0},"bn-IN":{"cloud":2,"focused_local":0,"full_local":0},"ca-ES":{"cloud":2,"focused_local":2,"full_local":0},"cs-CZ":{"cloud":2,"focused_local":2,"full_local":2},"cy-GB":{"cloud":2,"focused_local":0,"full_local":2},"da-DK":{"cloud":2,"focused_local":0,"full_local":2},"de-DE":{"cloud":3,"focused_local":2,"full_local":3},"de-CH":{"cloud":2,"focused_local":0,"full_local":0},"el-GR":{"cloud":3,"focused_local":2,"full_local":0},"en-US":{"cloud":2,"focused_local":2,"full_local":2},"en-GB":{"cloud":2,"focused_local":2,"full_local":2},"es-ES":{"cloud":2,"focused_local":2,"full_local":2},"es-MX":{"cloud":2,"focused_local":2,"full_local":2},"et-EE":{"cloud":1,"focused_local":0,"full_local":0},"eu-ES":{"cloud":2,"focused_local":0,"full_local":0},"fa-IR":{"cloud":2,"focused_local":2,"full_local":0},"fi-FI":{"cloud":2,"focused_local":2,"full_local":0},"fr-FR":{"cloud":2,"focused_local":2,"full_local":2},"ga-IE":{"cloud":2,"focused_local":0,"full_local":0},"gl-ES":{"cloud":2,"focused_local":0,"full_local":0},"gu-IN":{"cloud":1,"focused_local":0,"full_local":0},"he-IL":{"cloud":2,"focused_local":0,"full_local":0},"hi-IN":{"cloud":2,"focused_local":2,"full_local":0},"hr-HR":{"cloud":2,"focused_local":0,"full_local":0},"hu-HU":{"cloud":2,"focused_local":0,"full_local":0},"hy-AM":{"cloud":3,"focused_local":0,"full_local":0},"id-ID":{"cloud":1,"focused_local":0,"full_local":0},"is-IS":{"cloud":2,"focused_local":0,"full_local":0},"it-IT":{"cloud":2,"focused_local":2,"full_local":2},"ka-GE":{"cloud":1,"focused_local":0,"full_local":0},"kn-IN":{"cloud":1,"focused_local":0,"full_local":0},"ko-KR":{"cloud":3,"focused_local":0,"full_local":0},"lb-LU":{"cloud":0,"focused_local":0,"full_local":0},"lt-LT":{"cloud":2,"focused_local":0,"full_local":0},"lv-LV":{"cloud":2,"focused_local":0,"full_local":0},"ml-IN":{"cloud":2,"focused_local":0,"full_local":0},"mn-MN":{"cloud":1,"focused_local":0,"full_local":0},"mr-IN":{"cloud":0,"focused_local":0,"full_local":0},"ms-MY":{"cloud":3,"focused_local":0,"full_local":0},"nb-NO":{"cloud":2,"focused_local":0,"full_local":0},"ne-NP":{"cloud":2,"focused_local":0,"full_local":0},"nl-BE":{"cloud":3,"focused_local":2,"full_local":3},"nl-NL":{"cloud":3,"focused_local":2,"full_local":3},"pl-PL":{"cloud":3,"focused_local":2,"full_local":3},"pt-PT":{"cloud":2,"focused_local":2,"full_local":2},"pt-BR":{"cloud":2,"focused_local":0,"full_local":2},"ro-RO":{"cloud":2,"focused_local":2,"full_local":0},"ru-RU":{"cloud":2,"focused_local":2,"full_local":2},"sk-SK":{"cloud":3,"focused_local":0,"full_local":3},"sl-SI":{"cloud":2,"focused_local":2,"full_local":0},"sr-RS":{"cloud":2,"focused_local":0,"full_local":0},"sv-SE":{"cloud":2,"focused_local":0,"full_local":0},"sw-KE":{"cloud":1,"focused_local":0,"full_local":0},"te-IN":{"cloud":1,"focused_local":0,"full_local":0},"th-TH":{"cloud":2,"focused_local":0,"full_local":0},"tr-TR":{"cloud":1,"focused_local":1,"full_local":0},"uk-UA":{"cloud":2,"focused_local":0,"full_local":2},"ur-IN":{"cloud":0,"focused_local":0,"full_local":0},"vi-VN":{"cloud":2,"focused_local":0,"full_local":0},"zh-CN":{"cloud":2,"focused_local":0,"full_local":0},"zh-HK":{"cloud":2,"focused_local":0,"full_local":0},"zh-TW":{"cloud":2,"focused_local":0,"full_local":0}};
+</script>
+<script src="/home-assistant/voice-pe/script.js" type="text/javascript"></script>
+</div>
+<div class="spacer"></div><div class="spacer"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const href = this.getAttribute('href');
+          if (href === "#") {
+            return;
+          }
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+            });
+          }
+      });
+  });
+  if (document.documentElement.clientWidth < 480) {
+    document.querySelector(".page-content").addEventListener(
+      "scroll",
+      function (e) {
+        const header = document.querySelector(".site-header");
+        if (e.currentTarget.scrollTop > 180) {
+          header.style.backgroundColor = "#ffffff";
+        } else {
+          header.style.backgroundColor = "#ffffff66";
+        }
+      },
+      { passive: true, capture: true }
+    );
+  }
+</script>
+
+
+  
+
+
+
+  
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+        </div>
+      </div>
+
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+
+  </body>
+</html>

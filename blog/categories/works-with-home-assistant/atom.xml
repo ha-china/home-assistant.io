@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Works-with-Home-Assistant | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/works-with-home-assistant/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[WAGO 加入 Works with Home Assistant]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/"/>
+    <updated>2026-12-10T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant</id>
+    <content type="html"><![CDATA[<img src="/home-assistant/images/blog/2026-12-wago/art.webp" alt="WAGO joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<p>Works with Home Assistant 迎来全新合作伙伴，我们欢迎 <a href="https://www.wago.com/global/" target="_blank" rel="noopener">WAGO</a> 加入该计划 🎉 这家德国电气连接与自动化专家为我们认证列表带来了六款基于 Matter 的设备——继电器和百叶窗控制器，每款均有 Thread 或 Wi-Fi 版本，为你的智能家居配置带来更多选择和灵活性。<!--more--></p>
+<h2>一切早已注定</h2>
+<p>在任何开关或插座背后，你都会发现一束电线以及将它们固定在一起的东西。传统上那是一颗螺丝，拧紧在裸露的电线上。但螺丝安装缓慢，而且随着时间推移必然会松动。</p>
+<p>1950 年，在柏林的一场牌局上，连襟 Heinrich Nagel 和 Friedrich Hohorst 听说了一项关于无螺丝连接器的专利，它改用<em>弹簧</em>来夹住电线。他们毫不迟疑地买下了这项专利，WAGO 于次年在德国明登成立，这家家族企业至今仍将总部设在那里。</p>
+<p>WAGO 于 1977 年首创了 CAGE CLAMP，这种弹簧夹连接如今已成为行业标准。人们最熟悉的是随后推出的杠杆式连接器：抬起杠杆将其打开，放入电线，合上杠杆即可夹紧。无需工具，也无需回头重新拧紧。</p>
+<p>尽管 WAGO 迄今为止的自动化业务主要集中在办公室和工厂的商业项目上，但今年该公司将这一专长带入了家庭。其智能家居产品系列名为”Home Automation”：专为电工和安装人员打造，但所有人都可以购买。对我们的社区而言，这意味着按照商业标准制造、本地运行的硬件，并且能够可靠地集成到你的 Home Assistant 配置中。</p>
+<h2>为选择而接线</h2>
+<p>加入该计划的全部六款 WAGO 设备均使用 <a href="/home-assistant/integrations/matter/">Matter</a>，对于刚接触这一领域的人来说，它是由 <a href="https://csa-iot.org/" target="_blank" rel="noopener">Connectivity Standards Alliance</a> 开发的一种开放连接标准。它让不同品牌的设备能够在本地协同工作，没有生态锁定，也不依赖云端。</p>
+<p>三款产品各有两种版本：一种用于 Wi-Fi，一种用于 Thread。如果你还不熟悉，Thread 是一种低功耗网状网络，添加某些设备——比如 Wago 的大多数设备——有助于扩展覆盖范围和可靠性。你需要一个 Thread 边界路由器才能将其接入 Home Assistant（如果你还没有，不妨看看 <a href="/home-assistant/connect/zbt-2/">Home Assistant Connect ZBT-2</a> 😉）</p>
+<p>我们乐于看到 WAGO 基于开放标准进行开发——每一位这样做的制造商都让我们的社区在如何搭建智能家居方面拥有更多话语权——这正是该计划存在的意义。</p>
+<div class="alert">
+<p>"Home Assistant 社区展示了当智能家居技术围绕开放性、选择权和用户需求构建时所能实现的一切。这些原则与我们对 WAGO Home Automation 的愿景高度一致。通过将 WAGO Home Modules 与基于 Thread 的 Matter 相结合并加入 Works with Home Assistant 计划，我们正在帮助真正可互操作的智能家居更易于实现。"</p>
+<em style="text-align: right; display: block;">—— Bennett Winkelmann，WAGO 住宅自动化产品线经理</em>
+</div>
+<h2>设备</h2>
+<p>除了智能家居连接性之外，电气安全与可靠性也至关重要。WAGO 将其在电气连接技术领域数十年的经验带入其 Home Automation 系列。这些模块通过 VDE 认证，并按照 IEC 62443-4-1 网络安全流程开发，将成熟的电气工程标准与现代智能家居技术相结合。</p>
+<p>WAGO Home Relays 和 Home Blind Controls 结构紧凑、可暗装，因此能塞进开关、插座和百叶窗控制器背后。这意味着你的灯具、插座和百叶窗都成为 Home Assistant 可以控制的对象（而墙壁开关仍可照常使用，供那些只想手动按一下的人使用）。</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2026-12-wago/image2.webp" alt="The WAGO Home Relay: Little orange levers for a lot less hassle">
+WAGO Home Relay：小小的橙色杠杆，省去大大的麻烦
+</p>
+<p>Home Relay 16 A 专为承受较重负载而设计，包括插电式智能插座通常无法应对的较大电器（比如滚筒烘干机、洗衣机和电暖器）。Home Relay 6 A 用于较轻负载，并具有两个独立通道，因此一个设备可以同时控制两样东西：例如两条照明回路，或一个浴室风扇和一盏灯。而 Home Blind Control 可双向驱动电机，因此卷帘、百叶窗或遮阳篷可以按你选择的任何时间表开合——比如在午后阳光下关闭，或在破晓时打开。</p>
+<p>以下是加入该计划的 WAGO 设备完整列表：</p>
+<ul class="wwha-device-list">
+<li><a href="https://www.wago.com/de/home-automation/home-relay/p/2757-1109" target="_blank" rel="noopener">WAGO Home Relay; 2DI/2DO; 6 A; Wi-Fi</a> (2757-1109, Europe)</li>
+<li><a href="https://www.wago.com/de/home-automation/home-relay/p/2757-1101" target="_blank" rel="noopener">WAGO Home Relay; 1DI/1DO; 16 A; Wi-Fi</a> (2757-1101, Europe)</li>
+<li><a href="https://www.wago.com/de/home-automation/home-blind-control/p/2757-1105" target="_blank" rel="noopener">WAGO Home Blind Control; 2DI/2DO; 3 A; Wi-Fi</a> (2757-1105, Europe)</li>
+<li><a href="https://www.wago.com/de/home-automation/home-relay/p/2757-1110" target="_blank" rel="noopener">WAGO Home Relay; 2DI/2DO; 6 A; Thread</a> (2757-1110, Europe)</li>
+<li><a href="https://www.wago.com/de/home-automation/home-relay/p/2757-1102" target="_blank" rel="noopener">WAGO Home Relay; 1DI/1DO; 16 A; Thread</a> (2757-1102, Europe)</li>
+<li><a href="https://www.wago.com/de/home-automation/home-blind-control/p/2757-1106" target="_blank" rel="noopener">WAGO Home Blind Control; 2DI/2DO; 3 A; Thread</a> (2757-1106, Europe)</li>
+</ul>
+<p>与该计划中每一款认证设备一样，WAGO 的继电器和百叶窗控制器都经过了严格的内部测试，以确保它们符合我们对本地控制、隐私和可持续性的标准。该公司还承诺为我们的社区提供长期支持，并持续提供固件更新。而且 WAGO 已经说到做到：该公司根据测试反馈迅速添加了对按钮、开关和卷帘的支持——这正是我们一直希望在合作伙伴身上看到的积极协作！</p>
+<p>你可以前往我们的 <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">认证设备列表</a>，查看通过该计划认证的全部本地优先、开放智能设备。</p>
+<h2>借助专业人士的一点帮助</h2>
+<p>智能家居功能并不一定需要彻底的电气改造。只要满足安装要求，全部六款 WAGO Home Modules 都可以安装在现有开关和插座背后。这让房主能够为现有电气装置添加智能控制，同时继续使用他们熟悉的墙壁开关。</p>
+<p>这些设备采用简单的推入式和杠杆设计，实现免工具安装，而 WAGO 应用可以在任何东西装入墙内之前设置开关类型和卷帘行程时间。这些是面向安装人员的高级设置，而非日常控制，因此不在我们认证测试的范围内——但同样很方便。</p>
+<p>其中一些设置不属于标准 Matter，这就是 WAGO 开发 WAGO 应用的原因。不过，在认证过程中，我们已将 WAGO 设备支持的所有当前配置添加到 Home Assistant，因此作为 Home Assistant 用户，你无需 WAGO 应用即可配置你的设备。</p>
+<h2>小小弹簧，成就大事业</h2>
+<p>我们很高兴 WAGO 加入该计划，并迫不及待想看到你用他们的设备系列接出什么。如果你想帮助更多像 WAGO 这样的合作伙伴加入，<a href="/home-assistant/link/">Home Assistant Link</a>（原 Home Assistant Cloud）订阅可为你提供安全、远程的智能家居访问，并直接支持 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> 扩展我们的计划。</p>
+<p>加入的品牌越多，你就越有选择，可以完全按照自己喜欢的方式搭建智能家居——本地控制、隐私保护，还有一大群随时准备伸出援手的人 💪 欢迎加入社区，WAGO！</p>
+<h2>常见问题</h2>
+<p>问：如果我有某款设备未列在 Works with Home Assistant 下，这是否意味着它不受支持？</p>
+<p>答：不是！这仅仅意味着它尚未经过我们团队的测试计划，或者不符合该计划的要求。它可能运行得非常好，只是会在之后被加入测试计划，或者它可能以我们目前未在该计划下测试的其他连接类型运行。</p>
+<p>问：那么，Works with 计划的意义何在？</p>
+<p>答：它突出展示了我们已知能与 Home Assistant 良好配合的设备，以及那些长期承诺持续支持这些设备的品牌。认证协议规定，设备必须具备你在 Home Assistant 中期望的功能，在本地运行而无需云端，并且将长期保持如此。</p>
+<p>问：这些设备是如何测试的？</p>
+<p>答：此列表中的所有设备均在生产环境中使用 Home Assistant Yellow Hub、作为 Thread 边界路由器的 Home Assistant Connect ZBT-2 以及我们<a href="/home-assistant/integrations/matter/">认证的 Matter 集成</a>进行了测试。如果你有其他配置，那也没问题，但我们以这些配置进行测试，因为它们是我们的团队在生态系统中进行认证的最有效方式。</p>
+<p>问：你们会将更多 WAGO 设备加入该计划吗？</p>
+<p>答：当然！我们很高兴与 WAGO 团队建立紧密关系，共同推进任何即将发布的产品，或加入此处尚未列出的更多产品。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Aeotec 加入 Works with Home Assistant]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/11/18/aeotec-joins-works-with-home-assistant/"/>
+    <updated>2026-11-18T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/11/18/aeotec-joins-works-with-home-assistant</id>
+    <content type="html"><![CDATA[<img src="/home-assistant/images/blog/2026-11-aeotec/art.webp" alt="Aeotec joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<p>准备好迎接经久耐用的设备吧，因为本月 <a href="https://aeotec.com/" target="_blank" rel="noopener">Aeotec</a> 加入了 Works with Home Assistant 🎉 自 2006 年以来一直致力于打造 Z-Wave 和智能家居技术，我们最新的合作伙伴为该计划带来了 9 款认证设备。从传感器和警报器到开关和烟雾探测器升级版——更不用说 8 系列全新的 Z-Wave Long Range 设备了——有<em>大量</em>精彩内容值得介绍 📡<!--more--></p>
+<h2>你好，伙伴！</h2>
+<p>Aeotec 对 Home Assistant 社区来说并不陌生，这是有充分理由的。他们于 2006 年以 Aeon Labs 之名创立于硅谷，二十年来一直致力于打造 Z-Wave 及其他智能家居硬件。2016 年，Aeon Labs 更名为 Aeotec。后来，Aeotec 与 Z-Wave Europe 合并，打造了一个在三大洲设有办事处并拥有专业知识的物联网（IoT）巨头，进一步扩展并加速了创新。</p>
+<p>你可能知道他们是 Samsung SmartThings 网关背后的官方硬件合作伙伴，但 Aeotec 的设备远不止于任何一个平台。他们不将你锁定在封闭的生态系统中，而是基于 Z-Wave、Zigbee 和 Matter 等开放连接标准进行开发，让你可以自行选择搭建智能家居的最佳方式——这正是我们始终乐于在合作伙伴身上看到的！</p>
+<p>Aeotec 最新的设备旨在借助 Z-Wave Long Range（稍后详述）让您的智能家居覆盖更远。但许多 Home Assistant 社区成员多年来一直在通过 <a href="/home-assistant/integrations/zwave_js/">Z-Wave 集成</a>使用 Aeotec 设备，因此这次认证与其说是初次介绍，不如说是一次迟来的握手。我们非常高兴能将其正式化 🎉</p>
+<div class="alert">
+<p>"在 Aeotec，我们始终是与社区一起打造产品，而不仅仅是为社区打造产品。智能家居爱好者从一开始就塑造了我们的设备，我们深感有责任为他们提供完美的体验。Home Assistant 是该社区最重要的支柱之一，因此成为 Works with Home Assistant 计划的一员对我们意义重大。我们承诺，每一款 Aeotec 设备都能可靠、开放地运行，并完全符合用户的期望。"</p>
+<em style="text-align: right; display: block;">— Aeotec 欧洲总裁 Denis Paetz</em>
+</div>
+<h2>远距离骑士</h2>
+<p>如果你对 <a href="/home-assistant/integrations/zwave_js/">Z-Wave</a> 还不熟悉，这里先简单介绍一下。Z-Wave 是专为智能家居设计的低功耗无线标准。它拥有自己较低的频率——远离 Wi-Fi、Zigbee 和 Thread 共用的拥挤频段——从而减少干扰，实现更可靠的连接。标准 Z-Wave 组成网状网络，由市电供电的设备中继信号，并帮助电池供电的设备节省电量。</p>
+<p>Aeotec 的 8 系列和 SmokeShield 采用了不同的路线——<a href="/home-assistant/integrations/zwave_js/">Z-Wave Long Range</a>，这是该标准的最新成员。它不使用网状网络，而是采用星形网络：每个设备直接与你的适配器通信（可以说它们是单打独斗…… 😉）。这使得视距范围内的覆盖距离可达 1 公里，而标准 Z-Wave 约为 300 米，因此车库里的 <a href="https://aeotec.com/products/water-sensor-8/" target="_blank" rel="noopener">Water Sensor 8</a> 或花园棚上的 <a href="https://aeotec.com/products/door-window-sensor-8/" target="_blank" rel="noopener">Door Window Sensor 8</a> 无需中继器即可保持连接。直接连接还使传感器响应更灵敏，并且更省电池。而且还有很大的扩展空间，单个网络最多可容纳 4,000 台设备，而标准 Z-Wave 为 232 台。</p>
+<h2>合适的装备与好的伙伴</h2>
+<p>要使用 Aeotec 的 Z-Wave Long Range 设备（目前在美国和欧盟有售），你需要一个兼容的适配器，例如 <a href="/home-assistant/connect/zwa-2/">Home Assistant Connect ZWA-2</a>。使用较旧的适配器，Aeotec 的设备仍然可以工作，但只能作为普通 Z-Wave 设备在你的网状网络中运行，没有额外的覆盖距离。无论哪种方式，一切都通过 <a href="/home-assistant/integrations/zwave_js/">Z-Wave 集成</a>在 Home Assistant 中本地运行，由 <a href="https://zwave-js.github.io/zwave-js/#/" target="_blank" rel="noopener">Z-Wave JS</a> 提供支持，这是一个由 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> 管理的开源驱动程序。</p>
+<p>Aeotec 作为 <a href="https://z-wavealliance.org/" target="_blank" rel="noopener">Z-Wave Alliance</a> 的成员，也帮助塑造 Z-Wave 本身，并且本次发布的五款 Z-Wave Long Range 设备全部通过了联盟认证。此外，Aeotec 还直接与 Silicon Labs 合作，该公司制造 Aeotec Long Range 设备内部的 Z-Wave 芯片，这就说到了设备本身。</p>
+<h2>设备</h2>
+<p>从地下室到天花板（一直到后门），Aeotec 新认证的设备帮助你在问题失控之前发现隐患，捕捉漏水、管道冻结、烟雾等。设置 Z-Wave 设备的安全连接也毫不费力：SmartStart 是 Z-Wave 的一项功能，只需快速扫描设备的二维码即可将其添加到你的网络中，完成配对。然后，S2——Z-Wave 内置的加密技术——从设备加入的那一刻起，保护设备发送的所有信息的隐私。</p>
+<p class="img">
+<img src="/home-assistant/images/blog/2026-11-aeotec/image2.webp" alt="There’s a new sheriff on the windowsill, and a deputy on the shelf: Aeotec’s Door Window Sensor 8 (left) and MultiSensor 8.">
+窗台上有新警长，架子上有副警长：Aeotec 的 Door Window Sensor 8（左）和 MultiSensor 8。
+</p>
+<p>以下是加入该计划的所有 Aeotec 设备的汇总：</p>
+<ul class="wwha-device-list">
+<li><a href="https://aeotec.com/products/door-window-sensor-8/" target="_blank" rel="noopener">Aeotec Door Window Sensor 8</a> (ZWA055, Europe, USA)</li>
+<li><a href="https://aeotec.com/products/multisensor-8/" target="_blank" rel="noopener">Aeotec MultiSensor 8</a> (ZWA066, Europe, USA)</li>
+<li><a href="https://aeotec.com/products/water-sensor-8/" target="_blank" rel="noopener">Aeotec Water Sensor 8</a> (ZWA056, Europe, USA)</li>
+<li><a href="https://aeotec.com/products/aerq-8/" target="_blank" rel="noopener">Aeotec aërQ 8 Temperature and Humidity Sensor</a> (ZWA057, Europe, USA)</li>
+<li><a href="https://aeotec.com/products/smokeshield/" target="_blank" rel="noopener">Aeotec SmokeShield</a> (ZWA050, Europe, USA)</li>
+<li><a href="https://aeotec.com/products/Aeotec-Smartthings-Pico-Switch/" target="_blank" rel="noopener">Aeotec Pico Switch</a> (ZGA002, Europe, USA)</li>
+<li><a href="https://aeotec.com/products/aeotec-recessed-door-sensor-7/" target="_blank" rel="noopener">Aeotec Recessed Door Sensor 7</a> (ZW187, Europe, USA)</li>
+<li><a href="https://aeotec.com/products/aeotec-siren-6/" target="_blank" rel="noopener">Aeotec Siren 6</a> (ZW164, Europe, USA)</li>
+<li><a href="https://aeotec.com/products/aeotec-wallmote-quad/" target="_blank" rel="noopener">Aeotec WallMote Quad</a> (ZW130, Europe, USA)</li>
+</ul>
+<p>准备好探索其余的产品系列了吗？前往我们完整的 <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">认证设备列表</a>，查看该计划提供的所有产品。</p>
+<h2>额外的努力</h2>
+<p>与该计划中的每款认证设备一样，我们的内部团队对 Aeotec 的每款设备进行了测试，以确保它们符合我们在本地控制和隐私方面的核心要求。Aeotec 还承诺提供长期支持和固件更新，因此你可以确信你的设备在未来几年内保持强劲运行。</p>
+<p>Z-Wave Long Range 让你的传感器覆盖更远，而 <a href="https://www.nabucasa.com/link/" target="_blank" rel="noopener">Home Assistant Link</a>（前身为 Home Assistant Cloud）则让它们随时随地为你服务——让你在外出时也能检查漏水或未上锁的门。更棒的是，每笔订阅都直接资助 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>——运营 Works with Home Assistant 的非营利组织，帮助我们扩展该计划，并吸引更多像 Aeotec 这样的合作伙伴加入。</p>
+<h2>长久相伴</h2>
+<p>凭借覆盖更远的设备以及持续支持的承诺，Aeotec 为该计划带来了覆盖范围和持久力。每款 Aeotec 设备都基于开放标准在本地运行，让你的智能家居保持私密，并且放入什么设备的选择权牢牢掌握在<em>你</em>手中。你们中的许多人多年来一直信赖 Aeotec，我们迫不及待想看看你们将他们的最新产品系列发挥到什么程度。欢迎加入，Aeotec，让我们携手走得更远 🤝</p>
+<h2>常见问题</h2>
+<p>问：如果我有一款设备未列在 Works with Home Assistant 下，这是否意味着它不受支持？</p>
+<p>答：不！这只是意味着它尚未经过我们团队的测试计划，或者不符合该计划的要求。它可能运行得很好，但会在稍后加入测试计划，或者它可能在不同的连接类型下工作，而我们目前不在该计划下测试该类型。</p>
+<p>问：那么，Works with 计划的意义是什么？</p>
+<p>答：它突出展示了我们已知与 Home Assistant 配合良好的设备，以及承诺长期保持对这些设备支持的品牌。认证协议规定，设备必须具备你在 Home Assistant 中期望的功能，在无需云端的情况下本地运行，并且将长期保持如此。</p>
+<p>问：这些设备是如何测试的？</p>
+<p>答：此列表中的 Z-Wave 设备是在 Intel NUC（一款紧凑型迷你 PC）上运行的 Home Assistant Container 中，使用 Home Assistant Connect ZWA-2 适配器和 <a href="/home-assistant/integrations/zwave_js/">Z-Wave 集成</a>进行测试的。Zigbee 设备是单独测试的，通过 Home Assistant Connect ZBT-2 适配器和 <a href="/home-assistant/integrations/zha/">Zigbee Home Automation</a> 集成加入临时 Zigbee 网络。如果你设置了不同的网关或适配器，那也没问题，但我们针对这些进行测试，因为它们是我们团队在生态系统内认证设备的最有效方式。</p>
+<p>问：你们会向该计划添加更多 Aeotec 设备吗？</p>
+<p>答：为什么不呢！我们非常高兴与 Aeotec 团队建立密切的关系，共同合作即将发布的产品，或添加此处尚未列出的更多产品。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Everything Smart Home 加入 Works with Home Assistant 计划]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/10/27/everything-smart-home-joins-works-with-home-assistant/"/>
+    <updated>2026-10-27T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/10/27/everything-smart-home-joins-works-with-home-assistant</id>
+    <content type="html"><![CDATA[<img src="/home-assistant/images/blog/2026-10-everything-smart-home/art.webp" alt="Everything Smart Home joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<p>我们在 <a href="https://works-with.home-assistant.io/" target="_blank" rel="noopener">Works with Home Assistant 计划</a>中检测到了一位新成员……我们对此感到非常兴奋！热烈欢迎我们最新的合作伙伴 <a href="https://everythingsmarthome.co.uk/" target="_blank" rel="noopener">Everything Smart Home</a> 🎉 这家由资深社区成员 Lewis Barclay 和他的父亲 Dave Barclay 创办的家族企业，为该计划带来了 Everything Presence 系列传感器：<a href="https://shop.everythingsmart.io/products/everything-presence-lite" target="_blank" rel="noopener">Lite</a>、<a href="https://shop.everythingsmart.io/products/everything-presence-one-kit" target="_blank" rel="noopener">One</a> 和 <a href="https://shop.everythingsmart.io/products/everything-presence-pro" target="_blank" rel="noopener">Pro</a>。它们全部基于 ESPHome 构建，旨在让您的数据完全本地化并处于您的掌控之中。<!--more--></p>
+<h2>社区中的<em>传感</em>明星</h2>
+<p>如果你的智能家居之旅曾在 YouTube 上流连忘返，那么你很可能已经见过 <a href="https://www.youtube.com/@EverythingSmartHome/featured" target="_blank" rel="noopener">Everything Smart Home</a>。如果还没有，那就让我们来介绍一下吧！来自英国的 Lewis 于 2020 年创建了这个 YouTube 频道。从那时起，他通过每月发布 Home Assistant 版本回顾，以及大量关于家庭自动化的技巧、窍门和指南，在我们的社区内外赢得了良好的声誉。</p>
+<p>Lewis 的视频深受 Home Assistant DIY 爱好者和发烧友的喜爱，以至于在 2022 年，Everything Smart Home 成为我们 <a href="https://creators.home-assistant.io/" target="_blank" rel="noopener">Home Assistant Creator Network</a> 的<a href="/home-assistant/blog/2022/04/29/creator-network-launched/">首批成员之一</a>。同年，Lewis 和身为电气工程师的 Dave 创立了 <a href="https://shop.everythingsmart.io" target="_blank" rel="noopener">Everything Smart Technology</a>，销售他们真正信赖的智能家居设备（包括来自 <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Nabu Casa</a> 的官方 Home Assistant 硬件！）。但他们并没有止步于此。Lewis 还想打造他自己家中会使用的设备，具备他在其他地方找不到的功能。于是，Everything Presence 传感器系列应运而生 ⚒️</p>
+<h2>专为 ESP 你而造</h2>
+<p>所有三款 Everything Presence 传感器都运行 <a href="https://esphome.io/" target="_blank" rel="noopener">ESPHome</a>，这使它们能够通过家庭网络直接与 Home Assistant 通信，无需任何云连接。它们还带有 <a href="https://devices.esphome.io/made-for-esphome/" target="_blank" rel="noopener">Made for ESPHome</a> 徽章：这是我们向用户保证，每台设备开箱即运行 ESPHome，无需打开外壳或焊接任何东西即可完全控制，并且其代码对所有人公开。</p>
+<p>Everything Smart Home 深刻践行这一责任。他们的 <a href="https://github.com/EverythingSmartHome" target="_blank" rel="noopener">GitHub</a> 是一个真正的集体项目，用户可以在其中提出修复建议、添加功能，并为自己打造传感器寻找灵感。这种承诺不仅限于代码：Lewis 去年甚至参加了我们在都柏林举办的 Open Home Foundation Summit，探讨社区成员对科技产品的期望。我们非常乐见合作伙伴如此开放地为我们的社区进行构建，并投入时间让智能家居保持本地化且经久耐用。</p>
+<div class="alert">
+<p>"Home Assistant 从第一天起就是我们旅程中重要的一部分，因此带着我们的 Everything Presence 传感器加入 Works with Home Assistant 计划，感觉是顺理成章的下一步。自从我发布第一个视频以来，Home Assistant 社区一直给予我极大的支持，我们非常自豪能够加入这个计划，它与我们一样致力于开放、本地的智能家居技术，将控制权（和隐私！）牢牢掌握在用户手中。"</p>
+<em style="text-align: right; display: block;">— Lewis Barclay，Everything Smart Home</em>
+</div>
+<h2>设备</h2>
+<p>与该计划中每款经过认证的设备一样，Everything Presence Lite、One 和 Pro 都经过了我们内部团队在本地控制、隐私和可持续性方面的测试，并且 Everything Smart Home 致力于为这三款产品提供长期支持和固件更新。这种承诺是自然而然的：Lewis 拥有丰富的经验，他一直通过 YouTube 频道倾听用户的意见，并根据反馈改进传感器，因此我们毫不怀疑该团队将继续以同样的用心服务我们的社区。</p>
+<p class='img'>
+<img src="/home-assistant/images/blog/2026-10-everything-smart-home/image2.webp" alt="The Everything Presence Lite, One, and Pro sensors shown side by side in three panels.">
+适用于各种场景的传感器：Everything Presence Lite、One 和 Pro（从左至右）
+</p>
+<p>那么，Everything Presence 传感器与你现有的运动传感器有什么不同呢？大多数运动传感器仅依赖被动红外（PIR），因此如果你静止的时间足够长，它们就会认为你已经离开（于是你不得不对着天花板挥手）。每款 Everything Presence 传感器都使用毫米波（mmWave）雷达，能够捕捉到像呼吸这样细微的动作，而 One 和 Pro 还结合了 PIR，让你一进门就能立即响应。这意味着你阅读时灯会一直亮着，供暖只为你所在的房间加热，而当你走开时屏幕会自动关闭。此外，这三款设备还都可以作为蓝牙代理，扩展 Home Assistant 在家中的蓝牙覆盖范围。</p>
+<p>获得该计划认证的设备包括：</p>
+<ul>
+<li><a href="https://shop.everythingsmart.io/products/everything-presence-lite" target="_blank" rel="noopener">Everything Presence Lite</a> – 一款更实惠的 mmWave 传感器，可在你自行设置的四个区域内追踪最多三个人，为每个房间带来多区域存在检测。</li>
+<li><a href="https://shop.everythingsmart.io/products/everything-presence-one-kit" target="_blank" rel="noopener">Everything Presence One</a> – 将 mmWave 存在检测、PIR 运动检测以及温度、湿度和光照感应集成在一台 ESPHome 设备中，单个传感器即可满足房间自动化的所有需求。</li>
+<li><a href="https://shop.everythingsmart.io/products/everything-presence-pro" target="_blank" rel="noopener">Everything Presence Pro</a> – 一款专业级传感器，配备两个 mmWave 雷达（长距离静态检测和多目标追踪）、PIR 运动和光照感应，专为较大空间和专业安装中的有线可靠性而设计。</li>
+</ul>
+<p>该系列中最新的 Everything Presence Pro 的突出之处在于将 802.3af 以太网供电（PoE）与以太网相结合。这意味着一根网线即可同时传输电源_和_数据，安装人员可以像安装 Wi-Fi 接入点或安防摄像头一样将其安装在天花板上，无需担心 Wi-Fi 信号中断或电源插座的问题。</p>
+<p>想看看其他类似的精巧设备吗？前往我们的 <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">认证设备列表</a>，查看所有在售产品。</p>
+<h2>一切尽在家中</h2>
+<p>无论是 Wi-Fi 还是有线，这三款传感器的所有功能都完全在你的家中完成。但如果你想远程查看，<a href="https://www.nabucasa.com/link/" target="_blank" rel="noopener">Home Assistant Link</a>（前身为 Home Assistant Cloud）可以让你随时随地了解哪些房间有人，或者空置房屋的供暖是否仍然开启。最棒的是，每笔订阅都直接资助 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>——Home Assistant、ESPHome 和本计划背后的非营利组织——帮助我们吸引更多像 Everything Smart Home 这样的合作伙伴加入。</p>
+<h2>雷达上的新目标</h2>
+<p>Everything Smart Home 的故事展示了社区力量的无限可能。和你们中的许多人一样，Lewis 最初只是一名家庭自动化爱好者，从回顾我们的版本更新，到打造自己的硬件。凭借 Dave 的工程专业知识和其他 tinkering 爱好者的支持，他们把这个热情项目发展成了一家家族主导的硬件公司，我们非常高兴地欢迎他们加入该计划。我们迫不及待想看看他们接下来会打造什么 👀</p>
+<h2>常见问题</h2>
+<p>问：如果我有一款设备未列入 Works with Home Assistant，这是否意味着它不受支持？</p>
+<p>答：不！这只是意味着它尚未经过我们团队的测试流程，或者不符合该计划的要求。它可能运行得非常好，只是稍后才会被加入测试流程，或者它可能通过我们目前在该计划中尚未测试的其他连接类型工作。</p>
+<p>问：那么，Works with 计划的意义是什么？</p>
+<p>答：它突出展示了我们确知与 Home Assistant 配合良好的设备，以及那些对持续支持这些设备做出长期承诺的品牌。认证协议规定，设备必须具备你在 Home Assistant 中所期望的功能，能够在无需云端的情况下本地运行，并且将长期保持这种状态。</p>
+<p>问：这些设备是如何测试的？</p>
+<p>答：Everything Smart Home 的认证设备是通过标准 Wi-Fi 连接下的 Home Assistant 进行测试的。如果你使用其他配置也没有问题，但我们采用这种方式测试，因为这是我们团队在生态系统内进行认证的最有效方法。</p>
+<p>问：你们会向该计划添加更多 Everything Smart Home 设备吗？</p>
+<p>答：为什么不呢！我们非常高兴能与 Everything Smart Home 团队建立紧密的合作关系，共同致力于即将发布的产品，或添加此处尚未列出的其他产品。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[LEDVANCE 加入 Works with Home Assistant]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/10/13/ledvance-joins-works-with-home-assistant/"/>
+    <updated>2026-10-13T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/10/13/ledvance-joins-works-with-home-assistant</id>
+    <content type="html"><![CDATA[<img src="/home-assistant/images/blog/2026-10-ledvance/art.webp" alt="LEDVANCE joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<p>准备好被惊艳吧，因为本月 <a href="https://www.ledvance.com/en-int" target="_blank" rel="noopener">LEDVANCE</a> 作为最新合作伙伴加入了 <a href="https://works-with.home-assistant.io/" target="_blank" rel="noopener">Works with Home Assistant</a> 计划 🎉 更棒的是，他们为我们的社区带来了 <em>庞大</em> 的认证设备阵容（确切地说是 116 款！），这意味着点亮你家居的新方式数不胜数 💡<!--more--></p>
+<h2>百年智慧之光</h2>
+<p>我们同样欢迎老牌品牌和新锐品牌加入 Works with Home Assistant 计划，而 LEDVANCE……嗯……两者兼具！该公司成立于 2016 年，当时照明行业最古老、最受尊敬的品牌之一 OSRAM 将其通用照明业务剥离为一家独立实体。其名称结合了”LED”和”advance”，致敬向现代 LED 照明的转变及其带来的无限可能。</p>
+<p>从那时起，LEDVANCE 已成长为享誉全球的品牌，在 50 多个国家设有办事处，客户遍布 140 多个国家。他们传承了 100 多年的照明经验，并通过授权协议继续以 OSRAM 品牌销售产品。</p>
+<p>不过，尽管底蕴深厚，他们的目光却坚定地投向未来。他们的 <a href="https://www.ledvance.com/en-int/home-lighting/stories/smart-home-electronics" target="_blank" rel="noopener">OSRAM SMART+</a> 系列将这份专业积淀带入现代智能家居（如今也加入了我们的计划 🎉），并拥抱 Matter，让 <em>你</em> 能更自由地按照自己的生活方式来点亮环境。设备选择如此丰富，无论你对家居有何设想，很可能都有一款 LEDVANCE 灯具能帮你实现。</p>
+<h2>树立标准</h2>
+<p>每一款通过该计划认证的 LEDVANCE 设备都采用 <a href="/home-assistant/integrations/matter/">Matter</a> 并通过 Wi-Fi 连接，使设备能够轻松集成到你现有的设置中。对于新用户来说，Matter 是由 <a href="https://csa-iot.org/all-solutions/matter/" target="_blank" rel="noopener">Connectivity Standards Alliance</a> 开发的开放标准。它让不同品牌的设备能够在本地协同工作，因此你不会被锁定在单一公司的生态系统中，你的数据也会留在它应该在的地方——你的家中。</p>
+<p>由于 LEDVANCE 的 Matter 设备使用 Wi-Fi，你无需任何额外设备即可开始使用。只需将它们添加到你的网络中，它们就会直接与 Home Assistant 通信，确保设置简单，并且可以与你已有的设备一起创建自动化。很高兴看到我们的新合作伙伴优先考虑开放标准，这表明他们和我们一样关心帮助社区按照自己的方式控制智能家居。</p>
+<div class="alert">
+<p>"我们相信，开放性和互操作性对智能家居的未来至关重要。通过加入 Home Assistant 社区，我们希望让重视灵活性和本地控制的用户更容易使用 SMART+ 产品，同时向社区学习并携手合作，共同创造更好的智能家居体验。"</p>
+<em style="text-align: right; display: block;">– LEDVANCE 产品经理 Pulkit Dhanuka</em>
+</div>
+<h2>设备</h2>
+<p>LEDVANCE 的认证设备涵盖一切：从灯丝造型灯泡、射灯、嵌入式和轨道筒灯，到吸顶灯和壁灯、落地灯，以及用于在厨房橱柜下方或电视后方增添氛围光的柔性 LED 灯带。实际上，选择实在太多，清单太长无法在这篇博客中一一列出，请前往 <a href="https://works-with.home-assistant.io/certified-products/?brand=ledvance-osram" target="_blank" rel="noopener">certified device list</a> 查看全部详情！</p>
+<p class='img'>
+<img src="/home-assistant/images/blog/2026-10-ledvance/image2.webp" alt="Set the scene for a comfy night in with LEDVANCE’s smart lights.">
+用 LEDVANCE 的智能灯具为舒适的居家之夜营造氛围。
+</p>
+<p>先给你一个概览：该系列大多为可调白光或全彩，因此你的灯光可以从温馨的夜晚光晕切换到清爽的晨间明亮（如果心情来了，还可以来一道完整的彩虹）。还有适用于浴室和花园的 IP 等级产品，包括泛光灯和户外射灯，因此你可以将灯光自动化延伸到后门之外，例如当传感器检测到移动时打开你的安防灯。如果你更愿意使用已有的设备，SMART+ 智能插座可以将任何普通灯具或电器变成可自动化的设备，而智能墙壁开关则能为你的吸顶灯实现同样的效果：更换墙上的开关，保留你现有的灯泡。</p>
+<p>与该计划认证的每一款设备一样，LEDVANCE 的产品经过了我们内部团队的严格测试，以确保符合本地控制和隐私的核心要求。LEDVANCE 还承诺为我们的社区提供长期支持，因此你可以放心，你的设置将长期稳定运行。</p>
+<h2>持久之光</h2>
+<p>可持续性是运营 Works with Home Assistant 的非营利组织 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> 的核心原则之一。其中很重要的一部分是确保设备尽可能长久地保持可用。由于 LEDVANCE 的设备无需云服务即可运行，你不必担心遥远的服务器关停会让你的灯具变成电子垃圾。</p>
+<p>而且由于 Matter 可跨平台工作，即使你将来更换智能家居系统，也仍然可以使用你的设备。无论平台发生什么都能持续发光的照明：这正是我们乐于欢迎的合作伙伴类型，也是这个计划的意义所在。</p>
+<h2>万家 <em>灯明</em></h2>
+<p>我们非常高兴 LEDVANCE 加入我们的社区，迫不及待想看到你用他们的设备点亮什么。想看到更多这样的合作伙伴加入吗？订阅 <a href="https://www.nabucasa.com/link/" target="_blank" rel="noopener">Home Assistant Link</a>（<a href="/home-assistant/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/">前身为 Home Assistant Cloud</a>）可为你提供安全、远程的智能家居访问，并直接支持 Open Home Foundation 扩展我们的计划。因为加入的品牌越多，你拥有的选择就越多，才能完全按照 <em>你喜欢的方式</em> 打造你的空间。为更多灯火通明的家庭干杯 💡 欢迎，LEDVANCE！</p>
+<h2>常见问题</h2>
+<p>问：如果我有一款设备未列在 Works with Home Assistant 中，这是否意味着它不受支持？</p>
+<p>答：不！这只是意味着它尚未经过我们团队的测试安排，或者不符合该计划的要求。它可能运行得很好，只是会在稍后加入测试安排，或者它可能通过我们目前在计划中不测试的其他连接类型工作。</p>
+<p>问：那么，Works with 计划的意义是什么？</p>
+<p>答：它突出展示我们已知与 Home Assistant 配合良好的设备，以及承诺长期为这些设备保持支持的品牌。认证协议规定，设备必须具备你在 Home Assistant 中所期望的功能，在无需云端的情况下本地运行，并且将长期保持如此。</p>
+<p>问：这些设备是如何测试的？</p>
+<p>答：所有 LEDVANCE 认证设备都是通过标准 Wi-Fi 连接，使用 Home Assistant 和我们认证的 <a href="/home-assistant/integrations/matter/">Matter 集成</a> 进行测试的。如果你使用其他设置或集成也没有问题，但我们采用这种方式测试，因为这是我们团队在自身生态系统中进行认证的最有效方法。</p>
+<p>问：你们会向该计划添加更多 LEDVANCE 设备吗？</p>
+<p>答：为什么不呢！我们非常高兴能与 LEDVANCE 团队建立紧密关系，共同合作即将发布的产品，或加入更多尚未列出的产品。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[FireAvert 加入 Works with Home Assistant]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/07/28/fireavert-joins-works-with-home-assistant/"/>
+    <updated>2026-07-28T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/07/28/fireavert-joins-works-with-home-assistant</id>
+    <content type="html"><![CDATA[<img src="/home-assistant/images/blog/2026-07-fireavert/art.webp" alt="FireAvert joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<p>敲响警钟吧，因为 Works with Home Assistant 迎来了我们最新的合作伙伴：<a href="https://fireavert.com/" target="_blank" rel="noopener">FireAvert</a>！🎉 作为消防安全领域的专家，FireAvert 的使命是保护您和您的家免受危险。他们为该项目带来了首批燃气和电器自动断电装置，随之而来的还有满满的安全感。<!--more--></p>
+<h2>有烟的地方，就有 FireAvert</h2>
+<p>正如前消防员 Peter Thorpe 深知的那样，一时的疏忽就可能让厨房陷入火海。在近二十年的服役生涯中目睹同样的惨剧一再上演后，他明白必须做点什么。于是他创立了 FireAvert，首款产品是适用于电灶的 Auto Stove Shutoff。</p>
+<p>早在 <a href="https://www.youtube.com/watch?v=-g9Xt_IYACU" target="_blank" rel="noopener">FireAvert 的路演</a> 引起 <a href="https://www.sharktankblog.com/business/fireavert/" target="_blank" rel="noopener">Shark Tank</a> 关注之前，这款设备就已经声名鹊起，而且理由充分。人们常说无风不起浪，但多年的职业经验告诉 Thorpe，在厨房里，事实并非总是如此。在火焰真正燃起之前，烟雾可能早已积聚——而这正是 FireAvert 断电装置发挥作用的时间窗口。通过监听标准的烟雾报警器，该设备会在警报响起时自动切断炉灶电源——在火势蔓延之前就从源头切断热量。</p>
+<div class="alert">
+<p>"很高兴看到 FireAvert 加入 Home Assistant 社区。智能家居不应仅仅是便利——它们还应帮助家庭变得更安全。这正是生态系统所需要的创新。"</p>
+<em style="text-align: right; display: block;">- Chasen Tolbert，FireAvert</em>
+</div>
+<p>自创立以来，FireAvert 的产品线已扩展至燃气灶和小型电器断电装置（比如微波炉、空气炸锅、电热盘），因此无论您厨房里最容易被遗忘开启的是什么，都有对应的断电装置。而且随着 Z-Wave 版本的推出，将这份保护直接融入您的 Home Assistant 设置变得前所未有的简单。</p>
+<h2>同频共振</h2>
+<p>加入该项目的 FireAvert 断电装置采用 <a href="/home-assistant/integrations/zwave_js/">Z-Wave</a> 技术。为不熟悉的读者简单介绍一下：Z-Wave 是一种开放的智能家居协议，允许您的设备跨品牌相互通信，而不会将您锁定在单一生态系统中。它还是一种网状网络，每个设备都为其他设备中继信号，从而扩大覆盖范围，增强您家中的连接。</p>
+<p>虽然 Z-Wave 并非 FireAvert 最初产品线的一部分，但从那时起，我们很高兴看到该公司通过生产采用开放标准的断电装置，并通过 <a href="https://z-wavealliance.org/" target="_blank" rel="noopener">Z-Wave Alliance</a> 认证，将本地控制作为优先事项。我们于 2025 年在圣地亚哥的一次联盟会议上首次见到 FireAvert 团队，从一开始就显而易见，我们志同道合：都致力于打造无需云端即可保护家庭安全的开放、可互操作的智能家居技术。</p>
+<p class='img'><img src="/home-assistant/images/blog/2026-07-fireavert/image2.webp" alt="FireAvert automatic shutoffs for electric and gas stoves">
+FireAvert 电灶和燃气灶自动断电装置
+</p>
+<h2>固若金汤</h2>
+<p>需要注意的是，FireAvert 的断电装置并非完全依赖 Z-Wave 来完成工作，即使您的网络完全中断，它们也会继续保护您的厨房。这种安全保障对任何人来说都令人安心，对于需要照顾他人或家中有年迈亲属的人来说更是如此。</p>
+<p>同样，FireAvert 的断电装置不依赖电池运行：只需将炉灶或小型电器插入断电装置，再将装置插入墙壁插座即可——一切就绪。只要您的电器有电，断电装置就在值守。FireAvert 在关键之处为这种可靠性提供保障：所有四款设备均享有终身保修，并经过 CSA 和 UL 标准的独立测试——确认硬件符合严格且公认的电气安全要求。</p>
+<h2>设备</h2>
+<p>与 Works with Home Assistant 项目认证的每款设备一样，FireAvert 的断电装置也经过了我们内部团队的严格测试，以确保符合我们在本地控制和隐私方面的核心要求。</p>
+<p>看看哪些设备达到了标准：</p>
+<ul class="wwha-device-list">
+<li><a href="https://fireavert.com/products/z-wave-auto-stove-shutoff?variant=48680090468603" target="_blank" rel="noopener">FireAvert Electric 240V 3 Prong Auto Stove Shutoff</a> (FA-EZ-10-50, USA, Canada)</li>
+<li><a href="https://fireavert.com/products/z-wave-auto-stove-shutoff?variant=48680090435835" target="_blank" rel="noopener">FireAvert Electric 240V 4 Prong Auto Stove Shutoff</a> (FA-EZ-14-50, USA, Canada)</li>
+<li><a href="https://fireavert.com/products/z-wave-auto-stove-shutoff?variant=48680330756347" target="_blank" rel="noopener">FireAvert 120V Auto Appliance Shutoff</a> (FA-EZ-5-15, USA, Canada)</li>
+<li><a href="https://fireavert.com/products/z-wave-auto-stove-shutoff?variant=48680090403067" target="_blank" rel="noopener">FireAvert Gas Shutoff</a> (FA-GZ-5-15, USA, Canada)</li>
+</ul>
+<p>但这不仅仅是把设备加进列表——我们的社区是我们一切工作的引擎，通过加入社区，FireAvert 承诺提供长期支持，确保其设备在您的设置中持续顺畅运行。</p>
+<h2>壮大队伍</h2>
+<p>虽然项目中已经有经过认证的供水断水装置，但炉灶断电装置尚属首次，为 Home Assistant 用户带来了全新的安全技术类别。这正是我们乐于看到的那种创新：为我们的社区提供更多方式，让他们按照自己的意愿管理智能家居。</p>
+<p>这种扩展是 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>——Works with Home Assistant 项目的运营方——的核心理念：让智能家居保持本地化、私密和安全。如果您希望看到更多像 FireAvert 这样专注于安全的合作伙伴加入该项目，请考虑订阅 <a href="/home-assistant/cloud/">Home Assistant Link</a>（前身为 Home Assistant Cloud）或购买官方硬件，例如 <a href="/home-assistant/connect/zwa-2/">Home Assistant Connect ZWA-2</a>。每一份支持都有助于我们为所有人扩展和维护该项目 ⚒️。</p>
+<h2>整装待发，随时响应</h2>
+<p>为保护社区而生，FireAvert 与我们的社区是天作之合。我们非常高兴他们加入行列，也很期待 Home Assistant 用户能够为他们的智能家居，以及生活在其中的家人和宠物增添又一道防线。前往我们的 <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">认证设备列表</a>，探索保护您家庭安全的全部设备。</p>
+<h2>常见问题</h2>
+<p>问：如果我有一款设备未列入 Works with Home Assistant，这是否意味着它不受支持？</p>
+<p>答：不！这只意味着它尚未经过我们团队的测试流程，或者不符合该项目的要求。它可能运行良好，只是会在稍后被加入测试流程，或者它可能通过我们目前在该项目中未测试的其他连接类型工作。</p>
+<p>问：那么，Works with 项目的意义何在？</p>
+<p>答：它突出展示了我们已知与 Home Assistant 配合良好的设备，以及承诺长期为这些设备提供支持的品牌。认证协议规定，设备必须具备您在 Home Assistant 中所期望的功能，无需云端即可在本地运行，并且将长期保持这一状态。</p>
+<p>问：这些设备是如何测试的？</p>
+<p>答：此列表中的所有设备均使用标准的 Home Assistant Green Hub 进行测试，以 Home Assistant Connect ZWA-2 作为 Z-Wave 适配器，并使用我们的 Z-Wave 集成。如果您使用其他集线器/适配器/集成也没有问题，但我们以这些设备为测试基准，因为它们是我们团队在生态系统内进行认证的最有效方式。</p>
+<p>问：你们会向该项目添加更多 FireAvert 设备吗？</p>
+<p>答：为什么不呢！我们非常高兴能与 FireAvert 团队建立紧密的合作关系，共同推进即将发布的产品，或添加此处尚未列出的其他产品。</p>
+]]></content>
+  </entry>
+  
+</feed>

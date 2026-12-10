@@ -1,0 +1,28 @@
+blueprint:
+  name: 日落时关闭卷帘
+  description: >
+    每天在日落时自动关闭 BleBox shutterBox 卷帘实体。
+  domain: automation
+  author: bkobus-bbx
+
+  input:
+    cover_entity:
+      name: 卷帘
+      description: >
+        选择要在日落时关闭的 shutterBox 卷帘实体。
+      selector:
+        entity:
+          filter:
+            - integration: blebox
+              domain: cover
+
+mode: single
+
+trigger:
+  - trigger: sun
+    event: sunset
+
+action:
+  - action: cover.close_cover
+    target:
+      entity_id: !input cover_entity

@@ -1,0 +1,1799 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>条件卡片 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="条件卡片根据条件显示另一张卡片。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/dashboards/conditional/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="条件卡片">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/dashboards/conditional/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="条件卡片根据条件显示另一张卡片。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="条件卡片">
+<meta name="twitter:description" content="条件卡片根据条件显示另一张卡片。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a class="active" href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%B0%86-%E6%9D%A1%E4%BB%B6%E5%8D%A1%E7%89%87-%E6%B7%BB%E5%8A%A0%E5%88%B0%E4%BB%AA%E8%A1%A8%E7%9B%98">将 条件卡片 添加到仪表盘</a></li>
+<li class="toc-entry toc-h2"><a href="#yaml-%E9%85%8D%E7%BD%AE">YAML 配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A4%BA%E4%BE%8B">示例</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9D%A1%E4%BB%B6%E9%80%89%E9%A1%B9">条件选项</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%8A%B6%E6%80%81">状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%95%B0%E5%80%BC%E7%8A%B6%E6%80%81">数值状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%B1%8F%E5%B9%95">屏幕</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%94%A8%E6%88%B7">用户</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%8D%E7%BD%AE">位置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%97%B6%E9%97%B4">时间</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%A8%A1%E6%9D%BF">模板</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A4%AA%E9%98%B3">太阳</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%9C%B0%E7%90%86%E4%BD%8D%E7%BD%AE%E5%8C%BA%E5%9F%9F">地理位置区域</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87">设备</a></li>
+<li class="toc-entry toc-h3"><a href="#and">And</a></li>
+<li class="toc-entry toc-h3"><a href="#or">Or</a></li>
+<li class="toc-entry toc-h3"><a href="#not">Not</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/dashboards/">Dashboards</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Dashboards",
+            "item": "https://www.hasscn.top/home-assistant/dashboards/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "条件卡片",
+            "item": "https://www.hasscn.top/home-assistant/dashboards/conditional/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        条件卡片
+      
+    </h1>
+  </header>
+  
+  
+  <p>条件卡片根据条件显示另一张卡片。</p>
+<p><img src="/home-assistant/images/dashboards/conditional_card.gif" alt="条件卡片截图"></p>
+<p>此卡片的大多数选项都可以通过用户界面进行配置。</p>
+<h2>将 条件卡片 添加到仪表盘 <a class="title-link" name="--" href="#--"></a>
+</h2>
+<ol>
+<li>在屏幕右上角，选择编辑 <iconify-icon inline icon="mdi:edit" title="Edit"></iconify-icon> 按钮。
+<ul>
+<li>如果这是您第一次编辑仪表盘，将会出现 <strong>编辑仪表盘</strong> 对话框。
+<ul>
+<li>通过编辑仪表盘，您将接管此仪表盘的控制权。</li>
+<li>这意味着当新的仪表盘元素可用时，它将不再自动更新。</li>
+<li>一旦您接管了控制权，就无法让此特定仪表盘恢复自动更新。不过，您可以创建一个新的默认仪表盘。</li>
+<li>要继续，请在对话框中选择三个点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单，然后选择 <strong>接管控制</strong>。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>在您的仪表盘中<a href="/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard">添加卡片并自定义动作和功能</a>。</li>
+</ol>
+<p>请注意，在编辑仪表盘时，卡片始终会显示，因此请务必退出编辑模式以测试条件。</p>
+<p>条件卡片仍然可以使用。不过，现在可以直接在每种卡片类型的<a href="/home-assistant/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally">可见性</a>选项卡上定义设置，以有条件地显示或隐藏卡片。</p>
+<h2>YAML 配置 <a class="title-link" name="yaml-" href="#yaml-"></a>
+</h2>
+<p>当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>conditional</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> conditions </span><span class="config-vars-type">list</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="conditions" class="title-link" href="#conditions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>要检查的条件列表。请参阅<a href="#conditions-options">可用条件</a>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> card </span><span class="config-vars-type">map</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="card" class="title-link" href="#card"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>当所有条件都满足时要显示的卡片。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h2>示例 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>仅当所有条件都满足时才显示：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">conditional</span>
+<span class="na">conditions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+    <span class="na">entity</span><span class="pi">:</span> <span class="s">light.bed_light</span>
+    <span class="na">state</span><span class="pi">:</span> <span class="s2">"</span><span class="s">on"</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+    <span class="na">entity</span><span class="pi">:</span> <span class="s">light.bed_light</span>
+    <span class="na">state_not</span><span class="pi">:</span> <span class="s2">"</span><span class="s">off"</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">user</span>
+    <span class="na">users</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">581fca7fdc014b8b894519cc531f9a04</span>
+<span class="na">card</span><span class="pi">:</span>
+  <span class="na">type</span><span class="pi">:</span> <span class="s">entities</span>
+  <span class="na">entities</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">device_tracker.demo_paulus</span>
+    <span class="pi">-</span> <span class="s">cover.kitchen_window</span>
+    <span class="pi">-</span> <span class="s">light.kitchen_lights</span>
+    <span class="pi">-</span> <span class="s">lock.kitchen_door</span>
+    <span class="pi">-</span> <span class="s">light.bed_light</span>
+</code></pre></div></div>
+<p>只需满足其中一个条件即可显示的条件示例：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">conditional</span>
+<span class="na">conditions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">or</span>
+    <span class="na">conditions</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+        <span class="na">entity</span><span class="pi">:</span> <span class="s">binary_sensor.co_alert</span>
+        <span class="na">state</span><span class="pi">:</span> <span class="s1">'</span><span class="s">on'</span>
+      <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+        <span class="na">entity</span><span class="pi">:</span> <span class="s">binary_sensor.rookmelder</span>
+        <span class="na">state</span><span class="pi">:</span> <span class="s1">'</span><span class="s">on'</span>
+<span class="na">card</span><span class="pi">:</span>
+  <span class="na">type</span><span class="pi">:</span> <span class="s">entities</span>
+  <span class="na">entities</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">binary_sensor.co_alert</span>
+    <span class="pi">-</span> <span class="s">binary_sensor.rookmelder</span>
+</code></pre></div></div>
+<h2>条件选项 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>您可以使用与查看仪表盘的用户及其设备相关的条件，例如<strong>用户</strong>、<strong>屏幕</strong>、<strong>位置</strong>和<strong>时间</strong>。您也可以使用与自动化中相同的条件，例如<strong>实体状态</strong>、<strong>实体数值状态</strong>、<strong>模板</strong>、<strong>太阳</strong>、<strong>地理位置区域</strong>和<strong>设备</strong>。</p>
+<p>当您在用户界面中添加或更改<strong>实体状态</strong>或<strong>实体数值状态</strong>条件时，它会以与自动化中相同的格式保存，使用 <code>entity_id</code> 而不是 <code>entity</code>。本节描述的格式仍然有效。</p>
+<h3>状态 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<p>测试实体是否具有指定的状态。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+<span class="na">entity</span><span class="pi">:</span> <span class="s">climate.thermostat</span>
+<span class="na">state</span><span class="pi">:</span> <span class="s">heat</span>
+</code></pre></div></div>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+<span class="na">entity</span><span class="pi">:</span> <span class="s">climate.thermostat</span>
+<span class="na">state_not</span><span class="pi">:</span> <span class="s2">"</span><span class="s">off"</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> condition </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="condition" class="title-link" href="#condition"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>state</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> entity </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="entity" class="title-link" href="#entity"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>实体 ID。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> state </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="state" class="title-link" href="#state"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>实体状态或 ID 等于此值。可以包含一个状态数组。*</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> state_not </span><span class="config-vars-type">list | string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="state_not" class="title-link" href="#state_not"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>实体状态或 ID 不等于此值。可以包含一个状态数组。*</p>
+</span></div>
+</div>
+</div>
+</div>
+<p>*必须提供其中一个（<code>state</code> 或 <code>state_not</code>）</p>
+<h3>数值状态 <a class="title-link" name="-3" href="#-3"></a>
+</h3>
+<p>测试实体状态是否匹配阈值。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">numeric_state</span>
+<span class="na">entity</span><span class="pi">:</span> <span class="s">sensor.outside_temperature</span>
+<span class="na">above</span><span class="pi">:</span> <span class="m">10</span>
+<span class="na">below</span><span class="pi">:</span> <span class="m">20</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> condition </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="condition" class="title-link" href="#condition"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>numeric_state</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> entity </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="entity" class="title-link" href="#entity"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>实体 ID。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> above </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="above" class="title-link" href="#above"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>实体状态或 ID 高于此值。*</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> below </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="below" class="title-link" href="#below"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>实体状态或 ID 低于此值。*</p>
+</span></div>
+</div>
+</div>
+</div>
+<p>*至少需要提供其中一个（<code>above</code> 或 <code>below</code>），两者也可以同时使用，以匹配介于两者之间的值。</p>
+<h3>屏幕 <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<p>按屏幕尺寸指定卡片的可见性。用户界面中提供了一些屏幕尺寸预设，但在 YAML 中您可以使用任何想要的 CSS 媒体查询。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">screen</span>
+<span class="na">media_query</span><span class="pi">:</span> <span class="s2">"</span><span class="s">(min-width:</span><span class="nv"> </span><span class="s">1280px)"</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> condition </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="condition" class="title-link" href="#condition"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>screen</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> media_query </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="media_query" class="title-link" href="#media_query"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>用于检查哪些屏幕尺寸允许显示卡片的媒体查询。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>用户 <a class="title-link" name="-5" href="#-5"></a>
+</h3>
+<p>按用户指定卡片的可见性。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">user</span>
+<span class="na">users</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">581fca7fdc014b8b894519cc531f9a04</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> condition </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="condition" class="title-link" href="#condition"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>user</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> users </span><span class="config-vars-type">list</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="users" class="title-link" href="#users"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>可以看到该卡片的用户 ID（在用户配置页面找到的唯一十六进制值）。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>位置 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<p>根据当前用户的位置指定卡片的可见性。位置基于与当前用户关联的 <code>person</code> 实体。如果当前用户没有 <code>person</code> 实体，则此条件将始终为 false。</p>
+<p>可以直接选择地理位置区域，也可以通过标签、区域或楼层选择。默认情况下，当人员位于任何所选地理位置区域中时，卡片可见。这会匹配 <code>person</code> 实体的 <code>in_zones</code> 属性，该属性列出了人员所在的每个地理位置区域，包括被动地理位置区域和包含较小地理位置区域的地理位置区域。设置 <code>match_mode: active_zone</code> 可改为仅匹配显示为人员状态的地理位置区域。一些较旧的设备跟踪器不会报告人员所在的地理位置区域（Home 除外）。对于这些情况，两种匹配模式都会将人员的状态与所选地理位置区域的名称进行比较。设置 <code>away: true</code> 可在人员离开（状态为 <code>not_home</code>）时也显示卡片。被动地理位置区域不会改变人员的状态，因此仅位于被动地理位置区域中的人员被视为离开。</p>
+<p>在仪表盘编辑器中，<strong>位置</strong>条件具有以下选项。</p>
+<div class="config-vars basic">
+<div class="config-vars-item">
+  <div class="config-vars-label">
+    <span class="config-vars-label-name">Zones</span><span class="config-vars-required"> (<span class="false">Optional</span>)</span>
+    <a name="zones" class="title-link" href="#zones"></a>
+  </div>
+  <div class="config-vars-description-and-children">
+    <span class="config-vars-description"><p>要匹配的地理位置区域。您可以直接选择地理位置区域，也可以通过标签、区域或楼层选择。</p>
+</span>
+  </div>
+</div>
+<div class="config-vars-item">
+  <div class="config-vars-label">
+    <span class="config-vars-label-name">Match</span><span class="config-vars-required"> (<span class="false">Optional</span>)</span>
+    <a name="match" class="title-link" href="#match"></a>
+  </div>
+  <div class="config-vars-description-and-children">
+    <span class="config-vars-description"><p>地理位置区域的匹配方式。<strong>他们所在的任何地理位置区域</strong>在人员位于任何所选地理位置区域（包括被动地理位置区域）时为 true。<strong>显示为其状态的地理位置区域</strong>仅当其中一个所选地理位置区域显示为人员的状态时才为 true，因此被动地理位置区域永远不会匹配。默认：<strong>他们所在的任何地理位置区域</strong>。</p>
+</span>
+  </div>
+</div>
+<div class="config-vars-item">
+  <div class="config-vars-label">
+    <span class="config-vars-label-name">Away</span><span class="config-vars-required"> (<span class="false">Optional</span>)</span>
+    <a name="away" class="title-link" href="#away"></a>
+  </div>
+  <div class="config-vars-description-and-children">
+    <span class="config-vars-description"><p>在人员离开时也显示卡片，包括他们仅位于被动地理位置区域中的情况。默认：关闭。</p>
+</span>
+  </div>
+</div>
+</div>
+<p>在 YAML 中，这些选项是 <code>target</code>、<code>match_mode</code> 和 <code>away</code>。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">location</span>
+<span class="na">target</span><span class="pi">:</span>
+  <span class="na">label_id</span><span class="pi">:</span> <span class="s">grocery_stores</span>
+<span class="na">away</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+<p>在此示例中，当您位于任何带有 <code>grocery_stores</code> 标签的地理位置区域中时，或者当您离开时，卡片会显示。</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> condition </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="condition" class="title-link" href="#condition"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>location</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> target </span><span class="config-vars-type">map</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="target" class="title-link" href="#target"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>要匹配的地理位置区域。您可以直接选择地理位置区域，也可以通过标签、区域或楼层选择。</p>
+</span></div>
+<div class="nested">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> entity_id </span><span class="config-vars-type">string | list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="entity_id" class="title-link" href="#entity_id"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个或多个地理位置区域实体 ID，例如 <code>zone.home</code>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> label_id </span><span class="config-vars-type">string | list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="label_id" class="title-link" href="#label_id"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个或多个标签 ID。带有这些标签之一的每个地理位置区域都会被匹配。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> area_id </span><span class="config-vars-type">string | list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="area_id" class="title-link" href="#area_id"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个或多个区域 ID。这些区域之一中的每个地理位置区域都会被匹配。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> floor_id </span><span class="config-vars-type">string | list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="floor_id" class="title-link" href="#floor_id"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>一个或多个楼层 ID。位于这些楼层之一的区域中的每个地理位置区域都会被匹配。</p>
+</span></div>
+</div>
+</div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> match_mode </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: any_zone</span>)</span><a name="match_mode" class="title-link" href="#match_mode"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>地理位置区域的匹配方式。<code>any_zone</code> 在人员位于任何地理位置区域（包括被动地理位置区域）时为 true。<code>active_zone</code> 仅当其中一个地理位置区域显示为人员的状态时才为 true，即他们所处的最小非被动地理位置区域，因此被动地理位置区域永远不会匹配。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> away </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="away" class="title-link" href="#away"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>在人员离开（状态为 <code>not_home</code>）时也显示卡片，包括他们仅位于被动地理位置区域中的情况。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> locations </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="locations" class="title-link" href="#locations"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>旧格式：地理位置区域名称列表，如果其中任何一个与 <code>person</code> 的当前状态匹配，则此条件为 true。使用 <code>home</code> 表示 Home 地理位置区域，使用 <code>not_home</code> 表示离开。</p>
+</span></div>
+</div>
+</div>
+</div>
+<p>必须至少使用 <code>target</code>、<code>away: true</code> 或 <code>locations</code> 之一，此条件才有效。<code>target</code> 和 <code>away</code> 可以组合使用；只要其中任何一个匹配，条件即为 true。<code>locations</code> 可以与 <code>away</code> 组合使用，但不能与 <code>target</code> 或 <code>match_mode</code> 组合使用。</p>
+<p>使用 <code>locations</code> 的条件仍然有效。当您在仪表盘编辑器中打开其中一个时，编辑器会将其显示为选择了<strong>显示为其状态的地理位置区域</strong>的地理位置区域，因此其匹配方式与之前相同。每个地理位置区域名称都显示为具有该名称的每个地理位置区域，<code>home</code> 显示为 Home 地理位置区域，<code>not_home</code> 显示为<strong>离开</strong>。未匹配到任何地理位置区域的名称会被保留并显示为未找到，以便您可以删除它们。</p>
+<p>打开条件不会更改您的配置。它会继续使用 <code>locations</code>，直到您对其中的内容进行更改。当您进行更改时，它会保存为带有 <code>match_mode: active_zone</code> 的 <code>target</code>。</p>
+<h3>时间 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<p>根据当前时间和星期几指定卡片的可见性。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">time</span>
+<span class="na">after</span><span class="pi">:</span> <span class="s2">"</span><span class="s">08:00"</span>
+<span class="na">before</span><span class="pi">:</span> <span class="s2">"</span><span class="s">17:00"</span>
+<span class="na">weekdays</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">mon</span>
+  <span class="pi">-</span> <span class="s">tue</span>
+  <span class="pi">-</span> <span class="s">wed</span>
+  <span class="pi">-</span> <span class="s">thu</span>
+  <span class="pi">-</span> <span class="s">fri</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> condition </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="condition" class="title-link" href="#condition"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>time</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> after </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="after" class="title-link" href="#after"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片应在此时间（24 小时制，HH:MM）之后可见。*</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> before </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="before" class="title-link" href="#before"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片应在此时间（24 小时制，HH:MM）之前可见。*</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> weekdays </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="weekdays" class="title-link" href="#weekdays"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片应在其上可见的星期几列表。有效值为 <code>mon</code>、<code>tue</code>、<code>wed</code>、<code>thu</code>、<code>fri</code>、<code>sat</code>、<code>sun</code>。</p>
+</span></div>
+</div>
+</div>
+</div>
+<p>必须至少使用 <code>after</code> 或 <code>before</code> 之一，此条件才有效。两者也可以一起使用，如上面的示例那样定义一个时间范围。</p>
+<h3>模板 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>测试模板是否渲染为 <code>true</code>。此条件的工作方式与自动化中的<a href="/home-assistant/conditions/template/">模板条件</a>相同，并使用相同的选项。</p>
+<h3>太阳 <a class="title-link" name="-9" href="#-9"></a>
+</h3>
+<p>测试太阳的位置，例如是否已过日落。此条件的工作方式与自动化中的<a href="/home-assistant/conditions/sun/">太阳条件</a>相同，并使用相同的选项。</p>
+<h3>地理位置区域 <a class="title-link" name="-10" href="#-10"></a>
+</h3>
+<p>测试人员或设备跟踪器是否位于某个地理位置区域中。此条件的工作方式与自动化中的<a href="/home-assistant/conditions/zone/">地理位置区域条件</a>相同，并使用相同的选项。</p>
+<h3>设备 <a class="title-link" name="-11" href="#-11"></a>
+</h3>
+<p>测试设备提供的条件，例如灯是否打开。此条件的工作方式与自动化中的<a href="/home-assistant/conditions/device/">设备条件</a>相同。请在用户界面中进行设置，因为选项取决于设备。</p>
+<h3>And <a class="title-link" name="and" href="#and"></a>
+</h3>
+<p>指定必须满足所有条件。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">and</span>
+<span class="na">conditions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">numeric_state</span>
+    <span class="na">above</span><span class="pi">:</span> <span class="m">0</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">user</span>
+    <span class="na">users</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">581fca7fdc014b8b894519cc531f9a04</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> condition </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="condition" class="title-link" href="#condition"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>and</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> conditions </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="conditions" class="title-link" href="#conditions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>要检查的条件列表。请参阅<a href="#conditions-options">可用条件</a>。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>Or <a class="title-link" name="or" href="#or"></a>
+</h3>
+<p>指定必须至少满足其中一个条件。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">or</span>
+<span class="na">conditions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">numeric_state</span>
+    <span class="na">above</span><span class="pi">:</span> <span class="m">0</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">user</span>
+    <span class="na">users</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">581fca7fdc014b8b894519cc531f9a04</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> condition </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="condition" class="title-link" href="#condition"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>or</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> conditions </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="conditions" class="title-link" href="#conditions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>要检查的条件列表。请参阅<a href="#conditions-options">可用条件</a>。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>Not <a class="title-link" name="not" href="#not"></a>
+</h3>
+<p>指定必须至少有一个条件不满足。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">condition</span><span class="pi">:</span> <span class="s">not</span>
+<span class="na">conditions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">numeric_state</span>
+    <span class="na">above</span><span class="pi">:</span> <span class="m">0</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">user</span>
+    <span class="na">users</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">581fca7fdc014b8b894519cc531f9a04</span>
+</code></pre></div></div>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="conditional-configuration-variables" href="#conditional-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> condition </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="condition" class="title-link" href="#condition"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>not</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> conditions </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="conditions" class="title-link" href="#conditions"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>要检查的条件列表。请参阅<a href="#conditions-options">可用条件</a>。</p>
+</span></div>
+</div>
+</div>
+</div>
+
+
+  
+
+<div class="text related-topics">
+  <h2>相关主题<a class="title-link" href="#related-topics" name="related-topics"></a>
+</h2>
+  <ul>
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/dashboards/cards/" class="topic">
+        仪表盘卡片
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally" class="topic">
+        卡片可见性选项卡上的条件设置
+      </a>
+    </li>
+    </ul>
+</div>
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_dashboards/conditional.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fdashboards%2Fconditional%2F&amp;version=2026.12.1&amp;labels=current" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?utf8=%E2%9C%93&amp;q=%22%2Fdashboards%2Fconditional%2F%22&amp;in=body" target="_blank" title="查看本页面已有的反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看已有反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+  <ul>
+    
+
+    <li>
+      <iconify-icon icon="mdi:about-circle"></iconify-icon> 仪表盘基础
+      <ul>
+        <li><a  href='/home-assistant/dashboards/'>Introduction </a></li>
+        <li><a  href='/home-assistant/dashboards/dashboards/'>Managing dashboards </a></li>
+        <li><a  href='/home-assistant/dashboards/customizing-the-sidebar/'>Customizing the sidebar </a></li>
+        <li><a  href='/home-assistant/dashboards/views/'>Views </a></li>
+        <li><a  href='/home-assistant/dashboards/cards/'>Cards </a></li>
+        <li><a  href='/home-assistant/dashboards/badges/'>Badges </a></li>
+      </ul>
+    </li>
+
+    <li>
+      <iconify-icon icon="mdi:view-dashboard"></iconify-icon> 视图类型
+      <ul>
+        
+          
+        
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/sidebar/'>Sidebar </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/sections/'>分区视图（默认） </a></li>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/masonry/'>瀑布流 </a></li>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/panel/'>Panel </a></li>
+          
+        
+      </ul>
+    </li>
+
+    <li>
+      <iconify-icon inline icon='mdi:card-multiple' title='Card multiple'></iconify-icon> 卡片类型
+      <ul>
+        
+          
+            <li><a  href='/home-assistant/dashboards/markdown/'>Markdown </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/gauge/'>仪表盘 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/sensor/'>传感器 </a></li>
+          
+        
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/distribution/'>分布 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/humidifier/'>加湿器 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/area/'>区域 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/history-graph/'>历史图表 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/picture-elements/'>图片元素 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/picture/'>图片 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/picture-glance/'>图片浏览 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/map/'>地图 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/vertical-stack/'>垂直堆叠 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/weather-forecast/'>天气预报 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/media-control/'>媒体控制 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/entities/'>实体 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/entity/'>实体 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/picture-entity/'>实体图片 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/entity-filter/'>实体筛选 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/todo-list/'>待办事项列表 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/shortcut/'>快捷方式 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/button/'>按钮 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/calendar/'>日历 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/date/'>日期 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/clock/'>Clock </a></li>
+          
+        
+          
+            <li><a class='active' href='/home-assistant/dashboards/conditional/'>条件 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/heading/'>标题 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/plant-status/'>植物状态 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/glance/'>概览 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/horizontal-stack/'>水平堆叠 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/logbook/'>活动 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/thermostat/'>温控器 </a></li>
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/light/'>灯光 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/tile/'>磁贴 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/statistic/'>统计 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/statistics-graph/'>统计图表 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/grid/'>Grid </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/iframe/'>网页 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/energy/'>能源卡片 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/alert/'>警报 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/alarm-panel/'>警报面板 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/timer-list/'>计时器列表 </a></li>
+          
+        
+          
+        
+          
+        
+      </ul>
+    </li>
+
+    <li>
+      <iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 仪表盘配置
+      <ul>
+        <li><a  href='/home-assistant/dashboards/features/'>卡片功能 </a></li>
+        <li><a  href='/home-assistant/dashboards/header-footer/'>卡片页眉和页脚 </a></li>
+        <li><a  href='/home-assistant/dashboards/actions/'>仪表盘动作 </a></li>
+        <li><a
+            class="external-link"
+            href="https://contributors.home-assistant.io/frontend/custom-ui/card/"
+            >开发自定义卡片
+                     </a></li>
+      </ul>
+    </li>
+
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%B0%86-%E6%9D%A1%E4%BB%B6%E5%8D%A1%E7%89%87-%E6%B7%BB%E5%8A%A0%E5%88%B0%E4%BB%AA%E8%A1%A8%E7%9B%98">将 条件卡片 添加到仪表盘</a></li>
+<li class="toc-entry toc-h2"><a href="#yaml-%E9%85%8D%E7%BD%AE">YAML 配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A4%BA%E4%BE%8B">示例</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9D%A1%E4%BB%B6%E9%80%89%E9%A1%B9">条件选项</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%8A%B6%E6%80%81">状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%95%B0%E5%80%BC%E7%8A%B6%E6%80%81">数值状态</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%B1%8F%E5%B9%95">屏幕</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%94%A8%E6%88%B7">用户</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%8D%E7%BD%AE">位置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%97%B6%E9%97%B4">时间</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%A8%A1%E6%9D%BF">模板</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A4%AA%E9%98%B3">太阳</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%9C%B0%E7%90%86%E4%BD%8D%E7%BD%AE%E5%8C%BA%E5%9F%9F">地理位置区域</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AE%BE%E5%A4%87">设备</a></li>
+<li class="toc-entry toc-h3"><a href="#and">And</a></li>
+<li class="toc-entry toc-h3"><a href="#or">Or</a></li>
+<li class="toc-entry toc-h3"><a href="#not">Not</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Roadmap | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/roadmap/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[2025 年路线图：以集体智慧打造真正的智能家居]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2025/05/09/roadmap-2025h1/"/>
+    <updated>2025-05-09T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2025/05/09/roadmap-2025h1</id>
+    <content type="html"><![CDATA[<img alt="Devices, Automations, Dashboards, Voice & Music, Frontend" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/roadmap-2025-cover.png" class='no-shadow'/>
+
+距离我们发布 Home Assistant 的[首份路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/)已经过去一年了，是时候发布今年的第一次更新了！在 2025 年，我们将延续让 Home Assistant 对您家中的每个人都更易于使用的方向，并更进一步，让智能家居更加直观、主动和用户友好。🚀
+
+这一切的核心是帮助 Home Assistant 在上下文中理解设备，并通过一个名为 Device Database 的新项目，对每一款与 Home Assistant 兼容的设备进行编目。我们将以 Home Assistant 的方式来实现——借助我们社区的力量和集体智慧。（……但这还不是全部！路线图还涵盖了我们计划投入精力的许多产品领域，从自动化到语音再到仪表盘，[以及更多](#and-thats-not-all-for-this-year)！）
+
+如果您对我们的路线图还不熟悉，或者好奇它们如何指导 Home Assistant 的开发，请务必阅读[我们对 Home Assistant 路线图的介绍](/home-assistant/blog/2024/06/12/roadmap-introduction/)。一如既往，您的反馈对我们极其宝贵，欢迎在评论中分享您的想法。
+<!-- TOC -->
+
+- [一年之路](#one-year-on-the-road)
+- [作为发明家的智能家居管理员](#the-smart-home-administrator-as-an-inventor)
+- [从共享智慧到集体智慧](#from-shared-wisdom-to-collective-intelligence)
+- [将设备置于上下文中](#putting-devices-in-context)
+- [Device Database 介绍](#introducing-the-device-database)
+- [今年还不止这些！](#and-thats-not-all-for-this-year)
+- [为真正的智能家居奠定基础](#laying-the-groundwork-for-a-truly-smart-home)
+
+<!-- /TOC -->
+<!--more-->
+## 一年之路
+
+去年，我们发布了[首份路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/)——它不仅仅是纸上的计划。它标志着 Home Assistant 新篇章的开启：我们明确了方向，设定了雄心勃勃的目标，并邀请整个社区与我们同行。
+
+在 [2024 年](/home-assistant/blog/2024/06/12/roadmap-2024h1/)，我们专注于打造一个具有高"家庭认可度"（Home Approval Factor）的智能家居：帮助智能家居的维护者和居住者无需成为专家，就能从 Home Assistant 中获得更多价值。为此，我们改进了家庭所有成员都会接触到的触点，例如自动化、仪表盘和语音交互，同时为我们的高级用户和管理员保留了平台的强大功能与深度。
+
+真正的挑战在于从零开始构建一份路线图。这不仅意味着要仔细梳理并确定每一项功能请求的优先级，还要提高透明度，在组织内部和社区中建立对路线图的信任，使其成为能够指导项目发展的灯塔。得益于全球社区的反馈、热情和贡献，我们取得了巨大的进步。在过去一年里，我们解决了一些最大的痛点，例如拖放式仪表盘的改进、自动化分组、标准化的语音助手硬件、更好的自动备份等等。
+
+现在，在 2025 年，我们已准备好为下一个重大飞跃奠定基础：通过我们的集体努力和智慧，让 Home Assistant 变得*真正智能*。
+
+## 作为发明家的智能家居管理员
+
+"家庭认可度"意味着一个成功的智能家居不仅对搭建它的人很棒，也要对住在那里的每个人都很好。无论是您的伴侣、孩子还是室友，我们都希望 Home Assistant 对整个家庭来说都直观且贴心。
+
+从某种意义上说，成为一名智能家居管理员就像成为一名发明家（或者用我们的话说，产品经理）。要成为一名优秀的发明家，您需要了解您的用户。他们的需求是什么？您可以发明什么解决方案来解决他们的问题？您如何知道自己解决了他们的问题？您能否改进这个解决方案？
+
+Home Assistant 为我们的管理员提供了所有的构建模块，让他们可以随心所欲地构建任何东西，尽情发挥想象力。更棒的是，得益于我们去年所做的改进，这一切比以往任何时候都更容易！然而，这也是一张白纸的诅咒。为小众问题发明有趣且高度个性化的解决方案是 Home Assistant 的一大魅力，但有时，维护智能家居可能是一件苦差事——并非每个问题都需要重新发明轮子。
+
+现实情况是，根据我们的[社区调查](/home-assistant/blog/2025/04/16/state-of-the-open-home-recap/#research)，在长期使用 Home Assistant 的用户中，只有 46% 的伴侣和仅 27% 的孩子会直接与 Home Assistant 交互。这是一个巨大的差距，也凸显了一个更广泛的挑战：即使是最有经验的智能家居管理员，也不一定能完全了解家庭的需求。他们可能直到出了问题才意识到什么会有帮助。而且，期望每个人都是万事通也是不合理的——从自动化到仪表盘，再到新用户的引导。
+
+## 从共享智慧到集体智慧
+
+<p class='img'><img alt="wisdom spread across social, chats, and videos" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/shared-wisdom.jpg"/></p>
+
+现在，如果一位智能家居管理员想要改进自己的配置，他们必须四处搜寻——翻遍我们的社区论坛、GitHub 仓库、Reddit 帖子、YouTube 视频、Discord 聊天……应有尽有——试图找到适用于自己特定情况的技巧和窍门。你们每天都在彼此分享令人惊叹的智慧，但其中很多内容是分散的、短暂的，或者需要大量定制才能应用。
+
+我们认为是时候有一个更智能的系统了。
+
+如果 Home Assistant 能够从我们社区的最佳创意中学习，并利用这些知识主动提出改进建议，会怎样？如果它能够根据其他人在类似情况下的做法来引导用户，又会怎样？这就是我们努力实现的愿景：利用集体智慧来驱动一个真正智能的家居。
+
+<p class='img'><img alt="organized shared wisdom is collective intelligence" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/collective-intelligence.jpg"/></p>
+
+为了实现这一目标，Home Assistant 需要*理解*家中有什么。每个家庭里都有人、空间和设备。今年，我们将从帮助 Home Assistant 从以下两个方面理解设备开始：（1）**上下文**：每个设备是什么以及如何使用；（2）**信息**：每一款与 Home Assistant 兼容的设备以及它的支持情况。
+
+## 将设备置于上下文中
+
+如今，Home Assistant 中的大多数设备都以一组实体的形式呈现：这里是一个温度传感器，那里是一个开关。这是有意为之的设计——我们希望在配置系统时提供极致的灵活性，并将继续这样做。然而，这并非没有缺点。
+
+<p class='img'><img alt="Fridge as a series of entities" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/devices-without-context.jpg"/></p>
+
+例如，我们并不总是知道这些实体共同构成了，比如说，一台冰箱——它本质上是一个自成一体的小房子：它可能有温度传感器、门传感器、一盏灯等等，但 Home Assistant 无法将它们视为房间里的其他传感器或灯。没有这种上下文，Home Assistant 除了让用户从零开始构建自己的仪表盘和自动化之外，能做的并不多。
+
+随着您添加更多设备，实体会不断堆积，Home Assistant 开始无法理清家中实际有什么。您的智能家居应该随着设备的增加而变得更强大，但维护它们的难度也在呈指数级增长。
+
+当我们**将设备置于上下文中**时，一切都会改变。一台冰箱不再仅仅是一列实体——它成为一个真正的设备，可以拥有专属的仪表盘、默认自动化和情境语音命令。
+
+<p class='img'><img alt="Dashboards, Automation and Voice in context" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/device-context.jpg"/></p>
+
+以下是上下文如何在整个平台上解锁更流畅的体验：
+
+- **语音：** Assist 目前可以在知道设备所在区域的情况下找到正确的传感器。未来，我们还可以智能地从语音查询中排除不相关的传感器。例如，"厨房的温度是多少？"不应该返回冰箱冷冻室的内部温度。
+- **仪表盘：** 集成可以从一开始就提供定制的卡片和仪表盘，提供更加流畅的体验。例如，我们可以提供一个冰箱仪表盘。它也适用于其他设备。想象一下汽车仪表盘或 3D 打印机仪表盘。
+- **自动化：** 通过了解用户拥有哪些设备以及它们通常如何使用，我们可以智能地推荐由我们社区创建的自动化。例如，"冰箱门未关"或"冰箱漏水"的提醒可以直接提供，而无需手动从零开始构建。
+
+这将是一项核心架构变更，将在未来几个月内提出并讨论。我们建立在贡献者已经在集成中分享的内容之上：关于设备如何构建以及应该如何表现的知识。我希望这将为我们的贡献者提供一个框架，让他们能够以令人兴奋的新方式向我们的代码贡献仪表盘和自动化蓝图。
+
+## Device Database 介绍
+
+要让这一切成为现实，我们还需要一个集中化、结构化的地方来存储和共享设备知识。这就是 Device Database——Open Home Foundation 的一个全新项目——的用武之地。
+
+把它想象成一个由社区创建、维护和验证的事实来源。在这里，我们汇集从元数据（如功耗或红外码）到事实信息（如如何添加或重置设备的设置说明），再到实际使用心得和社区创作（如自动化示例）的一切。它将只包含用户主动提交到数据库的信息，未经您的明确同意，不会自动收集任何内容。
+
+这不仅仅是把所有设备文档放在一个地方。我们希望将我们关于设备的所有集体经验统一到一个地方，这比在线网站和聊天室更易于访问、更集中、更有条理。
+
+借助 Device Database，新老用户都可以轻松做出明智的选择，根据真实的使用体验挑选最适合自己的 Home Assistant 兼容设备，从而轻松地基于开放家居价值观——隐私、选择和可持续性——做出决策。
+
+这些数据将在 Home Assistant 和其他 Open Home Foundation 项目中使用和交叉引用，并作为其集成的基础。例如，未来的红外集成理论上可以从数据库中随时可用的红外码中受益。
+
+<p class='img'><img alt="Protocols, device database, feeding choice" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/working-together.png"/></p>
+
+这不是我们能够独自完成的事情。我们依靠全球社区的力量将这一愿景变为现实，并以我们的基础设施、工程努力和合作伙伴关系作为支撑：
+
+- [Open Home Foundation](https://www.openhomefoundation.org/) 将提供框架，帮助我们轻松、安全地收集和协作共享知识。
+- 我们正在与我们的商业合作伙伴 [Nabu Casa](https://www.nabucasa.com/) 合作，打造最可靠的硬件天线，支持更多开放协议，如 Z-Wave、Zigbee、蓝牙等，以扩展 Home Assistant 生态系统。
+- [Works with Home Assistant 认证计划](https://works-with.home-assistant.io/)正在得到加强，以便更容易地为平台找到值得信赖的高质量设备，正如您在过去几个月中可能已经看到的[众多新合作伙伴](/home-assistant/blog/categories/works-with-home-assistant/)的加入。
+
+结果如何？一个没有任何管理员需要独自摸索一切的系统。Home Assistant 可以从社区的集体智慧中汲取养分（而不是像科技巨头那样在未经同意的情况下抓取用户数据），为用户提供建议、引导、适应，并指明正确的方向。
+
+## 今年还不止这些！
+
+<p class='img'><img alt="Devices, Automations, Dashboards, Voice & Music, Frontend" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/roadmap-2025.png"/></p>
+
+虽然设备上下文和 Device Database 是今年路线图的主要主题，但这并不意味着我们会放弃其他不契合这些主题的工作。我们将继续改进产品体验的其他部分：
+
+- 对自动化触发器和条件进行全面改版，使其更易于使用且更强大。
+- 对导航和设计系统进行全面改革，以改善功能发现。
+- 持续改进，让仪表盘开箱即用更加方便，包括一个新的默认仪表盘等等。
+- 为用户、访客和公开访问增强隐私控制（是的，我知道这件事。）
+- 更简单的 Music Assistant 设置。
+- 让 Assist 更加对话化，例如能够确认和澄清查询。
+- 继续探索使用 LLM 来改善语音之外的整体用户体验。
+
+与此同时，我们正在努力让我们的路线图更加公开透明，以便您可以与我们一起讨论并跟踪我们的进展！敬请期待。
+
+## 为真正的智能家居奠定基础
+
+这份路线图不是为了追逐炫目的最新技术潮流（现在流行的是什么来着？）或抽象的功能。它是为了打造一个持久的基础，让我们的社区能够构建出比我们所有人加在一起更伟大的东西：一个能够学习、成长和适应的智能家居平台——充分尊重隐私、选择和可持续性。
+
+路线图的核心主题是，让 Home Assistant 变得更智能始于理解上下文，例如了解设备是什么以及如何使用它们，我们将利用这种集体智慧来为用户体验的三大支柱——自动化、语音和仪表盘——注入强大动力。
+
+我们正在让智能家居的维护变得更轻松，让它不再像一项强制性的苦差事，同时保留动手折腾的乐趣（比如说，您想在 YAML 上大显身手），并通过创建工具帮助管理员解决他们甚至还没意识到的问题。我们相信，随着我们的高级用户继续折腾他们的系统，他们的创造和发现也将惠及并提升每一位用户的智能家居。
+
+我们迫不及待地想在今年的剩余时间里推进这些计划！让我们一起构建吧！🚀👩🏻‍🚀👩🏼‍🚀👨🏼‍🚀
+
+\- [Madelena]、[JLo] 和 [Laura]
+
+[Madelena]: https://github.com/Madelena
+[JLo]: https://github.com/jlpouffier
+[Laura]: https://github.com/laupalombi
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[2024 路线图年终更新：全速前进！]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2024/11/15/roadmap-2024h2/"/>
+    <updated>2024-11-15T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2024/11/15/roadmap-2024h2</id>
+    <content type="html"><![CDATA[<p><img src='/home-assistant/images/blog/2024-11-roadmap-2024h2/ha-roadmap-2024h2.png' class='no-shadow' alt='Roadmap 2024 H2 diagram, showing the priorities as a table'/></p>
+
+**TL;DR** 我们在路线图上进展顺利，并正在推进路线图上的下一批优先事项。🚂🚃🚃🚃🚃🚃🚃🚃🚃
+
+正如[我们之前提到的](/home-assistant/blog/2024/06/12/roadmap-introduction/)，路线图的目标是为我们所有的产品计划提供一颗北极星，使其沿着连贯一致的方向前进。在今年四月的 [State of the Open Home](/home-assistant/blog/2024/04/24/state-of-the-open-home-2024/) 上，我们向社区介绍了[我们的第一份路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/)。我们打算每半年向社区通报一次进展，这就是我们对公开路线图的第一次更新。
+
+我们很高兴地报告，得益于我们的核心维护者以及 [Open Home Foundation](https://www.openhomefoundation.org) 的商业合作伙伴 [Nabu Casa](https://nabucasa.com) 团队的帮助，我们迄今为止在路线图上的产品计划方面取得了良好进展。2024 年路线图中的大部分产品计划都已按计划成熟，现在团队已开始专注于我们计划中的下一批事项。
+
+\- [Madelena] & [JLo]
+
+<!--more-->
+
+- [Home Assistant："获得家庭认可的智能家居"](#home-assistant-a-home-approved-smart-home)
+  - [自动化](#automations)
+    - [进展良好：让自动化更易于整理](#in-good-shape-make-automations-easier-to-organize)
+    - [新近进行中：让自动化更易于创建](#newly-in-progress-make-automations-easier-to-create)
+    - [稍后优先：让蓝图更易于使用](#later-priority-make-blueprints-easier-to-use)
+  - [仪表盘](#dashboards)
+    - [进展良好：让仪表盘的定制简单而直观](#in-good-shape-make-customization-of-dashboards-easy-and-intuitive)
+    - [新近进行中：让默认仪表盘更有用、更相关](#newly-in-progress-make-default-dashboards-more-useful-and-relevant)
+    - [下一优先：改善用户、访客和公开访问的隐私](#next-priority-improve-privacy-in-user-guest-and-public-access)
+  - [语音助手](#voice-assistants)
+    - [进展良好：改进 Assist 的开箱即用能力](#in-good-shape-improve-assist-capabilities-out-of-the-box)
+    - [进行中：让 Assist 更容易上手](#in-progress-make-assist-easier-to-start-with)
+    - [稍后优先：让 Assist 更具对话性](#later-priority-make-assist-more-conversational)
+  - [研究](#research)
+    - [进展良好：构建本地 LLM 基础设施](#in-good-shape-build-local-llm-infrastructure)
+    - [进行中：隐私研究](#in-progress-investigate-on-privacy)
+- [Home Assistant Link](#home-assistant-link)
+- [开放协议](#open-protocols)
+  - [Z-Wave](#z-wave)
+  - [Matter](#matter)
+  - [Zigbee](#zigbee)
+- [接下来是什么？](#whats-next)
+
+## Home Assistant："获得家庭认可的智能家居"
+
+Home Assistant 路线图的主题是提升我们平台的[家庭认可度（Home Approval Factor）](https://newsletter.openhomefoundation.org/open-home-approval-factor/)，确保智能家居中其他家庭成员也能接纳 Home Assistant。
+
+这可以通过改善家庭所有成员都会接触到的触点来实现，例如[自动化](#automations)、[仪表盘](#dashboards)和[语音助手](#voice-assistants)，同时为我们的高级用户和管理员保持平台的强大与深度。我们的计划分为以下几个产品领域：
+
+### 自动化
+
+#### 进展良好：让自动化更易于整理
+
+长期以来，整理自动化的能力一直位居我们的功能请求之首。因此，整理自动化是我们在自动化产品领域的第一个重点。
+
+我们为用户提供了对自动化进行分类的能力，这使得管理、编辑、调试和搜索自动化的过程大大简化。分类由用户自行定义。例如，我个人按功能创建了诸如"智能供暖"或"智能清洁"之类的分类，我特别喜欢我的"测试"分类，我把家里所有正在测试中的自动化都放在那里。
+
+![自动化设置与筛选面板的截图](/home-assistant/images/blog/2024-04/filter-panel.png)
+
+除了分类之外，用户现在还可以为自动化附加标签，就像 Home Assistant 中的任何其他实体一样。标签可用于进一步筛选自动化列表，但我最感兴趣的是标签本身的自动化能力。我在社区中看到了一些很棒的想法，其中一个让我印象深刻的是：将某些自动化标记为"访客不友好"，并在访客模式激活时将其停用。看到标签成为自动化一切的工具——甚至自动化你的自动化本身——真是令人欣喜。😀
+
+总而言之，Home Assistant 在过去 6 个月里确实让自动化更易于整理了。这方面我们仍可以继续改进，任何机会都不会真正"完成"，但就目前而言，我们认为这项工作已经完成，以便专注于更大的问题。
+
+#### 新近进行中：让自动化更易于创建
+
+自动化是 Home Assistant 的基石之一，但创建它们并非易事，尤其是对刚入门的用户来说。开始之前有十来件事需要了解，过程中还有十来件事需要学习。
+
+<img class="no-shadow" src="/home-assistant/images/blog/2024-01/add-action-search.png" alt="Screenshot showing the new add action dialog utilizing the search function to find whatever you need.">
+
+去年，我们重新设计了动作选择器，用一个名称晦涩的单一选项——**"调用服务"**——替换为数百个分类整齐的条目，我们称之为**"动作"**。这在相当程度上改善了自动化创建流程。
+
+如今，自动化编辑器给人的感觉是它以两种不同的速度在发展；我们的动作易于使用，但我们的触发器和条件却不是。因此，我们已开始将之前为动作带来的同等便利，带给我们心爱的触发器和条件。
+
+我们的目标是让自动化编辑器更平易近人，同时不失去让我们独一无二的东西：它的能力。
+
+#### 稍后优先：让蓝图更易于使用
+
+蓝图非常棒，它们体现了 Home Assistant 社区真正伟大之处：与他人分享你的所学。
+
+我们意识到，目前使用（和分享）蓝图并不是最直接的过程。就目前而言，这是我们想在自动化工作流中解决的下一个机会。
+
+### 仪表盘
+
+#### 进展良好：让仪表盘的定制简单而直观
+
+随着新的 Sections 视图布局在 Home Assistant [2024.11](/home-assistant/blog/2024/11/06/release-202411/) 中稳定发布，我们在让仪表盘定制更容易方面的工作现已进展良好！创建漂亮仪表盘的学习曲线已大幅降低，我们看到越来越多的人对创建高质量、全家可用的仪表盘感兴趣，并且能够做到。
+
+<p class='img no-shadow'><img class="no-shadow" alt="Screenshots showing the conversion of a view in masonry into sections" src="/home-assistant/images/blog/2024-11/dashboard-conversion.png"/>将 masonry 视图转换为 sections 的截图</p>
+
+工作将随着仪表盘工作组继续进行。该小组目前正在研究统一我们默认卡片的外观。**如果你是一名希望参与贡献并加入这段旅程的前端开发者，请[联系我们](/home-assistant/blog/2024/07/26/dashboard-chapter-2/#process-how-can-we-work-together)！**
+
+#### 新近进行中：让默认仪表盘更有用、更相关
+
+既然我们已经让仪表盘的定制比以往任何时候都更容易，下一步是什么？我们理解，当用户面对一片空白时可能会感到不知所措。有些人可能满脑子都是如何填充仪表盘的想法，但有些人则更希望 Home Assistant 开箱即用就带有一些有用的东西。因此，我们现在正在研究让仪表盘更容易上手，即使你不知道如何创建一个。
+
+<p class='img'><img alt="Case studies of many dashboards of our users" src="/home-assistant/images/blog/2024-11-roadmap-2024h2/dashboard-casestudies.png"/>我们众多用户仪表盘的案例研究</p>
+
+在过去一年中，我们研究了几十个案例——由你们中的许多人创建的仪表盘，从最受欢迎的到最务实的——并开始注意到用户组织仪表盘的模式。Home Assistant 与其他智能家居平台相比的独特之处在于，我们的仪表盘不仅仅是控制设备。毕竟，最好的应用就是没有应用——也就是说，打开一个应用来控制灯泡，不如直接按一下灯的开关方便，更好的做法是干脆将其自动化。
+
+我们看到用户构建的仪表盘，是帮助他们一目了然地掌握日常生活信息、并鸟瞰家中正在发生的一切的仪表盘。例如，虽然你可以让 Home Assistant 在能耗过高时通知你，或者询问 Assist 当前的用电量，但我们的仪表盘在数据可视化方面大放异彩，只需瞥一眼就能告诉你大量所需信息。
+
+目前，我们的默认仪表盘只是把家中每一个实体一股脑地倾倒在一个页面上，随着智能家居的增长，这变得极难管理。虽然它可以按区域自动对实体分组，但我们了解到，区域并不是用户查看仪表盘信息的唯一方式。我们看到的是专注于家庭功能的仪表盘，例如能耗、安防与安全、网络状态；专注于复杂对象的仪表盘，例如汽车和 3D 打印机；或者专注于与家庭本身无关的信息的仪表盘，例如天气、社区信息，甚至火箭发射。虽然我们可以简单地按域显示每个实体，但我们知道，通过整理和并置信息来呈现洞察，可以让这些以功能为中心的仪表盘有用得多。
+
+#### 下一优先：改善用户、访客和公开访问的隐私
+
+无法为访客或家庭其他成员精细调整 Home Assistant 的访问权限，是许多用户反映的痛点。我们希望研究缓解这一问题的方法，同时改善家庭的隐私。我们对隐私对用户意味着什么的研究，有望在我们开始着手之前带来更清晰的认识。
+
+### 语音助手
+
+#### 进展良好：改进 Assist 的开箱即用能力
+
+Assist，我们的私有语音助手，在过去 6 个月里获得了大量关爱。我们的第一个重点是改进其开箱即用的能力，无需折腾。我们添加了许多社区强烈要求的功能，这些功能让我们向与非私有竞争对手的功能对等又迈进了一步。
+
+我们带来了区域感知，让你无需提及区域即可定位同一区域中的设备（例如"关上窗帘"或"关灯"）。我们带来了楼层支持，让你可以定位同一楼层跨区域的设备；对于开放式格局的住宅非常有用（例如"打开一楼的所有的灯"）。
+
+<p class='img'><lite-youtube videoid="v3mNdTsX4J0" videotitle="Voice timers with countdown text and loading bar"></lite-youtube>在 S3 Box 上运行的计时器，带有倒计时文本和加载条！</p>
+
+我们实现了计时器，允许任何语音助手设备在计时器结束时"响铃"，包括支持创建多个计时器。你还可以暂停和恢复它们，以及增加或减少时间。你可以通过给出延迟命令将命令与计时器结合，让你在特定时间后执行动作（例如"30 分钟后关掉电视"）。
+
+我们还带来了通过语音控制媒体的能力。暂停或恢复、控制音量以及跳到下一曲。结合上述区域感知能力，可以在有电视播放或音乐流媒体的房间里使用一些非常有趣的简短命令，例如"暂停"、"继续"和"下一首"。
+
+最后，我们的设备端唤醒词引擎 microWakeWord 变得更快，识别唤醒词的能力也大大提升。这是在训练过程中使用真实语音数据来微调模型的结果。通过 [Wake Word Collective](https://ohf-voice.github.io/wake-word-collective/)，你现在可以贡献自己的声音，来改进我们社区驱动的、注重隐私的语音助手！你可以在[这篇博客文章](/home-assistant/blog/2024/10/24/wake-word-collective/)中阅读更多相关内容。
+
+#### 进行中：让 Assist 更容易上手
+
+Assist 的能力更强了，但语音入门呢？
+
+语音很难，因为它是优秀软件和优秀硬件的结合。直到最近，我们主要专注于打造出色的软件体验，并依靠现成的硬件来驱动我们的语音助手。
+
+<p class='img'><img alt="A teaser of our voice hardware" src="/home-assistant/images/blog/2024-11-roadmap-2024h2/voice-hardware-teaser.jpg"/>我们语音硬件的预告</p>
+
+然而，这一切正在改变——在过去 6 个月里，我们构建了自己的硬件！它将是第一个从零开始为配合 Home Assistant 工作而打造的语音助手硬件，完全开源（固件和硬件），并且将*很快*发布。它确实是让 Home Assistant 语音体验更平易近人所缺失的硬件拼图，我们迫不及待想看到你会用它构建什么。
+
+#### 稍后优先：让 Assist 更具对话性
+
+我们为 Assist 添加的功能越多，就越接近其事务性交互的局限。事实上，今天的交互是单向的，从用户（发出命令）到 Assist（执行该命令）。我们希望改善这一点，允许与 Assist 进行更多对话式的交互。
+
+未来，Assist 将能够在执行命令之前请求澄清，例如在原始命令中未包含时长时询问计时器的时长，或者在处理关键动作（例如解锁所有门）之前请求确认。除此之外，我们还希望允许对话由 Assist 而不是用户发起，例如在有人进入房间时打招呼。
+由于基于 LLM 的对话代理具有保留上下文的能力，这与它们配合得非常好，但我们会确保这些类型的复杂交互在使用我们的默认对话代理时也是可能的。
+
+### 研究
+
+#### 进展良好：构建本地 LLM 基础设施
+
+在过去六个月中，我们引入了对 LLM 本地工具和 [Ollama](/home-assistant/blog/2024/08/07/release-20248/#control-home-assistant-using-ai-with-ollama) 的支持，推动我们让 AI 在 Home Assistant 中更易于使用、更私密地进行实验的努力。我们还投入了大量精力来创建切合实际的基准测试，专注于自然的对话式用例而非边缘情况。这种方法让我们能更好地理解日常交互中的性能和用户体验。
+
+我们最新的本地语言模型（LLM）基准测试可以在[这里](https://github.com/allenporter/home-assistant-datasets/tree/main/reports)查看，展示了像 qwen2.5 这样的模型在真实场景中的表现。基于这些洞察，我们将继续完善 LLM 集成，并确保 LLM 在家中的常见用例中可以信赖。
+
+<img src='/home-assistant/images/blog/2024-06-voice-chapter-7/voice-script.png' alt="Exposing voice scripts to Assist in Home Assistant Voice settings" class='no-shadow'>
+
+你现在可以通过[允许 LLM 访问你的脚本](/home-assistant/blog/2024/07/03/release-20247/#expand-an-llm-using-your-scripts)来扩展其能力。此功能让你可以精确控制 LLM 在特定情况下的行为，同时仍然受益于 AI 所擅长的灵活性和自然语言处理。
+
+#### 进行中：隐私研究
+
+自上次路线图更新以来，我们扩充了从事 Home Assistant 项目的产品和设计团队，并且聘请了我们的第一位专职用户研究员！
+
+在我们逐步建立用户研究流程的同时，我们已开始研究隐私对我们的用户意味着什么。在开放之家（Open Home）的三大价值观——隐私、选择和可持续性——中，我们对选择有相当扎实的理解，对可持续性也有一些理解，而隐私这一概念则可以从更清晰的认识中受益。我们最近就此主题采访了一些用户，我们迫不及待想向你展示我们的发现。
+
+## Home Assistant Link
+
+Home Assistant Link（前身为 Home Assistant Cloud）由我们的商业合作伙伴 Nabu Casa 提供支持，为大众带来 Home Assistant 中通常只有拥有昂贵硬件的高级用户才能享用的难以触及的功能，且在隐私上毫不妥协。
+
+近几个月来，Nabu Casa 团队一直在努力让使用 Home Assistant 更加安心。对于云备份功能，Home Assistant 团队和 Nabu Casa 团队现在正密切合作，对备份集成进行全面革新，以创建一个简单的一站式良好备份策略解决方案。我们还在努力确保用户在备份到 Home Assistant Link 以及其他第三方备份位置时拥有顺畅的上手体验。
+
+团队不得不推迟一些功能以优先实现其他功能，例如 [WebRTC](/home-assistant/blog/2024/11/06/release-202411/#low-latency-cameras-using-webrtc)。他们已成功发布了支持 WebRTC 所需的基础设施，包括为每个 Home Assistant 用户提供的 STUN 服务器和为每个 Home Assistant Link 订阅者提供的 TURN 服务器，增强了 Home Assistant 内的实时通信能力。双因素认证（2FA）是被推迟的功能之一，但它仍在 Nabu Casa 的计划之中。
+
+## 开放协议
+
+我们仍然致力于支持开放的智能家居标准，包括 Z-Wave、Zigbee、Matter 和 Thread，这与我们开放之家（Open Home）的使命一致，即通过本地控制、不依赖云的设备提供选择、隐私和可持续性。
+
+在过去六个月中，我们在认证方面迈出了重要步伐，确保我们的开放标准实现符合行业标准。
+
+### Z-Wave
+
+在[九月](/home-assistant/blog/2024/09/24/we-are-joining-the-z-wave-alliance-board/)，Home Assistant 创始人 Paulus 宣布了他在 Z-Wave 联盟董事会中的新角色，代表 Nabu Casa。加入董事会将使 Nabu Casa 能够为 Z-Wave 的发展做出有意义的贡献，并确保 Home Assistant 用户的需求和开源价值观得到体现。
+
+随着我们生态系统中对 Z-Wave 设备的兴趣持续增长，这促使 Home Assistant 推进 Z-Wave JS 技术栈并打造自己的 Z-Wave 硬件。在我们致力于[我们的 Z-Wave 实现的认证](/home-assistant/blog/2024/05/08/zwave-is-not-dead)的同时，我们构建自己的 Z-Wave 天线的工作也在顺利进行。我们的天线设计基于 [Z-Wave 参考应用设计](https://github.com/drzwave/ZRAD)，以打造市场上性能最佳的 Z-Wave 天线。
+
+### Matter
+
+作为业内首批之一，我们在六月自豪地宣布 Home Assistant 现已基于[最新的 Matter 1.3 规范](/home-assistant/blog/2024/06/05/release-20246/#matter-turns-13)。从那时起，我们持续更新我们的 Matter 实现，以提高 Matter 设备的可靠性和兼容性，Matter 认证应该很快就会到来！
+
+我们为 Home Assistant 的 Matter 集成带来了扩展的设备支持和性能改进。空气净化器、房间空调和恒温器现在得到了更好的支持，此外还有自定义集群，它允许 Home Assistant 实时检测数据变化，提高网络效率。
+
+更新实体现在通过官方 Matter 更新渠道提供固件更新，而事件实体提供了更多事件类型，让你可以轻松响应单击或双击事件。其他功能包括水阀支持、电器的运行状态跟踪，以及烟雾和 CO 传感器集成。Matter 1.3 的功率和能耗传感器也受到支持，为能源仪表盘提供有用的数据。
+
+与此同时，我们将继续致力于 Matter 1.4 兼容性，以及让设备配网更容易和处理 Thread 凭据。我们已经取得了重大进展，希望很快能突破一些障碍。
+
+### Zigbee
+
+Zigbee Home Automation（ZHA）集成在[夏季期间](/home-assistant/blog/2024/08/07/release-20248/#zigbee-home-automation-zha-updates)进行了大规模重构。整个集成被拆分为一个独立的代码库，使其更易于维护和改进。这是该集成向前迈出的一大步，花费了数月的工作才完成。这一改变将使该集成在未来更易于维护和改进，包括让代码贡献者更容易做出贡献。
+
+## 接下来是什么？
+
+我们希望你能感受到所有这些工作的成果。鉴于我们从用户那里收到的积极反馈，我们将继续遵循我们的路线图，推进下一批产品计划。
+
+我们还将开始为明年的路线图做准备。它将有一个新的主题，我们希望让我们的社区更多地参与到其制定过程中。规划已经开始，我们希望在下一届 State of the Open Home 上宣布。最后但同样重要的是，请在评论区给我们反馈——我们都会阅读！
+
+明年见！
+
+\- [Madelena] & [JLo]
+
+[Madelena]: https://github.com/Madelena
+[JLo]: https://github.com/jlpouffier
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[路线图 2024 年中更新：让家认可的智能家居、安心无忧，以及更多精彩！]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2024/06/12/roadmap-2024h1/"/>
+    <updated>2024-06-12T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2024/06/12/roadmap-2024h1</id>
+    <content type="html"><![CDATA[<p><img src='/home-assistant/images/blog/2024-06-roadmap-2024h1/banner.png' class='no-shadow' alt='Banner for Roadmap 2024 Midyear Update'/></p>
+
+在四月的[Open Home 现状直播](https://www.youtube.com/watch?v=oa__fLArsFk&amp;t=7649s)中，我们展示了 Home Assistant、开放协议以及 Home Assistant Link（前身为 Home Assistant Cloud）的路线图。如果你不确定什么是路线图，或者为什么我们不直接列出功能和日期——请阅读我们的[Home Assistant 路线图](/home-assistant/blog/2024/06/12/roadmap-introduction)介绍。
+
+社区中已经围绕这些路线图展开了大量精彩的讨论，我们非常鼓励你在本篇博客的评论中分享你的想法——因为它们将影响[路线图随时间的演进](/home-assistant/blog/2024/06/12/roadmap-introduction/#how-are-roadmaps-made)。
+
+你可以直接跳转到你最感兴趣的部分：
+
+* [Home Assistant："获得家庭认可的智能家居"](#home-assistant-a-home-approved-smart-home)
+* [Home Assistant Link："安心无忧"](#home-assistant-link-peace-of-mind)
+* [开放标准："认证品质"](#open-standards-certified-quality)
+
+~ [Madelena](https://github.com/madelena) & [JLo](https://github.com/jlpouffier)
+
+_非常感谢在整个过程中向我们提供反馈的每一个人！_
+
+<!--more-->
+
+## Home Assistant："获得家庭认可的智能家居"
+
+<p><img src='/home-assistant/images/blog/2024-06-roadmap-2024h1/ha-roadmap-2024h1.png' class='no-shadow' alt="[Home Assistant Roadmap 2024 Midyear Update"/></p>
+
+Home Assistant 项目的使命是成为最能体现 Open Home 愿景（隐私、选择、可持续性）的最佳智能家居平台，并由一个乐于助人的开源用户社区提供支持。
+
+一个智能家居平台应该让用户能够观察、控制、自动化并预判家中的关键功能，从而为住户提供安全、保障、舒适、便利、个性化和无障碍体验。
+
+通过用户研究，我们了解到，虽然 Home Assistant 对于那些优先考虑更好隐私和可定制性的人来说是一个强大的平台，但我们也发现，它在家庭中的普及则是另一回事。我们的用户常常费尽心思让 Home Assistant 对家庭其他成员更易使用，要么使用另一个应用作为用户界面，要么完全隐藏该平台的任何可见痕迹。我们将家庭其他成员对 Home Assistant 的接受程度称为["家庭认可度"（Home Approval Factor）](https://newsletter.openhomefoundation.org/open-home-approval-factor/)。
+
+因此，在 Home Assistant 未来的路线图中，我们建议我们的贡献者社区以及我们这些核心维护者，将精力集中在让 Home Assistant 更具家庭认可度上。这可以通过改善家庭所有成员都会接触的触点来实现，例如自动化、仪表盘和语音助手，同时为我们的高级用户和管理员保持平台的强大与深度。我们的计划分为以下几个方面：
+
+### 仪表盘
+
+自去年以来，我们一直在努力改造我们的仪表盘。接下来，我们将专注于让所有用户的仪表盘使用体验更好。
+
+#### 当前优先事项：让仪表盘的定制简单直观
+
+借助新的分区（Sections）视图布局、更好的磁贴卡片，以及广受好评的[拖放](/home-assistant/blog/2024/03/04/dashboard-chapter-1/) 🐉 功能，我们最近已开始着手让仪表盘定制变得简单直观。我们的目标是为仪表盘实现一个直观且有条理的网格系统。我们需要社区贡献来更新现有卡片以适配网格系统。
+
+#### 下一个优先事项：让默认仪表盘更有用、更相关
+
+我们目前的默认仪表盘给用户两个选择：要么列出系统连接的每个实体，要么从零开始。借助仪表盘蓝图，我们知道可以让默认仪表盘比这更有用。我们需要你的意见来优化它们，从一开始就显示最相关的信息。
+
+#### 后续优先事项：改善用户、访客和公开访问的隐私
+
+无法为访客或家庭其他成员精细调整 Home Assistant 的访问权限，是许多用户反映的痛点。我们希望研究缓解这一问题的方法，同时提升家庭的隐私。
+
+### 语音助手
+
+自去年以来，我们通过["语音之年"](/home-assistant/blog/2022/12/20/year-of-voice/)计划从零构建了我们的语音助手框架。现在基础设施已经就绪，我们希望确保它对每个人都可用（在 Alexa 和 Google Assistant 消亡之前 😜）。
+
+#### 当前优先事项 1：改进 Assist 的开箱即用能力
+
+我们的[研究表明](https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669)，用户最感兴趣的是我们改进 Assist 的开箱即用能力，例如计时器、提醒和音乐控制。
+
+#### 当前优先事项 2：让 Assist 更容易上手
+
+目前，要开始使用语音，你需要安装或配置若干东西。我们希望让设置和入门更简单。已经有一些不错的硬件选择可以开始使用语音，但我们正在探索构建自己的语音卫星硬件，以创造更即插即用的体验。
+
+### 自动化
+
+自动化是家庭自动化行业的基石之一。让你的家按你期望的时间和方式自动运行，无论用户经验水平如何，都既令人着迷又极具回报。如今，Home Assistant 的自动化引擎是市场上最强大的引擎之一。然而，这也有代价：它不是最容易上手的。
+
+#### 当前优先事项 1：让自动化更容易整理
+
+随着用户智能家居的发展，他们会创建更多自动化。我们的自动化以一个大表格列出，随着增长很容易变得杂乱。今年早些时候，我们做了大量工作来改进自动化的组织，包括[标签、筛选器和分类](https://youtu.be/g3Xo0ArcMaY?si=OrqvNDASLFvyKhEs)，这不仅让自动化更容易整理，也让 Home Assistant 设置中几乎所有的表格受益。
+
+#### 当前优先事项 2：让自动化更容易创建
+
+虽然我们在今年早些时候在让自动化更容易创建方面取得了进展，但我们需要一个更全面的努力，包括完整的产品开发周期——研究、探索、构思和验证——以便自信地做出设计和实现决策。目前，许多看似简单的自动化可能过于复杂而难以创建和调试，还有很大的改进空间。我们预见，当这项工作完成时，管理员和家庭成员都能轻松创建自动化。
+
+* * *
+
+### 研究
+
+为了做出明智的产品决策，我们需要将工作建立在扎实的研究之上。因此，我们一直在建设我们的研究能力，包括用户研究和技术研究两个方面。
+
+#### 用户研究
+
+为了让我们社区中的每个人都能做出正确的产品、设计和工程决策，我们需要对我们真正的用户有清晰的认识。去年，我们做了一些初步研究，主要聚焦于仪表盘。今年，我们希望通过完整的用户基础研究来获得全貌。
+
+其次，在 Open Home 的三大价值观——隐私、选择和可持续性——中，我们对选择有相当扎实的理解，对可持续性也有一些理解，而隐私的概念则可以从更多的清晰度中受益。我们希望更好地理解隐私对一个家庭及其住户究竟意味着什么。
+
+#### 技术研究（研发）
+
+是的，大语言模型（LLM）是一个热门趋势，但这并不是我们探索它们的原因。我们知道它们可以解决家庭中非常有趣的问题，而且凭借用户在历史记录中收集的大量数据，我们相信 Home Assistant 之下还有许多尚未发掘的潜力，它具有成为 AI 智能家居平台的独特优势。[我们的 AI 愿景](/home-assistant/blog/2024/06/07/ai-agents-for-the-smart-home/)为我们接下来在 AI 和 LLM 方面要做的事情奠定了基础。
+
+为了帮助 AI 做出更好的决策，我们需要更好地理解每个设备实际上是什么的上下文。为此，我们需要完善我们的信息架构。例如，我们最近推出了楼层功能，帮助 Home Assistant 更好地理解你的房子。这不是一项小任务，但它对于在家庭中实现更好的语音甚至 AI 可能至关重要。
+
+* * *
+
+## Home Assistant Link："安心无忧"
+
+[Home Assistant Link](https://www.nabucasa.com/) 由我们的商业合作伙伴 Nabu Casa 提供支持，为大众带来通常只有拥有昂贵硬件的高级用户才能享受的 Home Assistant 高级功能，同时在隐私上毫不妥协。
+
+目前，Home Assistant Link 提供了在世界任何地方访问你的 Home Assistant 实例的最简单、最安全的方式，并可连接第三方云语音助手，如 Google 和 Alexa 的产品。Link 最新增加的能力是卸载语音转文字和文字转语音这类资源密集型任务。这让我们的用户可以在家中使用低功耗硬件，例如仅耗电三瓦的 Home Assistant Green，却能执行通常需要数百瓦家庭服务器才能完成的任务。
+
+对于 Home Assistant Link 的下一阶段，我们希望继续构建符合上述使命的功能。即将开展的计划主题围绕为我们的用户提供安心保障：
+
+#### 当前优先事项：强化安全性
+
+我们希望强化安全性，为远程访问提供更多控制，并为你的 Nabu Casa 账户提供双因素认证（2FA）。
+
+#### 下一个优先事项：加密云备份
+这将让用户的 Home Assistant 安装更具韧性，即使实例完全崩溃，也可以从云端恢复。
+
+#### 后续优先事项：通过 Link 进行监控
+
+如果你的 Home Assistant 实例宕机，我们将能够检测到并发送电子邮件通知。这让你可以监控停机时间，并有望在未来避免更多停机，让你的全家保持愉快 😁。
+
+如果你目前是 Home Assistant Link 的订阅用户，再次感谢你对本项目的大力支持，请告诉我们如何改进我们的服务。如果你还没有订阅，可以[在这里](https://nabucasa.com)了解！
+
+* * *
+
+## 开放标准："认证品质"
+
+我们相信开放标准对于为开放家居的未来提供选择至关重要，这就是为什么我们在支持现有和新兴标准上投入了大量工作。它们为制造商提供了广泛兼容性的途径，同时也通过确保设备的持久性为用户提供了安心保障。
+
+我们所有团队目前都在为认证而努力工作——我们要确保我们所有的开放标准实现都达到行业标准。
+
+### Zigbee
+对于 Zigbee，我们已经通过 [Home Assistant Connect ZBT-1](/home-assistant/skyconnect/)（前身为 SkyConnect）拥有成熟的硬件解决方案。我们继续贡献代码并完善 ZHA 和 Zigpy——Home Assistant 中驱动 Zigbee 的软件。
+
+### Matter
+
+#### 当前优先事项 1：认证
+
+Matter 通过我们的 Matter Server 提供，该服务器随标准一同演进，我们将继续成为采用最新 Matter 标准的首个家庭自动化系统。我们的 Home Assistant Connect ZBT-1 硬件也通过对 Matter over Thread 的支持来支持该标准。
+
+#### 当前优先事项 2：设备配对
+
+仍有一些重大挑战需要解决，例如设备配对，目前过于复杂，我们正在与行业合作改进这一点。
+
+### Z-Wave
+
+#### 当前优先事项：认证
+
+今年，我们在支持 Z-Wave 方面发布了多项重大公告。我们于今年二月加入了 Z-Wave Alliance，并一直在[努力改进我们的 Z-Wave JS 软件](/home-assistant/blog/2024/05/08/zwave-is-not-dead)。
+
+#### 下一个优先事项：用于 Z-Wave 的 Home Assistant Connect 硬件
+
+为了为该协议构建最无缝的用户体验，我们正在构建自己的 Z-Wave 棒，用于将设备连接到 Home Assistant。这款新的 Z-Wave 棒将加入我们的 Home Assistant Connect 产品家族。
+
+* * *
+
+## 接下来是什么？
+我们的路线图是对我们所关注产品领域贡献的公开邀请。它概述了 Home Assistant 项目的核心维护者在不久的将来将要开展的工作。这是我们的贡献者和我们这些项目维护者共同规划未来的工具。由于这是一份动态文档，我们将每半年重新审视并更新我们的路线图。
+
+有关路线图如何制定以及你如何贡献的更多信息，请查看[这篇博客文章](/home-assistant/blog/2024/06/12/roadmap-introduction)。
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Home Assistant 发展路线图]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2024/06/12/roadmap-introduction/"/>
+    <updated>2024-06-12T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2024/06/12/roadmap-introduction</id>
+    <content type="html"><![CDATA[<p class="img no-shadow"><img src='/home-assistant/images/blog/2024-06-roadmap-introduction/art.jpg' alt='Artwork for the roadmap introduction'/><i>艺术作品：Clelia Rella</i></p>
+
+在我们的[开放之家现状直播](https://www.youtube.com/watch?v=oa__fLArsFk&t=7649s)中，我们发布了首份路线图，展示了开放之家的未来。
+
+在过去几年里，我们已经开始每年为 Home Assistant 项目设定一个发展方向主题的做法。去年，我们成功举办了[语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)，从零开始构建了我们的语音助手架构。在此之前，我们推出了"[精简体验](/home-assistant/blog/2022/01/19/streamlining-experiences/)"，首次尝试改进用户体验。
+
+拥有一系列良好的目标，能让我们凝聚社区和资源，快速共同构建新项目。在语音之年，我们吸引了新的贡献者，他们是唤醒词和语音技术方面的专家、多种语言的翻译者，以及打造令人惊叹的独一无二语音助手的爱好者。我们希望通过为 Home Assistant 项目的持续发展制定战略和方向来延续这一成功，而产品路线图正是实现这一目标的完美工具。
+
+我们的路线图是对我们所关注产品领域贡献的公开召集。与许多商业产品的公开路线图不同，这并不是吸引客户购买那些模糊的、尚未实现的未来功能的营销手段。它是我们的贡献者以及我们这些项目维护者用来为我们共同的未来提前规划的工具。
+
+在这篇博文中，我想详细介绍一下我们是如何制定这份路线图的、它包含哪些内容，以及你如何在此基础上共同建设。
+
+~ Madelena
+
+<!--more-->
+
+## 我在哪里可以找到路线图？
+
+我们的路线图将发布在博客的[路线图分类](/home-assistant/blog/categories/roadmap/)中，这样社区就可以在论坛中轻松提供反馈并讨论我们的方向。
+
+我们 2024 年年中的首份路线图可以在[这里](/home-assistant/blog/2024/06/12/roadmap-2024h1/)找到。
+
+## 什么是路线图？
+
+### 它是什么
+
+路线图提供了我们希望项目下一步发展的总体方向，也就是"北极星"⭐。
+
+对于现有产品，很容易进入自动驾驶模式，尤其是当我们处于构建新功能的节奏中时。偶尔，重要的是我们要理解我们为用户所做之事背后的战略背景，并弄清楚从长远来看我们如何达成目标。
+
+与社区和用户就路线图进行对话，是一个让我们在实际投入时间和资源构建之前验证我们对用户需求理解的机会。理想情况下，如果我们的用户研究做得足够好，那么路线图应该只是确认你的需求，而不应有任何意外。
+
+### 它不是什么
+
+我们想强调的是，这**_不是_一份即将推出的功能列表**，也不表示功能构建的确切时间表。在通过用户研究充分掌握所遇到的问题之前，我们不会知道需要构建哪些具体功能。通常，优先级越近，图景越清晰，我们越有可能知道要构建哪些功能。
+
+## 我们的路线图上有什么？
+
+我们的路线图包含三个主要元素：举措、主题和时间框架。
+
+### 举措
+
+我们的路线图包含我们打算着手处理的举措列表（对于产品经理爱好者来说，也称为"产品机会"），例如"让自动化更易于整理"。它们表明我们想要实现的总体成果。有时，会有一些显而易见的功能，我们都知道应该去做，例如呼声最高的"拖放"功能，以"让仪表盘更易于自定义和使用、更加直观"。有时答案并不那么明显，这时用户研究就能极大地帮助我们理清思路并集思广益寻找解决方案。
+
+### 主题
+
+这些举措按主题组织，通常按照 Home Assistant 项目的不同产品领域，或按照这些举措将实现的共同目标来划分。为了协调我们的工作，每个主题通常由同一组维护者领导和推动，他们由开发人员、设计师和产品负责人组成，并对该主题充满热情。例如，我热爱仪表盘，这是我目前的关注重点，而 [@JLo](https://github.com/jlpouffier) 热爱 Assist，并正与我们的贡献者一起在这些领域取得长足进展。
+
+### 时间框架
+
+我们的时间框架大致分为当前、接下来和稍后的优先事项。我们决定不使用确切的日期，原因在于：一方面，为我们可能根本不需要构建的功能保证截止日期，会给维护者带来不必要的压力；另一方面，我们无法预测贡献者是否或何时会为我们的重点举措做出贡献。一般来说，当前优先事项大约为三个月，接下来的是在当前事项完成后的另外三个月，以此类推。
+
+## 路线图是如何制定的？
+
+我们希望确保这是一个开源、开放开发和开放设计的过程。因此，作为核心项目维护者，我们将保持对话开放，接受来自贡献者和社区的反馈与变更。
+
+为了制定 2024 年年中的首份路线图，我们努力了 7 个月，按照以下步骤从零开始构建：
+
+1. **基础**：我们确保[创始人的愿景](/home-assistant/blog/2016/01/19/perfect-home-automation/)——即 Home Assistant 最好能成为什么样子——充分体现在路线图的北极星中。我们还就路线图的目的达成一致。
+
+2. **集体反馈**：之后，我们会见了各个产品领域的核心项目维护者，涵盖前端、语音、OS、文档、开放协议、ESPHome 等等。我们收集了数百个他们知道最受用户关注的问题，以及他们对如何解决这些问题的想法。我们还仔细查阅了论坛上以及历届"吐槽月"中的每一个热门功能请求。我们将它们整理成一份庞大的待解决产品问题清单。
+
+3. **优先级排序**：我们将这些问题组织和归类为可以推进的各项举措。最后，我们根据可能受益的潜在用户数量、可能产生的影响大小、我们对问题的确定程度，或者在继续之前是否需要研究，对所有这些举措进行了优先级排序。最终结果被整理成你现在看到的路线图。
+
+路线图是一份_动态文档_，我们打算每半年调整方向并重新审视一次。例如，当我们将某些举措改进到足够好的水平，或者用户和社区的需求发生变化时，我们会将资源转移到下一个重要的优先事项上。
+
+我们的下一次路线图更新将在 10 月底至 11 月初左右，届时我们会收集大家在我们著名的"吐槽月"中的反馈。
+
+## 如何使用我们的路线图
+
+正如我之前提到的，我们的路线图不是一份未来功能列表，而是对我们所关注产品领域贡献的公开召集。
+
+如果你想为 Home Assistant 项目做出贡献，我希望我们的路线图能为你提供可以做什么的想法和指导。你可以通过多种方式支持这段旅程。让我们一起构建开放之家的未来吧！
+
+- **开发**：如果你是开发人员，当然可以贡献你的代码！
+
+  如果你是我们路线图当前关注领域的专家，请随时通过 [Discord](/home-assistant/join-chat) 直接联系我们。例如，如果我们当前的重点是"开箱即用地提升语音助手能力"，而你是唤醒词或 LLM 专家，那就再合适不过了！请与我们联系，看看你能在哪里提供帮助。
+
+  如果你知道自己想要构建什么，太棒了！请务必查看我们的开发者文档，并了解我们的[审核流程](https://developers.home-assistant.io/docs/review-process)。
+
+  如果你不知道要写什么代码，请随时查看我们的 [GitHub issues](https://github.com/home-assistant/core/issues) 和我们的[热门功能请求](https://community.home-assistant.io/c/feature-requests/13/l/latest?order=votes)。你也可以在 Discord 上与其他人聊天，了解哪些方面最需要你的帮助。
+
+- **设计**：如果你是产品人员或设计师，我们需要你！我们的许多功能和贡献都需要出色的产品目标、研究和设计来解决真实问题。请帮助我们为路线图上想要解决的问题集思广益，或者报告你在社区中注意到的任何新的、未预料到的问题。
+
+- **参与用户研究**：如果你和你的室友或家人有兴趣，我们很乐意让你们加入我们的用户研究库。我们会不定期发送调查问卷或邀请用户参加用户访谈。这让我们能够客观地了解用户，并验证和测试我们的假设。请注册加入 [Home Assistant 用户研究小组](https://forms.clickup.com/2533032/f/2d9n8-12931/52N1KK00E9BXEW71TN)。
+
+- **指引我们的方向**：如前所述，我们使用[功能请求](https://community.home-assistant.io/c/feature-requests/)和[吐槽月？](https://community.home-assistant.io/c/what-the-heck/56)论坛来指导路线图的制定和优先级排序。投票数量以及深入讨论和创意想法的数量都很重要，所以请参与这些讨论帖，帮助指引我们项目的方向。
+
+以上就是关于我们路线图你需要了解的全部内容！感谢阅读！期待很快与你在 Home Assistant 项目上合作！
+
+~ Madelena
+
+## 常见问题
+
+#### 1. 我想要功能 X！
+
+没问题，我们听到了。如果你真的想要功能 X，你能告诉我们以及社区中的每个人更多相关信息吗？例如，这个功能会解决什么问题？更好的是，这是否是你注意到的一个反复出现、能帮助许多其他人的问题？用例、研究和各种证据能帮助我们所有人决定是否推进这样的功能。在我们的论坛上发声，将其提交到我们的功能请求中，看看是否引起其他人的共鸣。如果需求足够强烈，也许会有贡献者帮助你实现。
+
+#### 2. 我认为 Home Assistant 项目应该朝方向 Y 发展。
+
+如果你对 Home Assistant 能成为什么样子有出色的愿景，请随时在路线图的评论区公开讨论，或在我们论坛上发布你的想法。我们的方向由用户的集体需求决定，并以我们开放之家关于隐私、选择和可持续性的价值观为指导。任何能使这些领域受益的想法都可能被考虑纳入我们的项目愿景。
+]]></content>
+  </entry>
+  
+</feed>

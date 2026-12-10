@@ -1,0 +1,1479 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>0.82：TensorFlow、Lovelace UI 编辑、Z-Wave Barrier Class - Home Assistant</title>
+    <meta name="author" content="Paulus Schoutsen">
+    <meta name="description" content="我们很高兴地告诉大家，又一个史诗级版本已经发布。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2018/11/09/release-82/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="0.82：TensorFlow、Lovelace UI 编辑、Z-Wave Barrier Class">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2018/11/09/release-82/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="我们很高兴地告诉大家，又一个史诗级版本已经发布。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2018-11-release-82/lovelace-edit.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+<meta name="twitter:creator" content="@balloob">
+<meta name="twitter:title" content="0.82：TensorFlow、Lovelace UI 编辑、Z-Wave Barrier Class">
+<meta name="twitter:description" content="我们很高兴地告诉大家，又一个史诗级版本已经发布。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2018-11-release-82/lovelace-edit.png">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~12 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Paulus Schoutsen">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%96%B0%E5%B9%B3%E5%8F%B0">新平台</a></li>
+<li class="toc-entry toc-h2"><a href="#release-0821---11-%E6%9C%88-15-%E6%97%A5">Release 0.82.1 - 11 月 15 日</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%A6%82%E6%9E%9C%E4%BD%A0%E9%9C%80%E8%A6%81%E5%B8%AE%E5%8A%A9">如果你需要帮助……</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8A%A5%E5%91%8A%E9%97%AE%E9%A2%98">报告问题</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%8D%E5%90%91%E5%90%8E%E5%85%BC%E5%AE%B9%E7%9A%84%E5%8F%98%E6%9B%B4">不向后兼容的变更</a></li>
+<li class="toc-entry toc-h2"><a href="#beta-%E4%BF%AE%E5%A4%8D">Beta 修复</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%85%A8%E9%83%A8%E5%8F%98%E6%9B%B4">全部变更</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "0.82：TensorFlow、Lovelace UI 编辑、Z-Wave Barrier Class",
+        "item": "https://www.hasscn.top/home-assistant/blog/2018/11/09/release-82/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>0.82：TensorFlow、Lovelace UI 编辑、Z-Wave Barrier Class</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/balloob" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/balloob?size=64" alt="Paulus Schoutsen">Paulus Schoutsen</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2018-11-09T00:01:00+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> November 9, 2018</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/core/">Core</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/release-notes/">Release-Notes</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <p>又到了发布新版本的时候。由于本次发布包含了 HacktoberFest 的尾声，所以又塞满了各种内容。希望你喜欢这些内容。</p>
+<p>我要向所有帮助编写文档的人致意。自 HacktoberFest 开始以来，我们已经合并了 <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant.io/pulls?utf8=%E2%9C%93&amp;q=is%3Apr+is%3Aopen+closed%3A%3E2018-10-01">953 个 PR</a>，953 个！特别感谢 [@klaasnicolaas]，他将 240 个页面转换成了新的配置格式。太厉害了。</p>
+<p>我们还带来了一些很酷的新功能。第一个是，得益于 <a rel="external nofollow" target="_blank" href="https://github.com/hunterjm">@hunterjm</a> 的辛勤工作，你现在可以使用 TensorFlow（一个机器学习框架）来检测摄像头画面中的物体。更多信息请查看<a href="/home-assistant/integrations/tensorflow">文档</a>。</p>
+<p>接下来，[@rohankapoorcom] 一直在努力将更多集成转换为 Webhook 格式。这样可以方便地通过 UI 进行设置，并生成难以猜测的 URL。本次发布包括 Mailgun、Twilio 和 DialogFlow。</p>
+<p>前端团队一直很<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant-polymer/pull/1974">BUSY</a>。我们正在为 Lovelace 的正式发布做准备，各个部分正逐渐整合到位。本次发布引入了一个实验性的、alpha 阶段的、极其原始的（警告已经够多了吧？）Lovelace 卡片 UI 编辑器。它要求你的卡片有一个 ID，但只要满足这一点，它就能正常工作，还包括你所编辑配置的实时预览。</p>
+<p class="img">
+  <img src="/home-assistant/images/blog/2018-11-release-82/lovelace-edit.png" alt="Screenshot of editing a Lovelace card">
+  编辑 Lovelace 卡片的截图。
+</p>
+<p>另外，与前端相关的是，在 0.81 版本中我们移除了 ui-lovelace.yaml 的所有配置拆分功能，我们很高兴地宣布，我们已成功恢复了对 <code>!secret</code> 和 <code>!include</code> 的支持。你在 <code>configuration.yaml</code> 中习惯使用的其余配置拆分命令将不适用于 Lovelace。请注意，你无法从 UI 编辑 <code>!include</code> 中的内容，而且 <code>!secret</code> 目前无法在 UI 或预览中使用。</p>
+<p>我们还有一件事……我们软分叉（soft-fork）了 Open Z-Wave，并添加了对 barrier 命令类的支持！这意味着你现在无需自行编译 Open Z-Wave，就可以通过 Z-Wave 控制你的车库门。我们会在保持与 OZW 项目紧密同步的同时，继续关注还能为我们的分叉添加哪些其他功能。</p>
+<h2>新平台 <a class="title-link" name="" href="#"></a>
+</h2>
+<ul>
+<li>为 BT Smart Hub 路由器添加设备追踪（[@jxwolstenholme] - [#17158]）（[device_tracker docs]）（new-platform）</li>
+<li>Météo-france 传感器：当前天气和 1 小时降雨预报（[@victorcerutti] - [#17773]）（[sensor.meteo_france docs]）（new-platform）</li>
+<li>支持 WeMo 加湿器（[@sqldiablo] - [#17996]）（[wemo docs]）（[fan.wemo docs]）（new-platform）</li>
+<li>为 GreenEye Monitor 添加组件（[@jkeljo] - [#16378]）（[greeneye_monitor docs]）（new-platform）</li>
+<li>TensorFlow image_processing 组件（<a rel="external nofollow" target="_blank" href="https://github.com/hunterjm">@hunterjm</a> - [#17795]）（<a href="/home-assistant/integrations/tensorflow">image_processing.tensorflow docs</a>）（new-platform）</li>
+</ul>
+<h2>Release 0.82.1 - 11 月 15 日 <a class="title-link" name="release-0821---11--15-" href="#release-0821---11--15-"></a>
+</h2>
+<ul>
+<li>保存图像时捕获键错误（<a rel="external nofollow" target="_blank" href="https://github.com/hunterjm">@hunterjm</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18365">#18365</a>）（<a href="/home-assistant/integrations/tensorflow">image_processing.tensorflow docs</a>）</li>
+<li>修复 hangouts 通知（<a rel="external nofollow" target="_blank" href="https://github.com/MartinHjelmare">@MartinHjelmare</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18372">#18372</a>）（<a href="/home-assistant/integrations/notify/">notify docs</a>）</li>
+<li>修复从子目录包含的问题（<a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">@bramkragten</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18378">#18378</a>）</li>
+<li>修复 Sense 可选配置参数的默认值（<a rel="external nofollow" target="_blank" href="https://github.com/claytonjn">@claytonjn</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18379">#18379</a>）（<a href="/home-assistant/integrations/sense/">sense docs</a>）</li>
+<li>取消 off_delay 动作（<a rel="external nofollow" target="_blank" href="https://github.com/dgomes">@dgomes</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18389">#18389</a>）（<a href="/home-assistant/integrations/binary_sensor.mqtt/">binary_sensor.mqtt docs</a>）</li>
+<li>将 cover 关闭状态的检查从 0 改为 closed_position 变量。（<a rel="external nofollow" target="_blank" href="https://github.com/pszafer">@pszafer</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18407">#18407</a>）（<a href="/home-assistant/integrations/cover.mqtt/">cover.mqtt docs</a>）</li>
+<li>更新 pydaikin 版本（<a rel="external nofollow" target="_blank" href="https://github.com/fredrike">@fredrike</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18413">#18413</a>）（<a href="/home-assistant/integrations/daikin/">daikin docs</a>）（<a href="/home-assistant/integrations/daikin#climate">climate.daikin docs</a>）</li>
+<li>edp_redy：增大 UPDATE_INTERVAL（<a rel="external nofollow" target="_blank" href="https://github.com/abmantis">@abmantis</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18429">#18429</a>）</li>
+<li>将 pyozw 更新到 0.1.1（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18436">#18436</a>）（<a href="/home-assistant/integrations/zwave/">zwave docs</a>）</li>
+<li>修复 AsusWRT（[@kennedyshead] - <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18400">#18400</a>）</li>
+</ul>
+<h2>如果你需要帮助…… <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>……请随时使用我们非常活跃的<a href="https://community.home-assistant.io/">论坛</a>，或加入我们的<a rel="external nofollow" target="_blank" href="https://discord.gg/home-assistant">聊天</a>。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。</p>
+<h2>报告问题 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>遇到了本次发布引入的问题？请在我们的<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/issues">问题追踪器</a>中报告。请确保填写问题模板中的所有字段。</p>
+<a name="read-more"></a>
+<h2>不向后兼容的变更 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<ul>
+<li>将 Mailgun 迁移为使用 webhook 组件（[@rohankapoorcom] - [#17464]）（[ifttt docs]）（[mailgun docs]）（<a href="/home-assistant/integrations/notify/">notify docs</a>）（[automation.webhook docs]）（breaking change）</li>
+<li>将 twilio webhooks 迁移到 webhook 组件（[@rohankapoorcom] - [#17715]）（[twilio docs]）（breaking change）</li>
+<li>修复 Vera 温控组件以使用正确的状态（[@sqldiablo] - [#17892]）（[climate.vera docs]）（breaking change）</li>
+<li>将 dialogflow 迁移到新的 webhook 组件（[@rohankapoorcom] - [#17804]）（[dialogflow docs]）（[http docs]）（breaking change）</li>
+<li>更新到 DoorBirdPy v2（再次）（[@Klikini] - [#14933]）（[doorbird docs]）（[switch.doorbird docs]）（breaking change）</li>
+<li>为 sense 能源监视器添加二进制传感器（[@kbickar] - [#17645]）（[sensor.sense docs]）（breaking change）</li>
+<li>更新 Pollen.com 以使用 numpy 进行趋势分析（[@bachya] - [#18107]）（[sensor.pollen docs]）（breaking change）</li>
+<li>移除配置（breaking change）（[@jjlawren] - [#18153]）（[ffmpeg docs]）（breaking change）（beta fix）</li>
+</ul>
+<h2>Beta 修复 <a class="title-link" name="beta-" href="#beta-"></a>
+</h2>
+<ul>
+<li>SMA：schema 中的可选导入及退避修复（[@kellerza] - [#18099]）（beta fix）</li>
+<li>移除配置（breaking change）（[@jjlawren] - [#18153]）（[ffmpeg docs]）（breaking change）（beta fix）</li>
+<li>像 OpenCV 一样处理 TensorFlow（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - [#18185]）（<a href="/home-assistant/integrations/tensorflow">image_processing.tensorflow docs</a>）（beta fix）</li>
+<li>在官方 docker 中添加对 TensorFlow 的支持（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - [#18191]）（beta fix）</li>
+<li>Cloud conf（[@balloob] - [#18216]）（[cloud docs]）（beta fix）</li>
+<li>检查 os 是否具有 chown（<a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">@bramkragten</a> - [#18229]）（beta fix）</li>
+<li>将 pynetgear 更新到 0.5.1（[@Arkkimaagi] - [#18238]）（[device_tracker docs]）（beta fix）</li>
+<li>将 python-openzwave 迁移到 homeassistant-pyozw（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - [#18268]）（beta fix）</li>
+<li>SMA 防御较旧版本的 pysma（[@kellerza] - [#18278]）（[sensor.sma docs]）（beta fix）</li>
+<li>将 pyotgw 升级到 0.3b1（[@mvn23] - [#18286]）（[opentherm_gw docs]）（beta fix）</li>
+<li>修复日志错误消息（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - [#18305]）（[hassio docs]）（beta fix）</li>
+<li>将 pyhaversion 升级到 2.0.2（[@ludeeus] - [#18318]）（[sensor.version docs]）（beta fix）</li>
+<li>修复小米 binary_sensor 警告（[@Danielhiversen] - [#18280]）（[binary_sensor.xiaomi_aqara docs]）（beta fix）</li>
+<li>移除 Velbus 温控平台（[@balloob] - [#18319]）（[velbus docs]）（beta fix）</li>
+<li>修复最后一个设备被忽略的问题（<a rel="external nofollow" target="_blank" href="https://github.com/abmantis">@abmantis</a> - [#18329]）（[device_tracker docs]）（beta fix）</li>
+</ul>
+<h2>全部变更 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<ul>
+<li>Mill，支持更多加热器类型（[@Danielhiversen] - [#17676]）（[climate.mill docs]）</li>
+<li>为 notify 服务添加缺失的 hangouts 数据/图像（[@quazzie] - [#17576]）（<a href="/home-assistant/integrations/notify/">notify docs</a>）</li>
+<li>修复墨西哥西班牙语标识符（[@manuel-jrs] - [#17674]）（[tts docs]）</li>
+<li>添加 readthedoc.yml 文件以指定文档构建期间运行的 Python 版本。（[@tmonck] - [#17642]）</li>
+<li>所有支持的域都应默认暴露（[@doudz] - [#17579]）（[google_assistant docs]）</li>
+<li>将 simplisafe-python 更新到 3.1.13（[@bachya] - [#17696]）（[simplisafe docs]）</li>
+<li>将 Sphinx 升级到 1.8.1（[@fabaff] - [#17701]）</li>
+<li>修复通用温控器的离家模式温度（[@estevez-dev] - [#17641]）（[climate.generic_thermostat docs]）</li>
+<li>asuswrt 的异步版本（[@kennedyshead] - [#17692]）（[device_tracker docs]）</li>
+<li>将 Mailgun 迁移为使用 webhook 组件（[@rohankapoorcom] - [#17464]）（[ifttt docs]）（[mailgun docs]）（<a href="/home-assistant/integrations/notify/">notify docs</a>）（[automation.webhook docs]）（breaking change）</li>
+<li>仅在蓝牙名称不为 None 时才对其进行去除处理（[@d0ugal] - [#17719]）（[device_tracker docs]）</li>
+<li>如果 binary_sensor 未获取到数据，则使用 debug 而非 error（[@kennedyshead] - [#17720]）（[openuv docs]）</li>
+<li>清理 clicksend（[@Danielhiversen] - [#17723]）（<a href="/home-assistant/integrations/notify/">notify docs</a>）</li>
+<li>设置 available 属性（[@ehendrix23] - [#17706]）（[august docs]）（[binary_sensor.august docs]）（[lock.august docs]）</li>
+<li>移除重新初始化（[@kennedyshead] - [#17724]）（[device_tracker docs]）</li>
+<li>不在不需要时调用 off_delay_listener（[@foxel] - [#17712]）（<a href="/home-assistant/integrations/binary_sensor.mqtt/">binary_sensor.mqtt docs</a>）</li>
+<li>重命名 readthedocs 文件（[@fabaff] - [#17718]）</li>
+<li>为 BT Smart Hub 路由器添加设备追踪（[@jxwolstenholme] - [#17158]）（[device_tracker docs]）（new-platform）</li>
+<li>将 pytest 升级到 3.9.2（[@scop] - [#17736]）</li>
+<li>将 mypy 升级到 0.641（[@scop] - [#17734]）</li>
+<li>IGD 审查修复（[@StevenLooman] - [#17400]）（[upnp docs]）</li>
+<li>Pytest 测试（[@balloob] - [#17750]）</li>
+<li>从 mailgun 的 yaml 配置中移除 webhook_id（[@rohankapoorcom] - [#17732]）（[mailgun docs]）</li>
+<li>更新 zha <strong>init</strong>.py 以反映 Zigbee 联盟新的 Zigbee 命名风格（[@Hedda] - [#17751]）（[zha docs]）</li>
+<li>清理 clicksend_tts（[@Danielhiversen] - [#17749]）（<a href="/home-assistant/integrations/notify/">notify docs</a>）</li>
+<li>将 auth websocket 命令转换为使用 async_response 装饰器（[@balloob] - [#17755]）（[auth docs]）</li>
+<li>更新名称（修复 #17752）（[@fabaff] - [#17756]）（[zigbee docs]）（[binary_sensor.zha docs]）（[binary_sensor.zigbee docs]）（[switch.xiaomi_aqara docs]）（[switch.zigbee docs]）</li>
+<li>MQTT 锁的异步测试（[@kennedyshead] - [#17763]）</li>
+<li>异步 MQTT 传感器 room（[@kennedyshead] - [#17765]）</li>
+<li>添加墨西哥西班牙语（[@manuel-jrs] - [#17735]）（[tts docs]）</li>
+<li>添加阵风（修复 #17766）（[@fabaff] - [#17774]）（[sensor.darksky docs]）</li>
+<li>从日志条目中移除用户名（[@fabaff] - [#17777]）（[vacuum.roomba docs]）</li>
+<li>将 twilio webhooks 迁移到 webhook 组件（[@rohankapoorcom] - [#17715]）（[twilio docs]）（breaking change）</li>
+<li>在 MQTT_json 灯中进行异步测试（[@kennedyshead] - [#17768]）</li>
+<li>这使 mqtt_template 测试变为异步（[@kennedyshead] - [#17784]）</li>
+<li>使用 async_get_last_state 恢复手动 alarm-control-panel 状态（[@liaanvdm] - [#17521]）（[alarm_control_panel.manual docs]）</li>
+<li>修复拼写错误（[@janvanhelvoort] - [#17787]）（<a href="/home-assistant/integrations/zwave/">zwave docs</a>）</li>
+<li>修复设备注册表被误认为已更改的问题（[@balloob] - [#17764]）</li>
+<li>允许创建签名 URL（[@balloob] - [#17759]）（[auth docs]）（[http docs]）</li>
+<li>向 alexa 智能家居添加接触传感器（<a rel="external nofollow" target="_blank" href="https://github.com/abmantis">@abmantis</a> - [#17704]）（[alexa docs]）</li>
+<li>将 flake8 升级到 3.6.0（[@scop] - [#17770]）</li>
+<li>在 Docker 构建中安装 face_recognition（[@lights0123] - [#17502]）</li>
+<li>删除 sensor.yahoo_finance（[@rohankapoorcom] - [#17805]）</li>
+<li>deCONZ：configure 服务现在可以将 ‘field’ 与 ‘entity’ 一起用作子路径（[@lbschenkel] - [#17722]）（[deconz docs]）</li>
+<li>将 NDMS2 客户端升级到 0.0.5 以修复 unicode 字符支持（[@foxel] - [#17803]）（[device_tracker docs]）</li>
+<li>将 numpy 升级到 1.15.3（[@fabaff] - [#17796]）（[binary_sensor.trend docs]）（[image_processing.opencv docs]）</li>
+<li>MQTT 吸尘器现在会传递错误消息。（[@jeroenterheerdt] - [#17685]）（[vacuum.mqtt docs]）</li>
+<li>将自动化测试转换为异步（[@balloob] - [#17794]）</li>
+<li>Lovelace ws：添加 move 命令（<a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">@bramkragten</a> - [#17806]）（[lovelace docs]）</li>
+<li>将 MQTT 灯测试转换为异步（[@balloob] - [#17754]）</li>
+<li>升级 aioasuswrt 版本（[@kennedyshead] - [#17814]）（[device_tracker docs]）</li>
+<li>微小更改（[@fabaff] - [#17812]）（[switch.dlink docs]）</li>
+<li>为 Openweathermap 降水预报添加雪（[@sgttrs] - [#17551]）（[weather.openweathermap docs]）</li>
+<li>添加 delete 命令（<a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">@bramkragten</a> - [#17816]）（[lovelace docs]）</li>
+<li>当 API 不可用时，RMVtransport 抛出 PlatformNotReady（[@cgtobi] - [#17635]）（[sensor.rmvtransport docs]）</li>
+<li>添加吸尘器 dock 和暂停/取消暂停 trait（[@mariuszluciow] - [#17657]）（[google_assistant docs]）</li>
+<li>对配置验证的微小更改（[@fabaff] - [#17808]）（[sensor.sma docs]）</li>
+<li>Alexa 运动传感器（<a rel="external nofollow" target="_blank" href="https://github.com/abmantis">@abmantis</a> - [#17798]）（[alexa docs]）</li>
+<li>Mill 设备状态属性（[@Danielhiversen] - [#17834]）（[climate.mill docs]）</li>
+<li>修复 Alexa 不支持的 operation_mode off（[@rwagoner] - [#17844]）（[alexa docs]）</li>
+<li>将我自己添加为 yessssms 的代码所有者（[@flowolf] - [#17862]）</li>
+<li>切换为使用 twilio.rest 中的 Client，而不是已删除的 TwilioRestClient（[@rohankapoorcom] - [#17883]）（[twilio docs]）</li>
+<li>修复 Vera 温控组件以使用正确的状态（[@sqldiablo] - [#17892]）（[climate.vera docs]）（breaking change）</li>
+<li>将我自己添加到 Yeelight Sunflower 灯平台的 CODEOWNERS 中（[@lindsaymarkward] - [#17896]）</li>
+<li>修复 logi_circle 传感器更新方法的命名（[@evanjd] - [#17909]）（[sensor.logi_circle docs]）</li>
+<li>修复 RFLink 问题 #17875（[@emontnemery] - [#17889]）（[rflink docs]）</li>
+<li>将 google assistant 中的风扇设备类型更正为 fan（[@mariuszluciow] - [#17792]）（[google_assistant docs]）</li>
+<li>将 dialogflow 迁移到新的 webhook 组件（[@rohankapoorcom] - [#17804]）（[dialogflow docs]）（[http docs]）（breaking change）</li>
+<li>修复 Telegram webhooks（[@luca-angemi] - [#17554]）（[telegram_bot docs]）</li>
+<li>开始为辅助元素添加类型注解/测试（[@scop] - [#17858]）</li>
+<li>更新 xknx 版本（[@Julius2342] - [#17912]）（[knx docs]）</li>
+<li>更新 Brunt 代码所有者（[@eavanvalkenburg] - [#17854]）</li>
+<li>rtorrent 默认监视所有传感器类型（[@terorie] - [#17894]）（[sensor.rtorrent docs]）</li>
+<li>合并冲突的更改（[@kennedyshead] - [#17761]）</li>
+<li>Axis - 为配置条目做准备（[@Kane610] - [#17566]）（[axis docs]）（[binary_sensor.axis docs]）</li>
+<li>将 pytest 升级到 3.9.3（[@scop] - [#17921]）</li>
+<li>从所有模板中提取实体 ID（[@amelchio] - [#17902]）（[binary_sensor.template docs]）</li>
+<li>让 light.yeelight 在访问属性时不再执行 IO（[@rohankapoorcom] - [#17917]）（[light.yeelight docs]）</li>
+<li>修复 upnp-component/#17753 以及仅从配置条目设置时缺失 hass-data 的问题（[@StevenLooman] - [#17868]）（[upnp docs]）（[media_player.dlna_dmr docs]）</li>
+<li>修复 pi_hole 传感器中的 verify_ssl。（[@ludeeus] - [#17910]）（[sensor.pi_hole docs]）</li>
+<li>权限改进（[@balloob] - [#17811]）</li>
+<li>修复错误的 chevy 发现（[@balloob] - [#17942]）（[mychevy docs]）</li>
+<li>修复 venv 检查（[@balloob] - [#17939]）（[updater docs]）</li>
+<li>禁止发现 upnp（[@balloob] - [#17937]）</li>
+<li>为 bt_smarthub 添加代码所有者（[@jxwolstenholme] - [#17947]）</li>
+<li>修复复制粘贴错误（[@mariuszluciow] - [#17948]）</li>
+<li>修复日志输出中的拼写错误（[@bitglue] - [#17963]）</li>
+<li>修复 Alexa 温控器的运行模式（[@balloob] - [#17972]）（[alexa docs]）</li>
+<li>更改来源、添加属性并改进 DirecTV 的状态（[@ehendrix23] - [#17536]）（[media_player.directv docs]）</li>
+<li>将 Alexa 测试更新为异步语法（[@bitglue] - [#17965]）</li>
+<li>Météo-france 传感器：当前天气和 1 小时降雨预报（[@victorcerutti] - [#17773]）（[sensor.meteo_france docs]）（new-platform）</li>
+<li>将 ring_doorbell 依赖更新到 0.2.2（[@evanjd] - [#17945]）（[ring docs]）</li>
+<li>更新 Avi-On 以兼容最新 API（[@antsar] - [#17780]）（[light.avion docs]）</li>
+<li>Mill 服务（[@Danielhiversen] - [#17971]）（[climate.mill docs]）</li>
+<li>重构 Alexa API，修复温控器（[@bitglue] - [#17969]）（[alexa docs]）</li>
+<li>升级 aiofreepybox（[@stilllman] - [#17989]）（[device_tracker docs]）</li>
+<li>回退 #14234 BOM 天气节流修复（[@nickw444] - [#17468]）</li>
+<li>RFC：静态模板不匹配任何实体，而不是匹配所有实体（[@amelchio] - [#17991]）</li>
+<li>将 mailgun webhooks 切换到新的 Mailgun webhook API（[@rohankapoorcom] - [#17919]）（[mailgun docs]）</li>
+<li>在日落时更改希伯来历日期（[@tsvi] - [#17449]）（[sensor.jewish_calendar docs]）</li>
+<li>导入 homeassistant 域而不是硬编码它（[@scop] - [#17985]）（[websocket_api docs]）</li>
+<li>允许 jinja namespace 命令正常工作。（[@NeilCrosby] - [#18011]）</li>
+<li>支持 WeMo 加湿器（[@sqldiablo] - [#17996]）（[wemo docs]）（[fan.wemo docs]）（new-platform）</li>
+<li>修复 Bloomsky API 调用（[@dshokouhi] - [#18016]）（[bloomsky docs]）</li>
+<li>melissa 的异步版本（[@kennedyshead] - [#17721]）</li>
+<li>升级到 asuswrt 1.1.1，以更好地处理含有字母的 MAC 地址（[@halkeye] - [#18030]）（[device_tracker docs]）</li>
+<li>为 SMA 传感器添加 SSL 验证选项（[@PhilRW] - [#18033]）（[sensor.sma docs]）</li>
+<li>更多地使用 const.SUN_EVENT_*（[@scop] - [#18039]）（[device_sun_light_trigger docs]）（[sun docs]）（[sensor.jewish_calendar docs]）（[switch.flux docs]）</li>
+<li>将 aioasuswrt 升级到 1.1.2（[@kennedyshead] - [#18042]）（[device_tracker docs]）</li>
+<li>为新的 WeMo 加湿器平台服务添加 services.yaml 条目（[@sqldiablo] - [#18032]）</li>
+<li>添加 opentherm_gw 服务（[@mvn23] - [#17762]）（[opentherm_gw docs]）</li>
+<li>将 ruamel.yaml 提取到带有 secrets 的 util 中，以及 lovelace ws 装饰器（<a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">@bramkragten</a> - [#17958]）（[lovelace docs]）</li>
+<li>向 Alexa 报告正确的温控器模式（[@bitglue] - [#18053]）（[alexa docs]）</li>
+<li>将 SMA 传感器更新到 pysma 0.2.2（[@kellerza] - [#17988]）（[sensor.sma docs]）</li>
+<li>Mill，支持运行模式（[@Danielhiversen] - [#18059]）（[climate.mill docs]）</li>
+<li>deCONZ - 设置失败时重试（[@Kane610] - [#17772]）（[deconz docs]）（[binary_sensor.deconz docs]）（[cover.deconz docs]）（[light.deconz docs]）（[scene.deconz docs]）（[sensor.deconz docs]）（[switch.deconz docs]）</li>
+<li>为 version 传感器添加功能（[@ludeeus] - [#18067]）（[sensor.version docs]）</li>
+<li>从 mill 中移除 schedule_update_ha_state（[@Danielhiversen] - [#18080]）（[climate.mill docs]）</li>
+<li>修复摄像头 mjpeg 流处理（[@awarecan] - [#18076]）（[camera docs]）（[camera.amcrest docs]）（[camera.arlo docs]）（[camera.canary docs]）（[camera.mjpeg docs]）（[camera.onvif docs]）（[camera.ring docs]）（[camera.synology docs]）（[camera.xiaomi docs]）（[camera.yi docs]）</li>
+<li>将测试改为使用 pytest 的参数化测试（[@tsvi] - [#18047]）</li>
+<li>为 Lovelace 添加视图命令（<a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">@bramkragten</a> - [#18063]）（[lovelace docs]）</li>
+<li>为 alert 组件添加消息模板支持（[@thoscut] - [#17516]）（[alert docs]）</li>
+<li>在连接/断开事件中添加标识符和名称（[@jaredquinn] - [#18078]）（[keyboard_remote docs]）</li>
+<li>修复 Daikin.py 中设置 swing_mode 和速度的问题（[@MatteGary] - [#18013]）（<a href="/home-assistant/integrations/daikin#climate">climate.daikin docs</a>）</li>
+<li>允许在 pilight 中匹配不同类型（[@akloeckner] - [#17922]）（[binary_sensor.pilight docs]）</li>
+<li>为 GreenEye Monitor 添加组件（[@jkeljo] - [#16378]）（[greeneye_monitor docs]）（new-platform）</li>
+<li>HomematicIP_Cloud 修复测试（[@mxworm] - [#17376]）（[homematicip_cloud docs]）</li>
+<li>将 locationsharinglib 升级到 3.0.7（[@fabaff] - [#18083]）（[device_tracker docs]）</li>
+<li>将 sqlalchemy 升级到 1.2.13（[@fabaff] - [#18084]）（[sensor.sql docs]）</li>
+<li>将 youtube_dl 升级到 2018.10.29（[@fabaff] - [#18085]）（[media_extractor docs]）</li>
+<li>从扩展数据属性中传递 file_url（[@cmsimike] - [#17801]）（<a href="/home-assistant/integrations/notify/">notify docs</a>）</li>
+<li>将 psutil 升级到 5.4.8（[@fabaff] - [#18086]）（[sensor.systemmonitor docs]）</li>
+<li>sensor/wunderground 添加 device_class（[@simonvanderveldt] - [#18072]）（[sensor.wunderground docs]）</li>
+<li>将 restrictedpython 升级到 4.0b6（[@fabaff] - [#18087]）（[python_script docs]）</li>
+<li>将 georss_client 升级到 0.4（[@exxamalte] - [#18088]）（[geo_location docs]）</li>
+<li>在数据不可用时捕获 KeyError（修复 #18082）（[@fabaff] - [#18089]）（[sensor.openweathermap docs]）</li>
+<li>升级 python-miio 版本（[@syssi] - [#18095]）（[device_tracker docs]）（[fan.xiaomi_miio docs]）（[light.xiaomi_miio docs]）（[remote.xiaomi_miio docs]）（[sensor.xiaomi_miio docs]）（[switch.xiaomi_miio docs]）（[vacuum.xiaomi_miio docs]）</li>
+<li>更新 Pollen.com 传感器平台以包含哮喘信息（[@bachya] - [#18024]）（[sensor.pollen docs]）</li>
+<li>在单元测试中使用 fixture 进行 dialogflow 调用（[@rohankapoorcom] - [#17999]）</li>
+<li>不要尝试重新添加已存在的 Z-Wave 实体（[@cgarwood] - [#17995]）（<a href="/home-assistant/integrations/zwave/">zwave docs</a>）</li>
+<li>当负载为数值时始终保存当前位置（<a rel="external nofollow" target="_blank" href="https://github.com/pszafer">@pszafer</a> - [#16148]）（<a href="/home-assistant/integrations/cover.mqtt/">cover.mqtt docs</a>）</li>
+<li>Darksky：获取每日预报的摘要（[@leppa] - [#18031]）（[sensor.darksky docs]）</li>
+<li>更新到 DoorBirdPy v2（再次）（[@Klikini] - [#14933]）（[doorbird docs]）（[switch.doorbird docs]）（breaking change）</li>
+<li>手动控制温控器时忽略 min_cycle_duration。（[@aronsky] - [#16128]）（[climate.generic_thermostat docs]）</li>
+<li>为区域 2+ 添加环绕声程序（[@Petro31] - [#17445]）（[media_player.yamaha docs]）</li>
+<li>移除对所提供 upnp 数据的假设（[@WoLpH] - [#17604]）（[upnp docs]）</li>
+<li>为 sense 能源监视器添加二进制传感器（[@kbickar] - [#17645]）（[sensor.sense docs]）（breaking change）</li>
+<li>使用 ssdp udn uuid 作为 Samsung TV 的唯一 ID（[@scop] - [#18022]）（[media_player.samsungtv docs]）</li>
+<li>允许 MS 人脸检测在未检测到人脸时处理实体更新（[@NeilCrosby] - [#17593]）（[image_processing.microsoft_face_detect docs]）（[image_processing.microsoft_face_identify docs]）</li>
+<li>添加 select_video_output 服务和 video_out 属性（[@leothlon] - [#18081]）（[media_player.onkyo docs]）</li>
+<li>Darksky：将所有温度四舍五入到 1 位小数（[@leppa] - [#18119]）（[sensor.darksky docs]）</li>
+<li>将 nsw rural fire 测试转换为异步（[@armills] - [#18112]）</li>
+<li>添加 climate.velbus 支持（[@Cereal2nd] - [#18100]）（[velbus docs]）</li>
+<li>从 pifacecommon 4.1.2 更改为 4.2.2，使 piface 数字 i/o 板能在 rpi 3 等设备上工作（[@vacumet] - [#18101]）（[rpi_pfio docs]）</li>
+<li>更新 Pollen.com 以使用 numpy 进行趋势分析（[@bachya] - [#18107]）（[sensor.pollen docs]）（breaking change）</li>
+<li>在实体上暴露 initial 属性。（[@ludeeus] - [#18123]）（[input_number docs]）</li>
+<li>异步通用温控器测试（[@armills] - [#18111]）</li>
+<li>将 fan/demo 测试更新为异步（[@armills] - [#18109]）</li>
+<li>如果 POE 设备是 Cloud key，则不为其创建开关（[@Kane610] - [#18117]）（[switch.unifi docs]）</li>
+<li>TensorFlow image_processing 组件（<a rel="external nofollow" target="_blank" href="https://github.com/hunterjm">@hunterjm</a> - [#17795]）（<a href="/home-assistant/integrations/tensorflow">image_processing.tensorflow docs</a>）（new-platform）</li>
+<li>修复 DTE Energy Bridge V2 的缩放问题。（#18124）（[@mtl010957] - [#18129]）（[sensor.dte_energy_bridge docs]）</li>
+<li>为 route53 组件添加可选的 ttl 配置（[@pascal-de-ladurantaye] - [#18135]）（[route53 docs]）</li>
+<li>允许禁用 WeMo 发现（[@sqldiablo] - [#18079]）（[wemo docs]）</li>
+<li>修复拼写错误并更新文档字符串（[@fabaff] - [#18137]）（[lovelace docs]）</li>
+<li>修复 hassio 命令超时（[@alex9446] - [#17567]）（[hassio docs]）</li>
+<li>SMA：schema 中的可选导入及退避修复（[@kellerza] - [#18099]）（beta fix）</li>
+<li>移除配置（breaking change）（[@jjlawren] - [#18153]）（[ffmpeg docs]）（breaking change）（beta fix）</li>
+<li>像 OpenCV 一样处理 TensorFlow（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - [#18185]）（<a href="/home-assistant/integrations/tensorflow">image_processing.tensorflow docs</a>）（beta fix）</li>
+<li>在官方 docker 中添加对 TensorFlow 的支持（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - [#18191]）（beta fix）</li>
+<li>Cloud conf（[@balloob] - [#18216]）（[cloud docs]）（beta fix）</li>
+<li>检查 os 是否具有 chown（<a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">@bramkragten</a> - [#18229]）（beta fix）</li>
+<li>将 pynetgear 更新到 0.5.1（[@Arkkimaagi] - [#18238]）（[device_tracker docs]）（beta fix）</li>
+<li>将 python-openzwave 迁移到 homeassistant-pyozw（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - [#18268]）（beta fix）</li>
+<li>SMA 防御较旧版本的 pysma（[@kellerza] - [#18278]）（[sensor.sma docs]）（beta fix）</li>
+<li>将 pyotgw 升级到 0.3b1（[@mvn23] - [#18286]）（[opentherm_gw docs]）（beta fix）</li>
+<li>修复日志错误消息（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> - [#18305]）（[hassio docs]）（beta fix）</li>
+<li>将 pyhaversion 升级到 2.0.2（[@ludeeus] - [#18318]）（[sensor.version docs]）（beta fix）</li>
+<li>修复小米 binary_sensor 警告（[@Danielhiversen] - [#18280]）（[binary_sensor.xiaomi_aqara docs]）（beta fix）</li>
+<li>移除 Velbus 温控平台（[@balloob] - [#18319]）（[velbus docs]）（beta fix）</li>
+<li>修复最后一个设备被忽略的问题（<a rel="external nofollow" target="_blank" href="https://github.com/abmantis">@abmantis</a> - [#18329]）（[device_tracker docs]）（beta fix）
+[#14933]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/14933">https://github.com/home-assistant/home-assistant/pull/14933</a>
+[#16128]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/16128">https://github.com/home-assistant/home-assistant/pull/16128</a>
+[#16148]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/16148">https://github.com/home-assistant/home-assistant/pull/16148</a>
+[#16378]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/16378">https://github.com/home-assistant/home-assistant/pull/16378</a>
+[#17158]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17158">https://github.com/home-assistant/home-assistant/pull/17158</a>
+[#17376]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17376">https://github.com/home-assistant/home-assistant/pull/17376</a>
+[#17400]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17400">https://github.com/home-assistant/home-assistant/pull/17400</a>
+[#17445]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17445">https://github.com/home-assistant/home-assistant/pull/17445</a>
+[#17449]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17449">https://github.com/home-assistant/home-assistant/pull/17449</a>
+[#17464]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17464">https://github.com/home-assistant/home-assistant/pull/17464</a>
+[#17468]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17468">https://github.com/home-assistant/home-assistant/pull/17468</a>
+[#17502]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17502">https://github.com/home-assistant/home-assistant/pull/17502</a>
+[#17516]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17516">https://github.com/home-assistant/home-assistant/pull/17516</a>
+[#17521]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17521">https://github.com/home-assistant/home-assistant/pull/17521</a>
+[#17536]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17536">https://github.com/home-assistant/home-assistant/pull/17536</a>
+[#17551]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17551">https://github.com/home-assistant/home-assistant/pull/17551</a>
+[#17554]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17554">https://github.com/home-assistant/home-assistant/pull/17554</a>
+[#17566]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17566">https://github.com/home-assistant/home-assistant/pull/17566</a>
+[#17567]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17567">https://github.com/home-assistant/home-assistant/pull/17567</a>
+[#17576]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17576">https://github.com/home-assistant/home-assistant/pull/17576</a>
+[#17579]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17579">https://github.com/home-assistant/home-assistant/pull/17579</a>
+[#17593]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17593">https://github.com/home-assistant/home-assistant/pull/17593</a>
+[#17604]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17604">https://github.com/home-assistant/home-assistant/pull/17604</a>
+[#17635]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17635">https://github.com/home-assistant/home-assistant/pull/17635</a>
+[#17641]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17641">https://github.com/home-assistant/home-assistant/pull/17641</a>
+[#17642]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17642">https://github.com/home-assistant/home-assistant/pull/17642</a>
+[#17645]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17645">https://github.com/home-assistant/home-assistant/pull/17645</a>
+[#17657]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17657">https://github.com/home-assistant/home-assistant/pull/17657</a>
+[#17674]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17674">https://github.com/home-assistant/home-assistant/pull/17674</a>
+[#17676]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17676">https://github.com/home-assistant/home-assistant/pull/17676</a>
+[#17685]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17685">https://github.com/home-assistant/home-assistant/pull/17685</a>
+[#17692]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17692">https://github.com/home-assistant/home-assistant/pull/17692</a>
+[#17696]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17696">https://github.com/home-assistant/home-assistant/pull/17696</a>
+[#17701]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17701">https://github.com/home-assistant/home-assistant/pull/17701</a>
+[#17704]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17704">https://github.com/home-assistant/home-assistant/pull/17704</a>
+[#17706]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17706">https://github.com/home-assistant/home-assistant/pull/17706</a>
+[#17712]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17712">https://github.com/home-assistant/home-assistant/pull/17712</a>
+[#17715]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17715">https://github.com/home-assistant/home-assistant/pull/17715</a>
+[#17718]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17718">https://github.com/home-assistant/home-assistant/pull/17718</a>
+[#17719]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17719">https://github.com/home-assistant/home-assistant/pull/17719</a>
+[#17720]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17720">https://github.com/home-assistant/home-assistant/pull/17720</a>
+[#17721]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17721">https://github.com/home-assistant/home-assistant/pull/17721</a>
+[#17722]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17722">https://github.com/home-assistant/home-assistant/pull/17722</a>
+[#17723]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17723">https://github.com/home-assistant/home-assistant/pull/17723</a>
+[#17724]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17724">https://github.com/home-assistant/home-assistant/pull/17724</a>
+[#17732]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17732">https://github.com/home-assistant/home-assistant/pull/17732</a>
+[#17734]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17734">https://github.com/home-assistant/home-assistant/pull/17734</a>
+[#17735]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17735">https://github.com/home-assistant/home-assistant/pull/17735</a>
+[#17736]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17736">https://github.com/home-assistant/home-assistant/pull/17736</a>
+[#17749]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17749">https://github.com/home-assistant/home-assistant/pull/17749</a>
+[#17750]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17750">https://github.com/home-assistant/home-assistant/pull/17750</a>
+[#17751]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17751">https://github.com/home-assistant/home-assistant/pull/17751</a>
+[#17754]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17754">https://github.com/home-assistant/home-assistant/pull/17754</a>
+[#17755]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17755">https://github.com/home-assistant/home-assistant/pull/17755</a>
+[#17756]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17756">https://github.com/home-assistant/home-assistant/pull/17756</a>
+[#17759]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17759">https://github.com/home-assistant/home-assistant/pull/17759</a>
+[#17761]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17761">https://github.com/home-assistant/home-assistant/pull/17761</a>
+[#17762]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17762">https://github.com/home-assistant/home-assistant/pull/17762</a>
+[#17763]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17763">https://github.com/home-assistant/home-assistant/pull/17763</a>
+[#17764]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17764">https://github.com/home-assistant/home-assistant/pull/17764</a>
+[#17765]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17765">https://github.com/home-assistant/home-assistant/pull/17765</a>
+[#17768]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17768">https://github.com/home-assistant/home-assistant/pull/17768</a>
+[#17770]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17770">https://github.com/home-assistant/home-assistant/pull/17770</a>
+[#17772]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17772">https://github.com/home-assistant/home-assistant/pull/17772</a>
+[#17773]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17773">https://github.com/home-assistant/home-assistant/pull/17773</a>
+[#17774]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17774">https://github.com/home-assistant/home-assistant/pull/17774</a>
+[#17777]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17777">https://github.com/home-assistant/home-assistant/pull/17777</a>
+[#17780]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17780">https://github.com/home-assistant/home-assistant/pull/17780</a>
+[#17784]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17784">https://github.com/home-assistant/home-assistant/pull/17784</a>
+[#17787]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17787">https://github.com/home-assistant/home-assistant/pull/17787</a>
+[#17792]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17792">https://github.com/home-assistant/home-assistant/pull/17792</a>
+[#17794]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17794">https://github.com/home-assistant/home-assistant/pull/17794</a>
+[#17795]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17795">https://github.com/home-assistant/home-assistant/pull/17795</a>
+[#17796]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17796">https://github.com/home-assistant/home-assistant/pull/17796</a>
+[#17798]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17798">https://github.com/home-assistant/home-assistant/pull/17798</a>
+[#17801]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17801">https://github.com/home-assistant/home-assistant/pull/17801</a>
+[#17803]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17803">https://github.com/home-assistant/home-assistant/pull/17803</a>
+[#17804]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17804">https://github.com/home-assistant/home-assistant/pull/17804</a>
+[#17805]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17805">https://github.com/home-assistant/home-assistant/pull/17805</a>
+[#17806]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17806">https://github.com/home-assistant/home-assistant/pull/17806</a>
+[#17808]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17808">https://github.com/home-assistant/home-assistant/pull/17808</a>
+[#17811]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17811">https://github.com/home-assistant/home-assistant/pull/17811</a>
+[#17812]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17812">https://github.com/home-assistant/home-assistant/pull/17812</a>
+[#17814]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17814">https://github.com/home-assistant/home-assistant/pull/17814</a>
+[#17816]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17816">https://github.com/home-assistant/home-assistant/pull/17816</a>
+[#17834]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17834">https://github.com/home-assistant/home-assistant/pull/17834</a>
+[#17844]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17844">https://github.com/home-assistant/home-assistant/pull/17844</a>
+[#17854]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17854">https://github.com/home-assistant/home-assistant/pull/17854</a>
+[#17858]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17858">https://github.com/home-assistant/home-assistant/pull/17858</a>
+[#17862]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17862">https://github.com/home-assistant/home-assistant/pull/17862</a>
+[#17868]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17868">https://github.com/home-assistant/home-assistant/pull/17868</a>
+[#17883]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17883">https://github.com/home-assistant/home-assistant/pull/17883</a>
+[#17889]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17889">https://github.com/home-assistant/home-assistant/pull/17889</a>
+[#17892]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17892">https://github.com/home-assistant/home-assistant/pull/17892</a>
+[#17894]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17894">https://github.com/home-assistant/home-assistant/pull/17894</a>
+[#17896]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17896">https://github.com/home-assistant/home-assistant/pull/17896</a>
+[#17902]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17902">https://github.com/home-assistant/home-assistant/pull/17902</a>
+[#17909]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17909">https://github.com/home-assistant/home-assistant/pull/17909</a>
+[#17910]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17910">https://github.com/home-assistant/home-assistant/pull/17910</a>
+[#17912]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17912">https://github.com/home-assistant/home-assistant/pull/17912</a>
+[#17917]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17917">https://github.com/home-assistant/home-assistant/pull/17917</a>
+[#17919]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17919">https://github.com/home-assistant/home-assistant/pull/17919</a>
+[#17921]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17921">https://github.com/home-assistant/home-assistant/pull/17921</a>
+[#17922]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17922">https://github.com/home-assistant/home-assistant/pull/17922</a>
+[#17937]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17937">https://github.com/home-assistant/home-assistant/pull/17937</a>
+[#17939]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17939">https://github.com/home-assistant/home-assistant/pull/17939</a>
+[#17942]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17942">https://github.com/home-assistant/home-assistant/pull/17942</a>
+[#17945]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17945">https://github.com/home-assistant/home-assistant/pull/17945</a>
+[#17947]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17947">https://github.com/home-assistant/home-assistant/pull/17947</a>
+[#17948]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17948">https://github.com/home-assistant/home-assistant/pull/17948</a>
+[#17958]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17958">https://github.com/home-assistant/home-assistant/pull/17958</a>
+[#17963]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17963">https://github.com/home-assistant/home-assistant/pull/17963</a>
+[#17965]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17965">https://github.com/home-assistant/home-assistant/pull/17965</a>
+[#17969]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17969">https://github.com/home-assistant/home-assistant/pull/17969</a>
+[#17971]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17971">https://github.com/home-assistant/home-assistant/pull/17971</a>
+[#17972]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17972">https://github.com/home-assistant/home-assistant/pull/17972</a>
+[#17985]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17985">https://github.com/home-assistant/home-assistant/pull/17985</a>
+[#17988]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17988">https://github.com/home-assistant/home-assistant/pull/17988</a>
+[#17989]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17989">https://github.com/home-assistant/home-assistant/pull/17989</a>
+[#17991]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17991">https://github.com/home-assistant/home-assistant/pull/17991</a>
+[#17995]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17995">https://github.com/home-assistant/home-assistant/pull/17995</a>
+[#17996]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17996">https://github.com/home-assistant/home-assistant/pull/17996</a>
+[#17999]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/17999">https://github.com/home-assistant/home-assistant/pull/17999</a>
+[#18011]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18011">https://github.com/home-assistant/home-assistant/pull/18011</a>
+[#18013]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18013">https://github.com/home-assistant/home-assistant/pull/18013</a>
+[#18016]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18016">https://github.com/home-assistant/home-assistant/pull/18016</a>
+[#18022]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18022">https://github.com/home-assistant/home-assistant/pull/18022</a>
+[#18024]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18024">https://github.com/home-assistant/home-assistant/pull/18024</a>
+[#18030]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18030">https://github.com/home-assistant/home-assistant/pull/18030</a>
+[#18031]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18031">https://github.com/home-assistant/home-assistant/pull/18031</a>
+[#18032]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18032">https://github.com/home-assistant/home-assistant/pull/18032</a>
+[#18033]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18033">https://github.com/home-assistant/home-assistant/pull/18033</a>
+[#18039]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18039">https://github.com/home-assistant/home-assistant/pull/18039</a>
+[#18042]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18042">https://github.com/home-assistant/home-assistant/pull/18042</a>
+[#18047]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18047">https://github.com/home-assistant/home-assistant/pull/18047</a>
+[#18053]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18053">https://github.com/home-assistant/home-assistant/pull/18053</a>
+[#18059]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18059">https://github.com/home-assistant/home-assistant/pull/18059</a>
+[#18063]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18063">https://github.com/home-assistant/home-assistant/pull/18063</a>
+[#18067]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18067">https://github.com/home-assistant/home-assistant/pull/18067</a>
+[#18072]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18072">https://github.com/home-assistant/home-assistant/pull/18072</a>
+[#18076]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18076">https://github.com/home-assistant/home-assistant/pull/18076</a>
+[#18078]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18078">https://github.com/home-assistant/home-assistant/pull/18078</a>
+[#18079]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18079">https://github.com/home-assistant/home-assistant/pull/18079</a>
+[#18080]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18080">https://github.com/home-assistant/home-assistant/pull/18080</a>
+[#18081]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18081">https://github.com/home-assistant/home-assistant/pull/18081</a>
+[#18083]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18083">https://github.com/home-assistant/home-assistant/pull/18083</a>
+[#18084]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18084">https://github.com/home-assistant/home-assistant/pull/18084</a>
+[#18085]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18085">https://github.com/home-assistant/home-assistant/pull/18085</a>
+[#18086]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18086">https://github.com/home-assistant/home-assistant/pull/18086</a>
+[#18087]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18087">https://github.com/home-assistant/home-assistant/pull/18087</a>
+[#18088]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18088">https://github.com/home-assistant/home-assistant/pull/18088</a>
+[#18089]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18089">https://github.com/home-assistant/home-assistant/pull/18089</a>
+[#18095]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18095">https://github.com/home-assistant/home-assistant/pull/18095</a>
+[#18099]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18099">https://github.com/home-assistant/home-assistant/pull/18099</a>
+[#18100]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18100">https://github.com/home-assistant/home-assistant/pull/18100</a>
+[#18101]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18101">https://github.com/home-assistant/home-assistant/pull/18101</a>
+[#18107]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18107">https://github.com/home-assistant/home-assistant/pull/18107</a>
+[#18109]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18109">https://github.com/home-assistant/home-assistant/pull/18109</a>
+[#18111]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18111">https://github.com/home-assistant/home-assistant/pull/18111</a>
+[#18112]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18112">https://github.com/home-assistant/home-assistant/pull/18112</a>
+[#18117]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18117">https://github.com/home-assistant/home-assistant/pull/18117</a>
+[#18119]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18119">https://github.com/home-assistant/home-assistant/pull/18119</a>
+[#18123]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18123">https://github.com/home-assistant/home-assistant/pull/18123</a>
+[#18129]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18129">https://github.com/home-assistant/home-assistant/pull/18129</a>
+[#18135]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18135">https://github.com/home-assistant/home-assistant/pull/18135</a>
+[#18137]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18137">https://github.com/home-assistant/home-assistant/pull/18137</a>
+[#18153]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18153">https://github.com/home-assistant/home-assistant/pull/18153</a>
+[#18185]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18185">https://github.com/home-assistant/home-assistant/pull/18185</a>
+[#18191]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18191">https://github.com/home-assistant/home-assistant/pull/18191</a>
+[#18216]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18216">https://github.com/home-assistant/home-assistant/pull/18216</a>
+[#18229]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18229">https://github.com/home-assistant/home-assistant/pull/18229</a>
+[#18238]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18238">https://github.com/home-assistant/home-assistant/pull/18238</a>
+[#18268]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18268">https://github.com/home-assistant/home-assistant/pull/18268</a>
+[#18278]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18278">https://github.com/home-assistant/home-assistant/pull/18278</a>
+[#18280]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18280">https://github.com/home-assistant/home-assistant/pull/18280</a>
+[#18286]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18286">https://github.com/home-assistant/home-assistant/pull/18286</a>
+[#18305]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18305">https://github.com/home-assistant/home-assistant/pull/18305</a>
+[#18318]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18318">https://github.com/home-assistant/home-assistant/pull/18318</a>
+[#18319]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18319">https://github.com/home-assistant/home-assistant/pull/18319</a>
+[#18329]: <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/pull/18329">https://github.com/home-assistant/home-assistant/pull/18329</a>
+[@klaasnicolaas]: <a rel="external nofollow" target="_blank" href="https://github.com/klaasnicolaas">https://github.com/klaasnicolaas</a>
+[@Arkkimaagi]: <a rel="external nofollow" target="_blank" href="https://github.com/Arkkimaagi">https://github.com/Arkkimaagi</a>
+[@Cereal2nd]: <a rel="external nofollow" target="_blank" href="https://github.com/Cereal2nd">https://github.com/Cereal2nd</a>
+[@Danielhiversen]: <a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">https://github.com/Danielhiversen</a>
+[@Hedda]: <a rel="external nofollow" target="_blank" href="https://github.com/Hedda">https://github.com/Hedda</a>
+[@Julius2342]: <a rel="external nofollow" target="_blank" href="https://github.com/Julius2342">https://github.com/Julius2342</a>
+[@Kane610]: <a rel="external nofollow" target="_blank" href="https://github.com/Kane610">https://github.com/Kane610</a>
+[@Klikini]: <a rel="external nofollow" target="_blank" href="https://github.com/Klikini">https://github.com/Klikini</a>
+[@MatteGary]: <a rel="external nofollow" target="_blank" href="https://github.com/MatteGary">https://github.com/MatteGary</a>
+[@NeilCrosby]: <a rel="external nofollow" target="_blank" href="https://github.com/NeilCrosby">https://github.com/NeilCrosby</a>
+[@Petro31]: <a rel="external nofollow" target="_blank" href="https://github.com/Petro31">https://github.com/Petro31</a>
+[@PhilRW]: <a rel="external nofollow" target="_blank" href="https://github.com/PhilRW">https://github.com/PhilRW</a>
+[@StevenLooman]: <a rel="external nofollow" target="_blank" href="https://github.com/StevenLooman">https://github.com/StevenLooman</a>
+[@WoLpH]: <a rel="external nofollow" target="_blank" href="https://github.com/WoLpH">https://github.com/WoLpH</a>
+<a rel="external nofollow" target="_blank" href="https://github.com/abmantis">@abmantis</a>: <a rel="external nofollow" target="_blank" href="https://github.com/abmantis">https://github.com/abmantis</a>
+[@akloeckner]: <a rel="external nofollow" target="_blank" href="https://github.com/akloeckner">https://github.com/akloeckner</a>
+[@alex9446]: <a rel="external nofollow" target="_blank" href="https://github.com/alex9446">https://github.com/alex9446</a>
+[@amelchio]: <a rel="external nofollow" target="_blank" href="https://github.com/amelchio">https://github.com/amelchio</a>
+[@antsar]: <a rel="external nofollow" target="_blank" href="https://github.com/antsar">https://github.com/antsar</a>
+[@armills]: <a rel="external nofollow" target="_blank" href="https://github.com/armills">https://github.com/armills</a>
+[@aronsky]: <a rel="external nofollow" target="_blank" href="https://github.com/aronsky">https://github.com/aronsky</a>
+[@awarecan]: <a rel="external nofollow" target="_blank" href="https://github.com/awarecan">https://github.com/awarecan</a>
+[@bachya]: <a rel="external nofollow" target="_blank" href="https://github.com/bachya">https://github.com/bachya</a>
+[@balloob]: <a rel="external nofollow" target="_blank" href="https://github.com/balloob">https://github.com/balloob</a>
+[@bitglue]: <a rel="external nofollow" target="_blank" href="https://github.com/bitglue">https://github.com/bitglue</a>
+<a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">@bramkragten</a>: <a rel="external nofollow" target="_blank" href="https://github.com/bramkragten">https://github.com/bramkragten</a>
+[@cgarwood]: <a rel="external nofollow" target="_blank" href="https://github.com/cgarwood">https://github.com/cgarwood</a>
+[@cgtobi]: <a rel="external nofollow" target="_blank" href="https://github.com/cgtobi">https://github.com/cgtobi</a>
+[@cmsimike]: <a rel="external nofollow" target="_blank" href="https://github.com/cmsimike">https://github.com/cmsimike</a>
+[@d0ugal]: <a rel="external nofollow" target="_blank" href="https://github.com/d0ugal">https://github.com/d0ugal</a>
+[@doudz]: <a rel="external nofollow" target="_blank" href="https://github.com/doudz">https://github.com/doudz</a>
+[@dshokouhi]: <a rel="external nofollow" target="_blank" href="https://github.com/dshokouhi">https://github.com/dshokouhi</a>
+[@eavanvalkenburg]: <a rel="external nofollow" target="_blank" href="https://github.com/eavanvalkenburg">https://github.com/eavanvalkenburg</a>
+[@ehendrix23]: <a rel="external nofollow" target="_blank" href="https://github.com/ehendrix23">https://github.com/ehendrix23</a>
+[@emontnemery]: <a rel="external nofollow" target="_blank" href="https://github.com/emontnemery">https://github.com/emontnemery</a>
+[@estevez-dev]: <a rel="external nofollow" target="_blank" href="https://github.com/estevez-dev">https://github.com/estevez-dev</a>
+[@evanjd]: <a rel="external nofollow" target="_blank" href="https://github.com/evanjd">https://github.com/evanjd</a>
+[@exxamalte]: <a rel="external nofollow" target="_blank" href="https://github.com/exxamalte">https://github.com/exxamalte</a>
+[@fabaff]: <a rel="external nofollow" target="_blank" href="https://github.com/fabaff">https://github.com/fabaff</a>
+[@flowolf]: <a rel="external nofollow" target="_blank" href="https://github.com/flowolf">https://github.com/flowolf</a>
+[@foxel]: <a rel="external nofollow" target="_blank" href="https://github.com/foxel">https://github.com/foxel</a>
+[@halkeye]: <a rel="external nofollow" target="_blank" href="https://github.com/halkeye">https://github.com/halkeye</a>
+<a rel="external nofollow" target="_blank" href="https://github.com/hunterjm">@hunterjm</a>: <a rel="external nofollow" target="_blank" href="https://github.com/hunterjm">https://github.com/hunterjm</a>
+[@janvanhelvoort]: <a rel="external nofollow" target="_blank" href="https://github.com/janvanhelvoort">https://github.com/janvanhelvoort</a>
+[@jaredquinn]: <a rel="external nofollow" target="_blank" href="https://github.com/jaredquinn">https://github.com/jaredquinn</a>
+[@jeroenterheerdt]: <a rel="external nofollow" target="_blank" href="https://github.com/jeroenterheerdt">https://github.com/jeroenterheerdt</a>
+[@jjlawren]: <a rel="external nofollow" target="_blank" href="https://github.com/jjlawren">https://github.com/jjlawren</a>
+[@jkeljo]: <a rel="external nofollow" target="_blank" href="https://github.com/jkeljo">https://github.com/jkeljo</a>
+[@jxwolstenholme]: <a rel="external nofollow" target="_blank" href="https://github.com/jxwolstenholme">https://github.com/jxwolstenholme</a>
+[@kbickar]: <a rel="external nofollow" target="_blank" href="https://github.com/kbickar">https://github.com/kbickar</a>
+[@kellerza]: <a rel="external nofollow" target="_blank" href="https://github.com/kellerza">https://github.com/kellerza</a>
+[@kennedyshead]: <a rel="external nofollow" target="_blank" href="https://github.com/kennedyshead">https://github.com/kennedyshead</a>
+[@lbschenkel]: <a rel="external nofollow" target="_blank" href="https://github.com/lbschenkel">https://github.com/lbschenkel</a>
+[@leothlon]: <a rel="external nofollow" target="_blank" href="https://github.com/leothlon">https://github.com/leothlon</a>
+[@leppa]: <a rel="external nofollow" target="_blank" href="https://github.com/leppa">https://github.com/leppa</a>
+[@liaanvdm]: <a rel="external nofollow" target="_blank" href="https://github.com/liaanvdm">https://github.com/liaanvdm</a>
+[@lights0123]: <a rel="external nofollow" target="_blank" href="https://github.com/lights0123">https://github.com/lights0123</a>
+[@lindsaymarkward]: <a rel="external nofollow" target="_blank" href="https://github.com/lindsaymarkward">https://github.com/lindsaymarkward</a>
+[@luca-angemi]: <a rel="external nofollow" target="_blank" href="https://github.com/luca-angemi">https://github.com/luca-angemi</a>
+[@ludeeus]: <a rel="external nofollow" target="_blank" href="https://github.com/ludeeus">https://github.com/ludeeus</a>
+[@manuel-jrs]: <a rel="external nofollow" target="_blank" href="https://github.com/manuel-jrs">https://github.com/manuel-jrs</a>
+[@mariuszluciow]: <a rel="external nofollow" target="_blank" href="https://github.com/mariuszluciow">https://github.com/mariuszluciow</a>
+[@mtl010957]: <a rel="external nofollow" target="_blank" href="https://github.com/mtl010957">https://github.com/mtl010957</a>
+[@mvn23]: <a rel="external nofollow" target="_blank" href="https://github.com/mvn23">https://github.com/mvn23</a>
+[@mxworm]: <a rel="external nofollow" target="_blank" href="https://github.com/mxworm">https://github.com/mxworm</a>
+[@nickw444]: <a rel="external nofollow" target="_blank" href="https://github.com/nickw444">https://github.com/nickw444</a>
+[@pascal-de-ladurantaye]: <a rel="external nofollow" target="_blank" href="https://github.com/pascal-de-ladurantaye">https://github.com/pascal-de-ladurantaye</a>
+<a rel="external nofollow" target="_blank" href="https://github.com/pszafer">@pszafer</a>: <a rel="external nofollow" target="_blank" href="https://github.com/pszafer">https://github.com/pszafer</a>
+<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>: <a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">https://github.com/pvizeli</a>
+[@quazzie]: <a rel="external nofollow" target="_blank" href="https://github.com/quazzie">https://github.com/quazzie</a>
+[@rohankapoorcom]: <a rel="external nofollow" target="_blank" href="https://github.com/rohankapoorcom">https://github.com/rohankapoorcom</a>
+[@rwagoner]: <a rel="external nofollow" target="_blank" href="https://github.com/rwagoner">https://github.com/rwagoner</a>
+[@scop]: <a rel="external nofollow" target="_blank" href="https://github.com/scop">https://github.com/scop</a>
+[@sgttrs]: <a rel="external nofollow" target="_blank" href="https://github.com/sgttrs">https://github.com/sgttrs</a>
+[@simonvanderveldt]: <a rel="external nofollow" target="_blank" href="https://github.com/simonvanderveldt">https://github.com/simonvanderveldt</a>
+[@sqldiablo]: <a rel="external nofollow" target="_blank" href="https://github.com/sqldiablo">https://github.com/sqldiablo</a>
+[@stilllman]: <a rel="external nofollow" target="_blank" href="https://github.com/stilllman">https://github.com/stilllman</a>
+[@syssi]: <a rel="external nofollow" target="_blank" href="https://github.com/syssi">https://github.com/syssi</a>
+[@terorie]: <a rel="external nofollow" target="_blank" href="https://github.com/terorie">https://github.com/terorie</a>
+[@thoscut]: <a rel="external nofollow" target="_blank" href="https://github.com/thoscut">https://github.com/thoscut</a>
+[@tmonck]: <a rel="external nofollow" target="_blank" href="https://github.com/tmonck">https://github.com/tmonck</a>
+[@tsvi]: <a rel="external nofollow" target="_blank" href="https://github.com/tsvi">https://github.com/tsvi</a>
+[@vacumet]: <a rel="external nofollow" target="_blank" href="https://github.com/vacumet">https://github.com/vacumet</a>
+[@victorcerutti]: <a rel="external nofollow" target="_blank" href="https://github.com/victorcerutti">https://github.com/victorcerutti</a>
+[alarm_control_panel.manual docs]: /integrations/manual
+[alert docs]: /integrations/alert/
+[alexa docs]: /integrations/alexa/
+[august docs]: /integrations/august/
+[auth docs]: /integrations/auth/
+[automation.webhook docs]: /docs/automation/trigger/#webhook-trigger
+[axis docs]: /integrations/axis/
+[binary_sensor.august docs]: /integrations/august#binary-sensor
+[binary_sensor.axis docs]: /integrations/axis#binary-sensor
+[binary_sensor.deconz docs]: /integrations/deconz#binary-sensor
+<a href="/home-assistant/integrations/binary_sensor.mqtt/">binary_sensor.mqtt docs</a>: /integrations/binary_sensor.mqtt/
+[binary_sensor.pilight docs]: /integrations/pilight#binary-sensor
+[binary_sensor.template docs]: /integrations/binary_sensor.template/
+[binary_sensor.trend docs]: /integrations/trend
+[binary_sensor.xiaomi_aqara docs]: /integrations/binary_sensor.xiaomi_aqara/
+[binary_sensor.zha docs]: /integrations/zha
+[binary_sensor.zigbee docs]: /integrations/zigbee#binary-sensor
+[bloomsky docs]: /integrations/bloomsky/
+[camera docs]: /integrations/camera/
+[camera.amcrest docs]: /integrations/amcrest
+[camera.arlo docs]: /integrations/arlo#camera
+[camera.canary docs]: /integrations/canary#camera
+[camera.mjpeg docs]: /integrations/mjpeg
+[camera.onvif docs]: /integrations/onvif
+[camera.ring docs]: /integrations/ring#camera
+[camera.synology docs]: /integrations/synology
+[camera.xiaomi docs]: /integrations/xiaomi_aqara
+[camera.yi docs]: /integrations/yi
+<a href="/home-assistant/integrations/daikin#climate">climate.daikin docs</a>: /integrations/daikin#climate
+[climate.generic_thermostat docs]: /integrations/generic_thermostat
+[climate.mill docs]: /integrations/mill
+[climate.velbus docs]: /integrations/velbus
+[climate.vera docs]: /integrations/vera
+[cloud docs]: /integrations/cloud/
+[cover.deconz docs]: /integrations/deconz#cover
+<a href="/home-assistant/integrations/cover.mqtt/">cover.mqtt docs</a>: /integrations/cover.mqtt/
+[deconz docs]: /integrations/deconz/
+[device_sun_light_trigger docs]: /integrations/device_sun_light_trigger/
+[device_tracker docs]: /integrations/device_tracker/
+[dialogflow docs]: /integrations/dialogflow/
+[doorbird docs]: /integrations/doorbird/
+[fan.wemo docs]: /integrations/wemo#fan
+[fan.xiaomi_miio docs]: /integrations/fan.xiaomi_miio/
+[ffmpeg docs]: /integrations/ffmpeg/
+[geo_location docs]: /integrations/geo_location/
+[google_assistant docs]: /integrations/google_assistant/
+[greeneye_monitor docs]: /integrations/greeneye_monitor/
+[hassio docs]: /integrations/hassio/
+[homematicip_cloud docs]: /integrations/homematicip_cloud/
+[http docs]: /integrations/http/
+[ifttt docs]: /integrations/ifttt/
+[image_processing.microsoft_face_detect docs]: /integrations/microsoft_face_detect
+[image_processing.microsoft_face_identify docs]: /integrations/microsoft_face_identify
+[image_processing.opencv docs]: /integrations/opencv
+<a href="/home-assistant/integrations/tensorflow">image_processing.tensorflow docs</a>: /integrations/tensorflow
+[input_number docs]: /integrations/input_number/
+[keyboard_remote docs]: /integrations/keyboard_remote/
+[knx docs]: /integrations/knx/
+[light.avion docs]: /integrations/avion
+[light.deconz docs]: /integrations/deconz#light
+[light.xiaomi_miio docs]: /integrations/light.xiaomi_miio/
+[light.yeelight docs]: /integrations/yeelight
+[lock.august docs]: /integrations/august
+[lovelace docs]: /integrations/lovelace/
+[mailgun docs]: /integrations/mailgun/
+[media_extractor docs]: /integrations/media_extractor/
+[media_player.directv docs]: /integrations/directv
+[media_player.dlna_dmr docs]: /integrations/dlna_dmr
+[media_player.onkyo docs]: /integrations/onkyo
+[media_player.samsungtv docs]: /integrations/samsungtv
+[media_player.yamaha docs]: /integrations/yamaha
+[mychevy docs]: /integrations/mychevy/
+<a href="/home-assistant/integrations/notify/">notify docs</a>: /integrations/notify/
+[opentherm_gw docs]: /integrations/opentherm_gw/
+[openuv docs]: /integrations/openuv/
+[python_script docs]: /integrations/python_script/
+[remote.xiaomi_miio docs]: /integrations/remote.xiaomi_miio/
+[rflink docs]: /integrations/rflink/
+[ring docs]: /integrations/ring/
+[route53 docs]: /integrations/route53/
+[rpi_pfio docs]: /integrations/rpi_pfio/
+[scene.deconz docs]: /integrations/deconz#scene
+[sensor.darksky docs]: /integrations/darksky
+[sensor.deconz docs]: /integrations/deconz#sensor
+[sensor.dte_energy_bridge docs]: /integrations/dte_energy_bridge
+[sensor.greeneye_monitor_current docs]: /integrations/greeneye_monitor_current/
+[sensor.greeneye_monitor_pulse docs]: /integrations/greeneye_monitor_pulse/
+[sensor.greeneye_monitor_temperature docs]: /integrations/greeneye_monitor_temperature/
+[sensor.igd docs]: /integrations/sensor.igd/
+[sensor.jewish_calendar docs]: /integrations/jewish_calendar
+[sensor.logi_circle docs]: /integrations/logi_circle#sensor
+[sensor.meteo_france docs]: /integrations/meteo_france
+[sensor.openweathermap docs]: /integrations/openweathermap#sensor
+[sensor.pi_hole docs]: /integrations/pi_hole
+[sensor.pollen docs]: /integrations/iqvia
+[sensor.rmvtransport docs]: /integrations/rmvtransport
+[sensor.rtorrent docs]: /integrations/rtorrent
+[sensor.sense docs]: /integrations/sense
+[sensor.sma docs]: /integrations/sma#sensors
+[sensor.sql docs]: /integrations/sql
+[sensor.systemmonitor docs]: /integrations/systemmonitor
+[sensor.version docs]: /integrations/version
+[sensor.wunderground docs]: /integrations/wunderground
+[sensor.xiaomi_miio docs]: /integrations/sensor.xiaomi_miio/
+[simplisafe docs]: /integrations/simplisafe/
+[sun docs]: /integrations/sun/
+[switch.deconz docs]: /integrations/deconz#switch
+[switch.dlink docs]: /integrations/dlink
+[switch.doorbird docs]: /integrations/doorbird#switch
+[switch.flux docs]: /integrations/flux
+[switch.unifi docs]: /integrations/unifi#switch
+[switch.xiaomi_aqara docs]: /integrations/switch.xiaomi_aqara/
+[switch.xiaomi_miio docs]: /integrations/switch.xiaomi_miio/
+[switch.zigbee docs]: /integrations/zigbee#switch
+[telegram_bot docs]: /integrations/telegram_bot/
+[tts docs]: /integrations/tts/
+[twilio docs]: /integrations/twilio/
+[updater docs]: /integrations/updater/
+[upnp docs]: /integrations/upnp/
+[vacuum.mqtt docs]: /integrations/vacuum.mqtt/
+[vacuum.roomba docs]: /integrations/roomba
+[vacuum.xiaomi_miio docs]: /integrations/vacuum.xiaomi_miio/
+[velbus docs]: /integrations/velbus/
+[weather.openweathermap docs]: /integrations/openweathermap#weather
+[websocket_api docs]: /integrations/websocket_api/
+[wemo docs]: /integrations/wemo/
+[zha docs]: /integrations/zha/
+[zigbee docs]: /integrations/zigbee/
+<a href="/home-assistant/integrations/zwave/">zwave docs</a>: /integrations/zwave/</li>
+</ul>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2018/11/09/release-82/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2018%2F11%2F09%2Frelease-82%2F&text=0.82%EF%BC%9ATensorFlow%E3%80%81Lovelace+UI+%E7%BC%96%E8%BE%91%E3%80%81Z-Wave+Barrier+Class+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2018%2F11%2F09%2Frelease-82%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%96%B0%E5%B9%B3%E5%8F%B0">新平台</a></li>
+<li class="toc-entry toc-h2"><a href="#release-0821---11-%E6%9C%88-15-%E6%97%A5">Release 0.82.1 - 11 月 15 日</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%A6%82%E6%9E%9C%E4%BD%A0%E9%9C%80%E8%A6%81%E5%B8%AE%E5%8A%A9">如果你需要帮助……</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8A%A5%E5%91%8A%E9%97%AE%E9%A2%98">报告问题</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%8D%E5%90%91%E5%90%8E%E5%85%BC%E5%AE%B9%E7%9A%84%E5%8F%98%E6%9B%B4">不向后兼容的变更</a></li>
+<li class="toc-entry toc-h2"><a href="#beta-%E4%BF%AE%E5%A4%8D">Beta 修复</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%85%A8%E9%83%A8%E5%8F%98%E6%9B%B4">全部变更</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

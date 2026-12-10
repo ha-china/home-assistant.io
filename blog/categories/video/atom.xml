@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Video | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/video/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[使用 Home Assistant 进行能源管理研究]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2021/12/28/northeastern-university-home-energy-management/"/>
+    <updated>2021-12-28T00:01:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2021/12/28/northeastern-university-home-energy-management</id>
+    <content type="html"><![CDATA[两周前，我们举办了 [State of the Open Home](/home-assistant/state-of-the-open-home/) 活动。其中包括来自 [Northeastern University](https://www.northeastern.edu/) 土木与环境工程系的 [Prof. Michael Kane](https://coe.northeastern.edu/people/kane-michael/) 和 [Maharsi Pathak](https://www.linkedin.com/in/maharshi-pathak-) 的演讲。
+
+他们介绍了关于通过降低恒温器温度来减少电网需求的研究。他们想了解何时以及为什么降低的温度会让人过于不适，导致住户产生热挫败感并恢复原来的温度设置。
+
+<lite-youtube videoid="6ZMXE5PXPqU" videotitle="State of the Open Home 2021" videoStartAt="8042" posterquality="maxresdefault"></lite-youtube>
+
+通过 Home Assistant，我们希望每个家庭都能实现[隐私、选择与可持续性](/home-assistant/blog/2021/12/23/the-open-home/)，这也是我们构建 Home Assistant 的方式。因为我们相信选择的力量，Home Assistant 中的所有数据都是可访问的，任何人都可以在我们的平台之上进行扩展或构建。
+
+正是这种架构让 Kane 教授能够为他的研究创建一个定制版本的 Home Assistant，用于收集所有设备的数据、根据设备变化对用户进行调查，并将所有这些数据导回他们的研究实验室。为此，他们利用了设备集成，在 UI 中添加了自定义调查功能，并通过 Home Assistant 伴侣应用发送推送通知来吸引用户关注这些调查。
+
+但让我格外高兴的是，他们的研究专注于家庭能源管理。这是我们在 2020 年添加到 Home Assistant 中的功能，作为[我们帮助应对气候危机的方式](/home-assistant/blog/2021/08/04/home-energy-management/)。看到我们能够帮助研究人员开展工作，我感到非常自豪，并希望看到更多这样的合作。我们也期待与 Kane 教授合作，将他的研究成果用于改进 Home Assistant。
+
+![Overview of their deployment](/home-assistant/images/blog/2021-12-northeastern-university/overview.png)
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[开放之家]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2021/12/23/the-open-home/"/>
+    <updated>2021-12-23T00:01:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2021/12/23/the-open-home</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2021-12-open-home/header.png' style='box-shadow:none;border:0'>
+
+开放之家（Open Home）是我们对智能家居的愿景。它定义了我们在家居助手（Home Assistant）所做的每一个决策中置于核心的价值观。它融入了我们的架构、许可、社区以及其他一切。
+
+开放之家关乎**隐私**、**选择**和**可持续性**。
+
+_最初的愿景使用的是"耐用性"而非"可持续性"。这一价值观在[我们十周年纪念之际](https://www.youtube.com/watch?v=EmLV6lJLzSU&t=3651s)进行了更改。_
+
+_如果你更喜欢视频，可以[跳到文末](#state-of-the-open-home)。_
+
+## 隐私
+
+你的家应该是你的安全空间。一个你可以做真实自己、无需在意世界如何看待你的地方。一个你无需为了避开算法对你行为的归类而刻意改变行为方式的地方。
+
+开放之家的**隐私**意味着设备需要在本地工作。你开一盏灯或调节恒温器，不需要让其他任何人知道。
+
+产品可以提供云连接，但这应该是额外的、可自主选择加入的功能。
+
+## 选择
+
+你家里的设备会收集关于自身及其周围环境的数据。这些是你的数据。供应商不应能够限制你访问自己的数据，也不应限制你的设备与智能家居中其他设备的互操作性。
+
+开放之家的**选择**意味着设备需要通过本地 API 提供所收集的数据。这避免了供应商锁定，并让用户能够使用来自不同制造商的设备打造自己的智能家居。
+
+## 可持续性
+
+人类向大气中排放 CO<sub>2</sub>，导致气候变化和全球变暖。我们每个人都能为此做出贡献的一种方式，就是确保我们个人的能源和废弃物足迹尽可能小。而我们的家庭在其中占了相当大的比重。
+
+对于开放之家而言，设备的持久性不应是事后才考虑的事情。如果说科技公司有一件非常擅长的事，那就是推出新产品。然而，对大多数公司来说，维护产品并确保其持续可用却是次要的。其结果是，供应商可以决定不再支持你的设备，削弱其功能，甚至使其完全无法工作。
+
+随着我们在家中安装越来越多的设备，可持续性正变得越来越重要。我们不应该因为制造商决定转向新方向，就每隔几年把所有东西都重新买一遍。
+
+开放之家的**可持续性**意味着设备的设计和制造应确保持续可用，并尽可能少地消耗能源。不仅是今年，而是未来十年。当它们完成最初的使命后，应该能够被重复使用或改作他用。
+
+## 开放之家现状
+
+在开放之家现状（State of the Open Home）活动中，我们展示了我们的愿景，以及我们如何与来自开源界和学术界的朋友们一起努力实现它。
+
+<lite-youtube videoid="6ZMXE5PXPqU" videotitle="State of the Open Home 2021" videoStartAt="512" posterquality="maxresdefault"></lite-youtube>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[演示：Genie，由斯坦福开发的隐私保护虚拟助手]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2021/12/21/stanford-genie/"/>
+    <updated>2021-12-21T00:01:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2021/12/21/stanford-genie</id>
+    <content type="html"><![CDATA[上周我们举办了 [State of the Open Home](/home-assistant/state-of-the-open-home/) 活动，其中包含了一场 [Genie](https://genie.stanford.edu) 的演示。
+
+Genie 是由 [Stanford OVAL](https://oval.cs.stanford.edu/) 开发的开放、注重隐私的虚拟助手。在那场令人印象深刻的演示中，他们展示了其最新功能。演示分别运行在一台刷入自定义固件的百度音箱和一台 Pi Zero 上。在这两种情况下，它都会连接到作为官方 Home Assistant 附加组件运行的 Genie 服务器来施展魔法。
+
+<lite-youtube videoid="6ZMXE5PXPqU" videotitle="State of the Open Home 2021" videoStartAt="9691" posterquality="maxresdefault"></lite-youtube>
+
+Genie 是 Almond 项目的后继者。在各种资助和赞助商的帮助下，斯坦福大学正在努力让 Genie 达到可普遍使用的状态。
+
+如果你想了解更多，请查看 Genie 的[网站](https://genie.stanford.edu)以及关于如何自己搭建的[入门指南](https://wiki.genie.stanford.edu/getting-started/installation-guide)。要与其他 Genie 用户及其开发团队取得联系，请查看他们的 [Discord](https://discord.gg/anthtR4)
+或[社区论坛](https://community.almond.stanford.edu/)。
+
+如果你最终在家中用上了 Genie，别忘了分享这份热爱，分享你的演示和教程。
+
+![Genie logo](/home-assistant/images/blog/2021-12-stanford-genie/social.png)
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[发展现状报告]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2018/11/16/state-of-the-union/"/>
+    <updated>2018-11-16T00:01:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2018/11/16/state-of-the-union</id>
+    <content type="html"><![CDATA[<p class='img'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/share-the-love.jpg' alt='Photo of Paulus Schoutsen presenting the state of the union.'>
+</p>
+
+上周三，11 月 14 日，我们在阿姆斯特丹举办了一场由 <a href='https://www.ing.nl'>ING</a> 承办的聚会。超过 80 名 Home Assistant 爱好者齐聚一堂，聆听我——Home Assistant 创始人 Paulus Schoutsen 的演讲。我谈到了 Home Assistant 是如何起步的、是什么让 Home Assistant 如此成功（社区！），以及我们正在努力的方向。
+
+<div class='videoWrapper'>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/egcOCWIh9jQ" frameborder="0" allowfullscreen></iframe>
+</div>
+
+特别感谢：
+
+ - Jeroen Joosse 发起并组织了这次活动
+ - Erik-Jan Riemers 协助组织并将其办得如此盛大
+ - ING 承办了此次活动
+ - Franck Nijhof 提供了 Hass.io 演示
+ - Klaas Schoute 提供了 TensorFlow 演示
+ - Frank Kuiper 剪辑了演示视频
+
+点击查看更多照片。
+
+<!--more-->
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/chatter.jpg' alt='Crowd talking Home Assistant'>
+  大家热烈讨论 Home Assistant
+</p>
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/frenck-hassio.jpg' alt='Frenck showing all the ins and outs of Hass.io'>
+  Frenck 展示 Hass.io 的方方面面
+</p>
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/zwave-table.jpg' alt='The Z-Wave table'>
+  Z-Wave 桌
+</p>
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/presentation-selfie.jpg' alt='Presentation selfie!'>
+  演讲自拍！
+</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Home Assistant 在 PyCon 2016]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/06/13/home-assistant-at-pycon-2016/"/>
+    <updated>2016-06-13T01:06:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/06/13/home-assistant-at-pycon-2016</id>
+    <content type="html"><![CDATA[距离几位 Home Assistant 开发者前往波特兰参加 [PyCon 2016]——这个关于 Python 一切的会议——已经快两周了。我们去那里是为了学习各种让代码更棒的巧妙技巧，但最重要的是，聊聊家庭自动化。
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2016-06-pycon/crew.jpg' alt='Home Assistant developers' />
+  几位 Home Assistant 开发者。从左到右：[Paulus (@balloob)]、[Alex (@infamy)]、[Ryan (@rmkraus)]。
+</p>
+
+周一，我（Paulus）向超过 400 名观众做了一场关于 Home Assistant 的演讲！一开始有点紧张，但几分钟后一切都很顺利，之后还收到了一些很棒的问题。幻灯片可以在[这里][slides]找到，演讲视频就嵌在下面：
+
+<div class='videoWrapper'>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/UhccJacWhdM" frameborder="0" allowfullscreen></iframe>
+</div>
+
+真正让我印象深刻的是，有很多人主动过来告诉我们他们多么喜欢 Home Assistant，它如何取代了他们之前的方案，他们多么享受为 Home Assistant 做贡献，以及我们的社区多么乐于助人。这让我为 Home Assistant、尤其是我们的社区感到自豪。
+
+<!--more-->
+PyCon 有几个我在其他会议上从未见过的很棒的概念：开放空间（open spaces）和冲刺（sprints）。开放空间让任何人都有机会预订一个房间，主持一小时的会议来讨论任何话题。冲刺则在 PyCon 会议部分结束后举行。在四天时间里，有房间供参与者聚在一起，为他们喜爱的开源项目进行开发。
+
+我的演讲留给问答的时间有限，所以开放空间提供了一个绝佳的机会来解答所有悬而未决的问题，并与社区建立联系。第一天之后有更多人感兴趣，所以我们在第二天又主持了一场开放空间。
+
+<blockquote markdown="0" class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr"><a href="https://twitter.com/anschoen">@anschoen</a> <a href="https://twitter.com/home_assistant">@home_assistant</a> I&#39;m located in Detroit. I could facilitate a workshop. What are we talking (group, potential dates, etc)?</p>&mdash; Jonathan Baginski (@patchedsoul) <a href="https://twitter.com/jbags81/status/739057625636167680">June 4, 2016</a></blockquote>
+
+我们的开放空间反响如此热烈，以至于 [Jonathan Baginski][@patchedsoul] 决定在线上重现它。本月晚些时候，我们将主持一场免费的在线研讨会 [Home Assistant Support 101 - Getting around in Home Assistant][webinar]。请务必报名参加。
+
+在 PyCon 会议部分结束后，我们多花了一天时间来举办 Home Assistant 冲刺活动。这让我们得以帮助人们入门 Home Assistant 的开发，并促成了一些很棒的贡献。
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2016-06-pycon/sprint.jpg' alt='Home Assistant sprint group photo' />
+  Home Assistant 冲刺活动合影。
+</p>
+
+我在 PyCon 度过了一段非常美好的时光。能和大家当面见面真是太棒了，希望明年能见到你们中的许多人！
+
+[PyCon 2016]: https://us.pycon.org/2016/
+[Paulus (@balloob)]: https://github.com/balloob/
+[Alex (@infamy)]: https://github.com/infamy/
+[Ryan (@rmkraus)]: https://github.com/rmkraus/
+[@patchedsoul]: https://github.com/patchedsoul/
+[slides]: https://docs.google.com/presentation/d/1F1pGOoSf0dD79Dl5dgys0ll7xiuIA4XiQeNeJ-xlqMg/edit
+[webinar]: https://www.eventbrite.com/e/home-assistant-support-101-getting-around-in-home-assistant-tickets-25943868810
+]]></content>
+  </entry>
+  
+</feed>

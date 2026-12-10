@@ -1,0 +1,1784 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>System Bridge - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="如何将 System Bridge 集成集成到 Home Assistant 中。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/system_bridge/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="System Bridge">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/system_bridge/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="如何将 System Bridge 集成集成到 Home Assistant 中。">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fsystem_bridge%2F">
+
+
+
+<meta property="og:image:installs" content="549">
+
+
+<meta property="og:image:codeowners" content="@timmo001">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="System Bridge">
+<meta name="twitter:description" content="如何将 System Bridge 集成集成到 Home Assistant 中。">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fsystem_bridge%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF">使用场景</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E8%AE%BE%E5%A4%87">支持的设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6">前提条件</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%89%88%E6%9C%AC">版本</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%AF%86%E9%92%A5%E6%88%96%E9%85%8D%E5%AF%B9%E7%A0%81">密钥或配对码</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8">二进制传感器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%98%BE%E7%A4%BA%E5%99%A8%E6%8E%A7%E5%88%B6">显示器控制</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E6%BA%90%E6%8C%89%E9%92%AE">电源按钮</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%91%BD%E4%BB%A4%E6%8C%89%E9%92%AE">命令按钮</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E6%BA%90%E6%8E%A7%E5%88%B6">电源控制</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%92%AD%E6%94%BE%E5%99%A8">媒体播放器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%9F%B3%E9%A2%91%E8%AE%BE%E5%A4%87">音频设备</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%BA%90">媒体源</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E6%96%B0">更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%80%9A%E7%9F%A5%E5%99%A8">通知器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%80%9A%E7%9F%A5%E4%BA%8B%E4%BB%B6">通知事件</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0">数据更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6">已知限制</a></li>
+<li class="toc-entry toc-h2"><a href="#system-bridge-%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A4%BA%E4%BE%8B">System Bridge 自动化示例</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A6%BB%E5%BC%80%E5%AE%B6%E6%97%B6%E9%94%81%E5%AE%9A%E8%AE%A1%E7%AE%97%E6%9C%BA">自动化：离开家时锁定计算机</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A3%81%E7%9B%98%E5%BF%AB%E6%BB%A1%E6%97%B6%E9%80%9A%E7%9F%A5">自动化：磁盘快满时通知</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E9%97%A8%E9%93%83%E5%93%8D%E6%97%B6%E5%9C%A8%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%B8%8A%E6%98%BE%E7%A4%BA%E9%80%9A%E7%9F%A5">自动化：门铃响时在计算机上显示通知</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%97%87%E7%8A%B6%E8%AE%BE%E7%BD%AE%E6%97%A0%E6%B3%95%E8%BF%9E%E6%8E%A5%E6%88%96%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%9A%84%E5%AE%9E%E4%BD%93%E4%B8%80%E7%9B%B4%E4%B8%8D%E5%8F%AF%E7%94%A8">症状：设置无法连接，或计算机的实体一直不可用</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%97%87%E7%8A%B6home-assistant-%E8%A6%81%E6%B1%82%E4%BD%A0%E9%87%8D%E6%96%B0%E8%BF%9B%E8%A1%8C%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81">症状：Home Assistant 要求你重新进行身份验证</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%97%87%E7%8A%B6%E4%BF%AE%E5%A4%8D%E9%97%AE%E9%A2%98%E6%98%BE%E7%A4%BA%E9%9C%80%E8%A6%81%E5%8D%87%E7%BA%A7-system-bridge">症状：修复问题显示”需要升级 System Bridge”</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "System Bridge",
+            "item": "https://www.hasscn.top/home-assistant/integrations/system_bridge/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        System Bridge
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p><a rel="external nofollow" target="_blank" href="https://system-bridge.timmo.dev">System Bridge</a> 是一个运行在本地计算机上的应用程序，通过其 API/WebSocket 共享系统信息。你还可以向设备发送命令，例如打开 URL 或发送键盘按键。</p>
+<h2>使用场景 <a class="title-link" name="" href="#"></a>
+</h2>
+<ul>
+<li>
+<strong>关注你的计算机</strong>：在仪表盘上查看 CPU、内存、磁盘、GPU、网络和电池使用情况，并在磁盘将满或电池电量不足时收到通知。</li>
+<li>
+<strong>围绕计算机进行自动化</strong>：在计算机锁定时调暗灯光，或对摄像头正在使用做出反应。</li>
+<li>
+<strong>从 Home Assistant 控制计算机</strong>：锁定、睡眠或关闭计算机，关闭其显示器，控制其媒体，或在其上打开 URL。</li>
+<li>
+<strong>向桌面发送通知</strong>：在计算机上显示带按钮和声音的通知，例如有人按门铃时。</li>
+</ul>
+<h2>支持的设备 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>该集成适用于任何运行 <a rel="external nofollow" target="_blank" href="https://system-bridge.timmo.dev">System Bridge</a> 5.28.6 或更高版本的计算机。System Bridge 提供 Linux 和 Windows 安装包。macOS 未获得官方支持，但你可以从源代码构建 System Bridge 以在其上运行。某些功能取决于操作系统；请参阅<a href="#known-limitations">已知限制</a>。</p>
+<h2>前提条件 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<h3>版本 <a class="title-link" name="-3" href="#-3"></a>
+</h3>
+<p>此集成需要 System Bridge 5.28.6 或更高版本。不支持旧版本。</p>
+<h3>密钥或配对码 <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<p>Home Assistant 使用自己的密钥登录 System Bridge。要进行设置，你需要来自计算机的密钥或配对码。在该计算机上打开 System Bridge <a rel="external nofollow" target="_blank" href="https://system-bridge.timmo.dev/using/web-client/">Web 客户端</a>，前往 <strong>Settings</strong> &gt; <strong>Devices</strong>，或在该处运行 <code>system-bridge client key create "Home Assistant"</code>。配对码只能使用一次，有效期为 5 分钟，Home Assistant 会用它换取自己的密钥。</p>
+<p>如果你在引入密钥之前使用 System Bridge 令牌设置了集成，Home Assistant 会在下次连接时用该令牌换取自己的密钥。你无需执行任何操作。</p>
+<h2>配置 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p>要将 System Bridge device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start?domain=system_bridge" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/config_flow_start.svg"></a></p>
+<p>System Bridge 可以被 Home Assistant 自动发现。如果发现了一个实例，
+它将显示为 <strong>已发现</strong>。然后您就可以立即进行设置。</p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span><iconify-icon inline icon="mdi:cursor-hand"></iconify-icon> Manual configuration steps</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<p>如果没有被自动发现，别担心！您可以设置一个
+手动集成条目：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><iconify-icon inline icon="mdi:devices"></iconify-icon> Settings &gt; Devices &amp; services</a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start?domain=system_bridge" class="my" target="_blank"><iconify-icon inline icon="mdi:plus"></iconify-icon> Add Integration</a> 按钮。</p>
+</li>
+<li>
+<p>Search for <strong>System Bridge</strong> and select it.</p>
+</li>
+<li>
+<p>Follow the instructions on screen to complete the setup.</p>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<div class="config-vars basic">
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name">Host</span><a name="host" class="title-link" href="#host"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>运行 System Bridge 的计算机的主机名或 IP 地址。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name">Port</span><a name="port" class="title-link" href="#port"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>System Bridge 监听的端口。默认值为 <code>9170</code>，你可以在计算机上通过 <code>SYSTEM_BRIDGE_PORT</code> 环境变量进行更改。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name">Key or pairing code</span><a name="key-or-pairing-code" class="title-link" href="#key-or-pairing-code"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>来自 System Bridge Web 客户端中 <strong>Settings</strong> &gt; <strong>Devices</strong> 的密钥或配对码。你也可以粘贴配对码附带的链接。重新配对会替换 Home Assistant 的密钥，而不是添加另一个。</p>
+</span></div>
+</div>
+</div>
+</div>
+<p>Home Assistant 会发现网络上运行 System Bridge 的计算机。发现的计算机会显示在 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a> 下，你只需输入密钥或配对码。</p>
+<h2>二进制传感器 <a class="title-link" name="-6" href="#-6"></a>
+</h2>
+<p>此集成提供以下二进制传感器：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC Power</td>
+<td>设备是否使用交流电源</td>
+</tr>
+<tr>
+<td>Battery Is Charging</td>
+<td>电池是否正在充电</td>
+</tr>
+<tr>
+<td>Camera In Use</td>
+<td>摄像头/网络摄像头是否正在使用</td>
+</tr>
+<tr>
+<td>Session lock</td>
+<td>用户会话是已锁定还是已解锁</td>
+</tr>
+<tr>
+<td>Pending Reboot</td>
+<td>是否有待处理的重启</td>
+</tr>
+<tr>
+<td>New Version Available</td>
+<td>是否有新版本可用</td>
+</tr>
+</tbody>
+</table>
+<h2>传感器 <a class="title-link" name="-7" href="#-7"></a>
+</h2>
+<p>此集成提供以下传感器：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battery</td>
+<td>设备的电池电量</td>
+</tr>
+<tr>
+<td>Battery State</td>
+<td>电池的充电状态</td>
+</tr>
+<tr>
+<td>Battery Time Remaining</td>
+<td>电池预计耗尽的时间</td>
+</tr>
+<tr>
+<td>Boot Time</td>
+<td>设备开机时间</td>
+</tr>
+<tr>
+<td>CPU Package Power</td>
+<td>整个 CPU 封装的功耗（瓦）</td>
+</tr>
+<tr>
+<td>CPU Speed</td>
+<td>当前 CPU 速度</td>
+</tr>
+<tr>
+<td>Disk Read Rate</td>
+<td>所有磁盘的总读取速率</td>
+</tr>
+<tr>
+<td>Disk Write Rate</td>
+<td>所有磁盘的总写入速率</td>
+</tr>
+<tr>
+<td>Displays Connected</td>
+<td>已连接的显示器数量</td>
+</tr>
+<tr>
+<td>Display Resolution X</td>
+<td>显示器分辨率（横向）</td>
+</tr>
+<tr>
+<td>Display Resolution Y</td>
+<td>显示器分辨率（纵向）</td>
+</tr>
+<tr>
+<td>Display Refresh Rate</td>
+<td>显示器刷新率</td>
+</tr>
+<tr>
+<td>Filesystem(s)</td>
+<td>每个驱动器号/文件系统挂载点使用的空间</td>
+</tr>
+<tr>
+<td>GPU Memory Free</td>
+<td>GPU 空闲显存（GB）</td>
+</tr>
+<tr>
+<td>GPU Usage %</td>
+<td>GPU 使用率百分比</td>
+</tr>
+<tr>
+<td>Idle Time</td>
+<td>距用户上次键盘或鼠标输入的时间</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>内核的版本信息</td>
+</tr>
+<tr>
+<td>Latest Version</td>
+<td>System Bridge 最新版本</td>
+</tr>
+<tr>
+<td>Load</td>
+<td>系统负载百分比</td>
+</tr>
+<tr>
+<td>Load Average (1 min)</td>
+<td>1 分钟内的平均负载</td>
+</tr>
+<tr>
+<td>Power Usage</td>
+<td>功耗（瓦）（如果可用）</td>
+</tr>
+<tr>
+<td>Memory Free</td>
+<td>空闲内存（RAM）（GB）</td>
+</tr>
+<tr>
+<td>Memory Used</td>
+<td>已用内存（RAM）（GB）</td>
+</tr>
+<tr>
+<td>Memory Usage</td>
+<td>内存（RAM）使用百分比</td>
+</tr>
+<tr>
+<td>Network Download Rate</td>
+<td>System Bridge 报告的设备总下载速率</td>
+</tr>
+<tr>
+<td>Network Upload Rate</td>
+<td>System Bridge 报告的设备总上传速率</td>
+</tr>
+<tr>
+<td>Interface SSID</td>
+<td>无线接口连接的 Wi-Fi 网络</td>
+</tr>
+<tr>
+<td>Interface Signal Strength</td>
+<td>无线接口的 Wi-Fi 信号强度（dBm）</td>
+</tr>
+<tr>
+<td>Operating System</td>
+<td>操作系统的版本信息</td>
+</tr>
+<tr>
+<td>Processes</td>
+<td>显示系统上的进程数量</td>
+</tr>
+<tr>
+<td>Swap Usage</td>
+<td>交换分区使用百分比</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>System Bridge 版本</td>
+</tr>
+</tbody>
+</table>
+<p>以下传感器也可用，但默认未启用：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battery Power</td>
+<td>电池功耗（瓦）</td>
+</tr>
+<tr>
+<td>Battery Voltage</td>
+<td>电池电压（伏）</td>
+</tr>
+<tr>
+<td>CPU Core Power</td>
+<td>每个 CPU 核心的功耗（瓦）</td>
+</tr>
+<tr>
+<td>CPU Temperature</td>
+<td>CPU 的当前温度</td>
+</tr>
+<tr>
+<td>CPU Voltage</td>
+<td>CPU 的当前电压</td>
+</tr>
+<tr>
+<td>Per-disk Read Rate</td>
+<td>每个磁盘的读取速率</td>
+</tr>
+<tr>
+<td>Per-disk Write Rate</td>
+<td>每个磁盘的写入速率</td>
+</tr>
+<tr>
+<td>GPU Core Clock Speed</td>
+<td>GPU 核心时钟速度（MHz）</td>
+</tr>
+<tr>
+<td>GPU Decoder Usage</td>
+<td>GPU 视频解码器使用率百分比</td>
+</tr>
+<tr>
+<td>GPU Encoder Usage</td>
+<td>GPU 视频编码器使用率百分比</td>
+</tr>
+<tr>
+<td>GPU Memory Clock Speed</td>
+<td>GPU 显存时钟速度（MHz）</td>
+</tr>
+<tr>
+<td>GPU Fan Speed</td>
+<td>GPU 风扇转速（RPM）</td>
+</tr>
+<tr>
+<td>GPU Fan Speed Percentage</td>
+<td>GPU 风扇转速百分比</td>
+</tr>
+<tr>
+<td>GPU Memory Total</td>
+<td>GPU 总显存</td>
+</tr>
+<tr>
+<td>GPU Memory Used</td>
+<td>GPU 已用显存（GB）</td>
+</tr>
+<tr>
+<td>GPU Memory Usage</td>
+<td>GPU 显存使用百分比</td>
+</tr>
+<tr>
+<td>GPU Performance State</td>
+<td>GPU 性能状态，例如 <code>P0</code>
+</td>
+</tr>
+<tr>
+<td>GPU Power Limit</td>
+<td>GPU 功耗限制（瓦）</td>
+</tr>
+<tr>
+<td>GPU Power Usage</td>
+<td>GPU 功耗</td>
+</tr>
+<tr>
+<td>GPU Temperature</td>
+<td>GPU 的当前温度</td>
+</tr>
+<tr>
+<td>Interface Download Rate</td>
+<td>每个网络接口的下载速率</td>
+</tr>
+<tr>
+<td>Interface Upload Rate</td>
+<td>每个网络接口的上传速率</td>
+</tr>
+<tr>
+<td>Interface Link Rate</td>
+<td>无线接口的 Wi-Fi 链路速率（Mbps）</td>
+</tr>
+<tr>
+<td>Load CPU</td>
+<td>每个 CPU 核心的负载百分比</td>
+</tr>
+<tr>
+<td>Load Average (5 min)</td>
+<td>5 分钟内的平均负载</td>
+</tr>
+<tr>
+<td>Load Average (15 min)</td>
+<td>15 分钟内的平均负载</td>
+</tr>
+<tr>
+<td>Swap Used</td>
+<td>已用交换分区（GB）</td>
+</tr>
+</tbody>
+</table>
+<p>平均负载传感器仅添加到报告平均负载的设备上。</p>
+<p>按核心划分的 CPU 传感器以核心命名，例如 <code>Load CPU 0</code> 和 <code>CPU core 0 power</code>。在不报告 CPU 功耗的设备上，CPU 功耗传感器显示为未知。</p>
+<p>并非每个 GPU 都会报告每个数值。System Bridge 无法为某个 GPU 读取的 GPU 传感器（例如某些集成显卡上的编码器和解码器使用率）显示为未知。</p>
+<p>网络接口传感器以接口命名，例如 <code>eth0 download rate</code>。下载和上传速率传感器默认显示 Mbit/s，你可以在实体设置中更改单位。回环接口被排除在外，稍后出现的接口（例如 USB 网络适配器）的传感器会在其首次出现时添加。当接口未连接时，Wi-Fi 传感器显示为未知，并且在 macOS 上不可用。</p>
+<p>按磁盘划分的传感器以磁盘命名，例如 <code>/dev/sda1 read rate</code>。它们仅针对报告读取和写入活动的磁盘添加，稍后出现的磁盘（例如 USB 驱动器）会在其首次出现时获得其传感器。</p>
+<p>System Bridge 发现的每块电池，包括连接设备中的电池（例如无线鼠标或耳机），也会获得以其型号命名的电量和状态传感器，例如 <code>PRO X SUPERLIGHT 2c battery</code>。对于已连接的设备，它们是启用的；对于设备自身的电池，默认是禁用的，因为上面的电池传感器已经涵盖了它们。稍后出现的电池（例如耳机被打开）的传感器会在其首次出现时添加。AC Power 二进制传感器仅添加到报告它的设备上，因此台式机不会获得该传感器。</p>
+<h2>显示器控制 <a class="title-link" name="-8" href="#-8"></a>
+</h2>
+<p>每个报告亮度的显示器都会获得一个 <code>Display YOUR_DISPLAY_ID brightness</code> 数字实体，用于将其亮度设置为 0 到 100%。每个报告电源状态的显示器都会获得一个 <code>Display YOUR_DISPLAY_ID power</code> 开关实体，用于打开或关闭它。当显示器处于待机、挂起或关闭状态时，开关显示为关闭。稍后连接的显示器会在其首次报告这些值时获得其实体。不报告这两个值的显示器不会获得这些实体。</p>
+<p>亮度在内置屏幕上通过背光设置，在外接显示器上通过显示数据通道命令接口（DDC/CI）设置。电源通过 DDC/CI 设置。在带有 Hyprland 的 Linux 上，不支持 DDC/CI 的屏幕通过 Hyprland 打开和关闭。</p>
+<h2>电源按钮 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<p>该集成为每个电源命令提供一个按钮：<strong>Sleep</strong>、<strong>Hibernate</strong>、<strong>Restart</strong>、<strong>Shut down</strong>、<strong>Lock</strong> 和 <strong>Log out</strong>。按下其中一个会立即将命令发送到设备，无需确认，因此请为使用它们的任何仪表盘按钮添加确认。如果 System Bridge 为某个命令报告错误，按下按钮会显示该错误。</p>
+<p>这些按钮与 <a href="/home-assistant/actions/system_bridge.power_command/"><code>system_bridge.power_command</code></a> 动作的功能相同，并且更容易添加到仪表盘或自动化中。</p>
+<h2>命令按钮 <a class="title-link" name="-10" href="#-10"></a>
+</h2>
+<p>设备<a rel="external nofollow" target="_blank" href="https://system-bridge.timmo.dev/features/commands/">命令允许列表</a>中的每个命令都会获得一个以其命名的按钮。在 System Bridge 中添加、重命名或删除命令会立即添加、重命名或删除其按钮。</p>
+<p>按下按钮会在设备上运行该命令并等待其完成。如果命令无法运行、以 <code>0</code> 以外的代码退出，或在几秒钟内未完成，按下按钮会显示错误。耗时较长的命令会继续在设备上运行。</p>
+<p>任何能在 Home Assistant 中按下按钮的人都可以运行该命令，因此只将你愿意从 Home Assistant 运行的命令添加到允许列表中。</p>
+<h2>电源控制 <a class="title-link" name="-11" href="#-11"></a>
+</h2>
+<p>在带有 power-profiles-daemon 的 Linux 上，<strong>Power profile</strong> 选择实体会显示当前活动的电源配置文件，例如 <strong>Balanced</strong>、<strong>Performance</strong> 或 <strong>Power saver</strong>，并可切换到其他配置文件。仅列出设备支持的配置文件。</p>
+<p>在 Linux 上，<strong>Keep awake</strong> 开关实体会阻止设备进入空闲状态，因此它不会因空闲而锁定、黑屏或睡眠。将其关闭可让设备再次进入空闲。在 Omarchy 上，这与栏中的保持唤醒开关相同。</p>
+<p>每个实体都会在设备首次报告它时添加，因此不支持电源配置文件或保持唤醒的设备不会获得它们。这些功能需要 System Bridge 5.20.0 或更高版本。</p>
+<h2>媒体播放器 <a class="title-link" name="-12" href="#-12"></a>
+</h2>
+<p>该集成为设备上当前播放的媒体提供一个媒体播放器。它显示 System Bridge 报告的标题、艺术家、专辑、进度和其他详细信息，你可以播放、暂停、停止和跳过曲目。如果 System Bridge 报告媒体的封面图（例如专辑封面），媒体播放器也会显示它。这适用于图像的网址，以及 GIF、JPEG、PNG 或 WebP 格式的图像。</p>
+<p>你还能控制什么取决于操作系统：</p>
+<ul>
+<li>
+<strong>Linux</strong>：使用 System Bridge 5.20.0 或更高版本，当播放器支持时，你还可以快进/快退、设置音量，以及打开或关闭随机播放和循环播放。</li>
+<li>
+<strong>Windows</strong>：随机播放和循环播放会显示，但无法更改。</li>
+<li>
+<strong>macOS</strong>：仅提供播放、暂停和停止。</li>
+</ul>
+<p>当多个应用程序正在播放时，媒体播放器会跟随正在播放的那个，否则跟随第一个已暂停的。使用 System Bridge 5.23.0 或更高版本，其源列表包含它能看到的所有播放器：选择一个以显示和控制该播放器，或选择 <code>Automatic</code> 以恢复跟随正在播放的那个。Home Assistant 重启时，该选择会重置。</p>
+<h3>音频设备 <a class="title-link" name="-13" href="#-13"></a>
+</h3>
+<p><code>Audio</code> 媒体播放器设置系统默认输出的音量并将其静音，因此它代表的是系统音量。当你切换输出时它会跟随默认输出，这使它成为自动化中使用的首选。它的音源列表包含你的输出设备：选择其中一个即可将其设为默认。主媒体播放器上的音量是正在播放的应用自身的音量，而不是系统音量。</p>
+<p>每个音频输出设备（如扬声器或耳机）也会有一个以它命名的媒体播放器，例如 <code>Speakers output</code>，用于设置其音量并将其静音。</p>
+<p>每个音频输入设备（如麦克风）会有一个 <code>Microphone input volume</code> 数字实体，用于将其音量设置为 0 到 100%，以及一个 <code>Microphone input mute</code> 开关实体，用于将其静音。只有当 System Bridge 报告了输入设备的音量或静音状态后，它才会获得这些实体。<code>Audio input</code> 选择实体用于选择默认输入设备。</p>
+<p>之后连接的音频设备（如 USB 耳机）会在首次出现时获得其实体，并在断开连接时变为不可用。</p>
+<p>音频设备需要 System Bridge 5.16.0 或更高版本，且仅支持 Linux 或 Windows。在 Linux 上，还需要支持 JSON 的 <code>pactl</code>（PulseAudio 16 或更高版本），并使用 PulseAudio 或带有 <code>pipewire-pulse</code> 的 PipeWire。</p>
+<h2>媒体源 <a class="title-link" name="-14" href="#-14"></a>
+</h2>
+<p>此集成可作为媒体源，与媒体浏览器集成一起使用。你可以浏览并查看系统中的媒体，并在媒体播放器（如你的网页浏览器和其他受支持的媒体播放器）中播放。</p>
+<h2>更新 <a class="title-link" name="-15" href="#-15"></a>
+</h2>
+<p>该集成提供了一个更新组件，当应用程序有新版本可用时会通知你。</p>
+<h2>通知器 <a class="title-link" name="-16" href="#-16"></a>
+</h2>
+<p><strong>System Bridge</strong> <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 会为每台计算机添加一个 notify <span class="terminology">entity<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>。要发送普通通知，请使用 <code>notify.send_message</code> <span class="terminology">action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span>。有关更多通知选项，请参阅<a href="/home-assistant/actions/system_bridge.send_message/">发送消息</a>。要关闭通知，请参阅<a href="/home-assistant/actions/system_bridge.dismiss_message/">关闭消息</a>。有关在自动化中使用通知器的更多说明，请参阅<a href="/home-assistant/getting-started/automation/">自动化入门页面</a>。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:play-circle-outline"></iconify-icon> <span class="terminology">Action<span class="terminology-tooltip">动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。<a class="terminology-link" href="/home-assistant/docs/automation/action/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">action: notify.send_message
+target:
+  entity_id: notify.my_computer
+data:
+  title: "Reminder"
+  message: "Have you considered frogs?"</code></pre>
+  </div>
+</div>
+<h3>通知事件 <a class="title-link" name="-17" href="#-17"></a>
+</h3>
+<p>使用 System Bridge 5.20.0 或更高版本时，每台计算机都有一个通知 <span class="terminology">event<span class="terminology-tooltip">每当 Home Assistant 中发生某些事情时，就会触发一个事件。例如，当实体的状态发生变化、执行诸如 <code>light.turn_on</code> 之类的动作，或 Home Assistant 启动时，都会触发不同类型的事件。所有实体都会产生状态变化事件。每当实体的状态或属性发生变化时，就会产生一个状态变化事件。事件可用于触发自动化。例如，当某个房间中的灯打开时，你可以触发自动化来打开该房间的扬声器。<a class="terminology-link" href="/home-assistant/docs/configuration/events/"> [Learn more]</a></span></span> <span class="terminology">entity<span class="terminology-tooltip">实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。<a class="terminology-link" href="/home-assistant/docs/configuration/entities_domains/"> [Learn more]</a></span></span>，例如 <code>event.my_computer_notification</code>。当 Home Assistant 发送的通知在计算机上被点击或关闭时会触发该事件；使用 System Bridge 5.27.0 或更高版本时，当 System Bridge 从任何地方发送通知时也会触发。</p>
+<table>
+<thead>
+<tr>
+<th>事件类型</th>
+<th>属性</th>
+<th>时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sent</code></td>
+<td>
+<code>notification_id</code>、<code>title</code>、<code>message</code>、<code>buttons</code>
+</td>
+<td>System Bridge 发送了一条通知，来自 Home Assistant 或其他应用。<code>buttons</code> 列出了每个按钮的 <code>id</code> 和 <code>label</code>。</td>
+</tr>
+<tr>
+<td><code>clicked</code></td>
+<td>
+<code>notification_id</code>、<code>action</code>
+</td>
+<td>通知或其某个按钮被点击。<code>action</code> 是按钮的 <code>id</code>，如果是通知本身则为 <code>default</code>。</td>
+</tr>
+<tr>
+<td><code>closed</code></td>
+<td>
+<code>notification_id</code>、<code>reason</code>
+</td>
+<td>通知在没有点击的情况下关闭。<code>reason</code> 为 <code>expired</code>、<code>dismissed</code> 或 <code>closed</code>。</td>
+</tr>
+</tbody>
+</table>
+<p><code>notification_id</code> 对于关于同一条通知的所有事件都是相同的，并且与 <code>system_bridge.send_message</code> 返回的 <code>id</code> 匹配，因此你可以跟踪一条通知从 <code>sent</code> 到被点击或关闭的全过程。Linux 会报告点击和关闭，Windows 仅报告点击，macOS 两者都不报告。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">triggers:
+  - trigger: state
+    entity_id: event.my_computer_notification
+    not_from: unavailable
+conditions:
+  - condition: state
+    entity_id: event.my_computer_notification
+    attribute: event_type
+    state: clicked
+  - condition: template
+    value_template: "{{ trigger.to_state.attributes.action == 'unlock' }}"
+actions:
+  - action: lock.unlock
+    target:
+      entity_id: lock.front_door</code></pre>
+  </div>
+</div>
+<h2>动作列表 <a class="title-link" name="-18" href="#-18"></a>
+</h2>
+<p>System Bridge <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 提供以下动作。下方每个链接都会打开一个专门的页面，其中包含示例、参数以及分步的 UI 操作指南。</p>
+<ul>
+<li>
+<p><a href="/home-assistant/actions/system_bridge.dismiss_message/">关闭消息</a>（<code>system_bridge.dismiss_message</code>）
+关闭发送到 System Bridge 计算机的通知。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/system_bridge.get_process_by_id/">按 ID 获取进程</a>（<code>system_bridge.get_process_by_id</code>，返回数据）
+按进程 ID 从 System Bridge 服务器获取正在运行的进程。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/system_bridge.get_processes_by_name/">按名称获取进程</a>（<code>system_bridge.get_processes_by_name</code>，返回数据）
+从 System Bridge 服务器获取名称匹配的运行进程。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/system_bridge.open_path/">打开路径</a>（<code>system_bridge.open_path</code>，可返回数据）
+使用默认应用程序打开 System Bridge 服务器上的文件。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/system_bridge.open_url/">打开 URL</a>（<code>system_bridge.open_url</code>，可返回数据）
+使用默认应用程序在 System Bridge 服务器上打开 URL。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/system_bridge.power_command/">电源命令</a>（<code>system_bridge.power_command</code>，可返回数据）
+向 System Bridge 服务器发送电源命令。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/system_bridge.send_keypress/">发送键盘按键</a>（<code>system_bridge.send_keypress</code>，可返回数据）
+向 System Bridge 服务器发送键盘按键。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/system_bridge.send_message/">发送消息</a>（<code>system_bridge.send_message</code>）
+向运行 System Bridge 的计算机发送通知。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/system_bridge.send_text/">发送键盘文本</a>（<code>system_bridge.send_text</code>，可返回数据）
+发送文本，让 System Bridge 服务器进行输入。</p>
+</li>
+</ul>
+<p>有关所有集成中全部动作的概览，请参阅<a href="/home-assistant/actions/">动作参考</a>。</p>
+<h2>数据更新 <a class="title-link" name="-19" href="#-19"></a>
+</h2>
+<p>System Bridge 通过 WebSocket 连接在数据变化时将其发送到 Home Assistant。如果 30 秒内没有数据到达，Home Assistant 会检查连接是否仍然打开，如果没有则重新连接。</p>
+<p>使用 System Bridge 5.24.0 及更高版本时，计算机会在进入睡眠或关机之前告知 Home Assistant，因此其实体会立即变为不可用。Home Assistant 会在计算机不可用时记录一次日志，并在其恢复时再记录一次。</p>
+<p>当无法连接到计算机时，Home Assistant 会在 30 秒后尝试重新连接，之后每次失败后的等待时间翻倍，最长为 2 分钟。一旦重新连接，实体会再次更新。</p>
+<h2>已知限制 <a class="title-link" name="-20" href="#-20"></a>
+</h2>
+<ul>
+<li>macOS 上不支持显示亮度控制和电源控制。</li>
+<li>显示器可以报告其亮度或电源状态，但不支持对其进行更改。在这种情况下，动作会失败并显示来自 System Bridge 的错误消息。</li>
+<li>某些显示器在关闭时会停止响应 DDC/CI，因此无法从 Home Assistant 重新打开它们。</li>
+</ul>
+<h2>System Bridge 自动化示例 <a class="title-link" name="system-bridge-" href="#system-bridge-"></a>
+</h2>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。</p>
+  </div>
+</div>
+<h3>自动化：离开家时锁定计算机 <a class="title-link" name="-21" href="#-21"></a>
+</h3>
+<p>此自动化会在所有人都离开家时锁定计算机。将 <code>button.my_computer_lock</code> 替换为你计算机的 <strong>Lock</strong> 按钮。</p>
+<ul>
+<li>
+<strong>触发器</strong>：区域占用已清空
+<ul>
+<li>
+<strong>区域</strong>：Home（<code>zone.home</code>）</li>
+</ul>
+</li>
+<li>
+<strong>动作</strong>：按下按钮
+<ul>
+<li>
+<strong>目标</strong>：计算机锁定（<code>button.my_computer_lock</code>）</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>离开家时锁定计算机的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">alias: "Lock the computer when leaving home"
+triggers:
+  - trigger: zone.occupancy_cleared
+    options:
+      zone: zone.home
+actions:
+  - action: button.press
+    target:
+      entity_id: button.my_computer_lock</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h3>自动化：磁盘快满时通知 <a class="title-link" name="-22" href="#-22"></a>
+</h3>
+<p>此自动化会在计算机上的磁盘使用率超过 90% 时向你的手机发送通知。将 <code>sensor.my_computer_c_space_used</code> 替换为该磁盘的已用空间传感器。</p>
+<ul>
+<li>
+<strong>触发器</strong>：数值状态超过阈值
+<ul>
+<li>
+<strong>实体</strong>：C: 盘已用空间（<code>sensor.my_computer_c_space_used</code>）</li>
+<li>
+<strong>高于</strong>：<code>90</code>
+</li>
+</ul>
+</li>
+<li>
+<strong>动作</strong>：发送通知消息
+<ul>
+<li>
+<strong>目标</strong>：我的手机（<code>notify.my_phone</code>）</li>
+<li>
+<strong>标题</strong>：<code>Disk nearly full</code>
+</li>
+<li>
+<strong>消息</strong>：你计算机上的 C: 盘使用率已超过 90%。</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>磁盘快满时发送通知的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_1">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">alias: "Computer disk nearly full"
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.my_computer_c_space_used
+    above: 90
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_phone
+    data:
+      title: "Disk nearly full"
+      message: "The C: drive on your computer is more than 90% full."</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h3>自动化：门铃响时在计算机上显示通知 <a class="title-link" name="-23" href="#-23"></a>
+</h3>
+<p>此自动化会在有人按门铃时在计算机上显示通知。将 <code>event.front_door_doorbell</code> 替换为你门铃的事件实体，将 <code>notify.my_computer</code> 替换为你计算机的 notify 实体。</p>
+<ul>
+<li>
+<strong>触发器</strong>：门铃已响
+<ul>
+<li>
+<strong>目标</strong>：前门门铃（<code>event.front_door_doorbell</code>）</li>
+</ul>
+</li>
+<li>
+<strong>动作</strong>：发送通知消息
+<ul>
+<li>
+<strong>目标</strong>：我的计算机（<code>notify.my_computer</code>）</li>
+<li>
+<strong>标题</strong>：<code>Doorbell</code>
+</li>
+<li>
+<strong>消息</strong>：有人在门口。</li>
+</ul>
+</li>
+</ul>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>门铃响时在计算机上显示通知的 YAML 示例</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_2">
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:robot-happy"></iconify-icon> <span class="terminology">Automation<span class="terminology-tooltip">Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。<a class="terminology-link" href="/home-assistant/docs/automation/"> [Learn more]</a></span></span></span>
+    <pre class="language-yaml"><code class="language-yaml">alias: "Doorbell notification on the computer"
+triggers:
+  - trigger: doorbell.rang
+    target:
+      entity_id: event.front_door_doorbell
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_computer
+    data:
+      title: "Doorbell"
+      message: "Someone is at the door."</code></pre>
+  </div>
+</div>
+</div>
+  </details>
+</div>
+<h2>故障排除 <a class="title-link" name="-24" href="#-24"></a>
+</h2>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>无法连接到 System Bridge</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_3">
+<h3>症状：设置无法连接，或计算机的实体一直不可用 <a class="title-link" name="-25" href="#-25"></a>
+</h3>
+<h4>描述 <a class="title-link" name="-26" href="#-26"></a>
+</h4>
+<p>Home Assistant 无法连接到你输入的主机和端口上的 System Bridge。计算机在睡眠或关机时其实体也会不可用。这是正常现象，一旦计算机恢复，实体会再次更新。</p>
+<h4>解决方法 <a class="title-link" name="-27" href="#-27"></a>
+</h4>
+<ol>
+<li>检查 System Bridge 是否正在计算机上运行，例如打开其<a rel="external nofollow" target="_blank" href="https://system-bridge.timmo.dev/using/web-client/">网页客户端</a>。</li>
+<li>检查主机和端口。从网络上的另一台设备，在浏览器中打开 <code>http://YOUR_COMPUTER:9170</code>（如果你更改了端口，请使用你的端口）。如果 System Bridge 网页客户端能够加载，说明该设备可以连接到计算机。</li>
+<li>检查计算机的防火墙以及 Home Assistant 与计算机之间的任何路由，确保允许在 System Bridge 端口上的传入连接。</li>
+<li>如果计算机通过 DHCP 获取 IP 地址，请为其分配固定地址，或使用其主机名。要更改已添加计算机的主机或端口，请前往 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a>，选择 <strong>System Bridge</strong>，然后在该计算机条目上选择 <strong>Reconfigure</strong>。Home Assistant 发现的计算机其地址会自动更新。</li>
+</ol>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>身份验证失败</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_4">
+<h3>症状：Home Assistant 要求你重新进行身份验证 <a class="title-link" name="home-assistant-" href="#home-assistant-"></a>
+</h3>
+<h4>描述 <a class="title-link" name="-28" href="#-28"></a>
+</h4>
+<p>System Bridge 不再接受 Home Assistant 的密钥，例如在网页客户端的 <strong>Settings</strong> &gt; <strong>Devices</strong> 下删除了密钥之后，或重新安装 System Bridge 之后。</p>
+<h4>解决方法 <a class="title-link" name="-29" href="#-29"></a>
+</h4>
+<p>在 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a> 下，在通知上选择 <strong>Reconfigure</strong>，然后输入新的密钥或配对码。</p>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>需要升级 System Bridge</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_5">
+<h3>症状：修复问题显示”需要升级 System Bridge” <a class="title-link" name="-system-bridge" href="#-system-bridge"></a>
+</h3>
+<h4>描述 <a class="title-link" name="-30" href="#-30"></a>
+</h4>
+<p>计算机运行的 System Bridge 版本低于 5.28.6。在 System Bridge 更新之前，Home Assistant 不会设置该集成。</p>
+<h4>解决方法 <a class="title-link" name="-31" href="#-31"></a>
+</h4>
+<p>在计算机上更新 System Bridge。Home Assistant 会持续重试，并在更新完成后设置该集成。</p>
+</div>
+  </details>
+</div>
+<h2>移除集成 <a class="title-link" name="-32" href="#-32"></a>
+</h2>
+<p>此集成遵循标准的集成移除流程。移除它不会更改你计算机上的 System Bridge。如果也要停止 System Bridge，请在计算机上将其卸载。</p>
+<h3>从 Home Assistant 中移除集成实例 <a class="title-link" name="-home-assistant-" href="#-home-assistant-"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/system_bridge.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Fsystem_bridge%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20system_bridge" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+system_bridge%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/system_bridge//logo.png' srcset='https://brands.home-assistant.io/_/system_bridge/logo@2x.png 2x' /><a href='https://my.home-assistant.io/redirect/config_flow_start?domain=system_bridge' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/config_flow_start.svg' /></a></div>
+
+  <div class='section'>System Bridge  device 于 Home Assistant 2021.6 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          549</a> 个活跃安装使用。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:upload-network-outline'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Local Push。</a>
+    </div>
+  <div class='section'>
+    <a href='/home-assistant/docs/quality_scale/#-bronze'>🥉 铜牌质量</a><br /></div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/system_bridge" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+system_bridge%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+system_bridge%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+        
+        
+
+          
+          <div class="section">
+            我们非常感谢以下目前维护此集成的贡献者：<br />
+          </div>
+          <div class="section"><a rel="external nofollow" href="https://github.com/timmo001" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/timmo001?size=96" alt="@timmo001"/> @timmo001</a><br /></div>
+        
+    
+  </div>
+</section>
+
+
+<section id="category-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> 分类</h2>
+        <p class="integration-categories-intro">System Bridge 列在以下分类下：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/integrations/category/computers_network/'>
+              <iconify-icon icon='mdi:server-network'></iconify-icon>
+              <span>Computers & network</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/computers_network/monitoring/'>
+                  <iconify-icon icon='mdi:monitor-dashboard'></iconify-icon>
+                  <span>Monitoring</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section><section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接性</h2>
+        <p class="integration-categories-intro">System Bridge 通过以下方式连接：</p>
+        <ul class="integration-categories">
+          <li>
+            <iconify-icon icon='mdi:lan'></iconify-icon>
+            <span>Local network</span>
+          </li>
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF">使用场景</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%94%AF%E6%8C%81%E7%9A%84%E8%AE%BE%E5%A4%87">支持的设备</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6">前提条件</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%89%88%E6%9C%AC">版本</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%AF%86%E9%92%A5%E6%88%96%E9%85%8D%E5%AF%B9%E7%A0%81">密钥或配对码</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BC%A0%E6%84%9F%E5%99%A8">二进制传感器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%98%BE%E7%A4%BA%E5%99%A8%E6%8E%A7%E5%88%B6">显示器控制</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E6%BA%90%E6%8C%89%E9%92%AE">电源按钮</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%91%BD%E4%BB%A4%E6%8C%89%E9%92%AE">命令按钮</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E6%BA%90%E6%8E%A7%E5%88%B6">电源控制</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%92%AD%E6%94%BE%E5%99%A8">媒体播放器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%9F%B3%E9%A2%91%E8%AE%BE%E5%A4%87">音频设备</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%BA%90">媒体源</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9B%B4%E6%96%B0">更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%80%9A%E7%9F%A5%E5%99%A8">通知器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E9%80%9A%E7%9F%A5%E4%BA%8B%E4%BB%B6">通知事件</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0">数据更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6">已知限制</a></li>
+<li class="toc-entry toc-h2"><a href="#system-bridge-%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A4%BA%E4%BE%8B">System Bridge 自动化示例</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A6%BB%E5%BC%80%E5%AE%B6%E6%97%B6%E9%94%81%E5%AE%9A%E8%AE%A1%E7%AE%97%E6%9C%BA">自动化：离开家时锁定计算机</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A3%81%E7%9B%98%E5%BF%AB%E6%BB%A1%E6%97%B6%E9%80%9A%E7%9F%A5">自动化：磁盘快满时通知</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E9%97%A8%E9%93%83%E5%93%8D%E6%97%B6%E5%9C%A8%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%B8%8A%E6%98%BE%E7%A4%BA%E9%80%9A%E7%9F%A5">自动化：门铃响时在计算机上显示通知</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%97%87%E7%8A%B6%E8%AE%BE%E7%BD%AE%E6%97%A0%E6%B3%95%E8%BF%9E%E6%8E%A5%E6%88%96%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%9A%84%E5%AE%9E%E4%BD%93%E4%B8%80%E7%9B%B4%E4%B8%8D%E5%8F%AF%E7%94%A8">症状：设置无法连接，或计算机的实体一直不可用</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%97%87%E7%8A%B6home-assistant-%E8%A6%81%E6%B1%82%E4%BD%A0%E9%87%8D%E6%96%B0%E8%BF%9B%E8%A1%8C%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81">症状：Home Assistant 要求你重新进行身份验证</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%97%87%E7%8A%B6%E4%BF%AE%E5%A4%8D%E9%97%AE%E9%A2%98%E6%98%BE%E7%A4%BA%E9%9C%80%E8%A6%81%E5%8D%87%E7%BA%A7-system-bridge">症状：修复问题显示”需要升级 System Bridge”</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

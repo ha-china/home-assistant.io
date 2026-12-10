@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Internet-of-Things | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/internet-of-things/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[IKEA Trådfri：物联网的正确做法]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2017/04/17/ikea-tradfri-internet-of-things-done-right/"/>
+    <updated>2017-04-17T08:04:05+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2017/04/17/ikea-tradfri-internet-of-things-done-right</id>
+    <content type="html"><![CDATA[上个月，IKEA 发布了名为 [Trådfri][tradfri] 的全新家居自动化产品线。它包括白色灯泡、调光遥控器、色温遥控器和运动传感器。经过近两周的研究，我们得出结论：这将是与 Home Assistant 配合使用的完美硬件。以下是我们分析的要点：
+
+ - **开箱即用。** 只需购买已经配对好的灯具和遥控器即可开始使用。只有当你想为灯光设置基于时间的规则，或想用手机作为遥控器时，才需要购买网关。
+ - **仅本地运行的集线器。** 没有收集你生活数据的云端，即使 IKEA 停止支持，它也会继续工作。
+ - **基于开放标准。** 设备之间使用 Zigbee，与网关通信则使用 CoAP/dTLS。这意味着你不会被单一供应商锁定。你可以将它与 Philips Hue 灯泡以及其他兼容供应商的产品配对。
+ - **价格实惠。** 灯具单买 12 美元起，与遥控器捆绑购买 20 美元起（美国价格）。
+ - **实用的设计。** 网关内置空间可以隐藏多余的线缆，遥控器附带可挂在墙上的磁性支架。
+ - **能够订阅变更（本地推送）。** 自动化可以通过订阅网关的变更，即时响应设备状态的变化。
+ - **在 Home Assistant 0.43 中完整集成（计划于 4 月 22 日发布）。** 我们的社区构建了一个独立的库 [pytradfri]，我们在 Home Assistant 中使用它。Home Assistant 会自动发现你网络中的网关，并引导用户完成设置。
+ - **缺点：尚未与其他系统集成。** 有传言称 Homekit 支持将于 10 月推出，我预计 Google Home 和 Amazon Echo 最终也会添加支持。在此之前，可以使用 Home Assistant 将它们连接起来。
+ - **半缺点：无法远程控制灯光。** 由于它仅支持本地运行，除非通过第三方集成，否则你将无法远程控制灯光。
+
+点击"阅读更多"可查看完整分析。
+
+_（注：我们与 IKEA 没有任何关联，也不从销售中获得佣金。我们只是他们新产品线的忠实粉丝！）_
+
+<!--more-->
+## 开箱即用
+
+IKEA Trådfri 专注于基础：打造开箱即用的产品。他们销售各种调光套装，每套都包含一个灯具和一个已配对用于控制该灯具的遥控器。把灯泡装进灯座，把电池滑入遥控器，然后……它就能用了。无需购买网关、下载应用或用手机进行设置。甚至，你连互联网都不需要就能开始使用！
+
+只有当你想用手机作为遥控器或设置家居自动化时，才需要购买网关。
+
+## 仅在本地工作
+
+网关仅在本地工作。它只在同步时间和检查固件更新时才会连接互联网。出于多种原因，这一点非常棒。
+
+**隐私与安全。** 除了你自己，没有人能访问你家的状态。而且在你家中，你与网关之间的通信是加密的。
+
+**可靠性与速度。** 所有通信始终在本地进行。即使你的互联网中断，你仍然可以控制灯光，自动化也仍会运行。即使 IKEA 决定停止支持，它也会继续工作。
+
+查看 [Matthew Garrett 的这篇博客文章][mjg59]，了解对网关安全性的更深入分析。他的结论是：
+
+<blockquote>
+  总体而言：就设计而言，这是我研究过的最安全的物联网风格设备之一。我没有详细检查 COAP 协议栈以确定它是否存在可利用的漏洞，但它的攻击面在保留功能的前提下已经尽可能小了。令我印象深刻。
+</blockquote>
+
+## 基于开放标准
+
+IKEA Trådfri 设备使用开放标准 Zigbee 进行通信。网关既支持 Zigbee，也连接到你的网络，提供基于开放标准 CoAP 的 API。API 通信通过开放标准 DTLS 进行安全保护。
+
+由于它基于 Zigbee，你不必一辈子只买 IKEA 的设备。例如，Philips Hue 灯泡可以与 IKEA 网关顺利配对。
+
+请注意，有报告称反过来——将 IKEA 灯泡配对到 Philips Hue 网桥——目前还不可行。根据 [Philips Hue 支持的一篇帖子][hue-support]，IKEA 正在解决这个问题：
+
+<blockquote>
+  我们已经分析了新推出的 IKEA 智能照明产品与 Philips Hue 网桥之间不互操作的问题。发现的问题之一是，IKEA 灯泡报告的 ProfileID 对应的是 Zigbee Home Automation（ZHA）配置文件，而不是 Zigbee Light Link（ZLL）配置文件。由于 IKEA 灯泡的行为并未完全符合 ZLL 标准，因此被 Hue 网桥拒绝。IKEA 已知悉此事，并告知我们他们打算让 IKEA 智能照明灯泡与 Philips Hue 网桥协同工作。
+</blockquote>
+
+## 价格实惠
+
+仅支持调光的 IKEA 白色灯泡 12 美元起。如果你想要一个能控制色温以实现不同白色色调（放松、清爽、专注等）的白色灯泡，则需要花费 18 美元。这些价格略低于竞争对手。目前在 Amazon 上，最便宜的仅调光白色灯泡价格为 15 美元。
+
+然而，真正让这套系统与众不同的是各种便宜的遥控器和运动传感器。花费 20 到 27 美元，你就能得到一个灯具和一个遥控器。而 Amazon 上独立的 Zigbee 遥控器目前 21 美元起！
+
+遥控器是[家居自动化中非常重要的一个方面][perfect]。灯泡必须始终通电才能工作，因此你需要 Zigbee 开关和遥控器来控制灯光。它们如此便宜，将极大地促进普及。
+
+<p class='img'>
+<img src='/home-assistant/images/blog/2017-04-tradfri/prices.png' />
+各种调光套装的价格。
+</p>
+
+## 实用的设计
+
+灯具和网关都采用简约设计，能轻松融入你的家中。他们还悄悄加入了一些出色且实用的设计。你可以滑下网关的外盖并将其打开。里面是一个容纳电子元件的小盒子，但主要空间是空的，这样你就可以把网关多余的网络线和 USB 线卷起来藏在里面！
+
+<p class='img'>
+<img src='/home-assistant/images/blog/2017-04-tradfri/gateway.jpg' />
+不需要的线缆可以藏在网关里。
+</p>
+
+另一个不错的功能是，遥控器附带一个可安装在墙上的磁性支架。
+
+## 能够订阅变更（本地推送）
+
+这是一个让我非常兴奋的功能。通过能够订阅 Zigbee 网络中的变更，Home Assistant 可以即时收到变更通知，并在必要时触发自动化。
+
+这意味着你可以打开一盏灯的电源，并立即在 Home Assistant 中看到它亮起。
+
+[（了解更多关于物联网设备广播变更的不同方式）][classification]
+
+## 在 Home Assistant 0.43 中完整集成（计划于 4 月 22 日发布）
+
+Home Assistant 会自动发现你网络中的网关，并引导用户完成设置。
+
+IKEA Trådfri 发布后，我们的社区在 [Patrik] 的带领下迅速组织起来，并开始[在我们的论坛中][forums]分析各个方面。我很高兴地宣布，最终成果是一个用于控制网关的独立 Python 库 [pytradfri]。这意味着从我们的下一个版本 Home Assistant 0.43 开始，我们将自动发现你的网关并集成你所有的灯具。
+
+我们集成的初始版本还不会从网关流式传输事件。我们仍在研究 API 的这一部分。
+
+<p class='img'>
+<img src='/home-assistant/images/blog/2017-04-tradfri/discovery.png' />
+自动发现后，Home Assistant 会要求用户完成与网关的配对。
+</p>
+
+## 缺点：目前集成不多
+
+目前最大的缺点是，由于这套系统非常新，可用的集成还不多。有[传言][rumors]称 Homekit 计划在 10 月推出。鉴于 API 的构建方式，我预计 Google Home 和 Amazon Echo（Alexa）最终也会宣布集成。
+
+由于 Home Assistant 已经与它集成，你可以使用 Home Assistant 来桥接这些系统。对于 Homekit，可以使用 [Homebridge] 配合 [Home Assistant 插件][hb-hass]。要与 Google Home 和 Amazon Echo 集成，可以使用[模拟 Hue 组件][emulated_hue]。对于 Google Home，你还可以使用 [API.ai 集成][apiai]，而 Amazon Echo 也可以与 [Haaska] 配合使用。
+
+## 半缺点：无法远程控制灯光
+
+由于该系统仅支持本地运行，你将无法远程控制灯光。与之前的缺点一样，你可以使用 Home Assistant 让你的系统可以远程访问。
+
+之所以将其归类为半缺点，是因为除了炫耀之外，实际使用场景非常少见。不过它确实是[很好的营销素材][great marketing material]。
+
+## 结论
+
+凭借 Trådfri，IKEA 成功推出了一套价格实惠且安全的家居自动化系统，在功能或设计上都没有妥协。虽然还存在一些缺点，但我预计这些问题将来会得到解决。
+
+就目前而言，这将是与 Home Assistant 配合使用的完美硬件：本地化、价格实惠、安全。而且锦上添花的是，本地推送能让我们立即了解变更。
+
+[tradfri]: http://www.ikea.com/us/en/catalog/categories/departments/lighting/36812/
+[mjg59]: http://mjg59.dreamwidth.org/47803.html
+[hue-support]: https://developers.meethue.com/content/philips-hue-and-ikea-tr%C3%A5dfri#comment-2686
+[perfect]: /blog/2016/01/19/perfect-home-automation/#you-should-not-have-to-adapt-to-technology
+[Patrik]: https://github.com/ggravlingen
+[forums]: https://community.home-assistant.io/t/ikea-tradfri-gateway-zigbee/14788
+[pytradfri]: https://github.com/ggravlingen/pytradfri
+[rumors]: https://github.com/bwssytems/ha-bridge/issues/570#issuecomment-293505087
+[Homebridge]: https://github.com/nfarina/homebridge
+[hb-hass]: https://github.com/home-assistant/homebridge-homeassistant
+[emulated_hue]: /integrations/emulated_hue/
+[apiai]: /integrations/dialogflow
+[Haaska]: https://github.com/auchter/haaska
+[great marketing material]: https://i2.wp.com/blog.smartthings.com/wp-content/uploads/2014/06/summer-vacay-683x405-blog.png?fit=683%2C405&ssl=1
+[classification]: /blog/2016/02/12/classifying-the-internet-of-things/
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[你的中枢应该本地化且开放]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/04/05/your-hub-should-be-local-and-open/"/>
+    <updated>2016-04-05T21:11:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/04/05/your-hub-should-be-local-and-open</id>
+    <content type="html"><![CDATA[今天消息传开了，Google 将[关停 Revolv 中枢][medium-revolv]。而这里的关停并不是指他们停止销售或停止支持这些中枢——不，他们是向每个中枢发送一个更新，把你完全正常的家庭自动化中枢变成一块无用的塑料。Google 认为这似乎是个好主意，这让我感到震惊。如果说有什么该做的，他们本应走 ninjasphere 的路线：将其全部开放，让人们决定他们_自己_中枢的命运。
+
+我[之前][perfect-cloud]说过，但我要再重复一遍：
+
+<blockquote>
+云端应该被视为智能家居的延伸，而不是用来运行它。
+</blockquote>
+
+当你的网络中断，或者卖给你中枢的公司倒闭时，你的中枢不应受到影响。它应该在本地运行，这样即使供应商倒闭或决定杀掉它很久之后，它也能继续工作。最好你的中枢还应该是开放的，这样在供应商不再关心之后，社区可以接管开发。
+
+除非你能承受这里或那里损失一个产品，否则在购买来自不太成熟公司的依赖云端的 IoT 产品时要谨慎。它们破产或被收购并关停的可能性很高。然而这说起来容易做起来难，因为 [Gartner] 预测到 2017 年，50% 的 IoT 解决方案将源自成立不到三年的初创公司。
+
+[medium-revolv]: https://medium.com/@arlogilbert/the-time-that-tony-fadell-sold-me-a-container-of-hummus-cb0941c762c1#.rmppks86a
+[perfect-cloud]: /blog/2016/01/19/perfect-home-automation/#your-system-should-run-at-home-not-in-the-cloud
+[Gartner]: http://www.gartner.com/newsroom/id/2869521
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[物联网的分类]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/"/>
+    <updated>2016-02-12T22:31:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/02/12/classifying-the-internet-of-things</id>
+    <content type="html"><![CDATA[家庭自动化的核心是了解正在发生的事情。我们越快得知状态变化，就能越好地为用户服务。如果你希望到家时灯自动打开，而系统只在你已经打开门并手动（！！）打开灯之后才得知你到家了，那可就没什么用了。
+
+每个智能设备都由"普通"设备和使其"智能"的部分组成：即连接性。设备的连接部分可以由控制、状态或两者共同构成。
+
+状态描述设备当前正在做什么。例如，一盏灯可以处于打开状态，颜色为红色，亮度为中等。
+
+控制是指通过 API 发送命令来控制智能设备。这些命令的范围可以从配置设备的工作方式，到模拟用户与设备的交互方式。媒体播放器可以允许跳到下一曲目，传感器可以允许配置其灵敏度或轮询间隔。
+
+Home Assistant 的 API 被设计得尽可能方便。然而，网络的强度取决于其最薄弱的环节。在我们的例子中，这些薄弱环节就是集成（integration）。以控制一盏不报告状态的灯为例。在发送命令后，Home Assistant 能报告的唯一状态就是假定状态：如果命令生效，我们预期灯的状态是什么。
+
+我们希望用户获得最好的家庭自动化体验，而这首先要确保他们拥有与 Home Assistant 配合良好的设备。这就是为什么我们将开始对集成应用以下分类：
+
+<a name='classifiers'>
+<table>
+  <tr>
+    <th colspan='2'>分类</th>
+    <th>描述</th>
+  </tr>
+  <tr>
+    <td><iconify-icon icon="mdi:circle-half-full"></iconify-icon></td>
+    <td style='white-space: nowrap;'>假定状态</td>
+    <td>
+      我们无法获取设备的状态。我们最多只能根据上一条命令来假定其状态。
+    </td>
+  </tr>
+
+  <tr>
+    <td><iconify-icon icon="mdi:cloud-upload"></iconify-icon></td>
+    <td>云端轮询</td>
+    <td>
+      该设备的集成通过云端进行，需要有效的互联网连接。轮询状态意味着更新可能会稍后才会被注意到。
+    </td>
+  </tr>
+
+  <tr>
+    <td><iconify-icon icon="mdi:cloud-download"></iconify-icon></td>
+    <td>云端推送</td>
+    <td>
+      该设备的集成通过云端进行，需要有效的互联网连接。一旦有新状态可用，Home Assistant 就会收到通知。
+    </td>
+  </tr>
+
+  <tr>
+    <td><iconify-icon icon="mdi:download-network-outline"></iconify-icon></td>
+    <td>本地轮询</td>
+    <td>
+      提供与设备的直接通信。轮询状态意味着更新可能会稍后才会被注意到。
+    </td>
+  </tr>
+
+  <tr>
+    <td><iconify-icon icon="mdi:upload-network-outline"></iconify-icon></td>
+    <td>本地推送</td>
+    <td>
+      提供与设备的直接通信。一旦有新状态可用，Home Assistant 就会收到通知。
+    </td>
+  </tr>
+</table>
+
+关于我们如何得出这些分类的背景介绍，可以在正文之后阅读。
+<!--more-->
+
+## 状态
+
+状态如何传递可以分为 5 类。它们并不互斥——设备状态可以同时通过云端和本地连接获得。
+
+### 无可用状态
+这些设备不具备使其状态可用的能力。它们只允许被控制。例如，带有红外遥控器的设备，如电视和空调。你可以按下遥控器上的打开按钮，但只能假定你的命令已被接收并成功执行。设备可能没有通电，或者有什么东西挡住了红外接收器。
+
+家庭自动化将不得不基于命令被正确接收的假设来处理这类设备：使用乐观更新。这意味着在发送命令后，它会更新设备的状态，就像命令已被成功接收一样。
+
+优点：
+
+ - 无
+
+缺点：
+
+ - 如果命令未被正确接收，或者设备在家庭自动化系统之外以任何其他方式被控制，家庭自动化将假定错误的状态。
+
+### 轮询云端
+这些设备只会将其状态报告给它们自己的云端后端。云端后端允许读取状态，但不会在新状态到达时发出通知。这要求家庭自动化频繁检查状态是否已更新。
+
+优点：
+
+ - 无论在家还是外出，都能控制设备。
+ - 云端拥有更多计算能力，可以挖掘设备数据，为用户提出优化建议。
+
+缺点：
+
+ - 如果互联网中断或公司停止支持，它就无法工作。
+ - 你不再能控制谁有权访问你的数据。
+
+### 云端推送新状态
+上一节的所有内容都适用于这一类。除此之外，云端现在会在新状态到达时通知家庭自动化。这意味着云端一知道，家庭自动化就知道了。
+
+优点：
+
+ - 新状态一旦在云端可用即被知晓。
+
+### 轮询本地设备
+这些设备会提供可在本地访问的 API。家庭自动化将不得不频繁检查状态是否已更新。
+
+优点：
+
+ - 不依赖互联网。
+
+缺点：
+
+ - 要能被轮询，设备需要始终在线，这要求设备连接到电源。
+
+### 本地设备推送新状态
+最好的中的最好。这些设备在进入新状态时会发出通知。这些设备通常使用家庭自动化协议将其消息传递给集线器（hub），由集线器完成管理和通知订阅者的繁重工作。
+
+优点：
+
+ - 新状态近乎即时送达。
+ - 通过在状态更新之间进入深度睡眠，可以获得较长的电池续航。
+
+缺点：
+
+ - 如果它不同时支持轮询，家庭自动化在启动后将无法得知状态，直到状态发生变化。
+ - 如果使用深度睡眠和 Wi-Fi，唤醒时会有延迟，因为连接 WiFi 并获取 IP 需要时间。
+
+
+## 控制
+
+与状态一样，控制设备也可以通过云端和/或本地连接进行。但控制中更重要的部分是知道你的命令是否成功，以及设备的新状态。
+
+### 无可用控制
+这些设备无法被控制。它们只提供状态。
+
+### 发送命令后轮询状态
+这些设备需要在发送命令后轮询状态，以确认命令是否成功。
+
+优点：
+
+ - 命令发出后很快就能知道状态。
+
+缺点：
+
+ - 状态更新可能需要时间。我们多久轮询一次，等待多久才认为命令失败？此外，状态也可能因其他因素而改变。很难确定更新后的状态是否由我们的命令导致。
+
+### 设备推送状态更新
+这些设备不会因命令而返回新状态，而是立即推送一个新状态。这种方法的缺点是，我们必须假定在命令发出后一定时间内收到的状态更新与该命令相关。
+
+### 命令返回新状态
+最好的中的最好。这些设备会在执行命令后以新状态作为对命令的应答。
+
+## Home Assistant 的分类
+Home Assistant 试图通过其 API 提供尽可能好的体验。与 Home Assistant 交互有多种方式，但所有方式都是本地的。
+
+ - 状态轮询可通过 REST API 获得
+ - 有一个流式 API，一旦新状态到达就会推送给订阅者。这就是前端能够始终保持同步的方式。
+ - 在 Home Assistant 上调用服务时，会返回服务执行期间发生变化的所有状态。遗憾的是，这并不总是包括那些推送新状态的设备的新状态，因为它们可能在服务完成后才到达。
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[完美的家庭自动化]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/01/19/perfect-home-automation/"/>
+    <updated>2016-01-19T08:20:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/01/19/perfect-home-automation</id>
+    <content type="html"><![CDATA[人们经常问我对于 Home Assistant 的愿景。在能够描述我想把 Home Assistant 带向何方之前，我应该先谈谈在我理想的世界里，家庭自动化应该是什么样子。这将是本文的主题。我不会聚焦于协议、网络或特定的中枢设备。那些都只是实现细节。相反，本文将聚焦于最重要的东西：用户与其住宅之间的交互。
+
+### 你不应该被迫去适应技术。
+
+人们刚开始使用家庭自动化时，首先体验到的总是家居控制：能够用手机或电脑以全新的方式控制设备。他们相信未来已来，他们的应用将成为生活中万物的遥控器。他们只关注自己得到了什么，而不关注自己失去了什么。你装了一些灯泡，结果突然之间你就不能再使用墙壁开关了。你晚上回到家，不得不掏出手机、打开应用、等它连上，最后才能把灯打开。而开灯本来只需要按一下开关而已。
+
+是的，你可以通过存在检测来解决这个问题。可万一你的手机没电了呢？你就又得回到开关上。
+
+如果你发现使用这些新的家居设备很麻烦，那么家庭自动化技术对你的承诺就已经落空了。你的灯应该既能通过房间入口处的开关（或按钮）工作，也能通过存在检测工作。说实话，除了炫耀之外，几乎没有什么正当的使用场景需要你用手机来控制灯。
+<!--more-->
+
+### 你并不是家庭自动化的唯一使用者。
+
+人们往往会忘记，自己并不是家里唯一的人。作为自己房子的开发者，你对各种可能性充满热情，也愿意忽略其中的缺陷。但很有可能，你家里的其他成员有着不同的爱好，只想安安静静地过自己的日子。
+
+这意味着你所自动化的一切都必须完美无瑕地运行。如果你成功做到在 90% 的情况下对某种刺激做出响应，那么在剩下 10% 的时间里，你获得的体验就会差得不成比例。符合这一模式的常见自动化场景是：当你在客厅开始看一部电影或剧集时，把灯光调暗。只有所有人都在一起看时，它才管用。
+
+### 限制误报和漏报的影响。
+
+对于每一个自动化，你都必须思考：如果它不工作，会有什么影响？家庭自动化由许多不同厂商的许多不同系统组成，它们说着许多不同的协议：出问题是必然的。你要确保它们在失败时影响有限。理想情况下，设备应该降级回到智能家居出现之前的体验。飞利浦 Hue 灯泡如果通过普通开关开/关，或者未连接到中枢设备，就会表现得像一只标准的白光灯泡。如果你的系统出故障时情况变得更糟，你的用户就会造反。以 Nest 温控器为例，它[在一月初出现了一个缺陷][nest-bug]，导致它停止为房屋供暖，真是糟糕！
+
+[nest-bug]: http://www.nytimes.com/2016/01/14/fashion/nest-thermostat-glitch-battery-dies-software-freeze.html
+
+### 完美的应用就是没有应用。
+
+家庭自动化应该融入你现有的工作方式，而不是取代它。对于大多数设备而言，控制它们最快捷的方式莫过于你今天已经在用的方式。大多数时候，最好的应用就是没有应用。唯一可能更便捷、且对你家中各个年龄段的访客都可用的界面是语音界面。业界也意识到了这一点，一些主要玩家正在聚焦语音交互。以 Apple 为例：控制你的 HomeKit 设备的唯一方式就是用 Siri。Amazon 则更进一步，推出了 Amazon Echo，为客厅提供了一个始终在聆听的联网音箱/麦克风。我预计 2016 年会有更多公司加入这一领域。
+
+语音界面也并非完美。你发出命令的速度很慢，因为你必须等待回应。此外还存在命令可发现性、口音识别以及语音处理依赖云端的问题。我相信除第一个之外，其他问题最终都会得到解决。
+
+然而这并不意味着应用没有一席之地，它们绝对有。它们非常适合在你外出时查看家中情况、浏览房屋的状态变化，或者在孩子来访时把灯光弄得花里胡哨。
+
+### 你的系统应该在家里运行，而不是在云端。
+
+云是个神奇的东西。在世界某个地方，有计算机在收集你的房子产生的数据，用你的自动化规则来检验它们，并在需要时发回命令。云会接收更新并随时间不断自我改进，从而能更好地为你服务。直到它不再如此。你的家可能会因许多原因失去与云的连接。互联网可能中断，一次更新可能出错，或者运行云的服务器崩溃了。
+
+当这种情况发生时，你的房子应该能够继续运转。云应该被视为智能家居的延伸，而不是智能家居的运行者。这样你就能避免像 Amazon AWS 宕机、[Amazon Echo 停止工作][echo-crash]时那样的尴尬局面。
+
+[echo-crash]: http://www.zdnet.com/article/the-night-alexa-lost-her-mind/
+
+**好的家庭自动化从不惹人烦，但在它不工作时却会让人想念。**
+
+*感谢 Chris LaRose 提供的反馈和意见。*
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[家居控制、自动化与智能家居]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2014/12/26/home-control-home-automation-and-the-smart-home/"/>
+    <updated>2014-12-26T18:23:13+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2014/12/26/home-control-home-automation-and-the-smart-home</id>
+    <content type="html"><![CDATA[过去一年里，互联网上关于家居自动化的讨论非常热烈。各种术语层出不穷，比如物联网、家居自动化和智能家居。
+本文将尝试解释它们之间的关系。
+
+首先要介绍的是**物联网**（Internet of Things，IoT）。它指的是新一代设备，这些设备不仅可以由人类通过按钮或遥控器控制，还能提供与其他设备和应用程序通信的接口。例如，一台支持物联网的咖啡机可以接收制作不同种类咖啡的指令，并能够播报其水箱中剩余的水量。
+
+目前还没有一个被广泛采用的智能设备通信开放标准。这导致许多设备无法相互通信。即使它们可以通信，大多数设备也并非为管理其他设备而设计。为了解决这个问题，我们需要一个能够与所有这些联网设备通信并对其进行管理的设备。这个设备被称为**集线器**（hub）。
+
+作为最低要求，集线器必须跟踪每个设备的状态，并应尽可能控制它们。例如，它必须知道哪些灯是开着的或关着的，并提供控制这些灯的方式。对于传感器，它只需知道其数值即可。具备这些功能的集线器可以提供**家居控制**。
+
+<p class='img'>
+  <a href='/home-assistant/images/screenshots/nexus_7_dashboard.png'>
+    <img alt='Hub dashboard example'
+         src='/home-assistant/images/screenshots/nexus_7_dashboard.png' />
+  </a>
+  集线器仪表盘示例。显示 2 个人、4 盏灯以及太阳的状态。
+</p>
+<!--more-->
+比家居控制更进一步的是，让用户设置触发器，根据家居控制层中的信息发送命令。例如，当有人到家时打开灯。具备这些功能的集线器就能实现**家居自动化**。
+
+目前市场上的大多数集线器都在不同程度上提供了这类功能，但可用性各异。一些支持物联网的设备也提供此功能，但只能控制自身，且通常仅限于基于位置和时间的事件。
+
+最后一个类别，目前仍相当遥远，那就是**智能家居**。它是一个自学习、自适应的系统，能够决定哪些事件应该影响其他设备。
+
+智能家居实际运行的一个例子是：它观察到当 A 回家时，客厅和厨房的灯会打开；而当 B 回家时，客厅和书房的灯会打开。下次 A 或 B 回家时，智能家居无需用户进行任何配置，就会自动打开其偏好的灯。
+
+如今对未来景象的一个预览是 [Nest 恒温器](https://nest.com/)。这款恒温器足够智能，能够学习你的作息安排，并相应地自行调节温度。
+
+以上所有内容构成了以下家居自动化概览。
+
+<p class='img'>
+  <a href='/home-assistant/images/architecture/home_automation_landscape.png'>
+    <img alt='Home Automation landscape'
+         src='/home-assistant/images/architecture/home_automation_landscape.png' />
+  </a>
+  家居自动化领域概览。
+</p>
+
+### 挑战
+
+你可能会想，这一切看起来相当简单，为什么我还没有拥有自己的智能家居呢？如今有几个挑战阻碍我们迈向未来。
+
+#### 更多支持物联网的设备
+
+目前市面上的物联网产品大多是灯、开关或人体存在检测。这还不足以让你的家变得非常智能。我们需要电视、冰箱、烤箱等更多设备加入进来，以增加我们可以控制的设备数量。
+
+#### 更多数据
+
+大多数第一代物联网设备只暴露控制它所需的信息。我们需要能够跟踪与每个设备的所有交互，让智能家居学习设备交互如何影响其他事物。例如，我们需要能够跟踪制作了多少杯咖啡，或者冰箱被打开的频率。这将增加信息流，并开启一大堆全新的可能性。例如，当咖啡快用完时，智能家居可以自动订购新咖啡。
+
+#### 易于使用、值得信赖的开放软件
+
+为了提高普及率，我们需要人们信任他们的智能家居系统。要说服人们升级所有设备，并将与每个设备的所有交互数据上传到云端，将非常困难。这些数据可能暴露他们的整个生活，包括所有坏习惯。因此，这样的系统应该简单且开源，让人们能够验证在家中产生的数据留在家里。
+
+另一个推动普及的重要因素是，软件应该易于普通用户设置和使用。许多人还没有涉足家居自动化，就是因为他们害怕配置它。
+
+Home Assistant 正在努力成为这样的软件。它还没有完全达到目标，但正在努力。设备发现和用于配置家居自动化的用户界面是我们希望在 2015 年解决的问题，同时不牺牲任何模块化或易用性。
+
+新年快乐！
+]]></content>
+  </entry>
+  
+</feed>

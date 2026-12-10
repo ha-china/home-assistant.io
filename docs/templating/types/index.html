@@ -1,0 +1,1312 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>类型与类型转换 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="了解模板中的数据类型以及如何在它们之间进行转换。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/docs/templating/types/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="类型与类型转换">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/docs/templating/types/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="了解模板中的数据类型以及如何在它们之间进行转换。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="类型与类型转换">
+<meta name="twitter:description" content="了解模板中的数据类型以及如何在它们之间进行转换。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "类型与类型转换",
+  "description": "了解模板中的数据类型以及如何在它们之间进行转换。",
+  "url": "https://www.home-assistant.io/docs/templating/types/",
+  "inLanguage": "en",
+  "articleSection": "Templating",
+  "about": {
+      "@type": "SoftwareApplication",
+      "name": "Home Assistant",
+      "applicationCategory": "HomeAutomationApplication"
+    },
+  "publisher": {
+      "@type": "Organization",
+      "name": "Home Assistant",
+      "url": "https://www.home-assistant.io/"
+    }
+}
+</script>
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a class="active" href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BD%A0%E4%BC%9A%E9%81%87%E5%88%B0%E7%9A%84%E5%90%84%E7%A7%8D%E7%B1%BB%E5%9E%8B">你会遇到的各种类型</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E7%B1%BB%E5%9E%8B%E5%BE%88%E9%87%8D%E8%A6%81">为什么类型很重要</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%AF%8F%E4%B8%AA%E7%8A%B6%E6%80%81%E9%83%BD%E6%98%AF%E6%96%87%E6%9C%AC">每个状态都是文本</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%9C%A8%E7%B1%BB%E5%9E%8B%E4%B9%8B%E9%97%B4%E8%BD%AC%E6%8D%A2">在类型之间转换</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8F%AF%E8%BF%AD%E4%BB%A3%E5%AF%B9%E8%B1%A1%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%83%8F%E5%88%97%E8%A1%A8%E4%BD%86%E4%B8%8D%E6%98%AF%E5%88%97%E8%A1%A8">可迭代对象看起来像列表，但不是列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8E%E5%88%97%E8%A1%A8%E5%92%8C%E5%AD%97%E5%85%B8%E4%B8%AD%E8%8E%B7%E5%8F%96%E5%85%83%E7%B4%A0">从列表和字典中获取元素</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E%E5%88%97%E8%A1%A8%E4%B8%AD%E8%8E%B7%E5%8F%96">从列表中获取</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E%E5%AD%97%E5%85%B8%E4%B8%AD%E8%8E%B7%E5%8F%96">从字典中获取</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%A3%80%E6%9F%A5%E4%BD%A0%E6%8B%A5%E6%9C%89%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88%E7%B1%BB%E5%9E%8B">检查你拥有的是什么类型</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E6%B5%8B%E8%AF%95%E6%9D%A5%E6%B5%8B%E8%AF%95%E7%B1%BB%E5%9E%8B">使用测试来测试类型</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%88%91%E7%9A%84%E6%A8%A1%E6%9D%BF%E8%BF%94%E5%9B%9E%E4%BB%80%E4%B9%88%E7%B1%BB%E5%9E%8B">我的模板返回什么类型？</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%B8%E8%A7%81%E7%9A%84%E7%B1%BB%E5%9E%8B%E9%94%99%E8%AF%AF">常见的类型错误</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%90%8E%E7%BB%AD%E6%AD%A5%E9%AA%A4">后续步骤</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/docs/">Documentation</a>
+          
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/docs/templating/">Templating</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Documentation",
+            "item": "https://www.hasscn.top/home-assistant/docs/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Templating",
+            "item": "https://www.hasscn.top/home-assistant/docs/templating/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "类型与类型转换",
+            "item": "https://www.hasscn.top/home-assistant/docs/templating/types/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        类型与类型转换
+      
+    </h1>
+  </header>
+  
+  
+  <p>模板会处理多种类型的值：文本、数字、列表以及其他一些类型。每一种都称为一个<strong>类型</strong>，了解你手上的值是什么类型很重要，因为大多数操作只适用于特定类型。在文本上做数学运算，或者对可迭代对象（iterable）进行计数，在转换之前都会给你带来意想不到的结果。</p>
+<p>本页将介绍你会遇到的各种类型、它们之间如何交互，以及何时需要在它们之间进行转换。</p>
+<h2>你会遇到的各种类型 <a class="title-link" name="" href="#"></a>
+</h2>
+<ul>
+<li>
+<strong>文本</strong>（<code>str</code> 或 <code>string</code>）：一段文本，用单引号或双引号书写。Home Assistant 中每个实体的状态都以文本形式存储。</li>
+<li>
+<strong>整数</strong>（<code>int</code> 或 <code>integer</code>）：不带小数点的整数。例如：<code>0</code>、<code>42</code>、<code>-7</code>。</li>
+<li>
+<strong>浮点数</strong>（<code>float</code>）：带小数点的数字。例如：<code>3.14</code>、<code>-0.5</code>、<code>22.0</code>。</li>
+<li>
+<strong>布尔值</strong>（<code>bool</code> 或 <code>boolean</code>）：<code>True</code> 或 <code>False</code>。用于回答是或否的问题。</li>
+<li>
+<strong>None</strong>（<code>NoneType</code> 或 <code>None</code>）：值的缺失。当某个东西不存在时返回。</li>
+<li>
+<strong>列表</strong>（List）：一组有序的值，用方括号书写。例如：<code>[1, 2, 3]</code> 或 <code>['kitchen', 'bedroom']</code>。也称为数组（array）或序列（sequence）。</li>
+<li>
+<strong>字典</strong>（<code>dict</code>）：一组键/值对，用花括号书写。例如：<code>{'temp': 22, 'humidity': 54}</code>。也称为映射（map 或 mapping）。</li>
+<li>
+<strong>可迭代对象</strong>（Iterable）：可以<strong>一次性</strong>遍历的值序列。也称为生成器（generator）。像 <a href="/home-assistant/template-functions/map/"><code>map</code></a>、<a href="/home-assistant/template-functions/select/"><code>select</code></a> 和 <a href="/home-assistant/template-functions/selectattr/"><code>selectattr</code></a> 这样的过滤器会返回可迭代对象。在将其转换为列表之前，你无法对它们计数、索引或使用两次。详细内容见<a href="#iterables-look-like-lists-but-are-not">下文</a>。</li>
+<li>
+<strong>日期时间</strong>（Datetime）：带有日期、时间和时区的某一时刻。由 <code>now()</code> 和状态上的 <code>last_changed</code> 属性返回。</li>
+</ul>
+<h2>为什么类型很重要 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>大多数函数和运算符只适用于特定类型。以下是一些例子：</p>
+<ul>
+<li>数学运算符（<code>+</code>、<code>-</code>、<code>*</code>、<code>/</code>）需要<strong>数字</strong>。对文本使用它们会失败。</li>
+<li>
+<code>| count</code> 或 <code>| length</code> 需要<strong>列表</strong>或类似的可计数对象。它不能用于可迭代对象。</li>
+<li>使用 <code>&lt;</code>、<code>&gt;</code> 对数字进行比较是正确的，但对文本则是按字母顺序比较（<code>'6' &gt; '10'</code> 为 <code>True</code>，因为 <code>'6'</code> 排在 <code>'1'</code> 之后）。</li>
+<li>
+<code>in</code> 运算符可用于列表、文本和字典，但对每种类型的行为都不同。</li>
+</ul>
+<p>当模板产生意外结果时，通常首先要检查的就是所涉及值的类型。</p>
+<h2>每个状态都是文本 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>这是 Home Assistant 模板中最重要的类型事实：<strong>每个实体状态都以文本形式存储</strong>。即使传感器看起来报告的是数字，<code>states('sensor.temperature')</code> 返回的也是文本 <code>'22.5'</code>，而不是数字 <code>22.5</code>。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{{ states('sensor.temperature') | typeof }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>str</code></pre>
+  </div>
+</div>
+<p>这就是为什么你在模板示例中到处都能看到 <code>| float(0)</code> 或 <code>| int(0)</code>。在进行数学运算、数值比较或求平均值之前，你必须先把它们转换为数字。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{# This looks like math but is text concatenation #}
+{{ states('sensor.a') + states('sensor.b') }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>22.518.5</code></pre>
+  </div>
+</div>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{# This does real math #}
+{{ states('sensor.a') | float(0) + states('sensor.b') | float(0) }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>41.0</code></pre>
+  </div>
+</div>
+<h2>在类型之间转换 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>每种类型都有一个对应的过滤器（和函数）来将值转换为该类型：</p>
+<ul>
+<li>
+<a href="/home-assistant/template-functions/float/"><code>| float(default)</code></a>：转换为小数。如果值无法转换，则使用默认值。</li>
+<li>
+<a href="/home-assistant/template-functions/int/"><code>| int(default)</code></a>：转换为整数。小数部分会被舍弃。</li>
+<li>
+<a href="/home-assistant/template-functions/string/"><code>| string</code></a>：将任何内容转换为文本。</li>
+<li>
+<a href="/home-assistant/template-functions/bool/"><code>| bool(default)</code></a>：转换为 <code>True</code> 或 <code>False</code>。</li>
+<li>
+<a href="/home-assistant/template-functions/list/"><code>| list</code></a>：将可迭代对象具体化为列表。</li>
+</ul>
+<p><a href="/home-assistant/template-functions/float/"><code>float</code></a>、<a href="/home-assistant/template-functions/int/"><code>int</code></a> 和 <a href="/home-assistant/template-functions/bool/"><code>bool</code></a> 的 <code>default</code> 参数是转换失败时使用的后备值（例如，报告 <code>unavailable</code> 的传感器）。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{{ "3.14" | float(0) }}
+{{ "seven" | float(0) }}
+{{ "42" | int(0) }}
+{{ 3.7 | int }}
+{{ 1 | string }}
+{{ "yes" | bool }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>3.14
+0.0
+42
+3
+1
+True</code></pre>
+  </div>
+</div>
+<p>**经验法则：**每当你读取一个状态并需要对其进行数学运算时，请加上 <code>| float(0)</code> 或 <code>| int(0)</code> 并提供合理的后备值。</p>
+<h2>可迭代对象看起来像列表，但不是列表 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>有些过滤器返回的是可迭代对象而不是列表。可迭代对象是一种惰性序列。当你遍历它时，它会一次给你一个值，但它不是列表。你无法对它计数、索引或使用两次。</p>
+<p>Home Assistant 中返回可迭代对象的过滤器有：</p>
+<ul>
+<li><a href="/home-assistant/template-functions/map/"><code>map</code></a></li>
+<li><a href="/home-assistant/template-functions/select/"><code>select</code></a></li>
+<li><a href="/home-assistant/template-functions/reject/"><code>reject</code></a></li>
+<li><a href="/home-assistant/template-functions/selectattr/"><code>selectattr</code></a></li>
+<li><a href="/home-assistant/template-functions/rejectattr/"><code>rejectattr</code></a></li>
+</ul>
+<p>如果你尝试直接对可迭代对象计数，会得到一个错误：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{# This fails #}
+{{ states.light | selectattr('state', 'eq', 'on') | count }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>Error: object of type 'generator' has no len()</code></pre>
+  </div>
+</div>
+<p>解决方法是先加上 <code>| list</code>，将可迭代对象转换为列表：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{# This works #}
+{{ states.light | selectattr('state', 'eq', 'on') | list | count }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>3</code></pre>
+  </div>
+</div>
+<p>你会在 Home Assistant 模板中到处看到过滤器链末尾的 <code>| list</code>。它不是可有可无的装饰，而是让结果可计数、可排序、可复用的关键步骤。一个好习惯：如果你要将 <a href="/home-assistant/template-functions/map/"><code>map</code></a>、<a href="/home-assistant/template-functions/select/"><code>select</code></a>、<a href="/home-assistant/template-functions/reject/"><code>reject</code></a>、<a href="/home-assistant/template-functions/selectattr/"><code>selectattr</code></a> 或 <a href="/home-assistant/template-functions/rejectattr/"><code>rejectattr</code></a> 的结果输入到任何需要列表的地方，请加上 <code>| list</code>。</p>
+<h2>从列表和字典中获取元素 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p>集合提供了多种方式来访问其中的元素。</p>
+<h3>从列表中获取 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<p>使用 <a href="/home-assistant/template-functions/first/"><code>first</code></a> 和 <a href="/home-assistant/template-functions/last/"><code>last</code></a> 过滤器获取首尾元素，或使用带索引的方括号访问特定位置。索引从 <code>0</code> 开始，负数从末尾开始计数。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{% set rooms = ['kitchen', 'bedroom', 'garage'] %}
+First:    {{ rooms | first }}
+Last:     {{ rooms | last }}
+Index 0:  {{ rooms[0] }}
+Index 1:  {{ rooms[1] }}
+Index -1: {{ rooms[-1] }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>First:    kitchen
+Last:     garage
+Index 0:  kitchen
+Index 1:  bedroom
+Index -1: garage</code></pre>
+  </div>
+</div>
+<h3>从字典中获取 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<p>字典支持两种读取值的方式：方括号表示法（<code>data['key']</code>）和点表示法（<code>data.key</code>）。两者通常都可以使用。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{% set data = {'temp': 22.5, 'humidity': 54} %}
+Bracket: {{ data['temp'] }}
+Dot:     {{ data.temp }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>Bracket: 22.5
+Dot:     22.5</code></pre>
+  </div>
+</div>
+<p>**当键名可能与字典方法冲突时，请使用方括号表示法。**如果某个键名为 <code>values</code>、<code>keys</code>、<code>items</code>、<code>get</code> 或任何其他内置字典方法，点表示法会返回该方法而不是你的值。这在处理 API 响应时很常见。</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{% set response = {'status': 'ok', 'values': [1, 2, 3]} %}
+{{ response['values'] }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>[1, 2, 3]</code></pre>
+  </div>
+</div>
+<p>拿不准时，就使用方括号表示法。它总是优先查找字典中的值。</p>
+<h2>检查你拥有的是什么类型 <a class="title-link" name="-8" href="#-8"></a>
+</h2>
+<p>当你不确定某个值是什么类型时，可以使用 <a href="/home-assistant/template-functions/typeof/"><code>typeof</code></a> 来检查它：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{{ 42 | typeof }}
+{{ 3.14 | typeof }}
+{{ "hello" | typeof }}
+{{ [1, 2, 3] | typeof }}
+{{ {"a": 1} | typeof }}
+{{ None | typeof }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>int
+float
+str
+list
+dict
+NoneType</code></pre>
+  </div>
+</div>
+<p>你得到的名称是 Python 类型名称：<code>str</code> 表示文本，<code>int</code> 表示整数，<code>float</code> 表示小数，<code>bool</code> 表示布尔值，<code>list</code>、<code>dict</code>、<code>NoneType</code> 表示 <code>None</code>。</p>
+<h2>使用测试来测试类型 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<p>测试（test）让你可以在 <a href="/home-assistant/docs/templating/loops-and-conditions/#conditions-with-if"><code>if</code> 条件</a>中检查类型，而无需调用 <a href="/home-assistant/template-functions/typeof/"><code>typeof</code></a>：</p>
+<div class="template-example">
+  <div class="template-example-input">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:code-braces"></iconify-icon> <span class="terminology">Template<span class="terminology-tooltip">模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。<a class="terminology-link" href="/home-assistant/docs/automation/trigger-data/"> [Learn more]</a></span></span></span>
+    <pre class="language-template"><code class="language-template">{{ 42 is number }}
+{{ "hello" is string }}
+{{ [1, 2, 3] is iterable }}
+{{ {"a": 1} is mapping }}
+{{ None is none }}
+{{ [1, 2, 3] is list }}
+{{ "hello" is iterable }}
+{{ "hello" is list }}</code></pre>
+  </div>
+  <div class="template-example-arrow"><svg viewbox="0 0 16 16"><path d="M8 3v7.5M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+  <div class="template-example-output">
+    <span class="template-example-label"><iconify-icon inline icon="mdi:arrow-collapse-right"></iconify-icon> Result</span>
+    <pre><code>True
+True
+True
+True
+True
+True
+True
+False</code></pre>
+  </div>
+</div>
+<p><code>iterable</code> 测试对任何可以遍历的内容都为真，包括文本、列表和字典。要检查是否为列表，请使用 <code>list</code> 测试。要检查是否为集合（set）或元组（tuple），请使用 <code>set</code> 或 <code>tuple</code> 测试。</p>
+<p>有用的类型测试：<code>number</code>、<a href="/home-assistant/template-functions/string/"><code>string</code></a>、<code>boolean</code>、<code>integer</code>、<a href="/home-assistant/template-functions/float/"><code>float</code></a>、<code>list</code>、<code>set</code>、<code>tuple</code>、<a href="/home-assistant/template-functions/iterable/"><code>iterable</code></a>、<a href="/home-assistant/template-functions/mapping/"><code>mapping</code></a>、<a href="/home-assistant/template-functions/none/"><code>none</code></a>、<a href="/home-assistant/template-functions/defined/"><code>defined</code></a>。完整列表请参阅参考文档中的<a href="/home-assistant/template-functions/#comparison">比较</a>类别。</p>
+<h2>我的模板返回什么类型？ <a class="title-link" name="-10" href="#-10"></a>
+</h2>
+<p>在模板内部，每个值都有自己的类型。然而，模板的最终结果最初是文本。在大多数情况下，在 Home Assistant 使用结果之前，它会去除开头和结尾的空格和换行符，并将结果转换为它看起来像的类型：</p>
+<ul>
+<li>整数（如 <code>42</code>）会变成整数。带小数点的数字（如 <code>22.5</code>）会变成浮点数。</li>
+<li>
+<code>True</code> 和 <code>False</code> 会变成布尔值，<code>None</code> 会变成 <code>None</code>。</li>
+<li>列表、字典、集合或元组（如 <code>[1, 2, 3]</code> 或 <code>{'temp': 22}</code>）会变成相应的类型。</li>
+<li>其他所有内容都保持为文本。</li>
+</ul>
+<p>有些结果看起来像数字或布尔值，但保持为文本：</p>
+<ul>
+<li>带前导零的数字，例如像 <code>01234</code> 这样的邮政编码</li>
+<li>科学计数法表示的数字，例如 <code>1e5</code>
+</li>
+<li>小写的 <code>true</code>、<code>false</code> 和 <code>none</code>
+</li>
+</ul>
+<p>数字之间带逗号的文本（如 <code>22, 54</code>）不会保持为文本。它会变成一个元组，例如 <code>(22, 54)</code>。</p>
+<p>这就是为什么返回传感器状态的模板可以显示为数字，即使该状态在模板内部是文本。在模板编辑器中，<strong>结果类型</strong>（Result type）会显示此转换后的类型。要检查模板内部某个值的类型，请使用 <a href="#checking-what-type-you-have"><code>typeof</code></a>。</p>
+<h2>常见的类型错误 <a class="title-link" name="-11" href="#-11"></a>
+</h2>
+<ul>
+<li>
+<strong>在没有 <code>| float(0)</code> 的情况下对传感器状态进行数学运算</strong>。请务必先转换。</li>
+<li>
+<strong>将文本与数字进行比较</strong>。<code>states('sensor.temp') &lt; 20</code> 是在将文本与数字进行比较。请务必先使用 <code>| float(0)</code>。</li>
+<li>
+<strong>对文本使用 <code>&lt;</code> 或 <code>&gt;</code></strong>。文本是按字母顺序比较的，对于数字来说这很少是你想要的结果。</li>
+<li>
+<strong>在 <a href="/home-assistant/template-functions/map/"><code>map</code></a>、<a href="/home-assistant/template-functions/select/"><code>select</code></a>、<a href="/home-assistant/template-functions/reject/"><code>reject</code></a>、<a href="/home-assistant/template-functions/selectattr/"><code>selectattr</code></a>、<a href="/home-assistant/template-functions/rejectattr/"><code>rejectattr</code></a> 之后忘记 <code>| list</code></strong>。结果是可迭代对象而不是列表，因此 <code>| count</code> 和 <code>| length</code> 会失败。</li>
+<li>
+<strong>期望 <code>None</code> 或 <code>unknown</code> 是数字</strong>。两者都会破坏数学运算。请使用后备值。</li>
+</ul>
+<h2>后续步骤 <a class="title-link" name="-12" href="#-12"></a>
+</h2>
+<ul>
+<li>有关实际调试，请参阅<a href="/home-assistant/docs/templating/debugging/">调试模板</a>。</li>
+<li>有关处理状态的更多信息，请参阅<a href="/home-assistant/docs/templating/states/">处理状态</a>。</li>
+<li>有关使用这些转换的示例，请参阅<a href="/home-assistant/docs/templating/patterns/">常见模板模式</a>。</li>
+</ul>
+
+
+  
+
+<div class="text related-topics">
+  <h2>相关主题<a class="title-link" href="#related-topics" name="related-topics"></a>
+</h2>
+  <ul>
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/float/" class="topic">
+        `float` 过滤器
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/int/" class="topic">
+        `int` 过滤器
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/list/" class="topic">
+        `list` 过滤器
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/template-functions/typeof/" class="topic">
+        `typeof` 函数
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/docs/templating/debugging/" class="topic">
+        调试模板
+      </a>
+    </li>
+    </ul>
+</div>
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_docs/templating/types.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fdocs%2Ftemplating%2Ftypes%2F&amp;version=2026.12.1&amp;labels=current" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?utf8=%E2%9C%93&amp;q=%22%2Fdocs%2Ftemplating%2Ftypes%2F%22&amp;in=body" target="_blank" title="查看本页面已有的反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看已有反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+  <ul>
+    <li><a  href='/home-assistant/docs/templating/introduction/'>简介 </a></li>
+    <li><a  href='/home-assistant/docs/templating/where-to-use/'>在哪里使用模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/syntax/'>模板语法 </a></li>
+    <li><a  href='/home-assistant/docs/templating/loops-and-conditions/'>循环和条件 </a></li>
+    <li><a  href='/home-assistant/docs/templating/yaml/'>YAML 中的模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/states/'>使用状态 </a></li>
+    <li><a class='active' href='/home-assistant/docs/templating/types/'>类型和转换 </a></li>
+    <li><a  href='/home-assistant/docs/templating/dates-and-times/'>日期和时间 </a></li>
+    <li><a  href='/home-assistant/docs/templating/python-methods/'>Python 方法 </a></li>
+    <li><a  href='/home-assistant/docs/templating/patterns/'>常见模式 </a></li>
+    <li><a  href='/home-assistant/docs/templating/limited-templates/'>受限模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/debugging/'>调试模板 </a></li>
+    <li><a  href='/home-assistant/docs/templating/errors/'>模板错误故障排除 </a></li>
+    <li><a  href='/home-assistant/docs/templating/custom-templates/'>自定义模板和宏 </a></li>
+    <li><a  href='/home-assistant/docs/templating/tutorial-battery-alerts/'>教程：低电量警报 </a></li>
+    <li><a  href='/home-assistant/docs/templating/tutorial-average-temperature/'>教程：平均温度 </a></li>
+    <li><a  href='/home-assistant/template-functions/'>模板函数参考 </a></li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E4%BD%A0%E4%BC%9A%E9%81%87%E5%88%B0%E7%9A%84%E5%90%84%E7%A7%8D%E7%B1%BB%E5%9E%8B">你会遇到的各种类型</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E7%B1%BB%E5%9E%8B%E5%BE%88%E9%87%8D%E8%A6%81">为什么类型很重要</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%AF%8F%E4%B8%AA%E7%8A%B6%E6%80%81%E9%83%BD%E6%98%AF%E6%96%87%E6%9C%AC">每个状态都是文本</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%9C%A8%E7%B1%BB%E5%9E%8B%E4%B9%8B%E9%97%B4%E8%BD%AC%E6%8D%A2">在类型之间转换</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8F%AF%E8%BF%AD%E4%BB%A3%E5%AF%B9%E8%B1%A1%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%83%8F%E5%88%97%E8%A1%A8%E4%BD%86%E4%B8%8D%E6%98%AF%E5%88%97%E8%A1%A8">可迭代对象看起来像列表，但不是列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%8E%E5%88%97%E8%A1%A8%E5%92%8C%E5%AD%97%E5%85%B8%E4%B8%AD%E8%8E%B7%E5%8F%96%E5%85%83%E7%B4%A0">从列表和字典中获取元素</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E%E5%88%97%E8%A1%A8%E4%B8%AD%E8%8E%B7%E5%8F%96">从列表中获取</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E%E5%AD%97%E5%85%B8%E4%B8%AD%E8%8E%B7%E5%8F%96">从字典中获取</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%A3%80%E6%9F%A5%E4%BD%A0%E6%8B%A5%E6%9C%89%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88%E7%B1%BB%E5%9E%8B">检查你拥有的是什么类型</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E6%B5%8B%E8%AF%95%E6%9D%A5%E6%B5%8B%E8%AF%95%E7%B1%BB%E5%9E%8B">使用测试来测试类型</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%88%91%E7%9A%84%E6%A8%A1%E6%9D%BF%E8%BF%94%E5%9B%9E%E4%BB%80%E4%B9%88%E7%B1%BB%E5%9E%8B">我的模板返回什么类型？</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%B8%E8%A7%81%E7%9A%84%E7%B1%BB%E5%9E%8B%E9%94%99%E8%AF%AF">常见的类型错误</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%90%8E%E7%BB%AD%E6%AD%A5%E9%AA%A4">后续步骤</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

@@ -1,0 +1,2112 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Google Nest - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="如何将 Nest 集成到 Home Assistant 的说明。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/nest/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Google Nest">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/nest/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="如何将 Nest 集成到 Home Assistant 的说明。">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fnest%2F">
+
+
+
+<meta property="og:image:installs" content="3.7%">
+
+
+<meta property="og:image:codeowners" content="@allenporter">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Google Nest">
+<meta name="twitter:description" content="如何将 Nest 集成到 Home Assistant 的说明。">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fnest%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%B0%94%E5%80%99">气候</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%91%84%E5%83%8F%E5%A4%B4">摄像头</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6">事件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E5%A4%87%E8%A7%A6%E5%8F%91%E5%99%A8">设备触发器</a></li>
+<li class="toc-entry toc-h2"><a href="#google-home-%E5%BA%94%E7%94%A8%E9%80%9A%E7%9F%A5%E8%AE%BE%E7%BD%AE">Google Home 应用通知设置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%9D%A5%E6%BA%90">媒体来源</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%AA%92%E4%BD%93%E9%99%84%E4%BB%B6">媒体附件</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6">已知限制</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#google-%E8%B4%A6%E6%88%B7%E7%B1%BB%E5%9E%8B">Google 账户类型</a></li>
+<li class="toc-entry toc-h3"><a href="#google-%E9%AB%98%E7%BA%A7%E4%BF%9D%E6%8A%A4%E8%AE%A1%E5%88%92">Google 高级保护计划</a></li>
+<li class="toc-entry toc-h3"><a href="#google-home-%E5%BA%94%E7%94%A8%E8%BF%81%E7%A7%BB%E4%B8%8E%E6%91%84%E5%83%8F%E5%A4%B4">Google Home 应用迁移与摄像头</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%83%A8%E5%88%86%E6%94%AF%E6%8C%81%E7%9A%84%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8">部分支持的温度传感器</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%97%A0%E6%B3%95%E5%85%B3%E8%81%94-google-%E8%B4%A6%E6%88%B7">无法关联 Google 账户</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%89%BE%E4%B8%8D%E5%88%B0%E8%AE%BE%E5%A4%87">找不到设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81%E9%97%AE%E9%A2%98">身份验证问题</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%9B%86%E6%88%90%E8%AE%BE%E7%BD%AE%E5%A4%B1%E8%B4%A5">集成设置失败</a></li>
+<li class="toc-entry toc-h3"><a href="#nest-%E9%9B%86%E6%88%90%E6%95%B0%E6%8D%AE%E9%97%AE%E9%A2%98">Nest 集成数据问题</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Google Nest",
+            "item": "https://www.hasscn.top/home-assistant/integrations/nest/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        Google Nest
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p><strong>Google Nest</strong> <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 允许您将一些<a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/supported-devices">受支持的</a> Google <a rel="external nofollow" target="_blank" href="https://store.google.com/us/category/connected_home?">Nest</a> 设备集成到 Home Assistant 中。此集成使用 <a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/api">Smart Device Management</a> API 和 Google 的 Cloud Pubsub 来高效地监听设备状态变化或其他事件。请参阅<a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/supported-devices">受支持的设备</a>以了解 SDM API 支持的所有设备。</p>
+<p>目前 Home Assistant 中支持以下设备类型：</p>
+<ul>
+<li><a href="#climate">气候</a></li>
+<li><a href="#sensor">传感器</a></li>
+<li><a href="#camera">摄像头</a></li>
+<li><a href="#event">事件</a></li>
+</ul>
+<p>摄像头和门铃使用<a href="#automation-and-device-triggers">自动化和设备触发器</a>来处理事件，并使用<a href="#media-source">媒体源</a>在受支持的设备上捕获媒体图像。其他设备类型（如烟雾和一氧化碳报警器或安防系统）目前不受 SDM API 支持。</p>
+<p>您可以控制向 Home Assistant 公开的信息和功能。您可以授权单个设备、多个设备，或为任何特定设备授权不同级别的功能，例如运动事件、实时视频流。该集成足够灵活，可以根据您的授权进行调整。</p>
+<h1>前提条件</h1>
+<ul>
+<li>
+<p>自 2025 年 1 月 23 日起，Nest Device Access Console 的 Pub/Sub 设置流程已发生变化。<strong>请确保您使用的是最新版本的 Home Assistant。</strong></p>
+</li>
+<li>
+<p>Nest Smart Device Management（SDM）API <strong>需要支付 5 美元的费用</strong>。在购买之前，请确保您的设备是<a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/supported-devices">受支持的</a>。</p>
+</li>
+<li>
+<p>SDM API 还与某些 Google 账户类型或安全设置不兼容，包括 Google Workspace 和高级保护计划（Advanced Protection Program）。请参阅下方的<a href="#known-limitations">已知限制</a>。</p>
+</li>
+</ul>
+<h2>配置 <a class="title-link" name="" href="#"></a>
+</h2>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>重要提示：请先移除现有的 Google 凭据</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<p>如果您之前设置过 Google 集成或 Nest 集成，应在继续之前移除任何现有的 Google 集成凭据。</p>
+<p>要移除现有凭据：</p>
+<ol>
+<li>前往 <strong><a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank">Settings &gt; Devices &amp; services</a></strong>。</li>
+<li>选择右上角的三点（⋮）菜单。</li>
+<li>检查列表中是否有之前的 Google 或 Nest 集成。</li>
+<li>通过选择并点击“删除”来移除任何现有的 Google/Nest 集成。</li>
+</ol>
+<p>这可确保 Home Assistant 使用您最新的 Google 集成配置，并防止身份验证冲突。</p>
+</div>
+  </details>
+</div>
+<p>要将 <strong>Nest</strong> 集成添加到您的 Home Assistant，请使用此 My 按钮：
+<a href="https://my.home-assistant.io/redirect/config_flow_start?domain=nest" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/config_flow_start.svg"></a></p>
+<p><img src="/home-assistant/images/integrations/nest/setup_prompt.png" alt="设置提示的截图"></p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>手动配置步骤</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_1">
+<ol>
+<li>浏览到您的 Home Assistant 实例。</li>
+<li>前往 <strong><a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank">Settings &gt; Devices &amp; services</a></strong>。</li>
+<li>在右下角，选择
+<strong><a href="https://my.home-assistant.io/redirect/config_flow_start?domain=nest" class="my" target="_blank"><iconify-icon inline icon="mdi:plus"></iconify-icon> Add Integration</a></strong> 按钮。</li>
+<li>从列表中选择 <strong>Nest</strong>，然后按照屏幕上的说明操作。</li>
+</ol>
+</div>
+  </details>
+</div>
+<p>集成设置步骤将引导您完成配置 Google Cloud 项目、Device Access 项目，最后将您的账户链接到 Home Assistant 的过程。请确保您运行的是最新版本的 Home Assistant。</p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>创建并配置 Cloud 项目 [Cloud Console]</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_2">
+<p>完成本节后，您将拥有一个已启用必要 API 的 Cloud 项目</p>
+<ol>
+<li>
+<p>前往 <a rel="external nofollow" target="_blank" href="https://console.developers.google.com/apis/credentials">Google Cloud Console</a>。</p>
+</li>
+<li>
+<p>如果这是您第一次访问，您可能需要创建一个新的 Google Cloud 项目。点击 <strong>Create Project</strong>，然后点击 <strong>New
+Project</strong>。
+<img src="/home-assistant/images/integrations/nest/api_project_needed.png" alt="没有现有项目的 APIs and Services Cloud Console 截图"></p>
+</li>
+<li>
+<p>为您的 Cloud 项目命名，然后点击 <strong>Create</strong>。</p>
+</li>
+<li>
+<p>您需要保留您的 <em>Cloud Project ID</em> 以启用订阅来接收设备的更新。访问 <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/home/dashboard">Cloud Console</a> 并复制 Home Assistant 所需的 <em>Project ID</em>。</p>
+<p><img src="/home-assistant/images/integrations/nest/console_project_id.png" alt="成功截图"></p>
+</li>
+<li>
+<p>前往 <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/apis/library">APIs &amp; Services &gt; Library</a>，您可以在其中启用 API。</p>
+</li>
+<li>
+<p>在 API 库中搜索 <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/apis/library/smartdevicemanagement.googleapis.com">Smart Device management</a> 并点击 <strong>Enable</strong>。</p>
+<p><img src="/home-assistant/images/integrations/nest/enable_sdm_api.png" alt="搜索 SDM API 的截图"></p>
+</li>
+<li>
+<p>在 Cloud Console 的 API 库中搜索 <a rel="external nofollow" target="_blank" href="https://console.developers.google.com/apis/library/pubsub.googleapis.com">Cloud Pub/Sub API</a> 并点击 <strong>Enable</strong>。</p>
+</li>
+</ol>
+<p>现在您已拥有一个云项目，可用于下一节配置 OAuth 身份验证。</p>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>配置 OAuth 同意屏幕 [Cloud Console]</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_3">
+<p>完成本节后，您将配置好 OAuth 同意屏幕，这是让 Home Assistant 访问您的云项目所必需的。</p>
+<ol>
+<li>
+<p>前往 Google Auth Platform Console 中的<a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/auth/branding">品牌信息页面</a>。</p>
+</li>
+<li>
+<p>如果提示配置 OAuth，请点击 <strong>Get started</strong> 并按照设置向导操作。当向导询问用户类型时，选择 <strong>External</strong>，并且仅在 OAuth 同意配置创建完成后才继续。</p>
+</li>
+<li>
+<p>点击左侧边栏中的 <strong>Branding</strong>。填写必填字段：</p>
+<ul>
+<li>
+<strong>App name</strong>：输入一个名称（例如 Home Assistant）。这将在 OAuth 登录流程中显示。</li>
+<li>
+<strong>User support email</strong>：选择您的 Google 账户电子邮箱。</li>
+<li>
+<strong>Application home page</strong>：输入一个占位符 URL，例如 <code>https://www.home-assistant.io</code>。</li>
+<li>
+<strong>Application privacy policy link</strong>：输入一个占位符 URL，例如 <code>https://www.home-assistant.io/privacy</code>。</li>
+<li>
+<strong>Authorized domains</strong>：选择 <strong>Add Domain</strong>，然后包含前两点中 URL 的域名，例如：<code>home-assistant.io</code>。</li>
+<li>
+<strong>Developer contact email</strong>：在开发者联系信息下输入您的电子邮箱地址。</li>
+</ul>
+<p>将所有其他字段（App logo、Application terms of service）留空，以避免触发 Google 的验证流程。选择 <strong>Save</strong>。</p>
+</li>
+<li>
+<p>点击左侧边栏中的 <strong>Audience</strong>。</p>
+<ul>
+<li>在 <strong>User type</strong> 下，确认显示为 <strong>External</strong>。</li>
+<li>在 <strong>Test users</strong> 下，点击 <strong>+ Add users</strong> 并添加您的 Google 账户电子邮箱（例如您的 @gmail.com 地址）。点击 <strong>Save</strong>。</li>
+</ul>
+</li>
+<li>
+<p>仍在 <strong>Audience</strong> 页面上，在 <strong>Publishing status</strong> 下，点击 <strong>Publish app</strong> 并选择 <strong>Confirm</strong>，将状态设置为 <strong>In production</strong>。</p>
+<p>请确保状态不是 <strong>Testing</strong>，否则您将每 7 天被注销一次。</p>
+<p>警告提示您的应用将对任何拥有 Google 账户的用户可用。这指的是如果有人找到 URL 时，您在品牌信息页面上输入的字段。这不会暴露您的 Google 账户或 Nest 数据。</p>
+</li>
+</ol>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>配置 OAuth 应用凭据 [Cloud Console]</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_4">
+<p>完成本节后，您将获得应用凭据设置所需的 OAuth <em>Client ID</em> 和 <em>Client Secret</em>。</p>
+<p>以下步骤使用 <em>Web Application Auth</em> 和 <em>My Home Assistant</em> 来处理 Google 严格的 URL 验证规则，例如要求 SSL 和可公开解析的重定向 URL。</p>
+<ol>
+<li>
+<p>导航到<a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/apis/credentials">凭据</a>页面并点击 <strong>Create Credentials</strong>。
+<img src="/home-assistant/images/integrations/nest/create_credentials.png" alt="APIs and Services Cloud Console 截图"></p>
+</li>
+<li>
+<p>从下拉列表中选择 <em>OAuth client ID</em>。
+<img src="/home-assistant/images/integrations/nest/oauth_client_id.png" alt="OAuth client ID 选择截图"></p>
+</li>
+<li>
+<p>在 Application type 中输入 <em>Web Application</em>。</p>
+</li>
+<li>
+<p>为您的凭据选择一个名称。</p>
+</li>
+<li>
+<p>添加 <strong>Authorized redirect URIs</strong> 并输入 <code>https://my.home-assistant.io/redirect/oauth</code></p>
+</li>
+<li>
+<p>点击 <em>Create</em> 创建凭据。
+<img src="/home-assistant/images/integrations/nest/oauth_redirect_uri.png" alt="创建 OAuth 凭据的截图"></p>
+</li>
+<li>
+<p>您现在应该会看到 <em>OAuth client created</em> 消息。</p>
+<p><img src="/home-assistant/images/integrations/nest/oauth_created.png" alt="OAuth Client ID 和 Client Secret 的截图"></p>
+</li>
+<li>
+<p>复制 <em>OAuth Client ID</em> 和 <em>OAuth Client Secret</em> 并在关闭此窗口之前安全地保存它们。Google 仅在创建时显示完整的客户端密钥，因此您以后无法检索它。如果您丢失了密钥，则需要生成一个新的。按照<a href="/home-assistant/integrations/application_credentials">应用凭据的说明</a>在 Home Assistant 中添加凭据。</p>
+</li>
+</ol>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>创建 Device Access 项目 [Device Access Console]</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_5">
+<p>现在您已经配置好了身份验证，接下来将创建一个 Nest Device Access 项目，这<em>需要支付 5 美元的费用</em>。完成后，您将拥有一个 <em>Device Access Project ID</em>。</p>
+<ol>
+<li>前往 <a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/registration">Device Access Registration</a> 页面。</li>
+</ol>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>在继续之前，请阅读页面上的警告，包括 Google 账户类型的限制。</p>
+  </div>
+</div>
+<ol start="2">
+<li>
+<p>选择按钮 <strong><a rel="external nofollow" target="_blank" href="https://console.nest.google.com/device-access/">Go to the Device Access Console</a></strong>。
+<img src="/home-assistant/images/integrations/nest/device_access.png" alt="Device Access Registration 的截图"></p>
+</li>
+<li>
+<p>勾选“接受服务条款”复选框，并选择 <strong>Continue to Payment</strong>，您需要支付费用（目前为 5 美元）。
+<img src="/home-assistant/images/integrations/nest/accept_terms.png" alt="接受条款的截图"></p>
+</li>
+<li>
+<p>现在 <a rel="external nofollow" target="_blank" href="https://console.nest.google.com/device-access/project-list">Device Access Console</a> 应该可见了。选择 <strong>Create project</strong>。</p>
+</li>
+<li>
+<p>为您的 Device Access 项目命名并选择 <strong>Next</strong>。
+<img src="/home-assistant/images/integrations/nest/project_name.png" alt="为项目命名的截图"></p>
+</li>
+<li>
+<p>接下来，系统会要求您提供在上一步中创建的 <strong>OAuth client ID</strong>，然后选择 <strong>Next</strong>。
+<img src="/home-assistant/images/integrations/nest/device_access_oauth_client_id.png" alt="Device Access Console OAuth client ID 的截图"></p>
+</li>
+<li>
+<p>暂时保持 <strong>Enable Events</strong> 未勾选，然后 <strong>Create project</strong>。您需要一个 Pub/Sub 主题
+（在下一节中创建）来启用事件。这需要在
+Google Cloud Pub/Sub 控制台中进行额外的设置，所以我们暂时跳过这一步，在
+下一节中再回来处理。</p>
+</li>
+<li>
+<p>您现在已拥有 Home Assistant 所需的 <em>Device Access Project ID</em>。</p>
+</li>
+</ol>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>启用事件和 Pub/Sub 主题 [Device Access &amp; Cloud Console]</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_6">
+<p>自 2025 年 1 月 23 日起，Nest Device Access Console 的 Pub/Sub 设置流程已发生变化。<strong>请确保您使用的是最新版本的 Home Assistant。</strong>。</p>
+<p>本节介绍如何为您的 Device Access 项目配置 Pub/Sub 主题，
+以发布您家中设备的事件。Home Assistant 和 Device Access 项目必须配置为使用 <em>Topic Name</em>，否则您将无法接收事件。</p>
+<p>Home Assistant 可以在 <strong>Link Google Account</strong> 或 <strong>Reconfigure</strong> 步骤中自动在您的 Google Cloud 项目中创建 Pub/Sub 主题并为您配置权限。或者，如果您希望在链接账户之前在 Google Cloud Console 中手动创建和配置主题，请按照以下说明操作。</p>
+<ol>
+<li>
+<p>前往 <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/cloudpubsub/topic/list">Pub/Sub Google Cloud Console</a>。</p>
+</li>
+<li>
+<p>选择 <strong>Create Topic</strong>。</p>
+</li>
+<li>
+<p>输入一个 <strong>Topic ID</strong>，例如 <code>home-assistant-nest</code>。您可以保留默认设置。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/cloud_pubsub_create_topic.png" alt="OAuth 确认的截图"></p>
+<ol start="4">
+<li>
+<p>选择 <strong>Create</strong> 创建主题。</p>
+</li>
+<li>
+<p>您现在已拥有 Device Access Console 和 Home Assistant 所需的 <strong>Topic Name</strong>。包含您的 Cloud Project ID 和 <strong>Topic ID</strong> 的完整 <strong>Topic Name</strong>，例如 <code>projects/&lt;cloud console id&gt;/topics/home-assistant-nest</code>。</p>
+</li>
+<li>
+<p>接下来，您需要授予 Device Access Console 向您的主题发布的权限。从 <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/cloudpubsub/topic/list">Pub/Sub 主题列表</a>中，选择您刚创建的主题以打开它，然后打开 <strong>Permissions</strong> 标签页并选择 <strong>Add principal</strong>。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/cloud_pubsub_add_principal.png" alt="向 Pub/Sub 主题添加 principal 的截图"></p>
+<ol start="7">
+<li>
+<p>在 <strong>New principals</strong> 中，输入 <code>sdm-publisher@googlegroups.com</code>。</p>
+</li>
+<li>
+<p>在 <strong>Assign roles</strong> 部分，选择 <strong>Role</strong> 下拉菜单。在 <strong>Pub/Sub</strong> 下，选择 <strong>Pub/Sub Publisher</strong>（或在搜索框中输入 <code>Pub/Sub Publisher</code> 来查找它）。选择 <strong>Save</strong>。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/cloud_pubsub_add_principal_role.png" alt="选择 Pub/Sub Publisher 角色的截图"></p>
+  <div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>请在<strong>主题</strong>本身上授予该角色（使用主题的 <strong>Permissions</strong> 标签页），而不是在项目的 <strong>IAM &amp; Admin</strong> 页面上。</p>
+  </div>
+</div>
+<ol start="9">
+<li>
+<p>接下来，您可以配置 Device Access Console 以使用此主题。访问 <a rel="external nofollow" target="_blank" href="https://console.nest.google.com/device-access/">Device Access Console</a>。</p>
+</li>
+<li>
+<p>选择您之前创建的 Device Access 项目。它应该显示 Pub/Sub 主题
+为已禁用。如果显示了现有主题，您可以将其删除并使用
+您刚创建的主题，以避免混淆。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/device_access_topic_disabled.png" alt="OAuth 确认的截图"></p>
+<ol start="11">
+<li>
+<p>选择 <strong>Pub/Sub topic</strong> 旁边的 <em>…</em>，然后选择 <strong>Enable events with PubSub topic</strong>。</p>
+</li>
+<li>
+<p>输入完整的 Pub/Sub <strong>Topic Name</strong> 并选择 <strong>Add &amp; Validate</strong>。如果您看到错误，请
+再次检查前面的步骤，并配置主题和权限。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/device_access_validate_pubsub.png" alt="OAuth 确认的截图"></p>
+<ol start="13">
+<li>您已成功配置了 Home Assistant 使用的事件和 Pub/Sub 主题。</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/device_access_complete.png" alt="OAuth 确认的截图"></p>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>链接 Google 账户</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_7">
+<p>在本节中，您将通过生成<em>身份验证令牌</em>来授权 Home Assistant 访问您的账户。</p>
+<p>请参阅下方的<a href="#troubleshooting">故障排除</a>，了解解决常见配置错误的步骤，这些错误会导致来自 Google 的 <em>Can’t link…</em> 或 <em>Error 400</em> 等错误。</p>
+<ol>
+<li>
+<p>在 Home Assistant 中，您应该已经在进行设置流程。如果没有，请返回并点击上方的 <em>My: Add Integration</em> 按钮以开始设置。该集成将要求您提供所有必要的集成配置。</p>
+</li>
+<li>
+<p>在 Home Assistant 中输入所有配置信息后，会打开一个新标签页，允许您选择一个 Google 账户。这应该是您在上面配置的同一个开发者账户。</p>
+</li>
+<li>
+<p><em>Google Nest permissions</em> 屏幕将允许您选择要配置的设备，并让您从多个家庭中选择设备。您可能希望启用所有功能，但是，您可以不选择任何您不希望与 Home Assistant 一起使用的功能。</p>
+<p><img src="/home-assistant/images/integrations/nest/oauth_approve.png" alt="Nest 权限授权的截图"></p>
+</li>
+<li>
+<p>您将被重定向到另一个账户选择页面。</p>
+</li>
+<li>
+<p>您可能会看到一个警告屏幕，提示 <em>Google hasn’t verified this app</em>，因为您设置了一个未经验证的开发者项目。选择 <strong>Advanced</strong>，然后选择 <strong>Go to home-assistant.io (unsafe)</strong> 以继续。</p>
+<p><img src="/home-assistant/images/integrations/nest/oauth_app_verification.png" alt="OAuth 警告的截图"></p>
+</li>
+<li>
+<p>查看 Home Assistant 请求的访问权限，然后选择 <strong>Continue</strong> 以允许它访问您的 Google 账户。</p>
+<p><img src="/home-assistant/images/integrations/nest/oauth_grant1.png" alt="授予访问您的 Google 账户权限的截图"></p>
+</li>
+<li>
+<p>您现在将看到一个由 <em>My Home Assistant</em> 托管的页面，询问您是否希望*将账户链接到 Home Assistant？*选择 <strong>Link Account</strong> 以继续。</p>
+</li>
+<li>
+<p>如果一切顺利，接下来您将配置事件和 Pub/Sub 主题。从您的 Google Cloud 项目中选择一个现有的 Pub/Sub 主题，或选择 <strong>Create new topic</strong> 让 Home Assistant 自动创建一个主题并授予 <code>sdm-publisher@googlegroups.com</code> 向其发布的权限。</p>
+<p><img src="/home-assistant/images/integrations/nest/config_flow_with_topic.png" alt="Pub/Sub 主题选择的截图"></p>
+</li>
+<li>
+<p>确认 Device Access Console 已配置为使用所选的 Pub/Sub <strong>Topic Name</strong>（如果您尚未这样做，请按照上方 <strong>启用事件和 Pub/Sub 主题</strong> 中的步骤 9–13 在 Device Access Console 中使用此主题名称启用事件），然后选择 <strong>Submit</strong> 以继续。</p>
+</li>
+<li>
+<p>Home Assistant 使用*订阅（Subscription）*来订阅发布在主题上的设备事件。选择 <strong>Create new subscription</strong> 让 Home Assistant 自动创建一个订阅，或为该主题选择一个现有的订阅。
+<img src="/home-assistant/images/integrations/nest/config_flow_subscription.png" alt="Pub/Sub 订阅选择的截图"></p>
+</li>
+<li>
+<p>如果一切顺利，您已准备就绪！</p>
+</li>
+</ol>
+</div>
+  </details>
+</div>
+<h2>气候 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>所有 Google Nest 温控器型号都会以 <code>climate</code> 实体的形式呈现，这些实体使用 SDM API 中的 <a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/traits/device/thermostat-hvac">Thermostat Traits</a>。温控器的状态变化会通过 Cloud Pubsub 订阅者报告给 Home Assistant。</p>
+<p>假设有一个名为 <code>Upstairs</code> 的温控器，则会创建一个类似 <code>climate.upstairs</code> 的 climate 实体。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>此功能由以下权限启用：</p>
+<ul>
+<li>
+<p><em>允许 Home Assistant 访问和控制您的温控器</em></p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<h2>传感器 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>所有 Google Nest 温控器型号都具有从 SDM API 公开的特性（trait）。传感器的初始值在启动时获取，然后通过 Cloud Pubsub 订阅者定期更新。以下特性支持传感器：</p>
+<ul>
+<li><a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/traits/device/temperature">Temperature</a></li>
+<li><a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/traits/device/humidity">Humidity</a></li>
+<li><a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/traits/device/fan">Fan</a></li>
+</ul>
+<p>如果您的温控器支持风扇定时器，Home Assistant 会基于 Fan 特性添加一个时间戳传感器，显示风扇将关闭的时间。该值表示特定的日期和时间，而不是倒计时或剩余时长。当风扇定时器未激活时，传感器状态为 <code>unknown</code>。</p>
+<p>假设有一个名为 <code>Upstairs</code> 的温控器，则会创建类似 <code>sensor.upstairs_temperature</code>、<code>sensor.upstairs_humidity</code> 或 <code>sensor.upstairs_fan_timer_timeout</code>（如果支持）的传感器。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>此功能由以下权限启用：</p>
+<ul>
+<li>
+<p><em>允许 Home Assistant 访问和控制您的温控器</em></p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<h2>摄像头 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>Home Assistant 支持 SDM API 的所有功能。但是，每个摄像头或门铃设备都有一组不同的内置功能。摄像头设备具有以下一种实时流类型：</p>
+<ul>
+<li>
+<strong>RTSP</strong>：这些设备的 HLS 流由 Home Assistant Core 提供。这些摄像头支持服务器端的 <code>camera</code> 操作，例如流录制或图像预览。请参阅 <a href="/home-assistant/integrations/stream#ll-hls">Low Latency HLS</a>，这是降低流延迟的一个很好的启用选项。</li>
+<li>
+<strong>WebRTC</strong>：这些设备支持浏览器与摄像头之间的直接通信以及超低延迟的流。<a href="/home-assistant/dashboards/picture-glance/">Picture Glance Card</a> 可以在网格中显示实时流，并将 <em>Camera View</em> 设置为 <code>live</code>（不推荐用于电池供电的摄像头）。不支持流录制等 <code>camera</code> 操作。</li>
+</ul>
+<p>假设有一个名为 <code>Front Yard</code> 的摄像头，则会创建一个类似 <code>camera.front_yard</code> 的摄像头。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>此功能由以下权限启用：</p>
+<ul>
+<li>
+<p><em>允许 Home Assistant 查看和显示您摄像头的实时流</em></p>
+</li>
+<li>
+<p><em>Nest 或 Google Home 应用中的其他权限</em>。</p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<p>所有摄像头还公开用于自动化的事件实体。某些摄像头型号还支持通过设备触发器捕获媒体（快照或片段）。下表总结了每个设备<a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/supported-devices">支持的 SDM API 功能</a>。</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th align="center">实时流</th>
+<th align="center">事件实体 / 触发器</th>
+<th align="center">触发器的<br>媒体来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nest Cam (indoor, wired)<br>Nest Cam (outdoor, battery)</td>
+<td align="center">WebRTC</td>
+<td align="center">移动<br>人员</td>
+<td align="center">不适用</td>
+</tr>
+<tr>
+<td>Nest Cam Indoor<br>Nest Cam IQ Indoor<br>Nest Cam IQ Outdoor<br>Nest Cam Outdoor</td>
+<td align="center">RTSP<br>录制</td>
+<td align="center">移动<br>人员<br>声音</td>
+<td align="center">快照 (jpg)</td>
+</tr>
+<tr>
+<td>Nest Cam with floodlight</td>
+<td align="center">WebRTC</td>
+<td align="center">移动<br>人员</td>
+<td align="center">不适用</td>
+</tr>
+<tr>
+<td>Nest Doorbell (battery)</td>
+<td align="center">WebRTC</td>
+<td align="center">移动<br>人员<br>门铃</td>
+<td align="center">片段预览 (mp4, gif)</td>
+</tr>
+<tr>
+<td>Nest Doorbell (wired, 1st gen)</td>
+<td align="center">RTSP<br>录制</td>
+<td align="center">移动<br>人员<br>声音<br>门铃</td>
+<td align="center">快照 (jpg)</td>
+</tr>
+<tr>
+<td>Nest Doorbell (wired, 2nd gen)</td>
+<td align="center">WebRTC</td>
+<td align="center">移动<br>人员<br>门铃</td>
+<td align="center">片段预览 (mp4, gif)</td>
+</tr>
+<tr>
+<td>Nest Hub Max</td>
+<td align="center">RTSP<br>录制</td>
+<td align="center">移动<br>人员<br>声音<br>
+</td>
+<td align="center">快照 (jpg)</td>
+</tr>
+</tbody>
+</table>
+<h2>事件 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>所有门铃和摄像头都支持事件实体。有关如何在自动化中使用事件实体的更多信息，请参阅<a href="/home-assistant/integrations/event/">事件（Event）</a>集成文档。</p>
+<p>根据上述摄像头功能，有两类可用的事件实体：</p>
+<ul>
+<li>
+<code>motion</code>：适用于支持 <code>camera_motion</code>、<code>camera_person</code> 或 <code>camera_sound</code> 中任意事件类型的摄像头</li>
+<li>
+<code>doorbell</code>：适用于所有作为门铃并支持 <code>ring</code> 事件的摄像头。在上面的摄像头功能表中，此功能列为“门铃”。</li>
+</ul>
+<p>Nest 事件实体在收到事件消息时会立即更新，而无需等待任何媒体被获取。媒体支持请参阅设备触发器。</p>
+<h2>动作列表 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p>Google Nest <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 提供以下动作。下方每个链接都会打开一个专门的页面，其中包含示例、参数以及分步的 UI 操作指南。</p>
+<ul>
+<li>
+<a href="/home-assistant/actions/nest.set_fan_timer/">设置风扇定时器</a>（<code>nest.set_fan_timer</code>）
+将 Nest 温控器的风扇设置为运行特定时长。</li>
+</ul>
+<p>有关所有集成中全部动作的概览，请参阅<a href="/home-assistant/actions/">动作参考</a>。</p>
+<h2>设备触发器 <a class="title-link" name="-6" href="#-6"></a>
+</h2>
+<p>Nest 集成可与<a href="/home-assistant/triggers/device/">设备触发器</a>配合使用，以在 Home Assistant 中启用自动化。您应查阅<a href="/home-assistant/getting-started/automation/">教程：创建您的第一个自动化</a>或<a href="/home-assistant/docs/automation/">自动化</a>文档以了解完整详情。</p>
+<p>设备触发器会等待与事件关联的任何媒体下载完成后才触发。如需无需媒体的即时通知，请使用事件实体。</p>
+<p><a href="https://my.home-assistant.io/redirect/automations" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/automations.svg"></a></p>
+<p><img src="/home-assistant/images/integrations/nest/device_triggers.png" alt="Screenshot Device Triggers"></p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>Example Device Trigger / Event payload</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_8">
+<p>这是一个设备触发器的 <code>nest_event</code> 载荷示例，您可以用它来驱动自动化。</p>
+<p>门铃设备触发器载荷使用 <code>doorbell_chime</code> 事件，而不是 <code>ring</code>。</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="json"><span class="p">{</span><span class="w">
+    </span><span class="nl">"event_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nest_event"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"device_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EXAMPLE_DEVICE_ID"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"doorbell_chime"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-01-26T04:56:54.031000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"nest_event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EXAMPLE_EVENT_ID"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"attachment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/home-assistant/api/nest/event_media/DEVICE_ID/EVENT_ID/thumbnail"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"video"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/home-assistant/api/nest/event_media/DEVICE_ID/EVENT_ID"</span><span class="p">,</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+        </span><span class="nl">"zones"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Zone 1"</span><span class="p">],</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+<ul>
+<li>
+<code>device_id</code>：摄像头的 Home Assistant 设备标识符</li>
+<li>
+<code>nest_event_id</code>：标识该事件的不透明标识符。</li>
+<li>
+<code>attachment</code>：如果设备支持快照或片段，则可能存在，具体取决于设备的功能。这是一个可以从媒体来源获取媒体的 URL。</li>
+<li>
+<code>zones</code>：触发事件的地理位置区域（zone）（如果可用）。区域在 Google Home 应用中配置，但并非所有摄像头都支持。命名区域之外区域中的事件的区域名称将为空。</li>
+</ul>
+</div>
+  </details>
+</div>
+<p>继续阅读下文的 <em>媒体来源附件</em>，了解如何在通知操作中使用媒体。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>此功能由以下权限启用：</p>
+<ul>
+<li>
+<p><em>允许 Home Assistant 知道摄像头何时有事件</em></p>
+</li>
+<li>
+<p><em>允许 Home Assistant 知道门铃何时有事件</em></p>
+</li>
+<li>
+<p><em>Nest 或 Google Home 应用中的其他权限和通知设置</em>。</p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<h2>Google Home 应用通知设置 <a class="title-link" name="google-home-" href="#google-home-"></a>
+</h2>
+<p>Google Home 应用的通知设置不仅控制哪些通知发送到您的手机，还控制哪些内容发布到 Pub/Sub 订阅源。</p>
+<p>例如，如果您启用了 <em>Away-only notifications</em>（仅离开时通知），Home Assistant 将只在您的手机离开家时才接收事件。</p>
+<p>另一个可能不直观的事情是，在设备历史记录中看到事件并不意味着它已发布到订阅源。但是，如果您收到了推送通知，则设置很可能正常工作。</p>
+<p>注意：具体设置及其对订阅源的影响可能因摄像头型号或应用版本而异。</p>
+<p>如果您仍然没有收到通知，可以阅读这份[来自 Google 的故障排除指南]<!-- textlint-disable -->
+(<a rel="external nofollow" target="_blank" href="https://support.google.com/googlenest/answer/9230439#zippy=%2Cyour-camera-detected-something-but-you-didnt-get-a-camera-alert">https://support.google.com/googlenest/answer/9230439#zippy=%2Cyour-camera-detected-something-but-you-didnt-get-a-camera-alert</a>)</p>
+<!-- textlint-enable -->
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>Google Home App Notification Settings</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_9">
+<table>
+<thead>
+<tr>
+<th>Google Home 应用设置</th>
+<th align="center">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通知：推送</td>
+<td align="center">任何检测事件要发布所必需的</td>
+</tr>
+<tr>
+<td>通知：仅离开时</td>
+<td align="center">仅在检测到用户离开家时才会发布事件</td>
+</tr>
+<tr>
+<td>已查看：移动</td>
+<td align="center">
+<code>移动</code> 事件要发布所必需的</td>
+</tr>
+<tr>
+<td>已查看：人员</td>
+<td align="center">
+<code>人员</code> 事件要发布所必需的</td>
+</tr>
+</tbody>
+</table>
+<p><img src="/home-assistant/images/integrations/nest/google_home_notification_settings.png" alt="Screenshot of Google Home App Notification Settings"></p>
+</div>
+  </details>
+</div>
+<h2>媒体来源 <a class="title-link" name="-7" href="#-7"></a>
+</h2>
+<p>Nest <a href="/home-assistant/integrations/media_source">媒体来源</a>平台允许您浏览最近摄像头事件的片段。Home Assistant 并非旨在作为网络视频录像机（NVR）平台，但是，支持对最近事件的基本捕获。</p>
+<p>上表描述了哪些设备支持图像快照或 10 帧 mp4 视频片段。</p>
+<h3>媒体附件 <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>媒体来源 API 可用于<a href="https://companion.home-assistant.io/docs/notifications/notification-attachments">伴侣应用附件</a>，作为上述设备触发器（如 <em>门铃按下</em>）的通知操作。您需要熟悉您的摄像头支持的媒体来源，以及伴侣应用的媒体功能。</p>
+<ul>
+<li>
+<p><code>/api/nest/event_media/DEVICE_ID/EVENT_ID</code>：事件的媒体，根据摄像头类型支持图像快照（jpg）或片段预览（mp4）。</p>
+</li>
+<li>
+<p><code>/api/nest/event_media/DEVICE_ID/EVENT_ID/thumbnail</code>：媒体的缩略图预览，根据摄像头类型支持图像快照（jpg）或片段预览（gif）。</p>
+</li>
+</ul>
+<p>您可以在<a href="/home-assistant/getting-started/automation/">自动化</a>中使用 Nest 设备触发器载荷字段 <code>attachment.image</code> 或 <code>attachment.video</code>，通过<a href="/home-assistant/getting-started/automation-action/">动作</a>发送通知，如下面的示例所示。</p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>Example Action: Clip Preview (mp4) attachment for Android or iOS</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_10">
+<p>适用于支持片段预览并配合 iOS 使用的摄像头示例，iOS 可以在通知中渲染视频。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">action</span><span class="pi">:</span> <span class="s">notify.mobile_app_iphone</span>
+<span class="na">data</span><span class="pi">:</span>
+  <span class="na">message</span><span class="pi">:</span> <span class="s">Doorbell Pressed</span>
+  <span class="na">title</span><span class="pi">:</span> <span class="s">Someone pressed the doorbell</span>
+  <span class="na">data</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">trigger.event.data.attachment.image</span><span class="nv"> </span><span class="s">}}"</span>
+    <span class="na">video</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">trigger.event.data.attachment.video</span><span class="nv"> </span><span class="s">}}"</span>
+</code></pre></div></div>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>Example Action: Clip Preview thumbnail (gif) for Android or iOS</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_11">
+<p>适用于支持片段预览但转码为动态 gif 的摄像头示例（Android 无法渲染视频通知）。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">action</span><span class="pi">:</span> <span class="s">notify.mobile_app_android</span>
+<span class="na">data</span><span class="pi">:</span>
+  <span class="na">message</span><span class="pi">:</span> <span class="s">Doorbell Pressed</span>
+  <span class="na">title</span><span class="pi">:</span> <span class="s">Someone pressed the doorbell</span>
+  <span class="na">data</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">trigger.event.data.attachment.image</span><span class="nv"> </span><span class="s">}}"</span>
+</code></pre></div></div>
+</div>
+  </details>
+</div>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>Example Action: Snapshot (jpg) attachment for Android or iOS</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_12">
+<p>适用于在 Android 或 iOS 上支持快照（jpg）的摄像头示例。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">action</span><span class="pi">:</span> <span class="s">notify.mobile_app</span>
+<span class="na">data</span><span class="pi">:</span>
+  <span class="na">message</span><span class="pi">:</span> <span class="s">Doorbell Pressed</span>
+  <span class="na">title</span><span class="pi">:</span> <span class="s">Someone pressed the doorbell</span>
+  <span class="na">data</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">trigger.event.data.attachment.image</span><span class="nv"> </span><span class="s">}}"</span>
+</code></pre></div></div>
+</div>
+  </details>
+</div>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>此功能由以下权限启用：</p>
+<ul>
+<li>
+<p><em>根据您选择从此设备共享的事件，允许 Home Assistant 访问摄像头视频片段</em></p>
+</li>
+<li>
+<p><em>根据您选择从此设备共享的事件，允许 Home Assistant 访问摄像头快照</em></p>
+</li>
+<li>
+<p><em>Nest 或 Google Home 应用中的其他权限</em>。</p>
+</li>
+</ul>
+</div>
+
+
+</div>
+<h2>已知限制 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<h3>Google 账户类型 <a class="title-link" name="google-" href="#google-"></a>
+</h3>
+<p>可以使用 SDM API 的 Google 账户存在限制。详情请参阅<a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/registration">设备访问注册</a>文档。</p>
+<p>主要限制如下：</p>
+<ul>
+<li>不支持 Google Workspace 账户。只能使用消费者账户（例如 gmail.com）。</li>
+<li>一旦 Google 账户与您的设备访问项目关联，就无法更改。在继续之前，请确保您已登录正确的 Google 账户。</li>
+</ul>
+<p>请记住，5 美元的注册费不予退还。</p>
+<h3>Google 高级保护计划 <a class="title-link" name="google--1" href="#google--1"></a>
+</h3>
+<p>设备控制所需的“受限”API 范围会被自动阻止 <a rel="external nofollow" target="_blank" href="https://landing.google.com/intl/en_in/advancedprotection/">Google 高级保护计划</a>用户使用。</p>
+<div class="alert alert-important">
+  <p class="alert-title"><iconify-icon inline icon="mdi:message-alert-outline"></iconify-icon> Important</p>
+  <div class="alert-content">
+<p>解决方法：如果您已启用 AP，请创建并使用一个次要的标准 Google 账户（非 AP）来托管设备：</p>
+<ol>
+<li>
+<p>创建一个<em>没有</em>高级保护的新 Google 账户（如果您还没有的话）。</p>
+</li>
+<li>
+<p>使用这个新账户在 Google Home 应用中创建一个新的<strong>家庭（Home）</strong>。</p>
+</li>
+<li>
+<p>将您的 Nest 设备从主账户中移除，并重新添加到这个新的<strong>家庭</strong>中。请注意，这可能会删除某些设备已保存的视频历史记录或设置。</p>
+</li>
+<li>
+<p>邀请您的主账户（启用 AP 的账户）作为新<strong>家庭</strong>的<strong>家庭成员</strong>。这使您可以在手机上的 Google Home 应用中保留控制权。</p>
+</li>
+<li>
+<p>使用新的标准账户凭据连接 Home Assistant。</p>
+</li>
+</ol>
+  </div>
+</div>
+<p>*[AP]: Advanced Protection Program</p>
+<h3>Google Home 应用迁移与摄像头 <a class="title-link" name="google-home--1" href="#google-home--1"></a>
+</h3>
+<p>将摄像头迁移到 Google Home 应用会将摄像头从 RTSP 转换为 WebRTC，这会导致快照功能丢失。此外，还有一个已知问题，即这些事件的媒体目前不会发布；此问题已报告给 Nest SDM 团队，是其迁移过程中一个意外的副作用。</p>
+<h3>部分支持的温度传感器 <a class="title-link" name="-10" href="#-10"></a>
+</h3>
+<p>SDM API 不支持额外的 Nest 温度传感器。API 报告的温度将从当前配置为活动传感器的设备中获取，可以通过手动选择或 Nest 应用中提供的日程进行调整。如果有多个传感器可用，则仅显示来自活动传感器的温度。</p>
+<h2>故障排除 <a class="title-link" name="-11" href="#-11"></a>
+</h2>
+<h3>无法关联 Google 账户 <a class="title-link" name="-google-" href="#-google-"></a>
+</h3>
+<h4>症状：无法关联到 [Project Name]：如果问题仍然存在，请联系 [Project Name] <a class="title-link" name="-project-name-project-name" href="#-project-name-project-name"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-12" href="#-12"></a>
+</h5>
+<p>错误 <em>无法关联到 [Project Name]</em> 通常意味着所使用的 <em>OAuth Client ID</em> 在 Home Assistant 的<a href="/home-assistant/integrations/application_credentials/">应用凭据</a>中不匹配。</p>
+<h5>解决方法 <a class="title-link" name="-13" href="#-13"></a>
+</h5>
+<p>最简单的方法是从 Home Assistant 中移除应用凭据，然后验证所使用的 <em>OAuth Client ID</em> 在以下三个位置必须保持一致：</p>
+<ul>
+<li>
+<p><a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/apis/credentials">Google Cloud Console</a> - 如有需要，请参阅上面的说明创建新的 Web Auth OAuth 凭据。</p>
+</li>
+<li>
+<p><a rel="external nofollow" target="_blank" href="https://console.nest.google.com/device-access/project-list">设备访问项目</a> - 您的设备访问项目的 OAuth Client ID 必须指向 Google Cloud Console 中的 Web Auth OAuth Client ID。</p>
+</li>
+<li>
+<p>确保您在设备访问控制台和 Google Cloud Console 中使用的是同一个 Google 账户。例如，请仔细检查屏幕右上角的头像和账户名称。</p>
+</li>
+<li>
+<p><a href="/home-assistant/integrations/application_credentials/">应用凭据</a> - Home Assistant 需要使用相同的凭据进行配置。如果不匹配，请删除任何现有条目，然后手动输入或在设置过程中重新输入。</p>
+<p><img src="/home-assistant/images/integrations/nest/application_credentials.png" alt="Screenshot of success"></p>
+</li>
+</ul>
+<h4>症状：无法访问合作伙伴信息或无法检索信息 <a class="title-link" name="-14" href="#-14"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-15" href="#-15"></a>
+</h5>
+<p>在账户关联过程中显示的错误 <em>无法访问合作伙伴信息</em> 或 <em>无法检索信息</em> 意味着所使用的 Google 账户无法访问 Google Home。</p>
+<h5>解决方法 <a class="title-link" name="-16" href="#-16"></a>
+</h5>
+<ul>
+<li>您可以在 Google Home 应用中整理您的家庭和设备，并跨账户<a rel="external nofollow" target="_blank" href="https://support.google.com/googlenest/answer/9155535">共享家庭和设备</a>。确保所使用的账户有权访问该家庭。</li>
+<li>如果您以前有 Nest 账户，请确保它已成功迁移到 Google 账户。如果您的 Google Home 有多个成员，则最初设置该家庭的个人必须先完成将其 Nest 账户迁移到 Google 账户的操作，然后您才能与 Home Assistant 建立连接。</li>
+</ul>
+<h4>症状：错误 400：redirect_uri_mismatch <a class="title-link" name="-400redirect_uri_mismatch" href="#-400redirect_uri_mismatch"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-17" href="#-17"></a>
+</h5>
+<p>此错误 <em>错误 400：redirect_uri_mismatch</em> 意味着您的 OAuth Client ID 未配置为与 <em>My Home Assistant</em> 回调 URL 匹配。自您最初设置以来，Home Assistant 的重定向 URL 行为可能已经发生了变化！</p>
+<h5>解决方法 <a class="title-link" name="-18" href="#-18"></a>
+</h5>
+<p>对于使用默认配置的用户：</p>
+<ul>
+<li>
+<p>错误消息中应显示重定向 URI <code>https://my.home-assistant.io/redirect/oauth</code>。如果错误消息中的 URL 不同，则说明您运行的是较旧版本的 Home Assistant，需要升级或手动禁用了 My Home Assistant（见下文）。</p>
+<p><img src="/home-assistant/images/integrations/nest/redirect_uri_mismatch.png" alt="Screenshot of success"></p>
+</li>
+<li>
+<p>返回 <a rel="external nofollow" target="_blank" href="https://console.developers.google.com/apis/credentials">API Console</a> 并选择您的 <em>OAuth 2.0 Client ID</em>。</p>
+</li>
+<li>
+<p>将 URL <code>https://my.home-assistant.io/redirect/oauth</code> 添加到 <em>Authorized redirect URIs</em> 列表中，点击 <strong>Save</strong> 并重新开始流程。</p>
+<p><img src="/home-assistant/images/integrations/nest/redirect_uris_fix.png" alt="Screenshot of success"></p>
+</li>
+</ul>
+<p>对于手动禁用了 <em>My Home Assistant</em> 的用户：</p>
+<ul>
+<li>
+<p>Google 应用严格的<a rel="external nofollow" target="_blank" href="https://developers.google.com/identity/protocols/oauth2/web-server#uri-validation">重定向 URI 验证规则</a>以确保您的登录凭据安全。实际上，这意味着您必须<em>通过 SSL</em> 和<em>公共顶级域名</em>访问 Home Assistant。请参阅有关<a href="/home-assistant/docs/configuration/securing/">安全保护</a>的文档，并注意您实际上并不需要启用远程访问。</p>
+</li>
+<li>
+<p>如果您的安装中没有 <a href="/home-assistant/integrations/my">My Home Assistant</a>，您可以使用 <code>&lt;HOME_ASSISTANT_URL&gt;/auth/external/callback</code> 作为重定向 URI。</p>
+</li>
+<li>
+<p><code>&lt;HOME_ASSISTANT_URL&gt;</code> 必须与配置/身份验证过程中使用的相同。</p>
+</li>
+</ul>
+<h4>症状：出现问题：如果问题仍然存在，请联系此应用的开发者 <a class="title-link" name="-19" href="#-19"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-20" href="#-20"></a>
+</h5>
+<p>这通常意味着您使用了错误类型的凭据，或者账户之间的凭据混淆了。</p>
+<h5>解决方法 <a class="title-link" name="-21" href="#-21"></a>
+</h5>
+<p>请确保 <a rel="external nofollow" target="_blank" href="https://console.developers.google.com/apis/credentials">Google Cloud Console</a> 中的凭据是按照上述说明创建的 <em>Web Application</em> 凭据。如果您在当前浏览器会话中登录了多个 Google 账户，Google 在切换页面时可能会默认使用第一个登录的账户。为避免这种情况，请退出其他账户，或使用仅登录所需 Google 账户的隐私/无痕浏览器窗口。</p>
+<h4>症状：出现问题，请在几分钟后重试 <a class="title-link" name="-22" href="#-22"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-23" href="#-23"></a>
+</h5>
+<p>根据 Google 的<a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/reference/errors/pcm">合作伙伴连接管理器错误参考</a>，此错误涵盖了合作伙伴连接中所有其他未记录的内部错误。导致此错误的问题之一是 Nest 应用和 Google Home 应用之间的同步问题。</p>
+<h5>解决方法 <a class="title-link" name="-24" href="#-24"></a>
+</h5>
+<p>确认您的 Nest 设备在 Google Home 应用和 Nest 应用中的同一个家庭下可见。如果在 Google Home 中缺失，请在 Nest 应用中创建一个新的虚拟家庭，这会触发同步过程。（这是 Google 支持团队推荐的解决方法）。一旦 Nest 设备在 Google Home 应用中可见，即可删除该虚拟条目。</p>
+<h4>症状：错误 403：access_denied 或 访问被阻止：home-assistant.io 尚未完成 Google 的验证流程 <a class="title-link" name="-403access_denied--home-assistantio--google-" href="#-403access_denied--home-assistantio--google-"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-25" href="#-25"></a>
+</h5>
+<p>错误 <em>错误 403：access_denied</em> 意味着 OAuth 同意屏幕可能配置有误，原因可能是它不允许访问您的 Google 账户，或者您输入了触发 Google 验证流程的额外信息。当您向品牌页面添加额外信息时，Google 会要求进行验证。</p>
+<h4>解决方法 <a class="title-link" name="-26" href="#-26"></a>
+</h4>
+<p>访问 OAuth <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/auth/verification">验证中心</a>并确认 <em>Verification Status</em> 为 <em>Verification not required</em>。如果需要验证：</p>
+<ol>
+<li>
+<p>前往 <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/auth/branding">品牌信息</a> 页面。</p>
+</li>
+<li>
+<p>删除不需要的多余字段并保存。请参阅上方的设置说明，确保不要输入额外的字段。</p>
+</li>
+<li>
+<p>删除应用徽标以及上方设置说明中未列出的任何字段，然后选择<strong>保存</strong>。保留应用主页、隐私政策链接和已获授权的网域，因为 Google 在发布应用时需要这些信息。</p>
+</li>
+<li>
+<p>在左侧边栏中，选择<strong>品牌信息</strong>。填写必填字段：</p>
+<ul>
+<li>
+<strong>应用名称</strong>：输入一个名称（例如 Home Assistant）。该名称会在 OAuth 登录流程中显示。</li>
+<li>
+<strong>用户支持电子邮件</strong>：选择您的 Google 账户电子邮箱。</li>
+<li>在<strong>应用网域</strong>下，为<strong>应用主页</strong>输入 <code>https://home-assistant.io</code>，为<strong>应用隐私政策链接</strong>输入 <code>https://home-assistant.io/privacy</code>。在发布应用之前，Google 要求提供这两项。</li>
+<li>在<strong>已获授权的网域</strong>下，选择<strong>添加网域</strong>并输入 <code>home-assistant.io</code>。</li>
+<li>
+<strong>开发者联系电子邮件</strong>：在开发者联系信息下输入您的电子邮箱地址。</li>
+</ul>
+<p>将<strong>应用徽标</strong>留空，因为上传徽标会触发 Google 的验证流程。<strong>应用服务条款</strong>为可选项。选择<strong>保存</strong>。</p>
+</li>
+</ol>
+<p>此外，您需要按照以下步骤确保受众（Audience）配置正确：</p>
+<ol>
+<li>访问 OAuth <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/auth/audience">受众</a> 页面。</li>
+<li>确保账户设置为<em>正式版（In production）</em>。</li>
+</ol>
+<p>现在您可以重复集成设置和账户关联步骤。</p>
+<h4>症状：错误：invalid_client no application name <a class="title-link" name="invalid_client-no-application-name" href="#invalid_client-no-application-name"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-27" href="#-27"></a>
+</h5>
+<p>错误 <em>Error: invalid_client no application name</em> 表示该项目的 OAuth 同意屏幕尚未完全配置，需要补充更多信息。</p>
+<h4>解决方法 <a class="title-link" name="-28" href="#-28"></a>
+</h4>
+<p>访问 <a rel="external nofollow" target="_blank" href="https://console.developers.google.com/apis/credentials/consent">OAuth 同意屏幕</a>，填写必填字段（应用名称、支持电子邮件、应用主页、应用隐私政策链接、已获授权的网域、开发者电子邮箱），其余保持默认设置。</p>
+<h3>找不到设备 <a class="title-link" name="-29" href="#-29"></a>
+</h3>
+<h4>症状：设备未出现在 Home Assistant 中 <a class="title-link" name="-home-assistant-" href="#-home-assistant-"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-30" href="#-30"></a>
+</h5>
+<p>这通常意味着 Home Assistant 无法访问该设备，因为 SDM API 未返回该设备。</p>
+<h5>解决方法 <a class="title-link" name="-31" href="#-31"></a>
+</h5>
+<p>您可以在 Nest <a rel="external nofollow" target="_blank" href="https://nestservices.google.com/partnerconnections">合作伙伴连接管理器</a> 中管理与 Home Assistant 共享的设备和权限。Home Assistant 会自动更新以反映您所做的任何更改。更多详情，请参阅 <a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/authorize#modify_account_permissions">SDM API 故障排除</a> 文档。</p>
+<h4>症状：温控器未出现在 Home Assistant 中或不可用 <a class="title-link" name="-home-assistant--1" href="#-home-assistant--1"></a>
+</h4>
+<p>有报告称，由于 SDM API 中的错误，温控器可能不会出现或不可用。让 API 恢复工作的一个常见解决方法是尝试以下步骤：</p>
+<ul>
+<li>重启温控器设备。更多详情，请参阅<a rel="external nofollow" target="_blank" href="https://support.google.com/googlenest/answer/9247296">如何重启或重置 Nest 温控器</a>。</li>
+<li>在官方 Nest 应用或 <a rel="external nofollow" target="_blank" href="https://home.nest.com">https://home.nest.com</a> 上：将温控器移动到另一个房间或虚拟/临时房间。</li>
+<li>Home Assistant 会自动更新以反映您所做的任何更改，并会发现 API 中出现的新设备。</li>
+</ul>
+<h4>症状：API 被禁用时设备不出现 <a class="title-link" name="api-" href="#api-"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-32" href="#-32"></a>
+</h5>
+<p>当 SDM API 被禁用时，它可能不会为已授权的账户返回设备。</p>
+<h5>解决方法 <a class="title-link" name="-33" href="#-33"></a>
+</h5>
+<p>请仔细检查 GCP 配置是否正确，并<a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/get-started#set_up_google_cloud_platform">启用 API</a>，然后在 OAuth 设置流程中授权至少一台设备。如果在此处遇到问题，您可能需要按照 Google 的说明操作，并直接对 API 发出命令，直到成功获取设备。</p>
+<h3>身份验证问题 <a class="title-link" name="-34" href="#-34"></a>
+</h3>
+<h4>症状：经常需要重新进行身份验证 <a class="title-link" name="-35" href="#-35"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-36" href="#-36"></a>
+</h5>
+<p>您可能会被要求比预期更频繁地重新进行身份验证，例如每 7 天一次。这意味着 OAuth 同意屏幕配置有误，或者您的身份验证令牌因其他原因被 Google 撤销。</p>
+<h5>解决方法 <a class="title-link" name="-37" href="#-37"></a>
+</h5>
+<ul>
+<li>最可能的原因是 <em>OAuth 同意屏幕</em> 默认设置为<em>测试（Testing）</em>，这会使令牌在 7 天后过期。</li>
+<li>按照上述步骤将其设置为*正式版（Production）*以解决此问题，并再次重新授权您的集成以获取新令牌。</li>
+<li>您也可能会看到错误消息 <em>invalid_grant: Token has been expired or revoked</em>。</li>
+<li>有关令牌可能过期的更多原因，请参阅 <a rel="external nofollow" target="_blank" href="https://developers.google.com/identity/protocols/oauth2#expiration">Google Identity: Refresh token expiration</a>。</li>
+</ul>
+<h3>集成设置失败 <a class="title-link" name="-38" href="#-38"></a>
+</h3>
+<h4>症状：配置错误：无法创建订阅者，未找到 <code>subscription/name</code> <a class="title-link" name="-subscriptionname" href="#-subscriptionname"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-39" href="#-39"></a>
+</h5>
+<p>集成启动失败，因为它尝试使用一个在您的 Google 账户中未找到的订阅名称来创建订阅者。默认情况下，Google pub/sub 订阅在 31 天不活动后会被删除（<a rel="external nofollow" target="_blank" href="https://cloud.google.com/knowledge/kb/pub-sub-subscriptions-disappeared-without-any-deletion-logs-000004170">参考</a>）。如果发生这种情况，集成将失败，您会在 Home Assistant 日志中看到上述日志行。</p>
+<h5>解决方法 <a class="title-link" name="-40" href="#-40"></a>
+</h5>
+<p>要修复订阅者：</p>
+<ol>
+<li>前往 <a rel="external nofollow" target="_blank" href="https://console.nest.google.com/device-access/project-list">Device Access 控制台</a>，确认 Pub/Sub 主题已启用。</li>
+<li>在 Home Assistant 中，前往 <strong><a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank">Settings &gt; Devices &amp; services</a> &gt; Nest</strong>，打开集成条目菜单，选择<strong>重新配置</strong>以选择或创建 Pub/Sub 主题和订阅。</li>
+<li>（可选）为防止将来过期，请前往您的 <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/cloudpubsub/subscription/list">Google Cloud Console Pub/Sub 订阅页面</a>，编辑由 Nest 创建的 Pub/Sub 订阅，使其默认不过期。</li>
+</ol>
+<h3>Nest 集成数据问题 <a class="title-link" name="nest-" href="#nest-"></a>
+</h3>
+<h4>症状：未收到摄像头移动和人员事件 <a class="title-link" name="-41" href="#-41"></a>
+</h4>
+<p>Nest 集成订阅一个 Google Pub/sub 订阅以监听摄像头移动或人员事件。Google Home 应用中的设置也控制着发布哪些事件，因此如果设置不当，您可能无法收到事件。</p>
+<h4>解决方法 <a class="title-link" name="-42" href="#-42"></a>
+</h4>
+<ul>
+<li>确认您已允许 Home Assistant 访问摄像头视频流，并且权限已在<a rel="external nofollow" target="_blank" href="https://nestservices.google.com/partnerconnections">合作伙伴连接管理器</a>中正确设置。</li>
+<li>如果您仍然没有看到事件，可能需要调整 Google Home 应用的设置。详情请参阅 <a href="#google-home-app-notification-settings">Google Home 应用通知设置</a>。</li>
+</ul>
+<h4>症状：设备未收到更新的信息 <a class="title-link" name="-43" href="#-43"></a>
+</h4>
+<h5>描述 <a class="title-link" name="-44" href="#-44"></a>
+</h5>
+<p>您可能会发现 Google Home 中的更改意外地未反映在 Home Assistant 中。Nest 集成订阅来自 Google Pub/sub 订阅的更新，信息过时的问题通常表明订阅者配置存在问题。</p>
+<p>在一切配置正确的情况下，传感器或温控器温度设定点等内容的更改应立即发布到主题，并由 Home Assistant 订阅者接收。</p>
+<h5>解决方法 <a class="title-link" name="-45" href="#-45"></a>
+</h5>
+<ul>
+<li>
+<p>要了解有关 Google Pub/Sub 工作原理的更多信息，请参阅<a rel="external nofollow" target="_blank" href="https://cloud.google.com/pubsub/docs/pull#pull-workflow">拉取订阅工作流文档</a>。以下部分中的步骤将：</p>
+<ol>
+<li>验证 Nest Device Access 控制台是否已配置用于发布消息的 Pub/Sub 主题</li>
+<li>（可选）验证主题消息发布。这些步骤适用于某些主题配置。</li>
+<li>验证 Pub/Sub 订阅消息路由</li>
+<li>验证 Home Assistant 是否正在 Pub/Sub 订阅上接收消息</li>
+</ol>
+</li>
+<li>
+<p><strong>验证 Nest Device Access 控制台配置</strong></p>
+<ol>
+<li>访问 <a rel="external nofollow" target="_blank" href="https://console.nest.google.com/device-access/project-list">Device Access 控制台</a>
+</li>
+<li>点击 Home Assistant 设备访问项目</li>
+<li>验证 <em>Pub/Sub 主题</em> 是否为<em>已启用</em>。如果不是，请按照集成配置说明操作。</li>
+<li>如果 Pub/Sub 主题以 <code>projects/&lt;your cloud project&gt;/topics/home-assistant-</code> 开头，则您使用的是由 Home Assistant 创建的主题。您可以按照下一部分中的步骤验证该主题。</li>
+<li>如果 Pub/Sub 主题以 <code>projects/sdm-prod/topics</code> 开头，则您使用的是旧版 Google 托管的主题。Google 将于 2026 年 11 月 30 日停止向这些主题发布事件。要进行迁移，请前往 <strong><a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank">Settings &gt; Devices &amp; services</a> &gt; Nest</strong>，打开集成条目菜单，选择<strong>重新配置</strong>。选择<strong>创建新主题</strong>（或选择您的 Google Cloud 项目中的现有主题），然后按照屏幕上的说明禁用旧主题，并在创建新订阅之前在 Device Access 控制台中启用新主题的事件。更多信息，请参阅 Google 的<a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/subscribe-to-events#enable_events">事件迁移说明</a>。</li>
+</ol>
+</li>
+<li>
+<p><strong>（可选）验证主题消息发布。</strong></p>
+<ol>
+<li>访问 Pub/Sub 主题的 <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/cloudpubsub/topic/list">Cloud Console</a>
+</li>
+<li>点击与 Device Access 控制台配置匹配的 Home Assistant 主题 ID。</li>
+<li>查看<em>订阅</em>标签页，确认存在一个订阅 ID。这将在下一部分中进行验证。</li>
+<li>点击<em>指标</em>标签页，将缩放设置为<em>6 小时</em>或<em>1 天</em>。</li>
+<li>查看<em>已发布消息数</em>。这统计的是设备发布到主题的消息。如果消息数量与您的预期不符，则表明：
+<ul>
+<li>设备连接到 Google 时出现问题：验证该设备在 Google Home 应用中是否正常工作。</li>
+<li>SDM API 存在问题：这需要 <a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/support">Device Access 支持</a> 来诊断或解决。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>验证 Pub/Sub 订阅消息路由</strong></p>
+<ol>
+<li>访问 Pub/Sub 订阅的 <a rel="external nofollow" target="_blank" href="https://console.cloud.google.com/cloudpubsub/subscription/list">Cloud Console</a>
+</li>
+<li>点击 Home Assistant 订阅 ID</li>
+<li>确认<em>主题名称</em>与上方 Nest Device Access 控制台中的相同。</li>
+<li>查看底部面板中的<em>指标</em>标签页，其中包括：</li>
+</ol>
+<ul>
+<li>
+<em>投递指标</em>：<em>发布消息数</em>显示发布到主题并路由到订阅的消息。您可能需要向下滚动才能看到此内容。</li>
+<li>
+<em>最旧未确认消息的存续时间</em>显示 Home Assistant nest 集成未完全接收的消息。有关诊断此问题，请参阅下一部分。</li>
+</ul>
+<ol start="5">
+<li>点击<em>消息</em>标签页</li>
+<li>点击<em>拉取</em>以查看在主题上发布的已接收消息的样本。这些对应于上一部分中通过<em>已发布消息数</em>可选验证的消息。如果没有发布任何消息，则表明：</li>
+</ol>
+<ul>
+<li>订阅配置错误：确认<em>主题 ID</em> 与 Device Access 控制台匹配。如果不匹配，请按照集成配置说明解决此问题。</li>
+<li>设备连接到 Google 时出现问题：验证该设备在 Google Home 应用中是否正常工作。</li>
+<li>SDM API 存在问题：这需要 <a rel="external nofollow" target="_blank" href="https://developers.google.com/nest/device-access/support">Device Access 支持</a> 来诊断或解决。</li>
+</ul>
+<ol start="7">
+<li>点击某条已接收消息的箭头以<em>查看所有行内容</em>，以便更轻松地查看已接收消息的完整内容。您可以确认消息包含您期望看到的信息，并与下一部分中 Home Assistant 接收到的消息相对应。</li>
+</ol>
+</li>
+<li>
+<p><strong>验证 Home Assistant 是否正在接收消息</strong></p>
+<ol>
+<li>为 Nest 集成启用调试日志。有关说明，请参阅<a href="/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics">调试日志和诊断</a>。</li>
+<li>查看原始日志</li>
+<li>成功接收的事件消息将出现在调试日志中，类似于以下内容：</li>
+</ol>
+<div class="details-block">
+<details class="details-block-item">
+  <summary class="details-block-title">
+    <span>Example debug log: Received 1 message</span>
+    <div class="details-block-arrow">
+    <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+    <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+    </div>
+  </summary>
+  <div class="details-block-content" id="content_13">
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">2025-11-08 09:15:57.620 DEBUG (MainThread) [google_nest_sdm.streaming_manager] Received 1 messages
+2025-11-08 09:15:57.621 DEBUG (MainThread) [google_nest_sdm.event] EventMessage raw_data={'eventId': 'xxxxxx-yyyy-zzzz-aaaa', 'timestamp': '2025-11-08T17:15:56.470930Z', 'resourceUpdate': {'name': 'enterprises/...'}}
+2025-11-08 09:15:57.621 DEBUG (MainThread) [google_nest_sdm.device] Processing update xxxxxx-yyyy-zzzz-aaaa @ 2025-11-08 17:15:56.470930+00:00
+2025-11-08 09:15:57.621 DEBUG (MainThread) [google_nest_sdm.device] Trait update {'sdm.devices.traits.ThermostatMode': {'mode': 'COOL', 'availableModes': ['HEAT', 'COOL', 'HEATCOOL', 'OFF']}, 'sdm.devices.traits.ThermostatEco': {'availableModes': ['OFF', 'MANUAL_ECO'], 'mode': 'OFF', 'heatCelsius': 4.4444427, 'coolCelsius': 24.444443}, 'sdm.devices.traits.ThermostatTemperatureSetpoint': {'coolCelsius': 25.997345}, 'name': 'enterprises/&lt;project id&gt;/devices/&lt;device_id&gt;'}
+2025-11-08 09:17:14.406 DEBUG (MainThread) [google_nest_sdm.subscriber_client] Sending streaming pull request (acking 1 messages)
+</code></pre></div></div>
+</div>
+</details>
+
+
+</div>
+<ol start="4">
+<li>订阅拉取请求是长时间运行的，并且每隔几分钟会重新连接一次。这是正常现象，您会看到类似 <code>API error in streaming pull</code> 然后是 <code>Event stream connection established</code> 的调试消息。<a rel="external nofollow" target="_blank" href="https://cloud.google.com/pubsub/docs/pull#pull-workflow">拉取订阅工作流文档</a>更详细地描述了其工作原理。以下调试日志表明订阅连接工作正常。</li>
+</ol>
+  <div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>Example debug log: Event stream connection established</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_14">
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="text">2025-11-08 09:19:50.827 DEBUG (MainThread) [google_nest_sdm.subscriber_client] API error in streaming pull: 503 The service was unable to fulfill your request. Please try again. [code=8a75]
+2025-11-08 09:19:50.828 DEBUG (MainThread) [google_nest_sdm.streaming_manager] Disconnected from event stream: API error when streaming iterator: 503 The service was unable to fulfill your request. Please try again. [code=8a75]
+2025-11-08 09:19:50.830 DEBUG (MainThread) [google_nest_sdm.streaming_manager] Reconnecting stream in 10.0 seconds
+...
+2025-11-08 09:20:00.837 DEBUG (MainThread) [google_nest_sdm.subscriber_client] Sending streaming pull request for projects/&lt;your cloud project&gt;/subscriptions/home-assistant-prod
+...
+2025-11-08 09:20:01.004 DEBUG (MainThread) [google_nest_sdm.streaming_manager] Event stream connection established
+2025-11-08 09:20:01.004 DEBUG (MainThread) [google_nest_sdm.subscriber_client] Starting streaming iterator
+</code></pre></div></div>
+  </div>
+  </details>
+</div>
+<ol start="5">
+<li>确认调试日志中 <code>Sending streaming pull request</code> 消息里的订阅 ID 与上文在云控制台中验证的订阅 ID 相匹配。如果不匹配，请按照集成配置说明解决此问题。</li>
+</ol>
+<ul>
+<li>在报告 Nest 集成的问题时，请包含诸如设备发布的消息以及调试日志中的详细信息。</li>
+</ul>
+<h2>移除集成 <a class="title-link" name="-46" href="#-46"></a>
+</h2>
+<p>此集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3>从 Home Assistant 中移除集成实例 <a class="title-link" name="-home-assistant--2" href="#-home-assistant--2"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+<p>删除集成后，您可能还希望移除在设置过程中添加到 Google 账户中的未使用信息。有关如何查找 OAuth 凭据和 Device Access 项目的配置位置，请参阅集成配置说明。</p>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/nest.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Fnest%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20nest" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+nest%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</li>
+</ul></article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/nest//logo.png' srcset='https://brands.home-assistant.io/_/nest/logo@2x.png 2x' /><a href='https://my.home-assistant.io/redirect/config_flow_start?domain=nest' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/config_flow_start.svg' /></a></div>
+
+  <div class='section'>Google Nest  hub 于 Home Assistant 0.7 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          占活跃安装的 3.7%</a>。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:cloud-download'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Cloud Push。</a>
+    </div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/nest" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+nest%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+nest%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+        
+        
+
+          
+          <div class="section">
+            我们非常感谢以下目前维护此集成的贡献者：<br />
+          </div>
+          <div class="section"><a rel="external nofollow" href="https://github.com/allenporter" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/allenporter?size=96" alt="@allenporter"/> @allenporter</a><br /></div>
+        
+    
+  </div>
+</section>
+
+
+<section id="category-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> 分类</h2>
+        <p class="integration-categories-intro">Google Nest 列在以下分类下：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/integrations/category/climate/'>
+              <iconify-icon icon='mdi:thermostat'></iconify-icon>
+              <span>Climate</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/climate/thermostats_heating/'>
+                  <iconify-icon icon='mdi:radiator'></iconify-icon>
+                  <span>Thermostats & heating</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href='/home-assistant/integrations/category/security_safety/'>
+              <iconify-icon icon='mdi:shield-home'></iconify-icon>
+              <span>Security & safety</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/security_safety/cameras/'>
+                  <iconify-icon icon='mdi:cctv'></iconify-icon>
+                  <span>Cameras</span>
+                </a>
+              </li>
+              <li>
+                <a href='/home-assistant/integrations/category/security_safety/doorbells_intercoms/'>
+                  <iconify-icon icon='mdi:doorbell-video'></iconify-icon>
+                  <span>Doorbells & intercoms</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section><section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接性</h2>
+        <p class="integration-categories-intro">Google Nest 通过以下方式连接：</p>
+        <ul class="integration-categories">
+          <li>
+            <iconify-icon icon='mdi:cloud'></iconify-icon>
+            <span>Cloud</span>
+          </li>
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%B0%94%E5%80%99">气候</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BC%A0%E6%84%9F%E5%99%A8">传感器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%91%84%E5%83%8F%E5%A4%B4">摄像头</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6">事件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E5%A4%87%E8%A7%A6%E5%8F%91%E5%99%A8">设备触发器</a></li>
+<li class="toc-entry toc-h2"><a href="#google-home-%E5%BA%94%E7%94%A8%E9%80%9A%E7%9F%A5%E8%AE%BE%E7%BD%AE">Google Home 应用通知设置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%9D%A5%E6%BA%90">媒体来源</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%AA%92%E4%BD%93%E9%99%84%E4%BB%B6">媒体附件</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6">已知限制</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#google-%E8%B4%A6%E6%88%B7%E7%B1%BB%E5%9E%8B">Google 账户类型</a></li>
+<li class="toc-entry toc-h3"><a href="#google-%E9%AB%98%E7%BA%A7%E4%BF%9D%E6%8A%A4%E8%AE%A1%E5%88%92">Google 高级保护计划</a></li>
+<li class="toc-entry toc-h3"><a href="#google-home-%E5%BA%94%E7%94%A8%E8%BF%81%E7%A7%BB%E4%B8%8E%E6%91%84%E5%83%8F%E5%A4%B4">Google Home 应用迁移与摄像头</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%83%A8%E5%88%86%E6%94%AF%E6%8C%81%E7%9A%84%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8">部分支持的温度传感器</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%97%A0%E6%B3%95%E5%85%B3%E8%81%94-google-%E8%B4%A6%E6%88%B7">无法关联 Google 账户</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%89%BE%E4%B8%8D%E5%88%B0%E8%AE%BE%E5%A4%87">找不到设备</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81%E9%97%AE%E9%A2%98">身份验证问题</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%9B%86%E6%88%90%E8%AE%BE%E7%BD%AE%E5%A4%B1%E8%B4%A5">集成设置失败</a></li>
+<li class="toc-entry toc-h3"><a href="#nest-%E9%9B%86%E6%88%90%E6%95%B0%E6%8D%AE%E9%97%AE%E9%A2%98">Nest 集成数据问题</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: MQTT | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/mqtt/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[ESP8266 与 MicroPython - 第 2 部分]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/08/31/esp8266-and-micropython-part2/"/>
+    <updated>2016-08-31T04:17:25+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/08/31/esp8266-and-micropython-part2</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
+好吧，[ESP8266 与 MicroPython](/home-assistant/blog/2016/07/28/esp8266-and-micropython-part1/) 的第 1 部分确实有点无聊，对吧？这次我们不再从 Home Assistant 中获取信息，而是更进一步，创建我们自己的传感器，并将其状态详情发送到 Home Assistant 实例。
+
+<!--more-->
+
+除了 [HTTP POST](https://en.wikipedia.org/wiki/POST_(HTTP)) 请求之外，MQTT 是（从作者的角度来看）使用 DIY 设备发布信息的最快方式。
+
+你必须做出一个决定：你是想拉取还是[轮询](https://en.wikipedia.org/wiki/Polling_(computer_science))传感器的信息？对于像温度这样变化缓慢的数值，等待几秒钟来获取数值完全没有问题。但如果是运动探测器，状态变化就应该立即在 Home Assistant 中可用，否则可能会被错过。这意味着传感器必须主动将数据发送到 Home Assistant。
+
+拉取的一个例子是 [aREST](/home-assistant/integrations/arest#sensor)。这是使用基于 ESP8266 的设备和 Arduino IDE 的一种绝佳方式。
+
+## MQTT
+
+你可以在 [MicroPython](https://github.com/micropython/micropython-lib) 库概览的 [umqtt](https://github.com/micropython/micropython-lib/tree/master/micropython/umqtt.simple) 部分找到使用 MQTT 进行发布和订阅的简单示例。
+
+下面的示例改编自 [@davea](https://github.com/davea) 的成果，因为我们不想重复造轮子。其配置功能非常巧妙，通过使用一个名为 `/config.json` 的文件来存储配置细节，从而简化了代码。ESP8266 设备将每 5 秒发送一次引脚的值。
+
+```python
+import machine
+import time
+import ubinascii
+import webrepl
+
+from umqtt.simple import MQTTClient
+
+# These defaults are overwritten with the contents of /config.json by load_config()
+CONFIG = {
+    "broker": "192.168.1.19",
+    "sensor_pin": 0,
+    "client_id": b"esp8266_" + ubinascii.hexlify(machine.unique_id()),
+    "topic": b"home",
+}
+
+client = None
+sensor_pin = None
+
+def setup_pins():
+    global sensor_pin
+    sensor_pin = machine.ADC(CONFIG['sensor_pin'])
+
+def load_config():
+    import ujson as json
+    try:
+        with open("/config.json") as f:
+            config = json.loads(f.read())
+    except (OSError, ValueError):
+        print("Couldn't load /config.json")
+        save_config()
+    else:
+        CONFIG.update(config)
+        print("Loaded config from /config.json")
+
+def save_config():
+    import ujson as json
+    try:
+        with open("/config.json", "w") as f:
+            f.write(json.dumps(CONFIG))
+    except OSError:
+        print("Couldn't save /config.json")
+
+def main():
+    client = MQTTClient(CONFIG['client_id'], CONFIG['broker'])
+    client.connect()
+    print("Connected to {}".format(CONFIG['broker']))
+    while True:
+        data = sensor_pin.read()
+        client.publish('{}/{}'.format(CONFIG['topic'],
+                                          CONFIG['client_id']),
+                                          bytes(str(data), 'utf-8'))
+        print('Sensor state: {}'.format(data))
+        time.sleep(5)
+
+if __name__ == '__main__':
+    load_config()
+    setup_pins()
+    main()
+```
+
+订阅主题 `home/#` 或创建一个 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/)，以检查传感器数值是否已发布。
+
+```bash
+mosquitto_sub -h 192.168.1.19 -v -t "home/#"
+```
+
+```yaml
+sensor:
+  - platform: mqtt
+    state_topic: "home/esp8266_[last part of the MAC address]"
+    name: "MicroPython"
+```
+
+[@davea](https://github.com/davea) 创建了 [sonoff-mqtt](https://github.com/davea/sonoff-mqtt)。这段代码同样可以在基于 ESP8622 的设备上运行，并展示了如何使用按钮来控制继电器。
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[用 MQTT 和 Home Assistant 让 SmartThings 更智能]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/02/09/Smarter-Smart-Things-with-MQTT-and-Home-Assistant/"/>
+    <updated>2016-02-09T07:44:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/02/09/Smarter-Smart-Things-with-MQTT-and-Home-Assistant</id>
+    <content type="html"><![CDATA[_这是一篇由 Home Assistant 用户 [Jeremiah Wuenschel](https://github.com/jer) 和 [St. John Johnson](https://github.com/stjohnjohnson) 撰写的客座文章。_
+
+假设你拥有一个 [SmartThings][smartthings] Hub。你很可能是在想进入家庭自动化这个爱好领域时购买了它，因为它几乎兼容所有设备，并让你能够自动化__任何东西。__拥有它一周之后，你发现构建仪表盘和实现自动化需要编写的 Groovy 代码远超你的预期。然后某一天，你在浏览 [reddit][r/homeautomation] 时发现了 Home Assistant 的神奇之处！一个提供仪表盘、图表、对 Nest 的可用支持，以及真正简单的自动化的解决方案！
+
+你花了一个周末把一切设置好，并向你的另一半炫耀，但最后在集成你现有的所有 SmartThings 设备时卡住了。现在该怎么办？我应该再买一个 Hub 吗？还是直接买一个 Z-Wave 适配器？
+
+这就是我们介入的地方。我们想要一个解决方案，把 Home Assistant 的强大功能与几乎兼容所有设备的 SmartThings Hub 桥接起来。
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2016-02-smartthings/splash.png'>
+</p>
+
+<!--more-->
+
+## 术语表
+
+这将是一篇关于设置我们的 SmartThings 桥接器的相当详细的教程。不过，有几个关键术语你_可能_还不熟悉：
+
+- [MQTT][mqtt]：一种轻量级消息协议，用于监听和发布发生的事件。许多家庭自动化平台都内置了对它的支持[（尤其是 Home Assistant）][mqtt-ha]。
+- [Docker][docker]：一种用于运行自包含应用程序的工具。无需安装任何依赖项，也无需担心冲突问题。在 Linux 和 macOS 上可以轻松安装。
+
+## 设置桥接器
+
+### MQTT
+
+假设你已经让 Home Assistant 和 SmartThings 运行起来了，你首先需要运行一个 MQTT broker。开源领域有不少 [MQTT][mosquitto] [broker][emqttd] 可供选择。我们选择了 [Mosca][mosca]，因为它简单。
+
+让 Mosca 运行起来几乎不需要做什么。最简单的方法是使用 [Docker][docker]，运行如下命令：
+
+```bash
+$ docker run \
+    -d \
+    --name="mqtt" \
+    -v /opt/mosca:/db \
+    -p 1883:1883 \
+    matteocollina/mosca
+```
+
+这会在 Docker 容器内启动 Mosca，同时将 Mosca 的持久化存储保存在 `/opt/mosca` 中。默认配置就足以让一切启动并运行起来。
+
+如果你不想折腾 Docker，并且能够顺利安装 node.js，那么[独立运行][mosca-standalone]的说明就是你所需要的全部内容。
+
+### MQTT 桥接器
+
+这是连接 MQTT 和 SmartThings 之间鸿沟的一小段魔法。它是一个 node.js 应用，与 Mosca 一样，使用 Docker 安装可能是最简单的方式：
+
+```bash
+$ docker run \
+    -d \
+    --name="mqtt-bridge" \
+    -v /opt/mqtt-bridge:/config \
+    -p 8080:8080 \
+    stjohnjohnson/smartthings-mqtt-bridge
+```
+
+如果你想独立启动它，这个桥接器的代码[在 Github 上][mqtt-bridge]。
+
+MQTT 桥接器只需要知道你的 MQTT broker 的位置。如果你按原样使用这些 Docker 命令，请编辑 `/opt/mqtt-bridge/config.yml`，使其如下所示：
+
+```yaml
+---
+mqtt:
+    host: <IP of the host>
+```
+
+重启桥接器，你就准备好了：
+
+```bash
+docker restart mqtt-bridge
+```
+
+### SmartThings 设备
+
+下一步（也可能是最令人困惑的一步）是设备类型。前往 [Smart Things Device IDE][ide-dt] 并 `Create New Device Handler`。选择 `From Code` 并粘贴 [MQTT Bridge Device Code][devicetype]。点击 `Save`、`Publish`，然后 `For Me`。
+
+现在安装你的新 Device Handler。回到 IDE 中的 `My Devices`，点击 `New Device`。输入一个名称，并为 Device Network Id 填入任意随机字符（稍后会自动更新）。对于 Type，滚动到列表底部，找到你刚创建的 `MQTT Bridge`。其他框随意填写即可。
+
+回到 `My Devices`，在列表中点击你的新设备。这会打开一个页面，允许你编辑设备的 Preferences。点击 `edit` 并填写它要求的 3 项信息。
+
+- MQTT Bridge IP Address：\<上一步中 MQTT 桥接器的 IP 地址>
+- MQTT Bridge Port：\<如果你没有更改之前的命令，则为 8080>
+- MQTT Bridge MAC Address：\<运行桥接器代码的机器的 MAC 地址>
+
+这将在 SmartThings 和 MQTT 桥接器之间建立连接。
+
+### SmartThings 应用
+
+最后一步是设置 SmartApp。完成之后，任何已注册的设备都会开始将它们的事件发送到 MQTT。
+
+前往 [Smart App IDE][ide-app]。点击 `New SmartApp`，然后 `From Code`。粘贴 [MQTT Bridge SmartApp code][smartapp] 并点击 `Save`。点击 `Publish`，然后 `For Me`。在 SmartThings 移动应用中，添加新的 SmartApp，并用你的设备和 MQTT 桥接器设备进行配置。点击 `done` 将使 SmartThings 订阅你的 MQTT broker，并开始事件的双向传播。
+
+### 配置 Home Assistant
+
+要通过 MQTT 将 SmartThings 设备添加到 Home Assistant，首先在 Home Assistant 中启用 MQTT：
+
+```yaml
+mqtt:
+  broker: localhost
+```
+
+将 `localhost` 替换为正在运行的 MQTT broker 的位置。来自 MQTT 桥接器的设备会发布到路径 `smartthings/<Device Name>/<Attribute>`
+
+例如，我的 Z-Wave 调光台灯在 SmartThings 中名为 "Fireplace Lights"。会发布以下主题：
+
+| 主题 | 描述
+| ----- | -----------
+| smartthings/Fireplace Lights/level | 亮度（0-99）
+| smartthings/Fireplace Lights/switch | 开关状态（on/off）
+
+下面是一个 Home Assistant 配置示例：
+
+```yaml
+switch:
+  platform: mqtt
+  name: "Fireplace Lights"
+  state_topic: "smartthings/Fireplace Lights/switch"
+  command_topic: "smartthings/Fireplace Lights/switch"
+  brightness_state_topic: "smartthings/Fireplace Lights/level"
+  brightness_command_topic: "smartthings/Fireplace Lights/level"
+  payload_on: "on"
+  payload_off: "off"
+  retain: true
+```
+
+我们建议为每个 MQTT 设备设置 `retain: true`，以便在连接断开时保持状态同步。
+
+开始翻阅 Home Assistant 中的 [MQTT 组件][mqtt-ha]，找出哪些组件可以映射到发布到 MQTT 的新事件。
+
+### 使用 Docker-Compose 进行配置
+
+我们个人更倾向于使用单个 Docker-Compose 文件来启动整套软件。只需创建一个名为 `docker-compose.yml` 的文件，如下所示：
+
+```yaml
+mqtt:
+    image: matteocollina/mosca
+    ports:
+        - 1883:1883
+
+mqttbridge:
+    image: stjohnjohnson/smartthings-mqtt-bridge
+    volumes:
+        - ./mqtt-bridge:/config
+    ports:
+        - 8080:8080
+    links:
+        - mqtt
+
+homeassistant:
+    image: homeassistant/home-assistant:latest
+    ports:
+        - 80:80
+    volumes:
+        - ./home-assistant:/config
+        - /etc/localtime:/etc/localtime:ro
+    links:
+        - mqtt
+```
+
+这会按依赖顺序启动 home-assistant、MQTT 和桥接器。所有配置都可以引用 Docker 容器的名称，而无需使用 IP 地址（例如，在 Home Assistant 中 broker 主机使用 MQTT）。
+
+### 工作原理
+
+**HTTP 端点**：我们所能找到的与 SmartThings Hub 通信的方式实际上只有 2 种。最简单的方法是创建一个通过 OAuth 认证的 RESTful SmartApp，通过 HTTP 直接提供状态变更。这种方法实现起来相当简单，但它需要与 SmartThings 云服务通信，无法完全在你的局域网内完成。我们希望所有通信都保持在内部，因此想出了第二种方法。
+
+**自定义设备类型：** SmartThings 的自定义设备类型允许开发者为 SmartThings Hub 直接通过本地网络接收的 HTTP 事件定义处理器。接收到的消息通过 MAC 地址进行认证，并且其载荷中可以包含任意字符串。由于一个设备类型（Device Type）只能绑定到单个设备，我们需要加入一个 SmartApp，以便在各个设备与我们特殊的 Home Assistant 桥接器设备之间转换事件。以下是我们目前所拥有的：
+
+```text
+Z-Wave Switch        |
+Zigbee motion sensor |<---> Bridge App <---> Bridge Device Type <---> <Local network>
+Z-Wave light bulb    |
+```
+
+在 Home Assistant 这边，有一个基于 MQTT 轻量级消息总线协议的强大平台可用。从灯到开关再到温度传感器，一切都可以在 Home Assistant 中定义为 MQTT 组件，因此它是一个方便的集成点。这需要一个 MQTT broker 来处理消息总线，以及最后一块用于在 SmartThings 支持的 HTTP 和 MQTT 之间进行转换的组件。
+
+以下是最终的事件序列：
+
+<p class='img'>
+  <a href='/home-assistant/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png'>
+    <img src='/home-assistant/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png' alt='SmartThings Bridge Sequence'>
+  </a>
+  SmartThings 桥接器事件序列
+</p>
+
+这些事件在途中要经过很多环节，但每一部分都只是一个在系统之间传递事件的简单转换层。
+
+### 未来的改进
+
+- **Raspberry Pi**：很多人希望让它在 Raspberry Pi 上运行。它只需要为 ARM 编译的二进制文件，因此我们计划在某个时候推出 ARM 兼容版本的容器。
+- **MQTT 认证**：目前，MQTT 桥接器不知道如何向 MQTT 进行认证，因此仅支持无认证的 MQTT。如果你使用我们的 Docker Compose 配置，这个问题在一定程度上得到了缓解，因为 MQTT 的端口实际上并未公开共享。
+- **MQTT 桥接器的认证**：目前，桥接器假定任何订阅者都是 SmartThings Hub。这需要加入适当的认证。
+
+[mosquitto]: http://mosquitto.org/
+[emqttd]: https://github.com/emqtt/emqttd
+[mosca]: http://www.mosca.io/
+[docker]: https://www.docker.com/
+[mosca-standalone]: https://github.com/mcollina/mosca#standalone
+[mqtt-bridge]: https://github.com/stjohnjohnson/smartthings-mqtt-bridge
+[ide-dt]: https://graph.api.smartthings.com/ide/devices
+[devicetype]: https://github.com/stjohnjohnson/smartthings-mqtt-bridge/blob/master/devicetypes/stj/mqtt-bridge.src/mqtt-bridge.groovy
+[ide-app]: https://graph.api.smartthings.com/ide/apps
+[smartapp]: https://github.com/stjohnjohnson/smartthings-mqtt-bridge/blob/master/smartapps/stj/mqtt-bridge.src/mqtt-bridge.groovy
+[mqtt-ha]: /integrations/mqtt/
+[smartthings]: http://smartthings.com
+[r/homeautomation]: https://www.reddit.com/r/homeautomation
+[mqtt]: https://en.wikipedia.org/wiki/MQTT
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[使用 ESP8266 将温度上报到 MQTT]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2015/10/11/measure-temperature-with-esp8266-and-report-to-mqtt/"/>
+    <updated>2015-10-11T19:10:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2015/10/11/measure-temperature-with-esp8266-and-report-to-mqtt</id>
+    <content type="html"><![CDATA[{::options coderay_line_numbers="table" /}
+
+我最近了解到了 ESP8266，这是一款售价 5 美元、自带 WiFi 且与 Arduino 兼容的芯片。这意味着你所有的 DIY 项目现在都可以用极低的价格完成。
+
+在本教程中，我将介绍如何上手 ESP8266，获取温度和湿度，并将其上报到 MQTT，以便 Home Assistant 读取。
+
+<p class='img'>
+<img src='/home-assistant/images/blog/2015-10-esp8266-temp/setup.png' />
+最终搭建完成的照片（外加 2 个 LED 作装饰）
+</p>
+
+<p class='img'>
+<img src='/home-assistant/images/blog/2015-10-esp8266-temp/ha-sensor.png' />
+Home Assistant 会记录历史数值，并允许你将其集成到自动化中。
+</p>
+
+<!--more-->
+
+### 组件
+
+我的采购都是在 Adafruit 完成的：
+
+ - [Adafruit HUZZAH ESP8266 Breakout](http://www.adafruit.com/product/2471)（[组装说明](https://learn.adafruit.com/adafruit-huzzah-esp8266-breakout/assembly)）
+ - [Adafruit HDC1008 温湿度传感器扩展板](http://www.adafruit.com/product/2635)（[组装说明](https://learn.adafruit.com/adafruit-hdc1008-temperature-and-humidity-sensor-breakout/assembly)）
+ - [MQTT 服务器](/home-assistant/integrations/mqtt/#picking-a-broker)
+
+_除此之外，你还需要常用的硬件原型设备：面包板、一些导线、电烙铁 + 焊锡、串口 USB 线。_
+
+### 替代方案
+
+自本文发布以来，HDC1008 已经停产。以下是替代方案的更新版 sketch：
+
+ - [DHT22 传感器](https://www.adafruit.com/product/385)及[更新版 sketch](https://gist.github.com/balloob/1176b6d87c2816bd07919ce6e29a19e9)。
+ - [BME280 传感器](https://www.adafruit.com/product/2652)及[更新版 sketch](https://gist.github.com/mtl010957/9ee85fb404f65e15c440b08c659c0419)。
+
+### 连接
+
+在面包板上，将 ESP8266 与 HDC1008 按以下方式连接：
+
+| ESP8266 | HDC1008 |
+| ------- | ------- |
+| GND | GND
+| 3V | Vin
+| 14 | SCL
+| #2 | SDA
+
+_`#2` 和 `14` 是我自己选的，你可以在 sketch 中进行配置。_
+
+### 准备你的 IDE
+
+按照[这些说明](https://github.com/esp8266/Arduino#installing-with-boards-manager)安装并配置用于 ESP8266 开发的 Arduino IDE。
+
+安装完成后，打开 Arduino IDE，在菜单中点击 `sketch` -> `include library` -> `manage libraries`，并安装以下库：
+
+- PubSubClient by Nick 'O Leary
+- Adafruit HDC1000
+
+### Sketch
+
+如果你已经完成了前面的步骤，那么一切就绪了。
+
+ - 打开 Arduino IDE 并新建一个 sketch（`File` -> `New`）
+ - 将下面的 sketch 复制粘贴到 Arduino IDE 中
+ - 调整第 6 - 14 行的值以匹配你的设置
+ - 可选：如果你想连接没有用户名或密码的 MQTT 服务器，请调整第 62 行。
+ - 要让 ESP8266 接受我们的新 sketch，必须将其置于上传模式。在 ESP8266 设备上，按住 GPIO0 按钮的同时按下复位按钮。红色 LED 将以半亮度发光，表示已进入上传模式。
+ - 按下 Arduino IDE 中的上传按钮
+ - 打开串口监视器（`Tools` -> `Serial Monitor`）查看设备的输出
+
+这个 sketch 会连接到你的 WiFi 网络和 MQTT 代理（broker）。它每秒从传感器读取一次温度和湿度。如果与上次上报的值相差大于 1，就会将其上报到 MQTT 服务器。上报到 MQTT 代理的消息会以 retain 设置为 `True` 的方式发送。这意味着任何连接到该 MQTT 主题的客户端都会自动收到最后上报的值。
+
+```cpp
+#include <ESP8266WiFi.h>
+#include <Wire.h>
+#include <PubSubClient.h>
+#include <Adafruit_HDC1000.h>
+
+#define wifi_ssid "YOUR WIFI SSID"
+#define wifi_password "WIFI PASSWORD"
+
+#define mqtt_server "YOUR_MQTT_SERVER_HOST"
+#define mqtt_user "your_username"
+#define mqtt_password "your_password"
+
+#define humidity_topic "sensor/humidity"
+#define temperature_topic "sensor/temperature"
+
+WiFiClient espClient;
+PubSubClient client(espClient);
+Adafruit_HDC1000 hdc = Adafruit_HDC1000();
+
+void setup() {
+  Serial.begin(115200);
+  setup_wifi();
+  client.setServer(mqtt_server, 1883);
+
+  // Set SDA and SDL ports
+  Wire.begin(2, 14);
+
+  // Start sensor
+  if (!hdc.begin()) {
+    Serial.println("Couldn't find sensor!");
+    while (1);
+  }
+}
+
+void setup_wifi() {
+  delay(10);
+  // We start by connecting to a WiFi network
+  Serial.println();
+  Serial.print("Connecting to ");
+  Serial.println(wifi_ssid);
+
+  WiFi.begin(wifi_ssid, wifi_password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("WiFi connected");
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());
+}
+
+void reconnect() {
+  // Loop until we're reconnected
+  while (!client.connected()) {
+    Serial.print("Attempting MQTT connection...");
+    // Attempt to connect
+    // If you do not want to use a username and password, change next line to
+    // if (client.connect("ESP8266Client")) {
+    if (client.connect("ESP8266Client", mqtt_user, mqtt_password)) {
+      Serial.println("connected");
+    } else {
+      Serial.print("failed, rc=");
+      Serial.print(client.state());
+      Serial.println(" try again in 5 seconds");
+      // Wait 5 seconds before retrying
+      delay(5000);
+    }
+  }
+}
+
+bool checkBound(float newValue, float prevValue, float maxDiff) {
+  return !isnan(newValue) &&
+         (newValue < prevValue - maxDiff || newValue > prevValue + maxDiff);
+}
+
+long lastMsg = 0;
+float temp = 0.0;
+float hum = 0.0;
+float diff = 1.0;
+
+void loop() {
+  if (!client.connected()) {
+    reconnect();
+  }
+  client.loop();
+
+  long now = millis();
+  if (now - lastMsg > 1000) {
+    lastMsg = now;
+
+    float newTemp = hdc.readTemperature();
+    float newHum = hdc.readHumidity();
+
+    if (checkBound(newTemp, temp, diff)) {
+      temp = newTemp;
+      Serial.print("New temperature:");
+      Serial.println(String(temp).c_str());
+      client.publish(temperature_topic, String(temp).c_str(), true);
+    }
+
+    if (checkBound(newHum, hum, diff)) {
+      hum = newHum;
+      Serial.print("New humidity:");
+      Serial.println(String(hum).c_str());
+      client.publish(humidity_topic, String(hum).c_str(), true);
+    }
+  }
+}
+```
+
+### 配置 Home Assistant
+
+最后一步是将传感器数值集成到 Home Assistant 中。这可以通过设置 Home Assistant 连接到 MQTT 代理并订阅传感器主题来实现。
+
+```yaml
+mqtt:
+  broker: YOUR_MQTT_SERVER_HOST
+  username: your_username
+  password: your_password
+
+sensor:
+  platform: mqtt
+  name: "Temperature"
+  state_topic: "sensor/temperature"
+  qos: 0
+  unit_of_measurement: "ºC"
+
+sensor 2:
+  platform: mqtt
+  name: "Humidity"
+  state_topic: "sensor/humidity"
+  qos: 0
+  unit_of_measurement: "%"
+```
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[在 Home Assistant 中使用 MQTT]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2015/09/11/different-ways-to-use-mqtt-with-home-assistant/"/>
+    <updated>2015-09-11T09:19:38+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2015/09/11/different-ways-to-use-mqtt-with-home-assistant</id>
+    <content type="html"><![CDATA[{::options coderay_line_numbers="table" /}
+
+<img src='/home-assistant/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='80' /> [MQTT](https://en.wikipedia.org/wiki/MQTT) 支持最近已被添加到 Home Assistant 中。[MQTT 组件](/home-assistant/integrations/mqtt/)（component）能让你做各种各样的事情。你很可能会用它来与你的设备进行通信。但 Home Assistant 并不关心数据来自哪里，也不局限于真实的硬件，只要支持 MQTT 即可。这意味着无论数据是来自人类、网络服务还是设备，都没有关系。
+
+本博客中的[洗衣自动化](/home-assistant/blog/2015/08/26/laundry-automation-with-moteino-mqtt-and-home-assistant/)文章展示了一个很好的例子。
+
+本文将简要介绍在 Home Assistant 中使用 MQTT 的一些其他可能性。
+
+<!--more-->
+
+## 手动使用
+
+作为人类，与 Home Assistant 传感器交互的最简单（但不是最酷）的方式是手动执行一条命令。让我们创建一个"Mood"（心情）传感器。为简单起见，Home Assistant 和 MQTT 代理（broker）都运行在同一台主机上。需要添加到 `configuration.yaml` 文件的配置片段由两部分组成：一部分用于代理，另一部分用于传感器。
+
+```yaml
+mqtt:
+  broker: 127.0.0.1
+
+sensor:
+  - platform: mqtt
+    name: "Fabian's Mood"
+    state_topic: "home-assistant/fabian/mood"
+```
+
+重启 Home Assistant 后，"Mood"传感器将出现在前端界面中。有关 MQTT 本身和传感器配置的更多详细信息，请参阅 [MQTT 组件](/home-assistant/integrations/mqtt/)或 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/)文档。
+
+现在我们可以设定心情了。这里使用随 `mosquitto` 附带的命令行工具（`mosquitto_pub`）来发送 MQTT 消息。
+
+```bash
+mosquitto_pub  -h 127.0.0.1 -t "home-assistant/fabian/mood" -m "bad"
+```
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2015-09-mqtt/mood.png' />
+  Mood 传感器
+</p>
+
+这是一个非常糟糕的例子。在现实世界中不要这样做，因为你将无法生成历史数据的图表。最好使用数值。
+
+## Python MQTT 绑定
+
+我知道上一节相当无聊。如果桌面上有电脑，没有人愿意手动发送 MQTT 消息。如果你正在买彩票，那么这一节就是为你准备的。即使不买，也请读一读，因为彩票只是一个例子 :-).
+
+这个示例使用了 [Paho MQTT Python 绑定](https://eclipse.org/paho/clients/python/)，因为这些绑定应该已经安装在运行 Home Assistant 的主机上。如果你想在另一台机器上使用这个示例，请确保已安装这些绑定（`pip3 install paho-mqtt`）。
+
+第一步是向 `configuration.yaml` 文件添加一个额外的 MQTT 传感器。该传感器将被称为"Lottery"（彩票），测量单位为"No."。
+
+```yaml
+  - platform: mqtt
+    name: "Lottery"
+    state_topic: "home-assistant/lottery/number"
+    unit_of_measurement: "No."
+```
+
+别忘了重启 Home Assistant 以使配置生效。
+
+要玩彩票，我们需要 1 到 49 之间可以在彩票上勾选的数字。这些数字应该是随机的，并显示在 Home Assistant 前端界面中。下面的 Python 脚本是另一个关于如何从命令行发送 MQTT 消息的简单示例；这次是在循环中发送。更多信息和示例请查看 [Paho MQTT](https://eclipse.org/paho/clients/python/docs/) 文档。
+
+```python
+#!/usr/bin/python3
+#
+import time
+import random
+import paho.mqtt.client as mqtt
+import paho.mqtt.publish as publish
+
+broker = '127.0.0.1'
+state_topic = 'home-assistant/lottery/number'
+delay = 5
+
+# Send a single message to set the mood
+publish.single('home-assistant/fabian/mood', 'good', hostname=broker)
+
+# Send messages in a loop
+client = mqtt.Client("ha-client")
+client.connect(broker)
+client.loop_start()
+
+while True:
+    client.publish(state_topic, random.randrange(0, 50, 1))
+    time.sleep(delay)
+```
+
+每 5 秒就会有一条包含新数字的消息发送到代理，并被 Home Assistant 接收。顺便说一句，我现在的心情好多了。
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2015-09-mqtt/lottery.png' />
+  Lottery 传感器
+</p>
+
+只需几行 Python 代码和一个 MQTT 代理，你就可以创建自己的"智能设备"，或者向 Home Assistant 发送你从未想过的信息。当然，这并不局限于 Python。只要有可用的 MQTT 库，该设备现在就可以与 Home Assistant 一起使用了。
+
+## Arduino
+
+要开始使用能够发送 MQTT 消息的真实硬件，Arduino 平台是一种廉价的方式。本节使用了一块带有以太网扩展板和光敏电阻的 Arduino UNO。光敏电阻连接到模拟引脚 0（A0），输出范围为 0 到 1024。
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2015-09-mqtt/arduino-shield.png' />
+  带有以太网扩展板和光敏电阻的 Arduino UNO
+</p>
+
+Arduino 的 [MQTT 客户端](http://knolleary.github.io/pubsubclient/)需要在你的 Arduino IDE 中可用。下面你将找到一个可以作为起点的 sketch（程序草图）。请根据需要修改 IP 地址、MAC 地址和引脚，然后将 sketch 上传到你的 Arduino。
+
+```c
+/*
+  This sketch is based on the basic MQTT example by
+  http://knolleary.github.io/pubsubclient/
+*/
+
+#include <SPI.h>
+#include <Ethernet.h>
+#include <PubSubClient.h>
+
+#define DEBUG 1 // Debug output to serial console
+
+// Device settings
+IPAddress deviceIp(192, 168, 0, 43);
+byte deviceMac[] = { 0xAB, 0xCD, 0xFE, 0xFE, 0xFE, 0xFE };
+char* deviceId  = "sensor01"; // Name of the sensor
+char* stateTopic = "home-assistant/sensor01/brightness"; // MQTT topic where values are published
+int sensorPin = A0; // Pin to which the sensor is connected to
+char buf[4]; // Buffer to store the sensor value
+int updateInterval = 1000; // Interval in milliseconds
+
+// MQTT server settings
+IPAddress mqttServer(192, 168, 0, 12);
+int mqttPort = 1883;
+
+EthernetClient ethClient;
+PubSubClient client(ethClient);
+
+void reconnect() {
+  while (!client.connected()) {
+#if DEBUG
+    Serial.print("Attempting MQTT connection...");
+#endif
+    if (client.connect(deviceId)) {
+#if DEBUG
+      Serial.println("connected");
+#endif
+    } else {
+#if DEBUG
+      Serial.print("failed, rc=");
+      Serial.print(client.state());
+      Serial.println(" try again in 5 seconds");
+#endif
+      delay(5000);
+    }
+  }
+}
+
+void setup() {
+  Serial.begin(57600);
+  client.setServer(mqttServer, mqttPort);
+  Ethernet.begin(deviceMac, deviceIp);
+  delay(1500);
+}
+
+void loop() {
+  if (!client.connected()) {
+    reconnect();
+  }
+  client.loop();
+
+  int sensorValue = analogRead(sensorPin);
+#if DEBUG
+  Serial.print("Sensor value: ");
+  Serial.println(sensorValue);
+#endif
+  client.publish(stateTopic, itoa(sensorValue, buf, 10));
+  delay(updateInterval);
+}
+```
+
+Arduino 将每秒发送一次传感器的数值。要在 Home Assistant 中使用这些数据，请向 `configuration.yaml` 文件添加一个额外的 MQTT 传感器。
+
+```yaml
+  - platform: mqtt
+    name: "Brightness"
+    state_topic: "home-assistant/sensor01/brightness"
+    unit_of_measurement: "cd"
+```
+
+重启 Home Assistant 后，你的 Arduino 的数值就可以使用了。
+
+<p class='img'>
+  <img src='/home-assistant/images/blog/2015-09-mqtt/arduino.png' />
+  Brightness 传感器
+</p>
+
+我希望这篇文章能给你一些关于 Home Assistant 和 MQTT 用法的启发。如果你正在开发一个包含 Home Assistant 的酷炫项目，请告诉我们。
+]]></content>
+  </entry>
+  
+</feed>

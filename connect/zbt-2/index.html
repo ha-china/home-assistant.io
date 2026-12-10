@@ -1,0 +1,2682 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Home Assistant Connect ZBT-2 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="现在，开始使用 Zigbee 或 Thread 的最简单方式变得更好了。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/connect/zbt-2/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Home Assistant Connect ZBT-2">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/connect/zbt-2/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="现在，开始使用 Zigbee 或 Thread 的最简单方式变得更好了。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/connect/zbt-2/og.jpg">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Home Assistant Connect ZBT-2">
+<meta name="twitter:description" content="现在，开始使用 Zigbee 或 Thread 的最简单方式变得更好了。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/connect/zbt-2/og.jpg">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  id="landingpage" class="   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="active" href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          
+
+          
+          
+
+          
+          <div class="grid__item one-whole">
+          
+
+            
+              <article class="page">
+  
+  
+
+
+<div class="content"><link rel="stylesheet" href="/home-assistant/stylesheets/homeassistant/pages/connect/zbt-2/index.css" />
+
+
+<div class="ha-buy-dialog">
+    <div class="ha-buy-dialog-inner">
+        <div class="ha-buy-dialog-header">
+            <div class="product-name"><strong>Home Assistant</strong> Connect ZBT-2</div>
+            <div class="close">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path
+                      d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                  </svg>
+            </div>
+        </div>
+        
+        <div class="ha-buy-dialog-content">
+            <div class="ha-buy-dialog-sidebar">
+                <div class="ha-buy-dialog-sidebar-label">配送至</div>
+                <div class="ha-buy-dialog-sidebar-tabs">
+                    
+                    <div class="ha-buy-dialog-sidebar-tab active" aria-role="tab" aria-selected="true" aria-controls="#北美" data-tab="#北美">
+                        北美
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#亚洲" data-tab="#亚洲">
+                        亚洲
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#澳大利亚" data-tab="#澳大利亚">
+                        澳大利亚
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#欧洲" data-tab="#欧洲">
+                        欧洲
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#非洲" data-tab="#非洲">
+                        非洲
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="ha-buy-dialog-tab-content-wrapper">
+                
+                <div class="ha-buy-dialog-tab-content active" id="北美">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://www.amazon.com/dp/B0G34ZTW51" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/amazon.webp" alt="Amazon US logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://ameridroid.com/products/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/ameridroid.webp" alt="Ameridorid logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://cloudfree.shop/products/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/cloudfree.webp" alt="CloudFree logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.seeedstudio.com/Home-Assistant-Connect-ZBT-2-p-6573.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/seeed-studio.webp" alt="Seeed Studio logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a href="https://apolloautomation.com/products/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/apollo.webp" alt="Apollo Automation logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国和加拿大 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="亚洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://www.seeedstudio.com/Home-Assistant-Connect-ZBT-2-p-6573.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/seeed-studio.webp" alt="Seeed Studio logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 中国 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="澳大利亚">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a href="https://apolloautomation.com/products/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/apollo.webp" alt="Apollo Automation logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smartguys.com.au/product/home-assistant-zbt-2-connect-zigbee-thread-adapter/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smart-guys.webp" alt="Smart Guys logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.smarthome.com.au/product/home-assistant-zbt-2-connect-zigbee-thread-adapter/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smarthome.webp" alt="Smart Home logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="欧洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://raspberrypi.dk/en/product/home-assistant-connect-zbt-2/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/raspberrypi-dk.webp" alt="Raspberrypi.dk logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 丹麦 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://ewelinkstore.com/product/home-assistant-connect-zbt-2-zigbee-thread-adapter" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/ewelink.png" alt="Ewelinks logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 匈牙利 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.okosotthon.bolt.hu/home-assistant-connect-zbt-2-antenna-es-adapter-nc-zbt-9741" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/okosotthon.png" alt="Okosotthon logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 匈牙利 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://nettop.gr/index.php/smart-home/home-assistant/home-assistant-connect-zbt-2.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/nettop.webp" alt="Nettop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 希腊 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.berrybase.de/detail/019a8cdda5f6731f90ea78b926143464" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/berrybase.webp" alt="BerryBase logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://mediarath.de/products/home-assistant-connect-zbt-2-zigbee-3-0-thread-usb-adapter-efr32mg24-esp32-s3" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/mediarath.de.webp" alt="Mediarath logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.reichelt.com/shop/product/home_assistant_connect_zbt-2-441685" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/reichelt.webp" alt="Reichelt logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.seeedstudio.com/Home-Assistant-Connect-ZBT-2-p-6573.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/seeed-studio.webp" alt="Seeed Studio logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smartdomo.de/products/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smartdomo.webp" alt="SmartDomo logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://dinamotech.it/products/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/dinamo-tech.webp" alt="Dinamotech logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 意大利 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.kjell.com/no/88438" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/kjell-company.webp" alt="Kjell logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 挪威 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.alza.cz/home-assistant-connect-zbt-2-d13154872.htm" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/alza-cz.webp" alt="Alza logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 捷克 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smarterhome.sk/cs/adaptery-moduly-a-softver/home-assistant-connect-zbt-2-zigbee-a-thread-usb-adapter-2062.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smarter-home.png" alt="SmarterHome logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 捷克 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smarterhome.sk/sk/adaptery-moduly-a-softver/home-assistant-connect-zbt-2-zigbee-a-thread-usb-adapter-2062.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smarter-home.png" alt="SmarterHome logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 斯洛伐克 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.domadoo.fr/fr/dongle-zigbee/8542-nabu-casa-adaptateur-usb-zigbee-home-assistant-connect-zbt-2-0860011789741.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/domadoo.jpg" alt="Domadoo logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 法国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.kubii.com/en/hub-cables-adapters/5290-nabu-casa-home-assistant-connect-zbt-2-adaptateur-usb-zigbee-ou-matter-thread-0860011789741.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/kubii.webp" alt="Kubii logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 法国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://botland.com.pl/centralki-i-bramki-sieciowe/27426-home-assistant-connect-zbt-2-zgodny-z-zigbeethread-nabu-casa-86001178974.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/botland.webp" alt="Botland logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 波兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.inet.se/produkt/8310220/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/inet.webp" alt="Inet logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.kjell.com/se/produkter/smarta-hem/controllers/nabu-casa-home-assistant-connect-zbt-2-usb-adapter-for-zigbee-och-thread-p88438" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/kjell-company.webp" alt="Kjell logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.webhallen.com/391596" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/webhallen.webp" alt="Webhallen logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.swiss-domotique.ch/de/gateways-antennen/nabu-casa-home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/swiss-domotique.webp" alt="Swiss domotique logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞士 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.wifishop.ro/cumpara/home-assistant-connect-zbt-2-%E2%80%93-adaptor-universal-zigbee-si-thread-744" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/wifishop.webp" alt="WIFIShop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 罗马尼亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://verkkokauppa.nurkantakaa.fi/tuote/nc-zbt-9741/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/nurkan-takaa.webp" alt="Nurkan takaa logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 芬兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.verkkokauppa.com/fi/product/1055512" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/verkkokauppa.webp" alt="Verkkokauppa.com logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 芬兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://shop.everythingsmart.io/products/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/est.webp" alt="Everythingsmart logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 英国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://shop.pimoroni.com/products/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/pimoroni.webp" alt="Pimoroni logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 英国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://thepihut.com/products/home-assistant-connect-zbt-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/pi-hut.webp" alt="ThePiHut logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 英国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.hashop.nl/Home-Assistant-Connect-ZBT-2" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/ha-shop.webp" alt="Hashop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 荷兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.robbshop.nl/home-assistant-connect-zbt-2-zigbee-en-thread-antenne" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/robb.webp" alt="Robbshop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 荷兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://mauser.pt/095-7567" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/mauser.webp" alt="Mauser logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 葡萄牙 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="非洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://smart-homes.co.za/products/home-assistant-connect-zbt-2-zigbee" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smarthomes.webp" alt="Smarthomes logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 南非 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet" href="/home-assistant/stylesheets/nice-select2.css" />
+<script src="/home-assistant/javascripts/nice-select2.js" defer></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let dialog = document.querySelector('.ha-buy-dialog');
+        let tabs = dialog.querySelectorAll('.ha-buy-dialog-sidebar-tab');
+        let tabContents = dialog.querySelectorAll('.ha-buy-dialog-tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                tabs = dialog.querySelectorAll('.ha-buy-dialog-sidebar-tab');
+
+                tabs.forEach(tab => tab.classList.remove('active'));
+                tabContents.forEach(tabContent => tabContent.classList.remove('active'));
+
+                let tabContent = dialog.querySelector(tab.getAttribute('data-tab'));
+                if(!tabContent) return;
+
+                tab.classList.add('active');
+                tabContent.classList.add('active');
+            })
+        });
+
+        let close = dialog.querySelector('.close');
+        close.addEventListener('click', function () {
+            dialog.classList.remove('open');
+            document.documentElement.style.overflow = "";
+        });
+
+        function openDialog(context) {
+            dialog.classList.add('open');
+            document.documentElement.style.overflow = "hidden";
+            focusDistributors(dialog);
+
+            if (typeof window.plausible === "function") {
+                if (context) window.plausible("Buy Dialog", { props: { context } });
+                else window.plausible("Buy Dialog");
+            }
+        }
+
+        let openTargets = document.querySelectorAll('.buy');
+        openTargets.forEach(target => {
+            target.addEventListener('click', function (e) {
+                e.preventDefault();
+                openDialog(target.dataset.context);
+            });
+        });
+
+        if (window.location.hash === '#buy') {
+            openDialog('fragment');
+        }
+
+        dialog.addEventListener('click', function (e) {
+            if (!e.target.closest('.ha-buy-dialog-inner')) {
+                dialog.classList.remove('open');
+                document.documentElement.style.overflow = "";
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                dialog.classList.remove('open');
+                document.documentElement.style.overflow = "";
+            }
+        });
+
+    });
+
+    function focusDistributors(dialog){
+        let tabs = dialog.querySelectorAll('.ha-buy-dialog-sidebar-tab');
+        let tabContents = dialog.querySelectorAll('.ha-buy-dialog-tab-content');
+        let timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        let region = timezone.split('/')[0].toLowerCase();
+        
+        let defaultTab = dialog.querySelector(`.ha-buy-dialog-sidebar-tab[data-tab="#${region}"]`);
+        if (defaultTab) {
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabContents.forEach(tabContent => tabContent.classList.remove('active'));
+
+            defaultTab.classList.add('active');
+            let tabContent = document.querySelector(defaultTab.getAttribute('data-tab'));
+            tabContent.classList.add('active');
+        }
+    }
+</script>
+
+
+<main class="ha-connect" id="connect-zbt-2">
+  <div class="connect-nav">
+    <div class="connect-nav-inner">
+        <div class="container">
+            <div class="logo-wrapper">
+                <div class="logo">
+                    <img src="/home-assistant/images/connect/zbt-2/logo-dark.svg" class="dark" width="280" height="34"
+                        alt="Home Assistant Connect ZBT-2">
+                    <img src="/home-assistant/images/connect/zbt-2/logo.svg" class="light" width="280" height="34"
+                        alt="Home Assistant Connect ZBT-2">
+                </div>
+                <div class="mobile-name"><strong>Home Assistant</strong> <span>Connect ZBT-2</span></div>
+            </div>
+            <div class="nav-links">
+                <div class="nav-links-items">
+                    <a href="#features">功能</a>
+                    <a href="#specs">规格</a>
+                    <a href="#faq">常见问题</a>
+                    <a href="https://nabucasa.zendesk.com/hc/en-us/categories/29400540866973"
+                        target="_blank" rel="noopener external nofollow">文档</a>
+                </div>
+                <div class="nav-links-ctas">
+                    <a href="#" class="button buy" data-context="navbar">立即购买</a>
+                </div>
+            </div>
+            <a href="#" class="button buy mobile-buy" data-context="navbar">立即购买</a>
+            <div class="burger">
+                <input type="checkbox" id="burger-toggle">
+                <label for="burger-toggle"></label>
+                <div class="burger-icon"></div>
+            </div>
+        </div>
+        <div class="mobile-nav">
+            <div class="wrapper">
+                <div class="nav-links">
+                    <a href="#features">功能</a>
+                    <a href="#specs">规格</a>
+                    <a href="#faq">常见问题</a>
+                    <a href="https://nabucasa.zendesk.com/hc/en-us/categories/29400540866973"
+                        target="_blank" rel="noopener external nofollow">文档</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <section id="hero">
+    <div class="section-inner">
+        <div class="video-background">
+            <video src="/home-assistant/connect/zbt-2/video/hero-reveal.mp4" autoplay muted playsinline></video>
+        </div>
+        <div class="background">
+            <img src="/home-assistant/images/connect/zwa-2/waves.svg">
+        </div>
+        <div class="section-inner-content">
+            <div class="container">
+                <div class="cols">
+                    <div class="col">
+                        <h1>
+                            <span><span>Home</span> <span>Assistant</span> <span>Connect</span></span>
+                            <span>
+                                <span>Z</span>
+                                <span>B</span>
+                                <span>T</span>
+                                <span>-2</span>
+                            </span>
+                        </h1>
+                    </div>
+                    <div class="col">
+                        <p class="body-large">
+                            开始使用 <br /><strong>Zigbee</strong> 或 <strong>Thread</strong> 的最简单方式，
+                            <br />现在更上一层楼。
+                        </p>
+                        <div class="collaboration-badge">
+    <span>由以下公司设计和制造</span>
+    <div class="collaborators">
+        <div class="collaborator">
+            <img src="/home-assistant/images/collaboration/nabu-casa.svg" alt="Nabu Casa 标志">
+        </div>
+    </div>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    (function () {
+        const videoWrapper = document.querySelector('#hero .video-background');
+        const video = videoWrapper.querySelector('video');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    video.currentTime = 0;
+                    video.play();
+                    videoWrapper.classList.add('visible');
+
+                } else {
+                    video.pause();
+                    videoWrapper.classList.remove('visible');
+                }
+            });
+        });
+        observer.observe(videoWrapper);
+    })();
+</script>
+
+  <section id="features">
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container container-full">
+                <div class="waves-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="394" fill="none" class="horizontal-wave" viewBox="0 0 1440 394" style="--enter:0;--delay:0.05s;--duration:4s"><g clip-path="url(#clip0_337_511)"><path stroke="#005FBE" stroke-dashoffset="1" stroke-miterlimit="10" d="M-345.747 352.534C-262.691 308.135 -129.959 250.707 37.5245 239.958C345.498 220.183 432.944 379.932 641.006 317.25C879.937 245.267 954.247 -1.91942 1115.05 36.6551C1181.95 52.7122 1191.29 101.772 1288.19 132.428C1391.55 165.123 1490.75 144.054 1558.28 121.229" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2061.36572265625;--index:1"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-345.142 354.146C-257.85 304.955 -123.89 248.009 41.5531 237.271C351.699 217.013 452.159 380.36 657.204 316.438C886.741 244.883 959.625 7.89693 1115.96 44.3765C1182.26 59.8414 1192.21 108.956 1286.89 138.69C1387.97 170.421 1486.18 148.145 1555.94 116.382" opacity=".96" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2058.811767578125;--index:2"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-344.541 355.758C-253.014 301.774 -117.824 245.3 45.5885 234.584C357.897 213.843 471.337 380.82 673.409 315.637C893.564 244.62 965.01 17.7134 1116.88 52.109C1182.58 66.9926 1193.14 116.151 1285.58 144.964C1384.41 175.74 1481.62 152.236 1553.6 111.545" opacity=".93" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2056.864501953125;--index:3"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-343.925 357.371C-248.162 298.593 -111.743 242.59 49.6287 231.897C364.099 210.663 490.488 381.303 689.618 314.837C900.402 244.477 970.422 27.4859 1117.8 59.8525C1182.9 74.1438 1194.08 123.368 1284.29 151.26C1380.84 181.071 1477.05 156.349 1551.28 106.719" opacity=".89" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2055.468994140625;--index:4"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-343.323 358.983C-243.324 295.412 -105.677 239.881 53.6651 229.199C370.308 207.482 509.59 381.807 705.824 314.014C907.259 244.433 975.841 37.2145 1118.72 67.563C1183.22 81.262 1195.01 130.541 1282.99 157.512C1377.27 186.357 1472.5 160.429 1548.95 101.86" opacity=".86" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2054.564453125;--index:5"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-342.718 360.595C-238.484 292.221 -99.6072 237.172 57.6936 226.511C376.498 204.312 528.652 382.356 722.022 313.214C914.118 244.532 981.263 46.9431 1119.64 75.2954C1183.54 88.3912 1195.93 137.747 1281.69 163.785C1373.71 191.666 1467.94 164.52 1546.61 97.0231" opacity=".82" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2054.088134765625;--index:6"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-342.117 362.208C-233.658 289.04 -93.5415 234.463 61.7292 223.824C382.706 201.142 547.688 382.937 738.227 312.402C921.007 244.74 986.704 56.6169 1120.55 83.0169C1183.87 95.5095 1196.86 144.931 1280.38 170.048C1370.13 196.964 1463.37 168.611 1544.27 92.1752" opacity=".78" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2054.0234375;--index:7"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-341.512 363.82C-228.818 285.859 -87.472 231.754 65.7576 221.137C388.896 197.962 566.673 383.562 754.424 311.601C927.921 245.113 992.137 66.2688 1121.47 90.7603C1184.2 102.639 1197.79 152.137 1279.07 176.344C1366.56 202.294 1458.8 172.724 1541.94 87.3602" opacity=".75" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2054.3359375;--index:8"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-340.91 365.432C-223.98 282.679 -81.4049 229.045 69.7948 218.45C395.095 194.792 585.623 384.231 770.642 310.79C934.888 245.596 997.611 75.8877 1122.4 98.4818C1184.55 109.735 1198.73 159.332 1277.79 182.606C1363.01 207.603 1454.26 176.804 1539.62 82.5124" opacity=".71" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2055.00244140625;--index:9"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-340.305 367.045C-219.139 279.498 -75.3353 226.336 73.8233 215.763C401.296 191.622 604.542 384.944 786.839 309.989C941.858 246.243 1003.08 85.4738 1123.31 106.214C1184.89 116.842 1199.65 166.527 1276.49 188.88C1359.44 212.911 1449.7 180.906 1537.29 77.6755" opacity=".68" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2055.97314453125;--index:10"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-339.692 368.657C-214.29 276.317 -69.2573 223.627 77.8713 213.065C407.506 188.43 623.448 385.712 803.057 309.177C948.89 247.033 1008.57 95.0159 1124.24 113.936C1185.25 123.917 1200.59 173.711 1275.2 195.143C1355.89 218.209 1445.15 184.987 1534.97 72.8276" opacity=".64" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2057.24658203125;--index:11"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-339.087 370.269C-209.45 273.136 -63.1884 220.929 81.8991 210.377C413.707 185.261 642.3 386.557 819.254 308.366C955.947 247.965 1014.06 104.514 1125.15 121.657C1185.59 130.991 1201.52 180.906 1273.88 201.406C1352.31 223.506 1440.58 189.067 1532.62 67.9798" opacity=".6" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2058.77734375;--index:12"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-338.482 371.881C-204.609 269.956 -57.1073 218.22 85.9393 207.69C419.908 182.091 661.143 387.467 835.463 307.565C963.06 249.084 1019.56 113.991 1126.08 129.401C1185.96 138.065 1202.45 188.112 1272.59 207.701C1348.75 228.837 1436.03 193.191 1530.3 63.1538" opacity=".57" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2060.608154296875;--index:13"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-337.881 373.505C-199.772 266.786 -51.0416 215.521 89.9639 205.014C426.095 178.921 679.949 388.476 851.657 306.764C970.201 250.356 1025.07 123.423 1126.99 137.133C1186.32 145.118 1203.37 195.307 1271.28 213.975C1345.18 234.145 1431.45 197.282 1527.96 58.3168" opacity=".53" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2062.668212890625;--index:14"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-337.275 375.117C-194.931 263.605 -44.9714 212.812 94.0041 202.327C432.308 175.74 698.77 389.573 867.867 305.953C977.423 251.782 1030.59 132.801 1127.91 144.854C1186.69 152.137 1204.3 202.502 1269.99 220.238C1341.61 239.443 1426.9 201.362 1525.63 53.469" opacity=".5" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2064.98095703125;--index:15"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-336.674 376.729C-190.094 260.424 -38.905 210.103 98.0295 199.64C438.506 172.571 717.587 390.79 884.072 305.152C984.696 253.394 1036.12 142.145 1128.83 152.587C1187.06 159.146 1205.24 209.697 1268.69 226.511C1338.04 244.762 1422.34 205.464 1523.3 48.6321" opacity=".46" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2067.537353515625;--index:16"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-336.069 378.342C-185.253 257.244 -32.8354 207.394 102.069 196.942C444.707 169.39 736.429 392.15 900.281 304.34C992.05 255.16 1041.66 151.424 1129.75 160.308C1187.45 166.132 1206.17 216.892 1267.39 232.785C1334.48 250.071 1417.78 209.555 1520.97 43.7952" opacity=".42" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2070.3330078125;--index:17"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-335.456 379.954C-180.416 254.063 -26.758 204.685 106.105 194.254C450.905 166.22 755.312 393.697 916.487 303.54C999.466 257.123 1047.2 160.681 1130.67 168.052C1187.82 173.097 1207.1 224.098 1266.09 239.07C1330.91 255.39 1413.22 213.657 1518.64 38.9694" opacity=".39" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2073.33837890625;--index:18"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-334.85 381.566C-175.574 250.882 -20.6878 201.976 110.146 191.567C457.107 163.05 774.287 395.452 932.685 302.728C1006.96 259.251 1052.74 169.873 1131.59 175.773C1188.21 180.018 1208.02 231.282 1264.79 245.332C1327.35 260.688 1408.66 217.748 1516.32 34.1215" opacity=".35" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2076.5986328125;--index:19"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-334.249 383.178C-170.737 247.702 -14.6215 199.267 114.171 188.88C463.305 159.87 793.401 397.503 948.891 301.927C1014.57 261.565 1058.29 179.02 1132.51 183.506C1188.59 186.895 1208.96 238.488 1263.49 251.606C1323.78 265.996 1404.1 221.839 1513.99 29.2846" opacity=".32" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2080.1083984375;--index:20"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-333.644 384.791C-165.897 244.521 -8.5521 196.558 118.21 186.193C469.506 156.7 812.748 399.938 965.1 301.116C1022.26 264.033 1063.85 188.101 1133.43 191.227C1188.97 193.728 1209.89 245.672 1262.19 257.88C1320.21 271.305 1399.54 225.93 1511.65 24.4477" opacity=".28" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2083.8837890625;--index:21"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-333.043 386.403C-161.06 241.34 -2.48627 193.86 122.235 183.506C475.693 153.53 832.442 402.899 981.293 300.315C1030.07 266.698 1069.38 197.15 1134.34 198.96C1189.36 200.506 1210.81 252.868 1260.88 264.154C1316.63 276.613 1394.97 230.032 1509.31 19.5999" opacity=".24" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2087.96875;--index:22"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-332.437 388.015C-156.219 238.159 3.58409 191.151 126.275 180.808C481.906 150.35 852.789 406.639 997.503 299.504C1038.04 269.495 1074.92 206.122 1135.26 206.692C1189.74 207.208 1211.75 260.074 1259.59 270.427C1313.08 281.933 1390.42 234.123 1506.99 14.763" opacity=".21" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2092.445556640625;--index:23"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-331.824 389.628C-151.37 234.979 9.66133 188.441 130.312 178.121C488.104 147.169 874.195 411.564 1013.71 298.692C1046.17 272.434 1080.45 215.039 1136.18 214.414C1190.11 213.81 1212.69 267.258 1258.29 276.69C1309.51 287.23 1385.85 238.203 1504.66 9.9151" opacity=".17" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2097.401123046875;--index:24"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-331.22 391.24C-146.53 231.798 15.7308 185.732 134.351 175.433C494.316 143.999 897.646 418.419 1029.92 297.891C1054.54 275.451 1085.96 223.912 1137.09 222.146C1190.46 220.314 1213.61 274.464 1256.99 282.975C1305.94 292.55 1381.29 242.316 1502.32 5.0892" opacity=".14" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2103.127197265625;--index:25"/><path stroke="#005FBE" stroke-dashoffset="0" stroke-miterlimit="10" d="M-330.615 392.852C-141.69 228.617 21.7996 183.023 138.379 172.746C500.505 140.818 925.365 428.63 1046.11 297.08C1063.25 278.401 1091.41 232.708 1138 229.868C1190.78 226.654 1214.53 281.648 1255.67 289.237C1302.36 297.847 1376.71 246.396 1499.98 0.241318" opacity=".1" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2110.162109375;--index:26"/><g filter="url(#filter0_d_337_511)"><path stroke="#00AEF8" stroke-dashoffset="0" stroke-miterlimit="10" stroke-width="2" d="M-344.787 352C-261.765 307.7 -129.089 250.399 38.3248 239.675C346.17 219.943 433.578 379.337 641.554 316.794C880.384 244.971 954.664 -1.6652 1115.4 36.8236C1182.27 52.845 1191.61 101.796 1288.47 132.383C1391.78 165.006 1490.94 143.984 1558.44 121.21" style="stroke-dasharray:var(--length);stroke-dashoffset:calc((1 - var(--enter))*var(--length));transition-delay:calc(var(--index)*var(--delay));transition-duration:var(--duration);--length:2059.97802734375;--index:0"/></g></g><defs><filter id="filter0_d_337_511" width="1932.02" height="349.11" x="-359.258" y="17.772" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" result="hardAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="effect1_dropShadow_337_511"/><feOffset/><feGaussianBlur stdDeviation="6"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.372549 0 0 0 0 0.745098 0 0 0 1 0"/><feBlend in2="BackgroundImageFix" mode="lighten" result="effect1_dropShadow_337_511"/><feBlend in="SourceGraphic" in2="effect1_dropShadow_337_511" mode="normal" result="shape"/></filter><clipPath id="clip0_337_511"><rect width="1904.44" height="393.269" fill="#fff" transform="matrix(-1 0 0 -1 1558.44 393.269)"/></clipPath></defs></svg>
+                </div>
+            </div>
+            <div class="container">
+                <div class="cols">
+                    <div class="col">
+                        <div class="connect-badge connect-line-blue"><span>好上加好</span></div>
+                        <h2>精工打造</h2>
+                        <p class="body-large">经过优化的天线，可提供与 Zigbee 或
+                            Thread 设备的最佳连接，同时开启 Matter 设备的广阔世界。</p>
+                    </div>
+                    <div class="col">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="349" height="436" fill="none" viewBox="0 0 349 436"><path fill="#00264C" d="M141.219 312.366C145.893 319.458 153.93 324.14 163.063 324.14C163.649 324.14 164.231 324.181 164.808 324.143H183V341.714C183 353.182 173.7 362.478 162.228 362.478H69.7725C58.3004 362.478 49.0004 353.182 49 341.714V324.143H67.1855C67.7618 324.181 68.3448 324.14 68.9307 324.14C78.0633 324.14 86.1011 319.458 90.7773 312.366H141.219ZM133.459 114.61C135.37 114.61 136.921 116.16 136.922 118.071V296.262H136.979C136.947 296.742 136.929 297.225 136.922 297.711V298.269C136.969 302.949 138.245 307.334 140.443 311.117H91.5527C93.7942 307.262 95.079 302.782 95.0791 298.002C95.0791 297.418 95.0525 296.837 95.0146 296.262H95.082V118.071C95.0824 116.16 96.6328 114.611 98.5439 114.61H133.459ZM133.239 51.4448C135.151 51.4451 136.702 52.9946 136.702 54.9058V108.972C136.702 110.883 135.151 112.433 133.239 112.433H98.7637C96.8518 112.433 95.302 110.883 95.3018 108.972V54.9058C95.3018 52.9945 96.8517 51.445 98.7637 51.4448H133.239ZM101.837 105.897H130.166V57.978H101.837V105.897Z"/><path fill="#fff" d="M179.643 339.346H52V341.843H179.643V339.346Z"/><path fill="#fff" d="M131 335.229H101V340.229H131V335.229Z"/><path fill="#fff" d="M127 327.229H105V337.229H127V327.229Z"/><path fill="#fff" d="M123 322.229H109V328.229H123V322.229Z"/><path fill="#fff" d="M120 322.186H112V266.186H120V322.186ZM120 259.186H115V261.186H120V264.186H112V256.186H120V259.186ZM120 249.186H115V251.186H120V254.186H112V246.186H120V249.186ZM120 239.186H115V241.186H120V244.186H112V236.186H120V239.186ZM120 229.186H115V231.186H120V234.186H112V226.186H120V229.186ZM120 224.186H112V152.186H120V224.186Z"/><path stroke="#005FBE" stroke-dasharray="3 3" stroke-linecap="round" stroke-width=".4" d="M116 395.2L116 0.200196"/><g filter="url(#filter0_d_456_605)"><circle cx="2" cy="2" r="2" fill="#fff" transform="matrix(1 0 0 -1 114 399.186)"/></g><path fill="#fff" d="M79.4473 427.33C78.6553 427.33 77.9513 427.146 77.3353 426.778C76.7273 426.402 76.2473 425.89 75.8953 425.242C75.5513 424.586 75.3793 423.834 75.3793 422.986C75.3793 422.138 75.5513 421.39 75.8953 420.742C76.2393 420.086 76.7153 419.574 77.3233 419.206C77.9313 418.83 78.6273 418.642 79.4113 418.642C79.8833 418.642 80.3433 418.73 80.7913 418.906C81.2473 419.074 81.6593 419.314 82.0273 419.626C82.3953 419.93 82.6793 420.282 82.8793 420.682L82.2433 421.078C82.0753 420.734 81.8393 420.434 81.5353 420.178C81.2393 419.914 80.9073 419.71 80.5393 419.566C80.1713 419.414 79.7953 419.338 79.4113 419.338C78.7793 419.338 78.2153 419.494 77.7193 419.806C77.2313 420.118 76.8473 420.55 76.5673 421.102C76.2873 421.646 76.1473 422.274 76.1473 422.986C76.1473 423.706 76.2873 424.342 76.5673 424.894C76.8473 425.446 77.2353 425.878 77.7313 426.19C78.2353 426.502 78.8073 426.658 79.4473 426.658C79.8393 426.658 80.2193 426.578 80.5873 426.418C80.9553 426.25 81.2873 426.022 81.5833 425.734C81.8873 425.446 82.1233 425.118 82.2913 424.75L82.9273 425.146C82.7193 425.57 82.4313 425.95 82.0633 426.286C81.7033 426.614 81.2953 426.87 80.8393 427.054C80.3833 427.238 79.9193 427.33 79.4473 427.33ZM86.8963 427.33C86.3203 427.33 85.8083 427.198 85.3603 426.934C84.9203 426.662 84.5723 426.29 84.3163 425.818C84.0683 425.346 83.9443 424.802 83.9443 424.186C83.9443 423.57 84.0683 423.026 84.3163 422.554C84.5643 422.082 84.9083 421.714 85.3483 421.45C85.7963 421.178 86.3043 421.042 86.8723 421.042C87.4483 421.042 87.9563 421.178 88.3963 421.45C88.8443 421.714 89.1923 422.082 89.4403 422.554C89.6883 423.026 89.8123 423.57 89.8123 424.186C89.8123 424.802 89.6883 425.346 89.4403 425.818C89.1923 426.29 88.8483 426.662 88.4083 426.934C87.9683 427.198 87.4643 427.33 86.8963 427.33ZM86.8963 426.67C87.3283 426.67 87.7083 426.566 88.0363 426.358C88.3643 426.142 88.6203 425.85 88.8043 425.482C88.9963 425.106 89.0923 424.674 89.0923 424.186C89.0923 423.698 88.9963 423.27 88.8043 422.902C88.6203 422.526 88.3603 422.234 88.0243 422.026C87.6883 421.81 87.3043 421.702 86.8723 421.702C86.4403 421.702 86.0563 421.81 85.7203 422.026C85.3923 422.234 85.1323 422.526 84.9403 422.902C84.7563 423.27 84.6643 423.698 84.6643 424.186C84.6643 424.674 84.7603 425.106 84.9523 425.482C85.1443 425.85 85.4083 426.142 85.7443 426.358C86.0803 426.566 86.4643 426.67 86.8963 426.67ZM91.2535 427.186V421.186H91.9255L91.9735 422.29V427.186H91.2535ZM95.5615 427.186V424.114H96.2815V427.186H95.5615ZM95.5615 424.114C95.5615 423.45 95.4815 422.946 95.3215 422.602C95.1695 422.258 94.9575 422.026 94.6855 421.906C94.4215 421.778 94.1215 421.714 93.7855 421.714C93.2175 421.714 92.7735 421.926 92.4535 422.35C92.1335 422.766 91.9735 423.35 91.9735 424.102H91.5295C91.5295 423.462 91.6215 422.914 91.8055 422.458C91.9895 422.002 92.2575 421.654 92.6095 421.414C92.9695 421.166 93.4055 421.042 93.9175 421.042C94.3815 421.042 94.7895 421.138 95.1415 421.33C95.5015 421.514 95.7815 421.81 95.9815 422.218C96.1895 422.626 96.2895 423.166 96.2815 423.838V424.114H95.5615ZM97.898 427.186V421.186H98.57L98.618 422.29V427.186H97.898ZM102.206 427.186V424.114H102.926V427.186H102.206ZM102.206 424.114C102.206 423.45 102.126 422.946 101.966 422.602C101.814 422.258 101.602 422.026 101.33 421.906C101.066 421.778 100.766 421.714 100.43 421.714C99.862 421.714 99.418 421.926 99.098 422.35C98.778 422.766 98.618 423.35 98.618 424.102H98.174C98.174 423.462 98.266 422.914 98.45 422.458C98.634 422.002 98.902 421.654 99.254 421.414C99.614 421.166 100.05 421.042 100.562 421.042C101.026 421.042 101.434 421.138 101.786 421.33C102.146 421.514 102.426 421.81 102.626 422.218C102.834 422.626 102.934 423.166 102.926 423.838V424.114H102.206ZM107.135 427.33C106.559 427.33 106.047 427.198 105.599 426.934C105.159 426.662 104.811 426.29 104.555 425.818C104.307 425.346 104.183 424.802 104.183 424.186C104.183 423.57 104.307 423.026 104.555 422.554C104.803 422.082 105.143 421.714 105.575 421.45C106.015 421.178 106.515 421.042 107.075 421.042C107.643 421.042 108.123 421.182 108.515 421.462C108.915 421.734 109.219 422.114 109.427 422.602C109.635 423.082 109.739 423.638 109.739 424.27H104.615L104.891 424.042C104.891 424.594 104.983 425.066 105.167 425.458C105.351 425.85 105.611 426.15 105.947 426.358C106.291 426.566 106.687 426.67 107.135 426.67C107.599 426.67 107.991 426.558 108.311 426.334C108.639 426.102 108.895 425.806 109.079 425.446L109.679 425.818C109.527 426.114 109.327 426.378 109.079 426.61C108.839 426.834 108.555 427.01 108.227 427.138C107.899 427.266 107.535 427.33 107.135 427.33ZM104.951 423.826L104.651 423.61H109.271L108.971 423.838C108.971 423.414 108.891 423.042 108.731 422.722C108.579 422.402 108.363 422.154 108.083 421.978C107.803 421.794 107.467 421.702 107.075 421.702C106.691 421.702 106.335 421.794 106.007 421.978C105.687 422.154 105.431 422.402 105.239 422.722C105.047 423.034 104.951 423.402 104.951 423.826ZM113.65 427.33C113.074 427.33 112.562 427.198 112.114 426.934C111.674 426.662 111.326 426.29 111.07 425.818C110.822 425.346 110.698 424.802 110.698 424.186C110.698 423.57 110.822 423.026 111.07 422.554C111.318 422.082 111.662 421.714 112.102 421.45C112.55 421.178 113.058 421.042 113.626 421.042C114.194 421.042 114.698 421.17 115.138 421.426C115.578 421.674 115.918 422.022 116.158 422.47L115.534 422.806C115.35 422.462 115.09 422.194 114.754 422.002C114.426 421.802 114.05 421.702 113.626 421.702C113.194 421.702 112.81 421.81 112.474 422.026C112.146 422.234 111.886 422.526 111.694 422.902C111.51 423.27 111.418 423.698 111.418 424.186C111.418 424.674 111.514 425.106 111.706 425.482C111.898 425.85 112.162 426.142 112.498 426.358C112.834 426.566 113.218 426.67 113.65 426.67C114.082 426.67 114.466 426.562 114.802 426.346C115.138 426.122 115.394 425.814 115.57 425.422L116.206 425.758C115.966 426.246 115.622 426.63 115.174 426.91C114.734 427.19 114.226 427.33 113.65 427.33ZM119.699 427.33C119.147 427.33 118.715 427.186 118.403 426.898C118.091 426.602 117.935 426.186 117.935 425.65V419.314H118.655V425.65C118.655 425.97 118.747 426.222 118.931 426.406C119.115 426.582 119.371 426.67 119.699 426.67C119.795 426.67 119.887 426.658 119.975 426.634C120.071 426.602 120.207 426.526 120.383 426.406L120.683 427.03C120.467 427.158 120.287 427.238 120.143 427.27C119.999 427.31 119.851 427.33 119.699 427.33ZM116.867 421.846V421.186H120.563V421.846H116.867ZM124.645 427.186V426.49L130.225 419.482H124.681V418.786H131.173V419.482L125.593 426.49H131.137V427.186H124.645ZM132.968 427.186V418.786H135.548C136.116 418.786 136.6 418.874 137 419.05C137.4 419.226 137.708 419.482 137.924 419.818C138.14 420.154 138.248 420.558 138.248 421.03C138.248 421.47 138.152 421.85 137.96 422.17C137.768 422.49 137.496 422.742 137.144 422.926C137.576 423.126 137.908 423.398 138.14 423.742C138.372 424.078 138.488 424.478 138.488 424.942C138.488 425.414 138.384 425.818 138.176 426.154C137.968 426.49 137.668 426.746 137.276 426.922C136.892 427.098 136.424 427.186 135.872 427.186H132.968ZM133.736 426.478H135.872C136.456 426.478 136.912 426.342 137.24 426.07C137.568 425.798 137.732 425.422 137.732 424.942C137.732 424.414 137.54 424.006 137.156 423.718C136.772 423.422 136.236 423.274 135.548 423.274H133.736V426.478ZM133.736 422.566H135.872C136.384 422.566 136.78 422.43 137.06 422.158C137.348 421.886 137.492 421.51 137.492 421.03C137.492 420.534 137.32 420.154 136.976 419.89C136.64 419.618 136.164 419.482 135.548 419.482H133.736V422.566ZM141.948 427.186V419.482H139.212V418.786H145.452V419.482H142.716V427.186H141.948ZM146.292 423.958V423.274H149.892V423.958H146.292ZM151.331 427.186V426.49C151.331 426.218 151.375 425.954 151.463 425.698C151.559 425.442 151.699 425.194 151.883 424.954C152.067 424.706 152.299 424.47 152.579 424.246L154.499 422.794C154.715 422.634 154.899 422.454 155.051 422.254C155.211 422.054 155.331 421.846 155.411 421.63C155.499 421.414 155.543 421.206 155.543 421.006C155.543 420.702 155.467 420.426 155.315 420.178C155.163 419.922 154.951 419.718 154.679 419.566C154.415 419.414 154.103 419.338 153.743 419.338C153.383 419.338 153.067 419.406 152.795 419.542C152.523 419.678 152.299 419.858 152.123 420.082C151.947 420.298 151.823 420.53 151.751 420.778L150.971 420.61C151.067 420.266 151.239 419.946 151.487 419.65C151.735 419.346 152.047 419.102 152.423 418.918C152.799 418.734 153.215 418.642 153.671 418.642C154.207 418.642 154.671 418.746 155.063 418.954C155.463 419.162 155.771 419.446 155.987 419.806C156.211 420.158 156.323 420.558 156.323 421.006C156.323 421.414 156.211 421.814 155.987 422.206C155.771 422.59 155.439 422.97 154.991 423.346L153.155 424.75C152.803 425.022 152.539 425.302 152.363 425.59C152.187 425.878 152.099 426.178 152.099 426.49H156.443V427.186H151.331Z"/><path fill="#00264C" d="M291.672 158.186C292.224 158.186 292.672 158.633 292.672 159.186V183.814H300.5C301.052 183.814 301.5 184.262 301.5 184.814V238.528C301.5 239.081 301.052 239.528 300.5 239.528H263.5C262.948 239.528 262.5 239.081 262.5 238.528V184.814C262.5 184.262 262.948 183.814 263.5 183.814H271.5V159.186C271.5 158.633 271.948 158.186 272.5 158.186H291.672Z"/><path fill="#fff" d="M299.152 234.671L299.151 226.586C299.151 226.365 298.972 226.186 298.751 226.186H284V224.213C284 223.799 283.664 223.463 283.25 223.463C282.836 223.463 282.5 223.799 282.5 224.213V227.378C282.5 227.598 282.679 227.778 282.9 227.778H293.396V233.479H266.583C266.401 233.479 266.254 233.337 266.254 233.161V231.888H271.189V227.908H267.077C265.714 227.908 264.609 228.977 264.609 230.296V232.684C264.609 234.002 265.714 235.071 267.077 235.071H298.752C298.973 235.071 299.152 234.892 299.152 234.671Z"/><path stroke="#005FBE" stroke-dasharray="3 3" stroke-linecap="round" stroke-width=".4" d="M281.5 396.186L281.5 2.18555"/><g filter="url(#filter1_d_456_605)"><circle cx="2" cy="2" r="2" fill="#fff" transform="matrix(1 0 0 -1 279.5 400.186)"/></g><path fill="#fff" d="M245.791 428.33C244.999 428.33 244.295 428.146 243.679 427.778C243.071 427.402 242.591 426.89 242.239 426.242C241.895 425.586 241.723 424.834 241.723 423.986C241.723 423.138 241.895 422.39 242.239 421.742C242.583 421.086 243.059 420.574 243.667 420.206C244.275 419.83 244.971 419.642 245.755 419.642C246.227 419.642 246.687 419.73 247.135 419.906C247.591 420.074 248.003 420.314 248.371 420.626C248.739 420.93 249.023 421.282 249.223 421.682L248.587 422.078C248.419 421.734 248.183 421.434 247.879 421.178C247.583 420.914 247.251 420.71 246.883 420.566C246.515 420.414 246.139 420.338 245.755 420.338C245.123 420.338 244.559 420.494 244.063 420.806C243.575 421.118 243.191 421.55 242.911 422.102C242.631 422.646 242.491 423.274 242.491 423.986C242.491 424.706 242.631 425.342 242.911 425.894C243.191 426.446 243.579 426.878 244.075 427.19C244.579 427.502 245.151 427.658 245.791 427.658C246.183 427.658 246.563 427.578 246.931 427.418C247.299 427.25 247.631 427.022 247.927 426.734C248.231 426.446 248.467 426.118 248.635 425.75L249.271 426.146C249.063 426.57 248.775 426.95 248.407 427.286C248.047 427.614 247.639 427.87 247.183 428.054C246.727 428.238 246.263 428.33 245.791 428.33ZM253.24 428.33C252.664 428.33 252.152 428.198 251.704 427.934C251.264 427.662 250.916 427.29 250.66 426.818C250.412 426.346 250.288 425.802 250.288 425.186C250.288 424.57 250.412 424.026 250.66 423.554C250.908 423.082 251.252 422.714 251.692 422.45C252.14 422.178 252.648 422.042 253.216 422.042C253.792 422.042 254.3 422.178 254.74 422.45C255.188 422.714 255.536 423.082 255.784 423.554C256.032 424.026 256.156 424.57 256.156 425.186C256.156 425.802 256.032 426.346 255.784 426.818C255.536 427.29 255.192 427.662 254.752 427.934C254.312 428.198 253.808 428.33 253.24 428.33ZM253.24 427.67C253.672 427.67 254.052 427.566 254.38 427.358C254.708 427.142 254.964 426.85 255.148 426.482C255.34 426.106 255.436 425.674 255.436 425.186C255.436 424.698 255.34 424.27 255.148 423.902C254.964 423.526 254.704 423.234 254.368 423.026C254.032 422.81 253.648 422.702 253.216 422.702C252.784 422.702 252.4 422.81 252.064 423.026C251.736 423.234 251.476 423.526 251.284 423.902C251.1 424.27 251.008 424.698 251.008 425.186C251.008 425.674 251.104 426.106 251.296 426.482C251.488 426.85 251.752 427.142 252.088 427.358C252.424 427.566 252.808 427.67 253.24 427.67ZM257.597 428.186V422.186H258.269L258.317 423.29V428.186H257.597ZM261.905 428.186V425.114H262.625V428.186H261.905ZM261.905 425.114C261.905 424.45 261.825 423.946 261.665 423.602C261.513 423.258 261.301 423.026 261.029 422.906C260.765 422.778 260.465 422.714 260.129 422.714C259.561 422.714 259.117 422.926 258.797 423.35C258.477 423.766 258.317 424.35 258.317 425.102H257.873C257.873 424.462 257.965 423.914 258.149 423.458C258.333 423.002 258.601 422.654 258.953 422.414C259.313 422.166 259.749 422.042 260.261 422.042C260.725 422.042 261.133 422.138 261.485 422.33C261.845 422.514 262.125 422.81 262.325 423.218C262.533 423.626 262.633 424.166 262.625 424.838V425.114H261.905ZM264.242 428.186V422.186H264.914L264.962 423.29V428.186H264.242ZM268.55 428.186V425.114H269.27V428.186H268.55ZM268.55 425.114C268.55 424.45 268.47 423.946 268.31 423.602C268.158 423.258 267.946 423.026 267.674 422.906C267.41 422.778 267.11 422.714 266.774 422.714C266.206 422.714 265.762 422.926 265.442 423.35C265.122 423.766 264.962 424.35 264.962 425.102H264.518C264.518 424.462 264.61 423.914 264.794 423.458C264.978 423.002 265.246 422.654 265.598 422.414C265.958 422.166 266.394 422.042 266.906 422.042C267.37 422.042 267.778 422.138 268.13 422.33C268.49 422.514 268.77 422.81 268.97 423.218C269.178 423.626 269.278 424.166 269.27 424.838V425.114H268.55ZM273.478 428.33C272.902 428.33 272.39 428.198 271.942 427.934C271.502 427.662 271.154 427.29 270.898 426.818C270.65 426.346 270.526 425.802 270.526 425.186C270.526 424.57 270.65 424.026 270.898 423.554C271.146 423.082 271.486 422.714 271.918 422.45C272.358 422.178 272.858 422.042 273.418 422.042C273.986 422.042 274.466 422.182 274.858 422.462C275.258 422.734 275.562 423.114 275.77 423.602C275.978 424.082 276.082 424.638 276.082 425.27H270.958L271.234 425.042C271.234 425.594 271.326 426.066 271.51 426.458C271.694 426.85 271.954 427.15 272.29 427.358C272.634 427.566 273.03 427.67 273.478 427.67C273.942 427.67 274.334 427.558 274.654 427.334C274.982 427.102 275.238 426.806 275.422 426.446L276.022 426.818C275.87 427.114 275.67 427.378 275.422 427.61C275.182 427.834 274.898 428.01 274.57 428.138C274.242 428.266 273.878 428.33 273.478 428.33ZM271.294 424.826L270.994 424.61H275.614L275.314 424.838C275.314 424.414 275.234 424.042 275.074 423.722C274.922 423.402 274.706 423.154 274.426 422.978C274.146 422.794 273.81 422.702 273.418 422.702C273.034 422.702 272.678 422.794 272.35 422.978C272.03 423.154 271.774 423.402 271.582 423.722C271.39 424.034 271.294 424.402 271.294 424.826ZM279.994 428.33C279.418 428.33 278.906 428.198 278.458 427.934C278.018 427.662 277.67 427.29 277.414 426.818C277.166 426.346 277.042 425.802 277.042 425.186C277.042 424.57 277.166 424.026 277.414 423.554C277.662 423.082 278.006 422.714 278.446 422.45C278.894 422.178 279.402 422.042 279.97 422.042C280.538 422.042 281.042 422.17 281.482 422.426C281.922 422.674 282.262 423.022 282.502 423.47L281.878 423.806C281.694 423.462 281.434 423.194 281.098 423.002C280.77 422.802 280.394 422.702 279.97 422.702C279.538 422.702 279.154 422.81 278.818 423.026C278.49 423.234 278.23 423.526 278.038 423.902C277.854 424.27 277.762 424.698 277.762 425.186C277.762 425.674 277.858 426.106 278.05 426.482C278.242 426.85 278.506 427.142 278.842 427.358C279.178 427.566 279.562 427.67 279.994 427.67C280.426 427.67 280.81 427.562 281.146 427.346C281.482 427.122 281.738 426.814 281.914 426.422L282.55 426.758C282.31 427.246 281.966 427.63 281.518 427.91C281.078 428.19 280.57 428.33 279.994 428.33ZM286.043 428.33C285.491 428.33 285.059 428.186 284.747 427.898C284.435 427.602 284.279 427.186 284.279 426.65V420.314H284.999V426.65C284.999 426.97 285.091 427.222 285.275 427.406C285.459 427.582 285.715 427.67 286.043 427.67C286.139 427.67 286.231 427.658 286.319 427.634C286.415 427.602 286.551 427.526 286.727 427.406L287.027 428.03C286.811 428.158 286.631 428.238 286.487 428.27C286.343 428.31 286.195 428.33 286.043 428.33ZM283.211 422.846V422.186H286.907V422.846H283.211ZM290.989 428.186V427.49L296.569 420.482H291.025V419.786H297.517V420.482L291.937 427.49H297.481V428.186H290.989ZM299.311 428.186V419.786H301.891C302.459 419.786 302.943 419.874 303.343 420.05C303.743 420.226 304.051 420.482 304.267 420.818C304.483 421.154 304.591 421.558 304.591 422.03C304.591 422.47 304.495 422.85 304.303 423.17C304.111 423.49 303.839 423.742 303.487 423.926C303.919 424.126 304.251 424.398 304.483 424.742C304.715 425.078 304.831 425.478 304.831 425.942C304.831 426.414 304.727 426.818 304.519 427.154C304.311 427.49 304.011 427.746 303.619 427.922C303.235 428.098 302.767 428.186 302.215 428.186H299.311ZM300.079 427.478H302.215C302.799 427.478 303.255 427.342 303.583 427.07C303.911 426.798 304.075 426.422 304.075 425.942C304.075 425.414 303.883 425.006 303.499 424.718C303.115 424.422 302.579 424.274 301.891 424.274H300.079V427.478ZM300.079 423.566H302.215C302.727 423.566 303.123 423.43 303.403 423.158C303.691 422.886 303.835 422.51 303.835 422.03C303.835 421.534 303.663 421.154 303.319 420.89C302.983 420.618 302.507 420.482 301.891 420.482H300.079V423.566ZM308.292 428.186V420.482H305.556V419.786H311.796V420.482H309.06V428.186H308.292ZM312.636 424.958V424.274H316.236V424.958H312.636ZM319.667 428.186V420.194L319.715 419.786H320.435V428.186H319.667ZM317.735 421.754V421.058C317.887 421.058 318.079 420.998 318.311 420.878C318.551 420.758 318.795 420.602 319.043 420.41C319.299 420.21 319.523 420.002 319.715 419.786L320.183 420.35C319.927 420.606 319.659 420.842 319.379 421.058C319.107 421.266 318.831 421.434 318.551 421.562C318.279 421.69 318.007 421.754 317.735 421.754Z"/><line x1=".35" x2="348.65" y1="50.836" y2="50.836" stroke="url(#paint0_linear_456_605)" stroke-linecap="round" stroke-width=".7"/><line x1=".35" x2="348.65" y1="142.836" y2="142.836" stroke="url(#paint1_linear_456_605)" stroke-linecap="round" stroke-width=".7"/><line x1=".35" x2="348.65" y1="157.836" y2="157.836" stroke="url(#paint2_linear_456_605)" stroke-linecap="round" stroke-width=".7"/><line x1=".35" x2="348.65" y1="187.836" y2="187.836" stroke="url(#paint3_linear_456_605)" stroke-linecap="round" stroke-width=".7"/><line x1=".35" x2="348.65" y1="238.836" y2="238.836" stroke="url(#paint4_linear_456_605)" stroke-linecap="round" stroke-width=".7"/><line x1=".35" x2="348.65" y1="341.836" y2="341.836" stroke="url(#paint5_linear_456_605)" stroke-linecap="round" stroke-width=".7"/><line x1=".35" x2="348.65" y1="361.836" y2="361.836" stroke="url(#paint6_linear_456_605)" stroke-linecap="round" stroke-width=".7"/><defs><filter id="filter0_d_456_605" width="37.4" height="37.4" x="97.3" y="378.486" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" result="hardAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="effect1_dropShadow_456_605"/><feOffset/><feGaussianBlur stdDeviation="7.35"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.372549 0 0 0 0 0.745098 0 0 0 1 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_456_605"/><feBlend in="SourceGraphic" in2="effect1_dropShadow_456_605" mode="normal" result="shape"/></filter><filter id="filter1_d_456_605" width="37.4" height="37.4" x="262.8" y="379.486" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" result="hardAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="effect1_dropShadow_456_605"/><feOffset/><feGaussianBlur stdDeviation="7.35"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.372549 0 0 0 0 0.745098 0 0 0 1 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_456_605"/><feBlend in="SourceGraphic" in2="effect1_dropShadow_456_605" mode="normal" result="shape"/></filter><linearGradient id="paint0_linear_456_605" x1="0" x2="349" y1="51.685" y2="51.685" gradientUnits="userSpaceOnUse"><stop stop-color="#005FBE"/><stop offset="1" stop-color="#005FBE" stop-opacity="0"/></linearGradient><linearGradient id="paint1_linear_456_605" x1="0" x2="349" y1="143.686" y2="143.686" gradientUnits="userSpaceOnUse"><stop stop-color="#005FBE"/><stop offset="1" stop-color="#005FBE" stop-opacity="0"/></linearGradient><linearGradient id="paint2_linear_456_605" x1="0" x2="349" y1="158.686" y2="158.686" gradientUnits="userSpaceOnUse"><stop stop-color="#005FBE"/><stop offset="1" stop-color="#005FBE" stop-opacity="0"/></linearGradient><linearGradient id="paint3_linear_456_605" x1="0" x2="349" y1="188.686" y2="188.686" gradientUnits="userSpaceOnUse"><stop stop-color="#005FBE"/><stop offset="1" stop-color="#005FBE" stop-opacity="0"/></linearGradient><linearGradient id="paint4_linear_456_605" x1="0" x2="349" y1="239.686" y2="239.686" gradientUnits="userSpaceOnUse"><stop stop-color="#005FBE"/><stop offset="1" stop-color="#005FBE" stop-opacity="0"/></linearGradient><linearGradient id="paint5_linear_456_605" x1="0" x2="349" y1="342.686" y2="342.686" gradientUnits="userSpaceOnUse"><stop stop-color="#005FBE"/><stop offset="1" stop-color="#005FBE" stop-opacity="0"/></linearGradient><linearGradient id="paint6_linear_456_605" x1="0" x2="349" y1="362.686" y2="362.686" gradientUnits="userSpaceOnUse"><stop stop-color="#005FBE"/><stop offset="1" stop-color="#005FBE" stop-opacity="0"/></linearGradient></defs></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section id="build">
+    <div class="section-inner">
+        <video src="/home-assistant/connect/zbt-2/video/build.mp4" autoplay muted loop playsinline></video>
+    </div>
+</section>
+
+  <section id="chipset">
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container">
+                <div class="cols">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-inner">
+                                <img src="/home-assistant/images/connect/zbt-2/mg24.svg">
+                                <div class="content1">
+                                    <h3>升级版内部组件</h3>
+                                    <p>升级后的 Zigbee 和 Thread 芯片带来目前最高的性能表现，同时提供坚如磐石的稳定网络。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card card--image">
+                            <img src="/home-assistant/images/connect/zbt-2/chipset.webp"
+                                alt="黑色印刷电路板上 Zigbee/Thread 芯片（MG24）的微距特写，在富有戏剧性的蓝色和粉色灯光照射下。">
+                        </div>
+                    </div>
+                    <div class="col" data-dsap>
+                        <div class="card">
+                            <div class="card-inner">
+                                <div class="content-wrap">
+                                    <h3>响应更迅速</h3>
+                                    <p>适配器速度提升 4 倍，持续提升设备的响应速度。</p>
+                                </div>
+                                <div class="comparisons">
+                                    <div class="comparison">
+                                        <div class="icon">
+                                            <img src="/home-assistant/images/connect/zbt-2/icon-zbt-1.svg">
+                                        </div>
+                                        <div class="comparison-details">
+                                            <div class="name subtitle-medium">ZBT-1</div>
+                                            <div class="progress">
+                                                <div></div>
+                                            </div>
+                                            <div class="detail">Bd 115200</div>
+                                        </div>
+                                    </div>
+                                    <div class="comparison">
+                                        <div class="icon">
+                                            <img src="/home-assistant/images/connect/zbt-2/icon-zbt-2.svg">
+                                        </div>
+                                        <div class="comparison-details">
+                                            <div class="name subtitle-medium">ZBT-2<div class="right">4 倍</div>
+                                            </div>
+                                            <div class="progress">
+                                                <div></div>
+                                            </div>
+                                            <div class="detail">Bd 460800 <div class="right">更快</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section id="second-generation-platform">
+    <div class="section-inner">
+        <img src="/home-assistant/images/connect/zbt-2/still-life-1-m.webp" class="mobile">
+        <img src="/home-assistant/images/connect/zbt-2/still-life-1.webp" class="desktop">
+        <div class="section-inner-content">
+            <div class="container">
+                <div class="cols">
+                    <div class="col">
+                        <h2>第二代平台</h2>
+                        <p class="body-large">在推出 ZWA-2 之后，我们的 Connect 产品线随着 ZBT-2 的加入而不断壮大。</p>
+                    </div>
+                    <div class="col">
+                        <p class="body-large">它或许比它的<a href="/home-assistant/connect/zwa-2">老大哥</a>更小巧，但它拥有同样的第二代设计，带来巅峰性能、开放的平台，以及能无缝融入任何家居环境的外观。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section id="built-for-home-assistant" data-dsap>
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container">
+                <div class="card">
+                    <div class="cols">
+                        <div class="col">
+                            <img src="/home-assistant/images/connect/zbt-2/green.webp" alt="Home Assistant Green 设备" />
+                        </div>
+                        <div class="col">
+                            <div class="connect-badge connect-line-blue"><span>Zigbee 或 Thread 无缝连接</span></div>
+                            <h2>专为 Home Assistant 打造</h2>
+                            <p class="body-large">由推动 Home Assistant、ZHA 和 Matter.js 发展的团队倾力设计。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section id="plug-and-play">
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container">
+                <div class="cols">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-inner">
+                                <h2>即插即用</h2>
+                                <ul>
+                                    <li>得益于直观的启动向导和一键更新，这是开始使用 Zigbee 或 Thread 的最简单方式。</li>
+                                    <li>无缝迁移您的 Zigbee 或 Thread 网络。</li>
+                                    <li>将 Connect ZBT-2 专用于 Zigbee 或 Thread，几分钟内即可启动新网络。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="video">
+                            <video src="/home-assistant/connect/zbt-2/video/usb-c.mp4" autoplay muted playsinline></video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    (function () {
+        const videoWrapper = document.querySelector('#plug-and-play .video');
+        const video = videoWrapper.querySelector('video');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    video.currentTime = 0;
+                    video.play();
+
+                } else {
+                    video.pause();
+                }
+            });
+        });
+        observer.observe(videoWrapper);
+    })();
+</script>
+
+  <section id="collaboration" data-dsap>
+    <div class="container">
+        <div class="card">
+            <div class="card-inner">
+                <div class="partner"><img src="/home-assistant/images/collaboration/nabu-casa.svg" alt="Nabu Casa 标志"><img src="/home-assistant/images/collaboration/open-home-foundation.svg" alt="Open Home Foundation 标志"></div>
+                <h3>每一次购买都支持 Open Home</h3>
+                <p class="body-medium">作为 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的商业合作伙伴，<a target="_blank" href="https://www.nabucasa.com/">Nabu Casa</a> 将授权 Home Assistant 产品的绝大部分净利润用于支持该基金会及其旗下项目，例如 Home Assistant、ESPHome 和 Music Assistant。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section id="buy">
+    <div class="background"></div>
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container">
+                <div class="content">
+                    <div class="strap">即刻拥有极致的 Zigbee 或 Thread 体验，仅需</div>
+                    <h2 class="price"><sub>&dollar;</sub>49<span>/</span>45<sub>&euro;</sub><sup>*</sup></h2>
+                    <div class="button buy" data-context="price">立即购买</div>
+                </div>
+                <p class="terms">* 建议零售价（MSRP）。美元价格不含税，欧元价格包含适用税费。由于各地市场成本和条件不同，价格因地区而异，
+                    具体以各零售商为准。</p>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    (function () {
+        const section = document.querySelector('#buy');
+        const background = section.querySelector('.background');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+                    background.classList.add('active');
+                } else {
+                    background.classList.remove('active');
+                }
+            });
+        }, { threshold: [0, 0.5, 1] });
+        observer.observe(section);
+    })();
+</script>
+
+  
+
+
+
+
+
+
+
+
+<section class="press-cards community-cards press-cards--zbt-2" id="press">
+  <div class="content-intro">
+    <h2 class="sub-title">值得信赖的连接</h2>
+    <p class="lead">了解评测者和社区成员对 ZBT-2 的使用体验</p>
+  </div>
+
+  <div class="masonry">
+    
+      
+      <div class="masonry__col masonry__col--1">
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://smarthomescene.com/reviews/home-assistant-zbt-2-zigbee-and-thread-coordinator-review/" class="community-card__link" style="--source-order: 0;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--quote">
+                <div class="community-card__content">
+                  <p>"在 Home Assistant 中设置 ZBT-2 再简单不过了。"</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/smart-home-scene.webp" alt="Smart Home Scene 标志">
+                    <span>Smart Home Scene</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.hackster.io/news/home-assistant-launches-the-bigger-faster-connect-zbt-2-zigbee-thread-dongle-d46ed0c4136f" class="community-card__link" style="--source-order: 4;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card">
+                <div class="community-card__content">
+                  <p>Home Assistant 发布更大、更快的 Connect ZBT-2 Zigbee/Thread 适配器</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/hackster.webp" alt="Hackster.io 标志">
+                    <span>Hackster.io</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=31xtk7Z-Tuc" class="community-card__link" style="--source-order: 8;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video">
+                <div class="community-card__content">
+                  <p>Home Assistant Connect ZBT-2。开始使用 Zigbee 或 Thread 的最简单方式现在变得更棒了！</p>
+                  <p class="community-card__meta">
+                    
+                    <span>mostlychris</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                <video class="community-card__video" loop muted playsinline loading="lazy" poster="/home-assistant/images/community-cards/the-home-assistant-connect-zbt-2-the-easiest-way-to-start-with-zigbee-or-thread-is-now-even-better.webp"><source src="/home-assistant/video/community-cards/the-home-assistant-connect-zbt-2-the-easiest-way-to-start-with-zigbee-or-thread-is-now-even-better.webm" type="video/webm"></video>
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.matteralpha.com/how-to/home-assistant-connect-thread-dongle-first-take-the-finest-dongle-ever" class="community-card__link" style="--source-order: 12;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--quote">
+                <div class="community-card__content">
+                  <p>"Home Assistant 官方硬件的一大独特优势是长期维护和自动更新功能"</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/matter-alpha.webp" alt="Matter Alpha 标志">
+                    <span>Matter Alpha</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+      </div>
+    
+      
+      <div class="masonry__col masonry__col--2">
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=Gi9D24qk6mo" class="community-card__link" style="--source-order: 1;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>Home Assistant ZBT-2：评测与 Z2M 迁移</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/tricks-and-things.webp" alt="Tricks And Things 标志">
+                    <span>Tricks And Things</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://restechtoday.com/a-closer-look-at-the-new-home-assistant-connect-zbt-2-zigbee-thread-adapter/" class="community-card__link" style="--source-order: 5;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--quote">
+                <div class="community-card__content">
+                  <p>"升级到 ZBT-2 的用户可以将其现有的 Zigbee 或 Thread 网络无缝迁移到 ZBT-2。"</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/res-tech-today.webp" alt="Res Tech Today 标志">
+                    <span>Res Tech Today</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=zPEnMk_fT_g" class="community-card__link" style="--source-order: 9;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>如何使用 Home Assistant ZBT-2 搭建 Thread 边界路由器</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/simon-says-home-assistant.webp" alt="Simon Says Home Assistant 标志">
+                    <span>Simon Says Home Assistant</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=xdgE1MNzY7g" class="community-card__link" style="--source-order: 13;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video">
+                <div class="community-card__content">
+                  <p>Home Assistant 迎来重大升级：认识一下 ZBT-2！终极 Zigbee 和 Thread 适配器</p>
+                  <p class="community-card__meta">
+                    
+                    <span>Speak to the Geek</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                <video class="community-card__video" loop muted playsinline loading="lazy" poster="/home-assistant/images/community-cards/home-assistant-just-got-a-massive-upgrade-meet-the-zbt-2-ultimate-zigbee-and-thread-adapter.webp"><source src="/home-assistant/video/community-cards/home-assistant-just-got-a-massive-upgrade-meet-the-zbt-2-ultimate-zigbee-and-thread-adapter.webm" type="video/webm"></video>
+              </div>
+            </a>
+          
+        
+      </div>
+    
+      
+      <div class="masonry__col masonry__col--3">
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=1cMjOElz4Rc" class="community-card__link" style="--source-order: 2;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>将非常复杂的 Zigbee 网络迁移到全新的 Home Assistant Connect ZBT-2</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/vaclav-chaloupka.webp" alt="Vaclav Chaloupka 标志">
+                    <span>Vaclav Chaloupka</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://smarthomeshopuk.com/community/labs/guides/home-assistant-connect-zbt-2-setup/" class="community-card__link" style="--source-order: 6;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--quote">
+                <div class="community-card__content">
+                  <p>"对于希望今天以最快、最可靠的方式连接 Zigbee 设备、明天连接 Matter-over-Thread 设备的用户来说，它是理想之选。"</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/smart-home-shop.webp" alt="SmartHomeShopUK 标志">
+                    <span>SmartHomeShopUK</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=WQO8JD2cbvc" class="community-card__link" style="--source-order: 10;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>ZBT-2 是今年最值得入手的智能家居升级吗？</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/the-bearded-tech-guy.webp" alt="The Bearded Tech Guy 标志">
+                    <span>The Bearded Tech Guy</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+      </div>
+    
+      
+      <div class="masonry__col masonry__col--4">
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=vnIAn4hPU_g" class="community-card__link" style="--source-order: 3;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>ZBT-2 太惊人了 —— Home Assistant 的新款 Zigbee 利器</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/bearded-tinker.webp" alt="BeardedTinker 标志">
+                    <span>BeardedTinker</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=1VEvKXpQ_U0" class="community-card__link" style="--source-order: 7;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video">
+                <div class="community-card__content">
+                  <p>"如果你是新手，并且看重简单的安装过程，选择 ZBT-2 绝对不会错"</p>
+                  <p class="community-card__meta">
+                    
+                    <span>smattex</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                <video class="community-card__video" loop muted playsinline loading="lazy" poster="/home-assistant/images/community-cards/if-youre-a-beginner-and-value-a-simple-installation-you-cannot-go-wrong-with-zbt-2.webp"><source src="/home-assistant/video/community-cards/if-youre-a-beginner-and-value-a-simple-installation-you-cannot-go-wrong-with-zbt-2.webm" type="video/webm"></video>
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.reddit.com/r/homeassistant/comments/1qkv58p/upgrading_to_the_zbt2_dramatically_improved_the/" class="community-card__link" style="--source-order: 11;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card">
+                <div class="community-card__content">
+                  <p>"升级到 ZBT-2 后，我的 Zigbee 窗帘电池续航大幅提升"</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/reddit-logo.webp" alt="Reddit 标志">
+                    <span>derekakessler</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+      </div>
+    
+  </div>
+</section>
+
+<script>
+  (function () {
+    const cards = document.querySelectorAll('.community-card--video');
+    if (!cards.length) return;
+
+    const supportsHover = window.matchMedia('(hover: hover)').matches;
+
+    if (supportsHover) {
+      // Desktop: play on hover
+      cards.forEach(card => {
+        const video = card.querySelector('.community-card__video');
+        if (!video) return;
+        card.addEventListener('mouseenter', () => {
+          video.play().catch(() => {});
+        });
+        card.addEventListener('mouseleave', () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+    } else if ('IntersectionObserver' in window) {
+      // Mobile/touch: play when the card is in view
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const video = entry.target.querySelector('.community-card__video');
+          if (!video) return;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: [0, 0.6, 1] });
+
+      cards.forEach(card => observer.observe(card));
+    }
+  })();
+</script>
+
+
+
+  <section id="declutter">
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container">
+                <div class="cols">
+                    <div class="col">
+                        <div class="connect-badge connect-line-blue"><span>夺回你的智能家居</span></div>
+                        <h2>告别杂乱</h2>
+                        <p class="body-large">将你已有的 Zigbee、Matter 或 Thread 设备（包括 Hue、IKEA Trådfri 等！）直接连接到 Home Assistant。</p>
+                    </div>
+                    <div class="col">
+                        <video src="/home-assistant/connect/zbt-2/video/declutter.mp4" muted playsinline autoplay></video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    (function () {
+        const videoWrapper = document.querySelector('#declutter');
+        const videoCol = document.querySelector('#declutter .cols .col:nth-child(2)');
+        const video = videoWrapper.querySelector('video');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    video.currentTime = 1.2;
+                    video.play();
+
+                } else {
+                    video.pause();
+                }
+            });
+        });
+        observer.observe(videoWrapper);
+
+        let list = [];
+        const desiredList = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65, 13];
+        let stage = 0;
+        window.addEventListener('keydown', (e) => {
+
+            list.push(e.keyCode);
+            if (list.length > desiredList.length) {
+                list.shift();
+            }
+            if (list.toString() === desiredList.toString()) {
+                wiiclutter();
+            }
+        });
+
+        let count = 0;
+        video.addEventListener('touchend', () => {
+            count++;
+            if (count >= 10) {
+                wiiclutter();
+            }
+        });
+
+        function wiiclutter() {
+            if(stage > 0) return;
+            stage = 1;
+            if (typeof window.plausible === "function") window.plausible("Easter Egg");
+            video.pause();
+            video.autoplay = false;
+            video.src = '/home-assistant/connect/zbt-2/video/declutter-alt.mp4';
+
+            let audio = document.createElement('audio');
+            audio.src = '/home-assistant/connect/zbt-2/audio/start.mp3';
+            audio.loop = false;
+            audio.volume = 0.5;
+            audio.play();
+
+            const button = document.createElement('div');
+            button.textContent = 'Loading...';
+            button.disabled = true;
+            button.classList.add('button', 'hide');
+            videoCol.appendChild(button);
+
+            setTimeout(() => {
+                button.classList.remove('hide');
+            }, 500);
+
+            video.addEventListener('loadeddata', () => {
+                button.disabled = false;
+                button.textContent = 'Declutter 🎳';
+            });
+
+            observer.unobserve(videoWrapper);
+
+            console.log(atob("V2VsbCB3ZWxsIHdlbGwsIHdoYXQgZG8gd2UgaGF2ZSBoZXJlLi4u"));
+            
+            button.addEventListener('click', () => {
+                if(stage > 1) return;
+                stage = 2;
+                console.log(atob("R29vZCBqb2IgZmluZGluZyB0aGUgZWFzdGVyIGVnZyAtIERhcnJlbg=="));
+
+                audio.pause();
+                button.classList.add('hide');
+
+                video.muted = false;
+                video.currentTime = 0;
+                video.volume = 0.75;
+                video.play();
+            });
+        }
+    })();
+</script>
+
+  <section id="zigbee-thread">
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container">
+                <h2>为您的家选择最合适的方案</h2>
+                <p class="body-large">Connect ZBT-2 让您可以灵活地运行 Zigbee 或 Thread 网络。
+                    虽然您需要选择其中一种，但这两种技术都能让设备实现本地连接、延长电池续航时间，并减轻家庭 Wi-Fi 的负担。</p>
+                <div class="protocol-toggles">
+                    <div class="protocol-toggle active" data-protocol-toggle="thread">Thread</div>
+                    <div class="protocol-toggle" data-protocol-toggle="zigbee">Zigbee</div>
+                </div>
+                <div class="cards">
+                    <div class="card active" id="thread">
+                        <div class="card-inner">
+                            <div class="content">
+
+                                <h3>Thread 前景广阔</h3>
+                                <p class="body-medium">Thread 是最新的智能家居通信技术，
+                                    让您
+                                    可以直接连接各种 Matter 设备。</p>
+                            </div>
+                            <div class="matter">
+                                <img src="/home-assistant/images/connect/zbt-2/matter.svg" alt="Matter 标志">
+                                Home Assistant 已通过 Matter 认证。
+                            </div>
+                        </div>
+                        <img src="/home-assistant/images/connect/zbt-2/zbt-2-thread.webp">
+                    </div>
+                    <div class="card" id="zigbee">
+                        <div class="card-inner">
+                            <div class="content">
+
+                                <h3>Zigbee 设备丰富</h3>
+                                <p class="body-medium">久经考验，在所有标准中拥有最丰富的设备选择，
+                                    其中许多来自知名品牌。</p>
+                            </div>
+                        </div>
+                        <img src="/home-assistant/images/connect/zbt-2/zbt-2-zigbee.webp">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    (function () {
+        const protocolToggles = document.querySelectorAll('#zigbee-thread .protocol-toggle');
+        const cards = document.querySelectorAll('#zigbee-thread .card');
+        const cardsContainer = document.querySelector('#zigbee-thread .cards');
+
+        function adjustCardPosition() {
+            if (window.innerWidth <= 632) {
+                const activeCard = document.querySelector('#zigbee-thread .card.active');
+                if (!activeCard) return;
+
+                const containerWidth = cardsContainer.offsetWidth;
+                const cardWidth = activeCard.offsetWidth;
+                const gap = 20;
+
+                if (activeCard.id === 'zigbee') {
+                    const firstCardWidth = cards[0].offsetWidth;
+                    const totalWidth = firstCardWidth + gap + cardWidth;
+                    const overflow = totalWidth - containerWidth;
+
+                    if (overflow > 0) {
+                        cardsContainer.style.transform = `translateX(-${overflow}px)`;
+                    } else {
+                        cardsContainer.style.transform = 'translateX(0)';
+                    }
+                } else {
+                    cardsContainer.style.transform = 'translateX(0)';
+                }
+            } else {
+                cardsContainer.style.transform = '';
+            }
+        }
+
+        cardsContainer.style.transition = 'transform 0.3s ease-out';
+
+        function switchToCard(targetId) {
+
+            protocolToggles.forEach(t => {
+                if (t.getAttribute('data-protocol-toggle') === targetId) {
+                    t.classList.add('active');
+                } else {
+                    t.classList.remove('active');
+                }
+            });
+
+
+            cards.forEach(card => {
+                if (card.id === targetId) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+
+
+            adjustCardPosition();
+        }
+
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const swipeThreshold = 50;
+
+        cardsContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        cardsContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeDistance = touchEndX - touchStartX;
+
+            if (Math.abs(swipeDistance) < swipeThreshold) {
+                return;
+            }
+
+            const activeCard = document.querySelector('#zigbee-thread .card.active');
+            if (!activeCard) return;
+
+            if (swipeDistance > 0) {
+
+                if (activeCard.id === 'zigbee') {
+                    switchToCard('thread');
+                }
+            } else {
+
+                if (activeCard.id === 'thread') {
+                    switchToCard('zigbee');
+                }
+            }
+        }
+
+        protocolToggles.forEach(protocolToggle => {
+            protocolToggle.addEventListener('click', () => {
+                const target = protocolToggle.getAttribute('data-protocol-toggle');
+                switchToCard(target);
+            });
+        });
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                switchToCard(card.id);
+            });
+        });
+
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                adjustCardPosition();
+            }, 50);
+        });
+
+
+        adjustCardPosition();
+    })();
+</script>
+
+  <section id="home" data-dsap>
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container">
+                <div class="cols">
+                    <div class="col">
+                        <div class="home-content">
+                            <div class="connect-badge connect-line-blue"><span>开放式设计</span></div>
+                            <h2>为折腾而生</h2>
+                            <p class="body-large">已解锁、开源且易于打开。无卡扣、无胶水，焊盘和引脚触手可及。</p>
+                        </div>
+                        <img src="/home-assistant/images/connect/zbt-2/lifestyle5.webp"
+                            alt="Home Assistant Connect ZBT-2 设备放在木桌上，旁边是一台笔记本电脑和一台 Home Assistant Green。" />
+                    </div>
+                    <div class="col">
+                        <img src="/home-assistant/images/connect/zbt-2/still-life-2.webp"
+                            alt="房间全景生活照，Home Assistant Connect ZBT-2 设备与 Home Assistant ZWA-2 一起放在绿色护墙板前的黑色边桌上。" />
+                    </div>
+                </div>
+                <div class="cols">
+                    <div class="col">
+                        <img src="/home-assistant/images/connect/zbt-2/lifestyle4.webp"
+                            alt="房间全景生活照，Home Assistant Connect ZBT-2 设备与 Home Assistant ZWA-2 一起放在绿色护墙板前的黑色边桌上。" />
+                    </div>
+                    <div class="col">
+                        <div class="home-content">
+                            <h2>为家居而设计</h2>
+                            <p class="body-large">从注塑成型的外壳到流畅的线条，它的设计旨在融入家居装饰。</p>
+                        </div>
+                        <img src="/home-assistant/images/connect/zbt-2/lifestyle3.webp"
+                            alt="Home Assistant Connect ZBT-2 设备放在黑色边桌上的一摞书旁，旁边是一株高大的绿色室内植物。" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section id="specs">
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container">
+                <div class="cols">
+                    <div class="col">
+                        <h2>技术规格</h2>
+                        <div class="specs-list">
+                            <div class="spec-list-top-mobile">
+                                <div class="cols">
+                                    <div class="col">
+                                        <h4>尺寸和重量</h4>
+                                        <div class="spec-title">设备</div>
+                                        <div class="spec-value">
+                                            <div>83x83x179 mm</div>
+                                            <div>157 g</div>
+                                        </div>
+                                        <div class="spec-title">含包装盒</div>
+                                        <div class="spec-value">
+                                            <div>227x168x42 mm</div>
+                                            <div>350 g</div>
+                                        </div>
+                                        <h4>材料</h4>
+                                        <div class="spec-title">外壳</div>
+                                        <div class="spec-value">
+                                            <div>聚碳酸酯塑料</div>
+                                        </div>
+                                        <div class="spec-title">颜色</div>
+                                        <div class="spec-value">
+                                            <div>白色和半透明</div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <img id="exploded-diagram-m" src="/home-assistant/images/connect/zbt-2/exploded-diagram.svg">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="spec-list-top-desktop">
+                                <h4>尺寸和重量</h4>
+                                <div class="cols">
+                                    <div class="col">
+                                        <div class="spec-title">设备</div>
+                                        <div class="spec-value">
+                                            <div>83x83x179 mm</div>
+                                            <div>157 g</div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="spec-title">含包装盒</div>
+                                        <div class="spec-value">
+                                            <div>227x168x42 mm</div>
+                                            <div>350 g</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h4>材料</h4>
+                                <div class="cols">
+                                    <div class="col">
+                                        <div class="spec-title">外壳</div>
+                                        <div class="spec-value">
+                                            <div>聚碳酸酯塑料</div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="spec-title">颜色</div>
+                                        <div class="spec-value">
+                                            <div>白色和半透明</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h4>产品详情</h4>
+                            <div class="cols">
+                                <div class="col">
+                                    <div class="spec-title">SoC</div>
+                                    <div class="spec-value">
+                                        <div>Silicon Labs MG24</div>
+                                        <div>ESP32-S3（USB 转串口桥接器）</div>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="spec-title">供电/数据</div>
+                                    <div class="spec-value">
+                                        <div>USB-C，5 V DC，500mA</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cols">
+                                <div class="col">
+                                    <div class="spec-title">支持的协议</div>
+                                    <div class="spec-value">
+                                        <div>Zigbee 3.0、Thread</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="spec-title">
+                                天线特性
+                                <div class="spec-subtitle">不同的建筑材料和设备的摆放位置
+                                    会影响无线连接范围。</div>
+                            </div>
+                            <div class="cols">
+                                <div class="col">
+                                    <div class="spec-value">
+                                        <div><strong>频率范围：</strong>2400-2483.5 MHz</div>
+                                        <div><strong>发射功率：</strong>10 dBm（欧洲）<br />8 dBm（世界其他地区）</div>
+                                        <div><strong>天线尺寸：</strong>直径 24 mm，高 164 mm</div>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="spec-value">
+                                        <div><strong>峰值增益：</strong>4.16 dBi</div>
+                                        <div><strong>辐射方向图：</strong>全向</div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cols">
+                                <div class="col">
+                                    <div class="spec-title">工作环境条件</div>
+                                    <div class="spec-value">
+                                        <div>仅限室内使用<br />0 °C 至 65 °C（天线 -40 至 +85 °C）<br />32 °F 至 149 °F</div>
+                                        <div>湿度：无冷凝<br />请置于干燥、粉尘不过多的环境中，否则可能损坏设备</div>
+                                        <div>请勿将设备置于阳光直射处或任何热源附近，否则可能导致过热。</div>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="spec-title">包装清单</div>
+                                    <div class="spec-value">    
+                                        <div>天线 + 底座<br />1.5m USB-C 线缆（USB 2.0/3.0）<br />快速入门指南<br />保修与安全信息</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <img id="exploded-diagram-d" src="/home-assistant/images/connect/zbt-2/exploded-diagram.svg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section id="faq" class="light">
+    <div class="section-inner">
+        <div class="section-inner-content">
+            <div class="container">
+                <h2>还有一些问题吗？</h2>
+                <div class="accordion">
+                    <div class="accordion-items">
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="connect-zbt-1-和-zbt-2-有什么区别" />
+                            <div class="accordion-item-heading">
+                                <label for="connect-zbt-1-和-zbt-2-有什么区别" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        Connect ZBT-1 和 ZBT-2 有什么区别？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            <p>Connect ZBT-1（原名 SkyConnect）是我们于 2022 年发布的首款 Zigbee/Thread 适配器。它现已停产，并由 Connect ZBT-2 取代。与上一代适配器相比，Connect ZBT-2 在性能上更进一步，提供巅峰性能，并采用时尚的开放式设计。以下是两代设备的简要对比。</p><table><thead><tr><th></th><th>Connect ZBT-1（第一代 Connect 平台）</th><th>Connect ZBT-2（第二代 Connect 平台）</th></tr></thead><tbody><tr><td><strong>天线</strong></td><td>小型内置天线</td><td>高度优化的天线和底座</td></tr><tr><td><strong>发射</strong></td><td>针对协议最大化</td><td>针对协议最大化</td></tr><tr><td><strong>速度（波特率）</strong></td><td>115200</td><td>460800 - 持续提升设备响应速度</td></tr><tr><td><strong>Zigbee/Thread 芯片</strong></td><td>Silicon Labs MG21</td><td>Silicon Labs MG24 - 运行更快，对弱信号更灵敏</td></tr><tr><td><strong>USB 芯片</strong></td><td>Silicon Labs CP2102N - 非常适合 USB</td><td>ESP32-S3 - 非常适合 USB 且可扩展</td></tr><tr><td><strong>改装难易度</strong></td><td>难以打开，刷写固件容易</td><td>易于打开（无卡扣或胶水，引脚和焊盘外露）且刷写固件容易</td></tr></tbody></table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="connect-zbt-2-能与-zigbee2mqtt-配合使用吗" />
+                            <div class="accordion-item-heading">
+                                <label for="connect-zbt-2-能与-zigbee2mqtt-配合使用吗" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        Connect ZBT-2 能与 Zigbee2MQTT 配合使用吗？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            可以，许多人将 Connect ZBT-2 与 Zigbee2MQTT 配合使用，并取得了出色的效果。有文档可帮助迁移到新适配器（如 Connect ZBT-2），详见 <a rel="external nofollow" href="https://www.zigbee2mqtt.io/guide/faq/#how-do-i-migrate-from-one-adapter-to-another" target="_blank">Zigbee2MQTT</a>。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="为什么我必须在-zigbee-和-thread-之间选择-为什么不能两者兼得" />
+                            <div class="accordion-item-heading">
+                                <label for="为什么我必须在-zigbee-和-thread-之间选择-为什么不能两者兼得" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        为什么我必须在 Zigbee 和 Thread 之间选择？为什么不能两者兼得？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            Connect ZBT-2 无法同时支持 Zigbee 和 Thread。这项技术通常被称为"多协议"或"MultiPAN"。尽管 Connect ZBT-2 的硬件在理论上可以实现，但根据我们的经验，此功能运行效果不佳，我们不打算实现它。我们之前用 Connect ZBT-1 适配器对多协议进行了全面测试，发现其运行不稳定，经常导致设备稳定性问题。我们认为多协议不适合在家庭中运行，并强烈建议为每种协议专用一个设备。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="我可以从旧适配器迁移吗" />
+                            <div class="accordion-item-heading">
+                                <label for="我可以从旧适配器迁移吗" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        我可以从旧适配器迁移吗？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            可以，我们为 Zigbee 和 Thread 都准备了简易迁移向导，可帮助迁移绝大多数适配器。部分适配器在迁移到 Connect ZBT-2 之前需要额外步骤（例如，Conbee 棒需要特定固件才能完成迁移）。请访问我们的文档，了解如何<a href="https://support.nabucasa.com/hc/sections/29400567268253" target="_blank">迁移您的适配器</a>的具体说明。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="为什么不使用以太网供电-poe" />
+                            <div class="accordion-item-heading">
+                                <label for="为什么不使用以太网供电-poe" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        为什么不使用以太网供电（PoE）？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            尽管 PoE 是一项很酷的技术，但我们这款产品专注于简洁性和巅峰性能。PoE 已变得更易于使用，其性能水平使其便利性对许多用户来说是一个有吸引力的权衡，但它不符合 Connect ZBT-2 的设计目标。PoE 是我们持续探索的方向；事实上，我们最近为 <a href="/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/">Connect ZWA-2 适配器通过 PoE 运行</a>制作了实验性固件。我们目前没有计划推出内置 PoE 的 Connect ZBT-2 特定版本，但我们会研究其他方式让它与 PoE 配合工作。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="它与哪些设备兼容" />
+                            <div class="accordion-item-heading">
+                                <label for="它与哪些设备兼容" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        它与哪些设备兼容？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            如果是经过 Zigbee 认证的设备或使用 Thread 的 Matter 认证设备，它应该能与 Home Assistant 开箱即用。Home Assistant 的设备兼容性在所有智能家居生态系统中名列前茅。一些较新的设备可能需要我们社区进行一些配置，因此最好<a href="https://community.home-assistant.io/c/22" target="_blank">查看我们的社区</a>了解设备兼容性。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="connect-zbt-2-能与-matter-配合使用吗" />
+                            <div class="accordion-item-heading">
+                                <label for="connect-zbt-2-能与-matter-配合使用吗" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        Connect ZBT-2 能与 Matter 配合使用吗？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            可以，Home Assistant 已获得官方 Matter 认证，并始终支持最新版本，因此具有出色的设备兼容性。一些 Matter 设备使用 Wi-Fi，而其他设备可能使用 Thread（特别是电池供电设备），这时 Connect ZBT-2 就能帮助您连接 Matter 设备。如果您想添加使用 Thread 的 Matter 设备，请按照我们的说明<a href="https://support.nabucasa.com/hc/articles/31347057208989" target="_blank">将您的设备专用于 Thread</a>。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="connect-zbt-2-可以用作中继器吗" />
+                            <div class="accordion-item-heading">
+                                <label for="connect-zbt-2-可以用作中继器吗" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        Connect ZBT-2 可以用作中继器吗？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            可以，实验性固件可以将您的 Connect ZBT-2 变成强大的中继器。只需连接 5V/1A USB-A 电源，并从 <a href="https://toolbox.openhomefoundation.org/home-assistant-connect-zbt-2/" target="_blank" rel="noopener">Open Home Foundation 工具箱网站</a>刷写中继器固件。在重新刷写原厂固件之前，它无法充当协调器。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="我可以将-connect-zbt-2-作为-thread-边界路由器与-home-assistant-分开使用吗" />
+                            <div class="accordion-item-heading">
+                                <label for="我可以将-connect-zbt-2-作为-thread-边界路由器与-home-assistant-分开使用吗" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        我可以将 Connect ZBT-2 作为 Thread 边界路由器与 Home Assistant 分开使用吗？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            不可以，此功能并未内置于 Connect ZBT-2。存在若干技术障碍，使其实现起来很复杂，需要更多研究来确定是否可行。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="为什么-connect-zbt-2-这么大" />
+                            <div class="accordion-item-heading">
+                                <label for="为什么-connect-zbt-2-这么大" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        为什么 Connect ZBT-2 这么大？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            尺寸完全取决于物理规律，以及优化其收发 Zigbee 和 Thread 所用无线电频率（2.4 GHz）能力所需的条件。天线和底座都采用最佳尺寸，以最大化适配器的性能。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <input type="checkbox" class="accordion-item-checkbox" id="你们会支持-zigbee-4-0-吗" />
+                            <div class="accordion-item-heading">
+                                <label for="你们会支持-zigbee-4-0-吗" class="accordion-item-heading-label">
+                                    <div class="accordion-item-heading-title">
+                                        你们会支持 Zigbee 4.0 吗？
+                                    </div>
+                                    <div class="accordion-item-heading-icon">
+                                        <div class="button-more">
+                                            <div class="plus"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="accordion-item-content-animation-wrapper">
+                                <div class="accordion-item-content-animation">
+                                    <div class="accordion-item-content-transform-wrapper">
+                                        <div class="accordion-item-content">
+                                            我们正在评估 Zigbee 4.0 规范，我们认为应该可以通过更新 Connect ZBT-2 来支持此版本。这需要更新 Connect ZBT-2 中的 Zigbee 固件，同时 Home Assistant 也需要获得支持。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<script type="importmap">
+  {
+    "imports": {
+      "header": "/home-assistant/javascripts/connect/header.js",
+      "animations": "/home-assistant/javascripts/connect/zbt-2/animations.js"
+    }
+  }
+</script>
+<script type="module">
+  import {DSAP} from "/home-assistant/javascripts/dsap.es.js";
+  window.dsap = new DSAP();
+</script>
+<script src="/home-assistant/javascripts/gsap.min.js" type="text/javascript"></script>
+<script src="/home-assistant/javascripts/ScrollTrigger.min.js" type="text/javascript"></script>
+<script src="/home-assistant/javascripts/ScrollSmoother.min.js" type="text/javascript"></script>
+<script src="/home-assistant/javascripts/connect/zbt-2/index.js" type="module"></script>
+</div>
+<div class="spacer"></div><div class="spacer"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const href = this.getAttribute('href');
+          if (href === "#") {
+            return;
+          }
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+            });
+          }
+      });
+  });
+  if (document.documentElement.clientWidth < 480) {
+    document.querySelector(".page-content").addEventListener(
+      "scroll",
+      function (e) {
+        const header = document.querySelector(".site-header");
+        if (e.currentTarget.scrollTop > 180) {
+          header.style.backgroundColor = "#ffffff";
+        } else {
+          header.style.backgroundColor = "#ffffff66";
+        }
+      },
+      { passive: true, capture: true }
+    );
+  }
+</script>
+
+
+  
+
+
+
+  
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+        </div>
+      </div>
+
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+
+  </body>
+</html>

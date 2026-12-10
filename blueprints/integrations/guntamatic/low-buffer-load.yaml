@@ -1,0 +1,44 @@
+blueprint:
+  name: Guntamatic 缓冲器负载过低
+  description: >-
+    当您的 Guntamatic 加热器报告的缓冲器负载百分比低于选定水平时发送通知，
+    以便您知道该添加燃料了。
+  domain: automation
+  input:
+    buffer_load_entity:
+      name: 缓冲器负载传感器
+      description: >-
+        您的 Guntamatic 加热器的**缓冲器负载**传感器。
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              multiple: false
+    threshold:
+      name: 低水平阈值
+      description: >-
+        当缓冲器负载低于此百分比时，您将收到通知。
+      default: 20
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    notification_action:
+      name: 通知操作
+      default: notify.notify
+      selector:
+        action:
+trigger:
+  - platform: numeric_state
+    entity_id: !input buffer_load_entity
+    below: !input threshold
+variables:
+  threshold: !input threshold
+actions:
+  - action: !input notification_action
+    data:
+      title: "Guntamatic：缓冲器负载过低"
+      message: >-
+        缓冲器负载已降至 {{ threshold }}% 以下。
+        该为燃料储罐补充燃料了。

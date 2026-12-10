@@ -1,0 +1,3731 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Home Assistant Green - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="简单易用、功能多样、值得信赖，是适合每个人的智能家居中枢。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/green/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Home Assistant Green">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/green/">
+
+<meta property="og:type" content="website">
+<meta property="og:description" content="简单易用、功能多样、值得信赖，是适合每个人的智能家居中枢。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2023-09-ha10/green-intro.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Home Assistant Green">
+<meta name="twitter:description" content="简单易用、功能多样、值得信赖，是适合每个人的智能家居中枢。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2023-09-ha10/green-intro.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  id="landingpage" class="   ">
+    <header class='site-header dark'>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="active" href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          
+
+          
+          
+
+          
+          <div class="grid__item one-whole">
+          
+
+            
+              <article class="page">
+  
+  
+
+
+<div class="content"><link rel="stylesheet" href="/home-assistant/green/styles.css" />
+<div class="wrappernav wrappernavlocal">
+  <div
+    data-animation="default"
+    class="navbar w-nav"
+    data-easing2="ease"
+    data-easing="ease"
+    data-collapse="medium"
+    role="banner"
+    data-no-scroll="1"
+    data-duration="400"
+    data-doc-height="1"
+  >
+    <div class="w-layout-grid navgrid">
+      <a
+        href="/home-assistant/green"
+        id="w-node-f82aa316-050e-d74a-ecac-509973726292-3f61e7c1"
+        class="brand w-nav-brand"
+        ><img
+          src="/home-assistant/images/green/HA%20Green%20Logo.svg"
+          loading="lazy"
+          height=""
+          alt=""
+          width="300"
+          class="image-brand"
+      /></a>
+      <nav
+        role="navigation"
+        id="w-node-f82aa316-050e-d74a-ecac-509973726295-3f61e7c1"
+        class="nav-menu w-nav-menu"
+      >
+        <div class="inner-nav-wrapper">
+          <div class="main-navbar">
+            <a href="#what-is-it" class="nav-link nav-local w-nav-link"
+              >它是什么？</a
+            >
+            <a href="#easy-to-start" class="nav-link nav-local w-nav-link"
+              >轻松上手</a
+            >
+            <a href="#versatile" class="nav-link nav-local w-nav-link"
+              >功能多样</a
+            >
+            <a href="#trustworthy" class="nav-link nav-local w-nav-link"
+              >值得信赖</a
+            >
+            <a href="#specs" class="nav-link nav-local w-nav-link">规格参数</a
+            >
+            <a href="#faq" class="nav-link nav-local w-nav-link">常见问题</a>
+            <a href="https://support.nabucasa.com/hc/en-us/categories/24638797677853" target="_blank" class="nav-link nav-local w-nav-link" rel="noopener noreferrer">支持</a>
+          </div>
+          <div class="w-layout-grid grid-buttons nav">
+            <div id="w-node-f82aa316-050e-d74a-ecac-5099737262dc-3f61e7c1">
+              <a href="#" class="topnav-button w-button buy">立即购买</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div
+        id="w-node-f82aa316-050e-d74a-ecac-5099737262df-3f61e7c1"
+        class="menu-button w-nav-button"
+      >
+        <div class="menu-mobile buy">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path
+              d="M17,18A2,2 0 0,1 19,20A2,2 0 0,1 17,22C15.89,22 15,21.1 15,20C15,18.89 15.89,18 17,18M1,2H4.27L5.21,4H20A1,1 0 0,1 21,5C21,5.17 20.95,5.34 20.88,5.5L17.3,11.97C16.96,12.58 16.3,13 15.55,13H8.1L7.2,14.63L7.17,14.75A0.25,0.25 0 0,0 7.42,15H19V17H7C5.89,17 5,16.1 5,15C5,14.65 5.09,14.32 5.24,14.04L6.6,11.59L3,4H1V2M7,18A2,2 0 0,1 9,20A2,2 0 0,1 7,22C5.89,22 5,21.1 5,20C5,18.89 5.89,18 7,18M16,11L18.78,6H6.14L8.5,11H16Z"
+            />
+          </svg>
+        </div>
+        <div class="menu-mobile" id="open-mobile-menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path
+              d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="w-nav-overlay" data-wf-ignore="" id="w-nav-overlay-1">
+      <nav
+        role="navigation"
+        id="w-node-f82aa316-050e-d74a-ecac-509973726295-3f61e7c1"
+        class="nav-menu w-nav-menu"
+        data-nav-menu-open
+      >
+        <div class="inner-nav-wrapper">
+          <div class="main-navbar">
+            <a
+              href="#what-is-it"
+              class="nav-link nav-local w-nav-link w--nav-link-open"
+              >它是什么？</a
+            >
+            <a
+              href="#easy-to-start"
+              class="nav-link nav-local w-nav-link w--nav-link-open"
+              >轻松上手</a
+            >
+            <a
+              href="#versatile"
+              class="nav-link nav-local w-nav-link w--nav-link-open"
+              >功能多样</a
+            >
+            <a
+              href="#trustworthy"
+              class="nav-link nav-local w-nav-link w--nav-link-open"
+              >值得信赖</a
+            >
+            <a
+              href="#specs"
+              class="nav-link nav-local w-nav-link w--nav-link-open"
+              >规格参数</a
+            >
+            <a
+              href="#faq"
+              class="nav-link nav-local w-nav-link w--nav-link-open"
+              >常见问题</a
+            >
+            <a href="https://support.nabucasa.com/hc/en-us/categories/24638797677853" target="_blank" class="nav-link nav-local w-nav-link w--nav-link-open" rel="noopener noreferrer">支持</a>
+          </div>
+          <div style="width: 100%; padding: 20px">
+            <button class="topnav-button w-button buy">立即购买</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>
+<div class="overflow-wrapper">
+  <div class="section">
+    <div class="hero-header-wrapper top inner-padding-small">
+      <div class="container">
+        <div class="overflow-heading l animate-in">
+          <h1 class="uppercase-large text-white">升级你的 <br/> 智能家居。</h1>
+        </div>
+
+        <div class="logos animate-in">
+          <div class="collaboration-badge">
+    <span>由以下公司设计和制造</span>
+    <div class="collaborators">
+        <div class="collaborator">
+            <img src="/home-assistant/images/collaboration/nabu-casa.svg" alt="Nabu Casa 标志">
+        </div>
+    </div>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sub-hero-section section-spacer">
+  <div class="heading-xl-wrapper">
+    <div
+      class="container inner-padding-medium page-gap"
+      id="what-is-it"
+      style="scroll-margin-top: 75px"
+    >
+      <div>
+        <div class="grid-inner">
+          <div class="w-layout-grid grid-3-col">
+            <div
+              id="w-node-_53f6467c-7fcf-de80-c8ea-b348079683bc-3f61e7c1"
+              class="square-image-grid animate-in"
+            >
+              <img
+                src="/home-assistant/images/green/ha-green-photo-front.jpg"
+                loading="lazy"
+                sizes="(max-width: 479px) 87vw, (max-width: 767px) 92vw, (max-width: 991px) 94vw, 95vw"
+                srcset="
+                  /images/green/ha-green-photo-front-p-500.jpg   500w,
+                  /images/green/ha-green-photo-front-p-800.jpg   800w,
+                  /images/green/ha-green-photo-front-p-1080.jpg 1080w,
+                  /images/green/ha-green-photo-front.jpg        1536w
+                "
+                alt=""
+                class="cover-image"
+              />
+            </div>
+            <div
+              id="w-node-_26080e4b-44a8-0679-f00d-e0038b448096-3f61e7c1"
+              class="square-image-grid animate-in"
+            >
+              <img
+                src="/home-assistant/images/green/ha-green-photo-top-crop.jpg"
+                loading="lazy"
+                sizes="(max-width: 479px) 87vw, (max-width: 767px) 92vw, (max-width: 991px) 94vw, 95vw"
+                srcset="
+                  /images/green/ha-green-photo-top-crop-p-500.jpg  500w,
+                  /images/green/ha-green-photo-top-crop-p-800.jpg  800w,
+                  /images/green/ha-green-photo-top-crop.jpg       1024w
+                "
+                alt=""
+                class="cover-image"
+              />
+            </div>
+            <div
+              id="w-node-_89c945ba-f261-0dc0-ba82-c8df58a88488-3f61e7c1"
+              class="square-image-grid animate-in"
+            >
+              <img
+                src="/home-assistant/images/green/ha-green-photo-back.jpg"
+                loading="lazy"
+                sizes="(max-width: 479px) 87vw, (max-width: 767px) 92vw, (max-width: 991px) 94vw, 95vw"
+                srcset="
+                  /images/green/ha-green-photo-back-p-500.jpg   500w,
+                  /images/green/ha-green-photo-back-p-800.jpg   800w,
+                  /images/green/ha-green-photo-back-p-1080.jpg 1080w,
+                  /images/green/ha-green-photo-back.jpg        1536w
+                "
+                alt=""
+                class="cover-image"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="heading-xl-container">
+      <div class="heading-m-wrapper">
+        <div class="overflow">
+          <p class="uppercase-medium">
+            轻松上手。<span class="text-white"></span>
+          </p>
+        </div>
+        <div class="overflow">
+          <p class="uppercase-medium">功能多样。</p>
+        </div>
+        <div class="overflow">
+          <p class="uppercase-medium">值得信赖。</p>
+        </div>
+      </div>
+      <div class="heading-wrapper-min">
+        <p class="paragraph-m">
+          使用 Home Assistant Green 迈出升级智能家居的第一步，它是开始使用
+          Home Assistant 的最简单方式。
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section section-spacer" id="easy-to-start" style="scroll-margin-top: 75px">
+  <div class="container inner-padding-medium page-gap">
+    <div class="content-wrapper-page">
+      <div class="title-section-inner">
+        <div class="bullet"></div>
+        <h2 class="paragraph-m">轻松上手</h2>
+      </div>
+      <h3 class="heading-large">
+        <strong>准备。就位。出发。</strong> ——
+        <span class="text-gray-light"
+          >价格实惠的 Home Assistant Green
+          是你开始使用 Home Assistant 的最简单方式。只需插上随附的电源适配器和以太网线，即可开启你的
+          Home Assistant 之旅。*</span>
+        <span class="text-gray-light disclaimer-copy">*初始设置需要连接互联网</span>
+      </h3>
+    </div>
+    <div>
+      <div class="grid-inner">
+        <div class="w-layout-grid grid-3-col">
+          <div
+            id="w-node-c78ba097-6bf9-a192-c28d-e1a23885f4f4-3f61e7c1"
+            class="square-image-grid animate-in"
+          >
+            <img
+              src="/home-assistant/images/green/ha-green-packaging-cropped.jpg"
+              loading="lazy"
+              sizes="(max-width: 479px) 87vw, (max-width: 767px) 92vw, (max-width: 991px) 94vw, 95vw"
+              srcset="
+                /images/green/ha-green-packaging-cropped-p-500.jpg 500w,
+                /images/green/ha-green-packaging-cropped-p-800.jpg 800w,
+                /images/green/ha-green-packaging-cropped.jpg       933w
+              "
+              alt=""
+              class="cover-image"
+            />
+          </div>
+          <div
+            id="w-node-_0438df6e-60ee-243b-468c-592955650e87-3f61e7c1"
+            class="quote-card l animate-in"
+          >
+            <div class="tag-wrapper">
+              <div class="bullet-icon-purple"></div>
+              <div>简单设置</div>
+            </div>
+            <h3 class="heading-large">
+              即插即用。立即开始使用。
+            </h3>
+          </div>
+        </div>
+        <div class="w-layout-grid main-grid s-gap">
+          <div
+            id="w-node-c78ba097-6bf9-a192-c28d-e1a23885f4be-3f61e7c1"
+            class="image-grid-wrapper"
+          >
+            <img
+              src="/home-assistant/images/green/ha-green-box-contents.jpg"
+              loading="lazy"
+              sizes="(max-width: 479px) 87vw, (max-width: 767px) 92vw, (max-width: 991px) 94vw, 95vw"
+              srcset="
+                /images/green/ha-green-box-contents-p-500.jpg   500w,
+                /images/green/ha-green-box-contents-p-800.jpg   800w,
+                /images/green/ha-green-box-contents-p-1080.jpg 1080w,
+                /images/green/ha-green-box-contents-p-1600.jpg 1600w,
+                /images/green/ha-green-box-contents.jpg        1821w
+              "
+              alt=""
+              class="cover-image"
+            />
+          </div>
+          <div
+            id="w-node-c78ba097-6bf9-a192-c28d-e1a23885f4c0-3f61e7c1"
+            class="w-layout-grid grid-stats"
+          >
+            <div class="card-wrapper bb">
+              <div class="card-flex">
+                <h2 class="uppercase-large text-cyan">1</h2>
+<p class="paragraph-small">
+                  <span class="span-white">插上即可。 </span>只需接上电源线和网线，您就可以立即开始使用了。
+                </p>
+              </div>
+            </div>
+            <div class="card-wrapper flip">
+              <div class="card-inner-flip">
+                <div class="card-flip front">
+                  <img
+                    src="/home-assistant/images/green/ha-green-setup-0.jpg"
+                    loading="lazy"
+                    sizes="(max-width: 479px) 81vw, (max-width: 767px) 92vw, (max-width: 991px) 94vw, 95vw"
+                    srcset="
+                      /images/green/ha-green-setup-0-p-500.jpg  500w,
+                      /images/green/ha-green-setup-0-p-800.jpg  800w,
+                      /images/green/ha-green-setup-0.jpg       1024w
+                    "
+                    alt=""
+                    class="cover-image"
+                  />
+                </div>
+                <div class="card-flip back">
+                  <img
+                    src="/home-assistant/images/green/ha-green-setup-1.jpg"
+                    loading="lazy"
+                    sizes="(max-width: 479px) 81vw, (max-width: 767px) 92vw, (max-width: 991px) 94vw, 95vw"
+                    srcset="
+                      /images/green/ha-green-setup-1-p-500.jpg  500w,
+                      /images/green/ha-green-setup-1-p-800.jpg  800w,
+                      /images/green/ha-green-setup-1.jpg       1024w
+                    "
+                    alt=""
+                    class="cover-image"
+                  />
+                </div>
+              </div>
+              <div class="card-flip front"></div>
+            </div>
+            <div class="card-wrapper flip">
+              <div class="card-flip front"></div>
+            </div>
+            <div
+              id="w-node-c78ba097-6bf9-a192-c28d-e1a23885f4c1-3f61e7c1"
+              class="card-wrapper bb"
+            >
+              <div class="card-flex">
+                <h2 class="uppercase-large text-cyan">2</h2>
+                <p class="paragraph-small">
+                  <span class="span-white">使用应用。 </span>下载我们的移动应用或使用我们的网页应用，引导您轻松顺畅地完成设置流程，
+                </p>
+              </div>
+              <div class="ticker-card-wrapper">
+                <div class="header-ticker-inner">
+                  <div class="circle-small">
+                    <img
+                      src="/home-assistant/images/green/icons-apps-web.svg"
+                      loading="lazy"
+                      alt=""
+                      class="cover-image"
+                    />
+                  </div>
+                  <div class="circle-small">
+                    <img
+                      src="/home-assistant/images/green/icons-apps-phonewatch.svg"
+                      loading="lazy"
+                      alt=""
+                      class="cover-image"
+                    />
+                  </div>
+                  <div class="circle-small">
+                    <img
+                      src="/home-assistant/images/green/icons-apps-android.svg"
+                      loading="lazy"
+                      alt=""
+                      class="cover-image"
+                    />
+                  </div>
+                </div>
+                <div class="header-ticker-inner">
+                  <div class="circle-small">
+                    <img
+                      src="/home-assistant/images/green/icons-apps-web.svg"
+                      loading="lazy"
+                      alt=""
+                      class="cover-image"
+                    />
+                  </div>
+                  <div class="circle-small">
+                    <img
+                      src="/home-assistant/images/green/icons-apps-phonewatch.svg"
+                      loading="lazy"
+                      alt=""
+                      class="cover-image"
+                    />
+                  </div>
+                  <div class="circle-small">
+                    <img
+                      src="/home-assistant/images/green/icons-apps-android.svg"
+                      loading="lazy"
+                      alt=""
+                      class="cover-image"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="w-layout-grid grid-2-col">
+          <div
+            id="w-node-c78ba097-6bf9-a192-c28d-e1a23885f503-3f61e7c1"
+            class="quote-card l animate-in"
+          >
+            <h2 class="uppercase-large text-white">3</h2>
+            <h3 class="heading-medium">就这么简单！</h3>
+            <p class="paragraph-m">
+              Home Assistant 将自动开始检测您的智能家居设备。
+            </p>
+          </div>
+          <div
+            id="w-node-c78ba097-6bf9-a192-c28d-e1a23885f50e-3f61e7c1"
+            class="square-image-grid auto animate-in"
+          >
+            <img
+              src="/home-assistant/images/green/ha-onboarding-device-found.png"
+              loading="lazy"
+              alt=""
+              class="contain-image"
+              style="border-radius: 12px; border: 1px solid #a4dfea"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="section overflow">
+  <div class="section-hero-inner-exp animate-in">
+    <div class="heading-stats-wrapper">
+      <div class="heading-wrapper-min">
+        <h2 class="heading-large">品质卓越，价格亲民。<br /></h2>
+      </div>
+      <div class="uppercase-xxl text-green">
+        <sub class="currency-symbol">&dollar;</sub>199 / 179<sub class="currency-symbol">&euro;</sub> <span class="text-span-3">*</span>
+      </div>
+      <div class="heading-wrapper-min">
+        <p>
+          Home Assistant Green 是运行 Home Assistant 的最简单方式。在您的智能家居中体验 Home Assistant，或与家人朋友分享这份喜爱。
+        </p>
+        <p class="small-legal-text">
+          * 建议零售价（MSRP）。美元价格不含税，欧元价格包含适用税费。由于各地市场成本和条件不同，价格因地区而异，最终以各零售商为准。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="collaboration" class="section-spacer">
+  <div class="container">
+    <div class="card animate-in">
+      <div class="card-inner">
+        <div class="partner"><img src="/home-assistant/images/collaboration/nabu-casa--dark.svg" alt="Nabu Casa 标志"><img src="/home-assistant/images/collaboration/open-home-foundation--dark.svg" alt="Open Home Foundation 标志"></div>
+        <h3>每一次购买都支持 Open Home</h3>
+        <p class="body-medium">作为 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的商业合作伙伴，<a target="_blank" href="https://www.nabucasa.com/">Nabu Casa</a> 将授权 Home Assistant 产品的绝大部分净利润用于支持该基金会及其项目，例如 Home Assistant、ESPHome 和 Music Assistant。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<section class="press-cards community-cards press-cards--green section-spacer" id="press">
+  <div class="content-intro">
+    <h2 class="sub-title">轻松之选</h2>
+    <p class="lead">看看评测者和社区成员对 Home Assistant Green 的评价</p>
+  </div>
+
+  <div class="masonry">
+    
+      
+      <div class="masonry__col masonry__col--1">
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.theverge.com/23875557/home-assistant-green-announcement-price-specs-ten-year-anniversary" class="community-card__link" style="--source-order: 0;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card">
+                <div class="community-card__content">
+                  <p>Home Assistant Green 的推出让这个最强大的智能家居平台更加触手可及</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/the-verge-logo.webp" alt="The Verge 标志">
+                    <span>The Verge</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=rAZ3Hpvqb3I" class="community-card__link" style="--source-order: 4;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video">
+                <div class="community-card__content">
+                  <p>Home Assistant 设置：新手分步指南</p>
+                  <p class="community-card__meta">
+                    
+                    <span>Rebecca Keys</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                <video class="community-card__video" loop muted playsinline loading="lazy" poster="/home-assistant/images/community-cards/home-assistant-setup-a-step-by-step-guide-for-beginners.webp"><source src="/home-assistant/video/community-cards/home-assistant-setup-a-step-by-step-guide-for-beginners.webm" type="video/webm"></video>
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=42GKCaB1xSg" class="community-card__link" style="--source-order: 8;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>Home Assistant GREEN —— 面向新手的智能家居中枢！</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/make-it-work.webp" alt="Make It Work 标志">
+                    <span>Make It Work</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+      </div>
+    
+      
+      <div class="masonry__col masonry__col--2">
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=ZY1D1_IksVI" class="community-card__link" style="--source-order: 1;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>Home Assistant 新手入门指南</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/hitech-life.webp" alt="HiTech Life 标志">
+                    <span>HiTech Life</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=3V3Jestsoq0" class="community-card__link" style="--source-order: 5;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video">
+                <div class="community-card__content">
+                  <p>"再也不想回到 Apple Home 或 Google Home 了，因为这里获得的控制程度完全无可匹敌。"</p>
+                  <p class="community-card__meta">
+                    
+                    <span>6 Months Later</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                <video class="community-card__video" loop muted playsinline loading="lazy" poster="/home-assistant/images/community-cards/theres-no-going-back-to-apple-home-or-google-home-because-the-level-of-control-you-get-is-completely-unmatched.webp"><source src="/home-assistant/video/community-cards/theres-no-going-back-to-apple-home-or-google-home-because-the-level-of-control-you-get-is-completely-unmatched.webm" type="video/webm"></video>
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=U-G1NxeD3Lo" class="community-card__link" style="--source-order: 9;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>使用 Home Assistant 一年：技巧与心得（HA Green）</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/tech-mishka.webp" alt="TechMishka 标志">
+                    <span>TechMishka</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+      </div>
+    
+      
+      <div class="masonry__col masonry__col--3">
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.howtogeek.com/home-assistant-green-is-the-best-smart-home-purchase-ive-ever-made/" class="community-card__link" style="--source-order: 2;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--quote">
+                <div class="community-card__content">
+                  <p>"Home Assistant Green 是我买过的最棒的智能家居产品"</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/how-to-geek.webp" alt="How-To Geek 标志">
+                    <span>How-To Geek</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=FLWC0lEE_uE" class="community-card__link" style="--source-order: 6;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video">
+                <div class="community-card__content">
+                  <p>2026 年超简单的 Home Assistant 搭建！</p>
+                  <p class="community-card__meta">
+                    
+                    <span>Simon Says Home Assistant</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                <video class="community-card__video" loop muted playsinline loading="lazy" poster="/home-assistant/images/community-cards/super-easy-home-assistant-setup-in-2026.webp"><source src="/home-assistant/video/community-cards/super-easy-home-assistant-setup-in-2026.webm" type="video/webm"></video>
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+      </div>
+    
+      
+      <div class="masonry__col masonry__col--4">
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.youtube.com/watch?v=UWPWIv2pKms" class="community-card__link" style="--source-order: 3;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--video-card">
+                <div class="community-card__content">
+                  <p>使用 Home Assistant Green 开启家庭自动化之旅</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/project-smart-home.webp" alt="Project Smart Home 标志">
+                    <span>Project Smart Home</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/play-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+            
+            
+            
+            
+            
+            
+            
+            <a href="https://www.thesmarthome.blog/getting-started-with-home-assistant-green/" class="community-card__link" style="--source-order: 7;" target="_blank" rel="noopener noreferrer external nofollow">
+              <div class="material-card community-card community-card--quote">
+                <div class="community-card__content">
+                  <p>"一年过去了，我仍然没有找到任何升级我那台可靠的 Home Assistant Green 的理由。"</p>
+                  <p class="community-card__meta">
+                    <img class="author" src="/home-assistant/images/community-cards/the-smart-home-blog.webp" alt="The Smart Home Blog 标志">
+                    <span>The Smart Home Blog</span>
+                    <img class="meta-link" src="/home-assistant/images/community-cards/document-icon.png" alt="链接图标">
+                  </p>
+                </div>
+                
+                
+              </div>
+            </a>
+          
+        
+          
+          
+        
+          
+          
+        
+      </div>
+    
+  </div>
+</section>
+
+<script>
+  (function () {
+    const cards = document.querySelectorAll('.community-card--video');
+    if (!cards.length) return;
+
+    const supportsHover = window.matchMedia('(hover: hover)').matches;
+
+    if (supportsHover) {
+      // Desktop: play on hover
+      cards.forEach(card => {
+        const video = card.querySelector('.community-card__video');
+        if (!video) return;
+        card.addEventListener('mouseenter', () => {
+          video.play().catch(() => {});
+        });
+        card.addEventListener('mouseleave', () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+    } else if ('IntersectionObserver' in window) {
+      // Mobile/touch: play when the card is in view
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const video = entry.target.querySelector('.community-card__video');
+          if (!video) return;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: [0, 0.6, 1] });
+
+      cards.forEach(card => observer.observe(card));
+    }
+  })();
+</script>
+
+
+<section class="section overflow" id="versatile" style="scroll-margin-top: 75px">
+  <div class="spin-section base">
+    <div class="spin-wrapper-center xl">
+      <div class="spin-heading-wrapper">
+        <div class="content-wrapper-page c">
+          <div class="title-section-inner">
+            <div class="bullet"></div>
+            <h2 class="paragraph-m">用途广泛</h2>
+          </div>
+          <h2 class="uppercase-regular">
+            兼容（几乎）<br />一切设备。
+          </h2>
+          <p>
+            强大的硬件让您通过 Home Assistant 这一个应用，即可控制并自动化家中的所有设备。
+          </p>
+        </div>
+      </div>
+      <div class="main-spin xl">
+        <div class="s-row _180 xl">
+          <div class="spin-icon xl">
+            <img
+              src="/home-assistant/images/green/icons-devices-plug.svg"
+              loading="lazy"
+              alt=""
+              class="img-logo-rotate r452"
+            />
+          </div>
+          <div class="spin-icon xl">
+            <img
+              src="/home-assistant/images/green/icons-devices-blinds.svg"
+              loading="lazy"
+              alt=""
+              class="img-logo-rotate r452"
+            />
+          </div>
+        </div>
+        <div class="s-row _90 xl">
+          <div class="spin-icon xl">
+            <img
+              src="/home-assistant/images/green/icons-devices-energy.svg"
+              loading="lazy"
+              alt=""
+              class="img-logo-rotate r45"
+            />
+          </div>
+          <div class="spin-icon xl">
+            <img
+              src="/home-assistant/images/green/icons-devices-lock.svg"
+              loading="lazy"
+              alt=""
+              class="img-logo-rotate r45"
+            />
+          </div>
+        </div>
+        <div class="s-row xl">
+          <div class="spin-icon xl">
+            <img
+              src="/home-assistant/images/green/icons-devices-climate.svg"
+              loading="lazy"
+              alt=""
+              class="img-logo-rotate"
+            />
+          </div>
+          <div class="spin-icon xl">
+            <img
+              src="/home-assistant/images/green/icons-devices-speaker.svg"
+              loading="lazy"
+              alt=""
+              class="img-logo-rotate"
+            />
+          </div>
+        </div>
+        <div class="s-row-h xl">
+          <div class="spin-icon xl">
+            <img
+              src="/home-assistant/images/green/icons-devices-chip.svg"
+              loading="lazy"
+              alt=""
+              class="img-logo-rotate"
+            />
+          </div>
+          <div class="spin-icon xl">
+            <img
+              src="/home-assistant/images/green/icons-devices-bulb.svg"
+              loading="lazy"
+              alt=""
+              class="img-logo-rotate"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container gap-l w-container ovewrflow">
+    <div class="rounded-flex gradient animate-in">
+      <div class="w-layout-grid main-grid">
+        <div
+          id="w-node-_5af04daf-7de8-719d-93cc-1c37554337d1-3f61e7c1"
+          class="block-wrapper-content bg-color"
+        >
+          <div class="circular-ticker-wrapper">
+            <div class="circular-inner-reverse">
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-zigbee.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-lutron.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-tuya.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-zwave.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-bluetooth.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+</div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-plex.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-dlna.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-ikea.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-mqtt.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-matter.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-shelly.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-hue.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-thread.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-knx.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-sonos.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+            </div>
+            <div class="circular-inner-reverse">
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-zigbee.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-lutron.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-tuya.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-zwave.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-bluetooth.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-plex.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-dlna.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-ikea.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-mqtt.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-matter.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-shelly.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-hue.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-thread.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-knx.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/icons-integrations-sonos.svg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          id="w-node-_5af04daf-7de8-719d-93cc-1c37554337e9-3f61e7c1"
+          class="content-wrapper-page padding-wrapper"
+        >
+          <div class="tag-wrapper">
+            <div class="bullet-icon-purple"></div>
+            <div>深度集成</div>
+          </div>
+          <h2 class="heading-large">
+            一个应用，应有尽有。
+          </h2>
+          <p class="main-paragraph-w">
+            超过 1,000 个内置集成支持数十万种智能设备和在线服务，我们的社区还会定期添加更多。
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="w-layout-grid grid-2-col">
+      <div
+        id="w-node-d4e79ba6-1b70-13a4-8572-bb9fdcc7a0b9-3f61e7c1"
+        class="quote-card gradient animate-in"
+      >
+        <div class="content-wrapper-page b-padding">
+          <div class="tag-wrapper">
+            <div class="bullet-icon-purple"></div>
+            <div>轻松迁移</div>
+          </div>
+          <h3 class="heading-medium">
+            按照自己的节奏，从其他智能家居生态系统切换过来。
+          </h3>
+          <p>
+            Home Assistant 可与您现有的 Apple HomeKit、Google Home*、Samsung
+            SmartThings** 和 Amazon Alexa* 设置协同工作，让家中的每个人都能无缝、渐进地完成迁移。
+          </p>
+          <a
+            href="https://nabucasa.com/config/"
+            target="_blank"
+            class="button black w-inline-block"
+            ><div>了解更多</div>
+            <img
+              src="/home-assistant/images/green/cta-arrow-white.svg"
+              loading="lazy"
+              alt=""
+              class="icon-arrow"
+          /></a>
+          <p class="small-legal-text">
+            * 如需与 Google Home 和 Amazon Alexa 语音助手无缝集成，建议订阅 Home
+            Assistant Link。<br />**
+            如需在 Samsung SmartThings 中使用 webhook，建议订阅 Home Assistant
+            Link。
+          </p>
+        </div>
+      </div>
+      <div
+        id="w-node-d4e79ba6-1b70-13a4-8572-bb9fdcc7a0a4-3f61e7c1"
+        class="rounded-ticker-block gradient-reverse"
+      >
+        <div class="inner-square">
+          <div class="square-rail">
+            <div class="square-wrap">
+              <img
+                src="/home-assistant/images/green/diagram-migration-homekit.svg"
+                loading="lazy"
+                alt=""
+                class="cover-image"
+              />
+            </div>
+            <div class="square-wrap">
+              <img
+                src="/home-assistant/images/green/diagram-migration-smartthings.svg"
+                loading="lazy"
+                alt=""
+                class="cover-image"
+              />
+            </div>
+            <div class="square-wrap">
+              <img
+                src="/home-assistant/images/green/diagram-migration-googlehome.svg"
+                loading="lazy"
+                alt=""
+                class="cover-image"
+              />
+            </div>
+            <div class="square-wrap">
+              <img
+                src="/home-assistant/images/green/diagram-migration-alexa.svg"
+                loading="lazy"
+                alt=""
+                class="cover-image"
+              />
+            </div>
+          </div>
+          <div class="square-rail">
+            <div class="square-wrap">
+              <img
+                src="/home-assistant/images/green/diagram-migration-homekit.svg"
+                loading="lazy"
+                alt=""
+                class="cover-image"
+              />
+            </div>
+            <div class="square-wrap">
+              <img
+                src="/home-assistant/images/green/diagram-migration-smartthings.svg"
+                loading="lazy"
+                alt=""
+                class="cover-image"
+              />
+            </div>
+            <div class="square-wrap">
+              <img
+                src="/home-assistant/images/green/diagram-migration-googlehome.svg"
+                loading="lazy"
+                alt=""
+                class="cover-image"
+              />
+            </div>
+            <div class="square-wrap">
+              <img
+                src="/home-assistant/images/green/diagram-migration-alexa.svg"
+                loading="lazy"
+                alt=""
+                class="cover-image"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rounded-flex gradient animate-in">
+      <div class="w-layout-grid grid-2-col">
+        <div
+          id="w-node-_7360eaed-7a01-a7e3-2c34-5e3d5bcf2160-3f61e7c1"
+          class="grid-image-wrapper"
+        >
+          <img
+            src="/home-assistant/images/green/ha-connect-zbt-1.jpg"
+            loading="lazy"
+sizes="(max-width: 479px) 100vw, (max-width: 767px) 92vw, (max-width: 991px) 94vw, 95vw"
+            srcset="
+              /images/green/ha-connect-zbt-2-500.webp   500w,
+              /images/green/ha-connect-zbt-2-800.webp   800w,
+              /images/green/ha-connect-zbt-2.webp       1984w
+            "
+            alt=""
+            class="cover-image"
+          />
+        </div>
+        <div
+          id="w-node-_7360eaed-7a01-a7e3-2c34-5e3d5bcf2178-3f61e7c1"
+          class="box-wrapper-page"
+        >
+          <div class="tag-wrapper">
+            <div class="bullet-icon-purple"></div>
+            <div>可扩展</div>
+          </div>
+          <h3 class="heading-medium">
+            随着您的家不断扩展，兼容性也随之扩展。
+          </h3>
+          <p>
+            您可以添加 Home Assistant Connect ZBT-2 来控制 Zigbee 和 Thread* 设备，设置 Home Assistant Link 以连接语音助手，并集成第三方 USB 配件来支持其他智能标准，例如 <a href="/home-assistant/connect/zwa-2/" target="_blank">Z-Wave</a> 或蓝牙。
+          </p>
+          <a
+            href="/home-assistant/connect/zbt-2/"
+            target="_blank"
+            class="button black w-inline-block"
+            ><div>获取 Connect ZBT-2</div>
+            <img
+              src="/home-assistant/images/green/cta-arrow-white.svg"
+              loading="lazy"
+              alt=""
+              class="icon-arrow"
+          /></a>
+        </div>
+      </div>
+    </div>
+    <div class="h-wrapper animate-in">
+      <div class="center-wrapper">
+        <div class="tag-wrapper">
+          <div class="bullet-icon-purple"></div>
+          <div>强大规格</div>
+        </div>
+        <h2 class="heading-large xl">
+          Home Assistant 的完美硬件。<br />
+        </h2>
+        <p class="paragraph-m">
+          Home Assistant Green 确保快速流畅的 Home Assistant 用户体验。
+        </p>
+      </div>
+    </div>
+    <div class="w-layout-grid grid-3-col specs">
+      <div
+        id="w-node-_79ece5a2-49d8-dc2f-c851-03631dc2be85-3f61e7c1"
+        class="list-item-wrap"
+      >
+        <div
+          id="w-node-fe7fe241-a852-ec3a-a616-8d116cdcdc17-3f61e7c1"
+          class="inner-grid-column"
+        >
+          <div class="stats-number large">1.8 GHz</div>
+          <h4 class="heading-small">四核 ARM&nbsp;处理器</h4>
+        </div>
+        <div
+          id="w-node-fe7fe241-a852-ec3a-a616-8d116cdcdc1e-3f61e7c1"
+          class="inner-grid-column"
+        >
+          <div class="stats-number large">4 GB</div>
+          <h4 class="heading-small">RAM</h4>
+        </div>
+        <div
+          id="w-node-fe7fe241-a852-ec3a-a616-8d116cdcdc25-3f61e7c1"
+          class="inner-grid-column"
+        >
+          <div class="stats-number large">32 GB</div>
+          <h4 class="heading-small">eMMC&nbsp;存储</h4>
+        </div>
+      </div>
+      <div
+        id="w-node-_79ece5a2-49d8-dc2f-c851-03631dc2bea1-3f61e7c1"
+      >
+        <div
+          class="exploded-view-animation animate-in" data-threshold=".9"
+        >
+          <img
+            src="/home-assistant/images/green/ha-green-exploded-view-3.png"
+            loading="lazy"
+            sizes="(max-width: 479px) 87vw, (max-width: 767px) 89vw, 640px"
+            alt=""
+            srcset="
+              /images/green/ha-green-exploded-view-3-p-500.png 500w,
+              /images/green/ha-green-exploded-view-3-p-800.png 800w,
+              /images/green/ha-green-exploded-view-3.png       961w
+            "
+            class="image-product-mobile exploded-part"
+          />
+          <img
+            src="/home-assistant/images/green/ha-green-exploded-view-2.png"
+            loading="lazy"
+            sizes="(max-width: 479px) 87vw, (max-width: 767px) 89vw, 640px"
+            alt=""
+            srcset="
+              /images/green/ha-green-exploded-view-2-p-500.png 500w,
+              /images/green/ha-green-exploded-view-2-p-800.png 800w,
+              /images/green/ha-green-exploded-view-2.png       961w
+            "
+            class="image-product-mobile exploded-part"
+            style="top: 22%"
+          />
+          <img
+            src="/home-assistant/images/green/ha-green-exploded-view-1.png"
+            loading="lazy"
+            sizes="(max-width: 479px) 87vw, (max-width: 767px) 89vw, 640px"
+            alt=""
+            srcset="
+              /images/green/ha-green-exploded-view-1-p-500.png 500w,
+              /images/green/ha-green-exploded-view-1-p-800.png 800w,
+              /images/green/ha-green-exploded-view-1.png       961w
+            "
+            class="image-product-mobile exploded-part"
+            style="top: 44%"
+          />
+          <img
+            src="/home-assistant/images/green/ha-green-exploded-view.png"
+            loading="lazy"
+            sizes="(max-width: 479px) 87vw, (max-width: 767px) 89vw, 640px"
+            alt="Home Assistant Green 分解图"
+            srcset="
+              /images/green/ha-green-exploded-view-p-500.png 500w,
+              /images/green/ha-green-exploded-view-p-800.png 800w,
+              /images/green/ha-green-exploded-view.png       961w
+            "
+            class="image-product-mobile exploded-view-rendered"
+            style="opacity: 0;"
+          />
+        </div>
+      </div>
+      <div
+        id="w-node-_79ece5a2-49d8-dc2f-c851-03631dc2bea3-3f61e7c1"
+        class="list-item-wrap"
+      >
+        <div>
+          <div class="w-layout-grid grid-row">
+            <div>
+              <h4 class="heading-small">精美外壳</h4>
+              <p class="paragraph-small">由半透明聚碳酸酯制成</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="w-layout-grid grid-row">
+            <div>
+              <h4 class="heading-small">USB 2.0 端口 ×2</h4>
+              <p class="paragraph-small">
+                可搭配 Home Assistant Connect ZBT-2 等设备使用
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="w-layout-grid grid-row">
+            <div>
+              <h4 class="heading-small">千兆以太网端口</h4>
+              <p class="paragraph-small">实现高速通信</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="w-layout-grid grid-row">
+            <div>
+              <h4 class="heading-small">大型铝制散热器</h4>
+              <p class="paragraph-small">实现无噪音的 CPU&nbsp;散热</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section gap-l section-spacer--top">
+  <div
+    class="container gap-l w-container"
+    id="trustworthy"
+    style="scroll-margin-top: 75px"
+  >
+    <div class="w-layout-grid main-grid">
+      <div
+        id="w-node-_79ece5a2-49d8-dc2f-c851-03631dc2be33-3f61e7c1"
+        class="heading-wrapper align-left"
+      >
+        <div class="title-section-inner">
+          <div class="bullet"></div>
+          <h2 class="paragraph-m">值得信赖</h2>
+        </div>
+        <div>
+          <div class="overflow-heading animate-in">
+            <p class="uppercase-large" style="margin-bottom: 0">
+              为信赖而生。
+            </p>
+          </div>
+          <div class="overflow-heading animate-in">
+            <p class="uppercase-large">为持久而造。</p>
+          </div>
+        </div>
+      </div>
+      <div id="w-node-_79ece5a2-49d8-dc2f-c851-03631dc2be36-3f61e7c1">
+        <p class="main-paragraph-w">
+          您的家经久耐用，您的智能家居也应如此。有了 Home
+          Assistant，您的智能家居是私密的，真正由您拥有和控制。
+        </p>
+      </div>
+    </div>
+    <div class="w-layout-grid main-grid">
+      <div
+        id="w-node-_97fa55d7-601d-011a-f7dd-d8e8648b288f-3f61e7c1"
+        class="box-wrapper-grid large animate-in"
+      >
+        <div class="circle-icon animate-in">
+          <img
+            src="/home-assistant/images/green/icons-trust-updates.svg"
+            loading="lazy"
+            alt=""
+            class="icon-content"
+          />
+        </div>
+        <div class="inner-box-wrapper animate-in slide-up">
+          <h3 class="heading-medium margin-bottom-xsmall">
+            每月都在改进。
+          </h3>
+          <p class="paragraph-small">
+            Home Assistant 由规模最大的开源贡献者社区之一打造。每月都会添加新功能和改进，确保您的智能家居永远不会让您失望。
+          </p>
+        </div>
+      </div>
+      <div
+        id="w-node-_97fa55d7-601d-011a-f7dd-d8e8648b28a0-3f61e7c1"
+        class="box-wrapper-grid large animate-in"
+      >
+        <div class="circle-icon animate-in">
+          <img
+            src="/home-assistant/images/green/icons-trust-privacy.svg"
+            loading="lazy"
+            alt=""
+            class="icon-content"
+          />
+        </div>
+        <div class="inner-box-wrapper animate-in slide-up">
+          <h3 class="heading-medium margin-bottom-xsmall">
+            您的数据私密且存储在本地。
+          </h3>
+          <p class="paragraph-small">
+            Home Assistant 将您的数据保存在本地，这意味着您无需担心侵犯隐私的行为，即使互联网中断，您也能访问自己的智能家居。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section">
+  <div class="container w-container">
+    <div class="w-layout-grid main-grid">
+      <div
+        id="w-node-dff84027-3607-ca1e-37d4-fda34a218330-3f61e7c1"
+        class="content-wrapper sticky-faq"
+      >
+        <h3 class="heading-medium">包装清单</h3>
+      </div>
+      <div
+        id="w-node-_3c9bd238-678f-2dbe-1d95-ae0b1ab838b9-3f61e7c1"
+        class="content-wrapper inner-padding-xsmall"
+      >
+        <div class="w-layout-grid specs-grid-2">
+          <div
+            id="w-node-ecc09c5f-a166-6fad-b93b-d73a16ecfad5-3f61e7c1"
+            class="box-wrapper gradient"
+          >
+            <div class="w-layout-grid content-grid">
+              <div class="icon-wrapper">
+                <img
+                  src="/home-assistant/images/green/ha-green-inthebox-hub.svg"
+                  loading="lazy"
+                  width="80"
+                  alt=""
+                />
+              </div>
+              <div class="small-paragraph-wrapper">
+                <h3 class="heading-small">
+                  Home Assistant Green 智能家居中枢
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            id="w-node-ecc09c5f-a166-6fad-b93b-d73a16ecfade-3f61e7c1"
+            class="box-wrapper gradient"
+          >
+            <div class="w-layout-grid content-grid">
+              <div class="icon-wrapper">
+                <img
+                  src="/home-assistant/images/green/ha-green-inthebox-ethernet.svg"
+                  loading="lazy"
+                  width="80"
+                  alt=""
+                />
+              </div>
+              <div class="small-paragraph-wrapper">
+                <h3 class="heading-small">千兆以太网线缆</h3>
+                <p class="paragraph-small">x 1</p>
+              </div>
+            </div>
+          </div>
+          <div
+            id="w-node-ecc09c5f-a166-6fad-b93b-d73a16ecfae7-3f61e7c1"
+            class="box-wrapper gradient"
+          >
+            <div class="w-layout-grid content-grid">
+              <div class="icon-wrapper">
+                <img
+                  src="/home-assistant/images/green/ha-green-inthebox-power.svg"
+                  loading="lazy"
+                  width="80"
+                  alt=""
+/>
+              </div>
+              <div class="small-paragraph-wrapper">
+                <h3 class="heading-small">通用电源</h3>
+                <p class="paragraph-small">
+                  12 V DC，1 A<br />随附适用于欧盟、美国和英国的插头适配器
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            id="w-node-ecc09c5f-a166-6fad-b93b-d73a16ecfaf0-3f61e7c1"
+            class="box-wrapper gradient"
+          >
+            <div class="w-layout-grid content-grid">
+              <div class="icon-wrapper">
+                <img
+                  src="/home-assistant/images/green/ha-green-inthebox-booklet.svg"
+                  loading="lazy"
+                  width="80"
+                  alt=""
+                />
+              </div>
+              <div class="small-paragraph-wrapper">
+                <h3 class="heading-small">
+                  快速入门&nbsp;指南<br />保修与安全信息
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="w-layout-grid main-grid"
+      id="specs"
+      style="scroll-margin-top: 75px"
+    >
+      <div
+        id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebe0-3f61e7c1"
+        class="content-wrapper sticky-faq"
+      >
+        <h3 class="heading-medium">硬件规格</h3>
+      </div>
+      <div
+        id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebe3-3f61e7c1"
+        class="content-wrapper inner-padding-xsmall"
+      >
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebe5-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            SoC
+          </div>
+          <div
+            id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebe7-3f61e7c1"
+            class="heading-small"
+          >
+            Rockchip RK3566 SoC，搭载四核 Arm Cortex-A55 CPU
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebea-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            CPU 频率
+          </div>
+          <div
+            id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebec-3f61e7c1"
+            class="heading-small"
+          >
+            1.8 GHz
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebef-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            存储
+          </div>
+          <div
+            id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebf1-3f61e7c1"
+            class="heading-small"
+          >
+            32 GB eMMC 闪存
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebf4-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            内存
+          </div>
+          <div
+            id="w-node-a54f04ee-775b-c469-10f0-7353a7fdebf6-3f61e7c1"
+            class="heading-small"
+          >
+            4 GB LPDDR4X
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-layout-grid main-grid">
+      <div
+        id="w-node-_34c4efde-6d23-1468-e504-4f88b08dc954-3f61e7c1"
+        class="content-wrapper sticky-faq"
+      >
+        <h3 class="heading-medium">接口</h3>
+      </div>
+      <div
+        id="w-node-_34c4efde-6d23-1468-e504-4f88b08dc957-3f61e7c1"
+        class="content-wrapper inner-padding-xsmall"
+      >
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_34c4efde-6d23-1468-e504-4f88b08dc959-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            状态指示灯
+          </div>
+          <div
+            id="w-node-_48a0d88a-abc6-0ddf-15bf-872c223eb7ef-3f61e7c1"
+            class="heading-small"
+          >
+            白色（电源指示灯）<br />绿色（活动指示灯）<br />黄色（系统健康指示灯）
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_34c4efde-6d23-1468-e504-4f88b08dc95e-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            电源
+          </div>
+          <div
+            id="w-node-_34c4efde-6d23-1468-e504-4f88b08dc960-3f61e7c1"
+            class="heading-small"
+          >
+            DC 桶形连接器，5.5 mm * 2.1 mm<br />12 V DC，1 A
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_34c4efde-6d23-1468-e504-4f88b08dc963-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            电池
+          </div>
+          <div
+            id="w-node-_34c4efde-6d23-1468-e504-4f88b08dc965-3f61e7c1"
+            class="heading-small"
+          >
+            CR2032。不随附。可选。
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_34c4efde-6d23-1468-e504-4f88b08dc968-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            能耗
+          </div>
+          <div
+            id="w-node-_34c4efde-6d23-1468-e504-4f88b08dc96a-3f61e7c1"
+            class="heading-small"
+          >
+            空闲：12 V 下约 1.7 W<br />负载：12 V 下约 3 W
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-e5c88ffd-0295-15c0-3fbc-fe738ce0c340-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            USB
+          </div>
+          <div
+            id="w-node-e5c88ffd-0295-15c0-3fbc-fe738ce0c342-3f61e7c1"
+            class="heading-small"
+          >
+            2 个 USB 2.0 Type-A 主机端口，5 V，合计最高 2 A
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-c9e471cf-e31f-4d42-294a-a1be90e8ebfc-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            显示
+          </div>
+          <div
+            id="w-node-c9e471cf-e31f-4d42-294a-a1be90e8ebfe-3f61e7c1"
+            class="heading-small"
+          >
+            HDMI 端口，仅用于诊断
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-fbe8eefb-b44c-6dea-ec58-f8b207274f82-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            外部存储
+          </div>
+          <div
+            id="w-node-fbe8eefb-b44c-6dea-ec58-f8b207274f84-3f61e7c1"
+            class="heading-small"
+          >
+            MicroSD 插槽，仅用于系统恢复
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_745fd3ab-0f3c-5771-b69b-29f7177a4eac-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            网络
+          </div>
+          <div
+            id="w-node-_745fd3ab-0f3c-5771-b69b-29f7177a4eae-3f61e7c1"
+            class="heading-small"
+          >
+            千兆以太网端口
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-layout-grid main-grid">
+      <div
+        id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81a2-3f61e7c1"
+        class="content-wrapper sticky-faq"
+      >
+        <h3 class="heading-medium">尺寸与重量</h3>
+      </div>
+      <div
+        id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81a5-3f61e7c1"
+        class="content-wrapper inner-padding-xsmall"
+      >
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81a7-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            长度
+          </div>
+          <div
+            id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81a9-3f61e7c1"
+            class="heading-small"
+          >
+            112 mm / 4.41 英寸
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81ac-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            宽度
+          </div>
+          <div
+            id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81ae-3f61e7c1"
+            class="heading-small"
+          >
+            112 mm / 4.41 英寸
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81b1-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            高度
+          </div>
+          <div
+            id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81b3-3f61e7c1"
+            class="heading-small"
+          >
+            32 mm / 1.26 英寸
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81b6-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            重量
+          </div>
+          <div
+            id="w-node-_1731b337-4d6f-5080-81cb-05d5715b81b8-3f61e7c1"
+            class="heading-small"
+          >
+            340 g / 12 盎司
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-layout-grid main-grid">
+      <div
+        id="w-node-_8273be84-db5d-38d7-e248-f4a16dfcf3e9-3f61e7c1"
+        class="content-wrapper sticky-faq"
+      >
+        <h3 class="heading-medium">材料</h3>
+      </div>
+      <div
+        id="w-node-_8273be84-db5d-38d7-e248-f4a16dfcf3ec-3f61e7c1"
+        class="content-wrapper inner-padding-xsmall"
+      >
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_8273be84-db5d-38d7-e248-f4a16dfcf3ee-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            外壳
+          </div>
+          <div
+            id="w-node-_8273be84-db5d-38d7-e248-f4a16dfcf3f0-3f61e7c1"
+            class="heading-small"
+          >
+            半透明聚碳酸酯塑料
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_8273be84-db5d-38d7-e248-f4a16dfcf3f3-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            散热器
+          </div>
+          <div
+            id="w-node-_8273be84-db5d-38d7-e248-f4a16dfcf3f5-3f61e7c1"
+            class="heading-small"
+          >
+            阳极氧化铝
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_8273be84-db5d-38d7-e248-f4a16dfcf3f8-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            包装
+          </div>
+          <div
+            id="w-node-_8273be84-db5d-38d7-e248-f4a16dfcf3fa-3f61e7c1"
+            class="heading-small"
+          >
+            纸板
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-layout-grid main-grid">
+      <div
+        id="w-node-fc7bb182-87fb-3705-32c5-29c1a8410545-3f61e7c1"
+        class="content-wrapper sticky-faq"
+>
+        <h3 class="heading-medium">运行环境条件</h3>
+      </div>
+      <div
+        id="w-node-fc7bb182-87fb-3705-32c5-29c1a8410548-3f61e7c1"
+        class="content-wrapper inner-padding-xsmall"
+      >
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-fc7bb182-87fb-3705-32c5-29c1a841054a-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            温度
+          </div>
+          <div
+            id="w-node-fc7bb182-87fb-3705-32c5-29c1a841054c-3f61e7c1"
+            class="heading-small"
+          >
+            0 °C 至 40 °C<br />32 °F 至 104 °F
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-fc7bb182-87fb-3705-32c5-29c1a841054f-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            湿度
+          </div>
+          <div
+            id="w-node-fc7bb182-87fb-3705-32c5-29c1a8410551-3f61e7c1"
+            class="heading-small"
+          >
+            无冷凝
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-fc7bb182-87fb-3705-32c5-29c1a8410554-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            室内条件
+          </div>
+          <div
+            id="w-node-fc7bb182-87fb-3705-32c5-29c1a8410556-3f61e7c1"
+            class="heading-small"
+          >
+            仅限室内使用<br />请置于干燥、粉尘不过多的环境中，否则可能会损坏设备。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-layout-grid main-grid">
+      <div
+        id="w-node-_5861a484-f742-2c3a-d889-b1e9082d08f5-3f61e7c1"
+        class="content-wrapper sticky-faq"
+      >
+        <h3 class="heading-medium">产品信息</h3>
+      </div>
+      <div
+        id="w-node-_5861a484-f742-2c3a-d889-b1e9082d08f8-3f61e7c1"
+        class="content-wrapper inner-padding-xsmall"
+      >
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_5861a484-f742-2c3a-d889-b1e9082d08fa-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            型号
+          </div>
+          <div
+            id="w-node-_5861a484-f742-2c3a-d889-b1e9082d08fc-3f61e7c1"
+            class="heading-small"
+          >
+            NC-GREEN-1175
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_5861a484-f742-2c3a-d889-b1e9082d0901-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            认证
+          </div>
+          <div
+            id="w-node-_5861a484-f742-2c3a-d889-b1e9082d0903-3f61e7c1"
+            class="heading-small"
+          >
+            CE, FCC
+          </div>
+        </div>
+        <div class="w-layout-grid specs-grid inner-padding-xsmall">
+          <div
+            id="w-node-_5861a484-f742-2c3a-d889-b1e9082d0906-3f61e7c1"
+            class="text-bold heading-small"
+          >
+            产地
+          </div>
+          <div
+            id="w-node-_5861a484-f742-2c3a-d889-b1e9082d0908-3f61e7c1"
+            class="heading-small"
+          >
+            中国制造
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section gap-l">
+  <div class="container page-gap w-container">
+    <div class="rounded-flex gradient animate-in">
+      <div class="w-layout-grid grid-2-col">
+        <div
+          id="w-node-_69907ac9-cc3c-f202-afac-c92986c44300-3f61e7c1"
+          class="box-wrapper-page"
+        >
+          <div class="tag-wrapper">
+            <div class="bullet-icon-purple"></div>
+            <div><strong>这是谁做的？</strong></div>
+          </div>
+          <h2 class="heading-large">开放家居的先驱。</h2>
+          <p class="main-paragraph-w">
+            Home Assistant Green 由 Nabu Casa 创建并设计，Nabu Casa
+            是广受欢迎的家庭自动化软件 Home Assistant
+            背后的创始团队，产品工程由 Seeed Studio 完成。
+          </p>
+          <a
+            href="https://nabucasa.com"
+            target="_blank"
+            class="button black w-inline-block"
+            ><div>了解更多</div>
+            <img
+              src="/home-assistant/images/green/cta-arrow-white.svg"
+              loading="lazy"
+              alt=""
+              class="icon-arrow"
+          /></a>
+        </div>
+        <div
+          id="w-node-_69907ac9-cc3c-f202-afac-c92986c4430e-3f61e7c1"
+          class="block-wrapper-content bg-color"
+        >
+          <div class="circular-ticker-wrapper">
+            <div class="circular-inner-reverse">
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/jr.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/gs.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/rr.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/al.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/bk.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/fn.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/sa.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/kb.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/mm.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/mdb.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/em.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/mh.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/ps.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/pv.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/pb.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/md.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/mvi.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/pc.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+            </div>
+            <div class="circular-inner-reverse">
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/jr.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/gs.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/rr.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/al.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/bk.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/fn.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/sa.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/kb.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/mm.jpg"
+                  loading="lazy"
+alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/mdb.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/em.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/mh.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/ps.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/pv.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/pb.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/md.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/mvi.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+              <div class="circular-wrap">
+                <img
+                  src="/home-assistant/images/green/avatars/pc.jpg"
+                  loading="lazy"
+                  alt=""
+                  class="cover-image-2"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section gap-l">
+  <div class="container page-gap" id="faq" style="scroll-margin-top: 75px">
+    <div class="h-flex">
+      <div class="h-wrapper animate-in">
+        <p class="uppercase-regular">
+          有问题吗？<span class="text-white"></span>
+        </p>
+      </div>
+      <div class="content-wrapper">
+        <div class="faq-wrapper">
+          <a href="#" class="faq-link w-inline-block"
+            ><h3 class="heading-regular">
+              我已经在使用 Home Assistant 了。它适合我吗？
+            </h3>
+            <div class="faq-icon">
+              <img
+                src="/home-assistant/images/green/arrow-faq.svg"
+                loading="lazy"
+                alt=""
+                class="plus-icon"
+              /></div
+          ></a>
+          <div class="faq-container margin-bottom-small">
+            <p class="main-paragraph-w">
+              如果你不熟悉折腾 Raspberry Pi，或者你想要一台有良好支持、专用的硬件来运行
+              Home Assistant，那么 Home Assistant Green 就适合你。<br /><br />如果你还在为
+              亲朋好友寻找礼物，它也是完美的选择！<br />
+            </p>
+          </div>
+        </div>
+        <div class="faq-wrapper">
+          <a href="#" class="faq-link w-inline-block"
+            ><h3 class="heading-regular">
+              Home Assistant Yellow 和 Home Assistant Green 有什么区别？
+            </h3>
+            <div class="faq-icon">
+              <img
+                src="/home-assistant/images/green/arrow-faq.svg"
+                loading="lazy"
+                alt=""
+                class="plus-icon"
+              /></div
+          ></a>
+          <div class="faq-container margin-bottom-small">
+            <p class="main-paragraph-w">
+              最明显的区别是 Home Assistant Green 是一个即插即用的系统，它的设计就是
+              开箱即用。Home Assistant Yellow 的设计则支持扩展，可以通过添加 NVMe SSD 来
+              获得更多内存或存储空间。但扩展也意味着你必须打开外壳、安装额外的硬件，并经历
+              更复杂的安装步骤。<br />
+              <br />另一个重大区别是 Yellow 自带对 Zigbee 3.0 和 Matter-over-Thread 的
+              支持。但 Green 也可以通过添加 Connect ZBT-2 来使用这些协议。
+            </p>
+          </div>
+        </div>
+        <div class="faq-wrapper">
+          <a href="#" class="faq-link w-inline-block"
+            ><h3 class="heading-regular">
+              我需要 Home Assistant Connect ZBT-2 吗？
+            </h3>
+            <div class="faq-icon">
+              <img
+                src="/home-assistant/images/green/arrow-faq.svg"
+                loading="lazy"
+                alt=""
+                class="plus-icon"
+              /></div
+          ></a>
+          <div class="faq-container margin-bottom-small">
+            <p class="main-paragraph-w">
+              这并非严格必需，因为大多数智能家居设备和集线器都能与 Home Assistant Green 开箱即用，但你应该 <a href="/home-assistant/integrations/">确认兼容性</a>。为了获得最佳体验，请将 Home Assistant Connect ZBT-2 与 Home Assistant Green 搭配使用，为你的 Zigbee 或 Thread 智能家居打造单一集线器解决方案。 
+            </p>
+            <p>Home Assistant Connect ZBT-2 允许 Zigbee 或 Thread* 设备直接连接到 Home Assistant Green。</p>
+            <p>* Thread 支持目前正在开发中。</p>
+          </div>
+        </div>
+        <div class="faq-wrapper">
+          <a href="#" class="faq-link w-inline-block"
+            ><h3 class="heading-regular">
+              Nabu Casa 会继续支持 Home Assistant Green 吗？
+            </h3>
+            <div class="faq-icon">
+              <img
+                src="/home-assistant/images/green/arrow-faq.svg"
+                loading="lazy"
+                alt=""
+                class="plus-icon"
+              /></div
+          ></a>
+          <div class="faq-container margin-bottom-small">
+            <p class="main-paragraph-w">
+              是的！我们致力于继续支持目前所有可用的平台。
+            </p>
+          </div>
+        </div>
+        <div class="faq-wrapper">
+          <a href="#" class="faq-link w-inline-block"
+            ><h3 class="heading-regular">
+              Nabu Casa 会继续支持 Home Assistant Yellow 吗？
+            </h3>
+            <div class="faq-icon">
+              <img
+                src="/home-assistant/images/green/arrow-faq.svg"
+                loading="lazy"
+                alt=""
+                class="plus-icon"
+              /></div
+          ></a>
+          <div class="faq-container margin-bottom-small">
+            <p class="main-paragraph-w">
+              当然！我们对 Home Assistant Yellow 充满信心！根据你的情况以及你的
+              智能家居的实际情况，Home Assistant Yellow 可能是更适合你的选择。
+            </p>
+          </div>
+        </div>
+        <div class="faq-wrapper">
+          <a href="#" class="faq-link w-inline-block"
+            ><h3 class="heading-regular">
+              Home Assistant 会放弃对 Raspberry Pi 的支持吗？
+            </h3>
+            <div class="faq-icon">
+              <img
+                src="/home-assistant/images/green/arrow-faq.svg"
+                loading="lazy"
+                alt=""
+                class="plus-icon"
+              /></div
+          ></a>
+          <div class="faq-container margin-bottom-small">
+            <p class="main-paragraph-w">
+              不会！我们致力于继续支持目前所有可用的平台。
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-wrapper">
+          <a href="#" class="faq-link w-inline-block"
+            ><h3 class="heading-regular">
+              Home Assistant Green 支持 Matter 吗？
+            </h3>
+            <div class="faq-icon">
+              <img
+                src="/home-assistant/images/green/arrow-faq.svg"
+                loading="lazy"
+                alt=""
+                class="plus-icon"
+              /></div
+          ></a>
+          <div class="faq-container margin-bottom-small">
+            <p class="main-paragraph-w">
+              支持。设置好 Matter 集成和 <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_matter_server" target="_blank" rel="noopener noreferrer">Matter Server</a> 后，Home Assistant 即可通过 Wi-Fi 和以太网与 <a href="/home-assistant/integrations/matter/" target="_blank" rel="noopener noreferrer">Matter 设备</a> 协同工作。此外，基于 Thread 的 Matter 设备需要在你的网络中有一个 <a href="/home-assistant/connectivity/thread/#list-of-thread-border-router-devices" target="_blank" rel="noopener noreferrer">Thread 边界路由器</a>，而你的家中可能已经有兼容的设备（例如某些 Apple、Google 和 Amazon 设备）。通过添加支持 Thread 的无线模块（例如 <a href="/home-assistant/connect/zbt-2/" target="_blank" rel="noopener noreferrer">Home Assistant Connect ZBT-2</a>），Home Assistant 也可以充当 Thread 边界路由器。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section section-spacer section-spacer--last">
+  <div class="container inner-padding-small w-container">
+    <div class="w-layout-grid main-grid">
+      <div
+        class="content-wrapper-page"
+        style="grid-area: 1 / 1 / 2 / 12; align-self: center"
+      >
+        <h2 class="heading-large">
+          已经拥有 Home Assistant Green 了吗？<span class="scrib"></span>
+        </h2>
+        <p class="main-paragraph-w">
+          让我们带你入门。在我们的设备文档中了解更多信息。
+        </p>
+        <a target="_blank"
+          href="https://support.nabucasa.com/hc/en-us/categories/24638797677853"
+          class="button black w-inline-block"
+          ><div>开始使用</div>
+          <img
+            src="/home-assistant/images/green/cta-arrow-white.svg"
+            loading="lazy"
+            alt=""
+            class="icon-arrow"
+        /></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="ha-buy-dialog">
+    <div class="ha-buy-dialog-inner">
+        <div class="ha-buy-dialog-header">
+            <div class="product-name"><strong>Home Assistant Green</strong></div>
+            <div class="close">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path
+                      d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                  </svg>
+            </div>
+        </div>
+        
+        <div class="ha-buy-dialog-content">
+            <div class="ha-buy-dialog-sidebar">
+                <div class="ha-buy-dialog-sidebar-label">配送至</div>
+                <div class="ha-buy-dialog-sidebar-tabs">
+                    
+                    <div class="ha-buy-dialog-sidebar-tab active" aria-role="tab" aria-selected="true" aria-controls="#北美洲" data-tab="#北美洲">
+                        北美洲
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#亚洲" data-tab="#亚洲">
+                        亚洲
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#澳大利亚" data-tab="#澳大利亚">
+                        澳大利亚
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#欧洲" data-tab="#欧洲">
+                        欧洲
+                    </div>
+                    
+                    <div class="ha-buy-dialog-sidebar-tab " aria-role="tab" aria-selected="true" aria-controls="#非洲" data-tab="#非洲">
+                        非洲
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="ha-buy-dialog-tab-content-wrapper">
+                
+                <div class="ha-buy-dialog-tab-content active" id="北美洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://www.amazon.com/dp/B0CXVKSG19" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/amazon.webp" alt="Amazon US logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://ameridroid.com/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/ameridroid.webp" alt="ameriDroid logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://cloudfree.shop/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/cloudfree.webp" alt="CloudFree logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.seeedstudio.com/Home-Assistant-Green-p-5792.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/seeed-studio.webp" alt="Seeed Studio logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国 发货
+                            </span>
+                        </a>
+                        
+                        <a href="https://apolloautomation.com/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/apollo.webp" alt="Apollo Automation logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 美国和加拿大 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="亚洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://www.seeedstudio.com/Home-Assistant-Green-p-5792.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/seeed-studio.webp" alt="Seeed Studio logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 中国 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="澳大利亚">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a href="https://apolloautomation.com/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/apollo.webp" alt="Apollo Automation logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.ozsmartthings.com.au/products/home-assistant-green-smart-hub" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/oz-smart-things.webp" alt="Oz Smart Things logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smartguys.com.au/home-assistant-green.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smart-guys.webp" alt="Smart Guys logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.smarthome.com.au/product/home-assistant-green/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smarthome.webp" alt="SmartHome logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 澳大利亚 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="欧洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://raspberrypi.dk/en/product/home-assistant-green/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/raspberrypi-dk.webp" alt="RaspberryPi.dk logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 丹麦 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://ewelinkstore.com/product/home-assistant-green-hub/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/ewelink.png" alt="eWeLink device store logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 匈牙利 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.okosotthon.bolt.hu/home-assistant-green-hub-okosotthon-kozpont-green-9703" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/okosotthon.png" alt="OkosOtthon Bolt logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 匈牙利 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://nettop.gr/index.php/smart-home/home-assistant/home-assistant-green.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/nettop.webp" alt="Nettop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 希腊 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.berrybase.de/detail/019a8296042d70f19cbbcb67ddc0b205" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/berrybase.webp" alt="BerryBase logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://mediarath.de/products/home-assistant-green-smart-home-hub-2x-usb-gigabit-lan-hmdi-microsd-slot" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/mediarath.de.webp" alt="mediarath logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.reichelt.com/shop/product/home_assistant_green-441682" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/reichelt.webp" alt="Reichelt logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.seeedstudio.com/Home-Assistant-Green-p-5792.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/seeed-studio.webp" alt="Seeed Studio logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smartdomo.de/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smartdomo.webp" alt="SmartDomo logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 德国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://dinamotech.it/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/dinamo-tech.webp" alt="DinamoTech logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 意大利 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.kjell.com/no/produkter/smarte-hjem/kontroller/nabu-casa-home-assistant-green-p88430" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/kjell-company.webp" alt="Kjell logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 挪威 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.alza.cz/home-assistant-green-d7998187.htm" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/alza-cz.webp" alt="Alza.cz logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 捷克 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://smarterhome.sk/sk/centralne-jednotky/home-assistant-green-smart-home-hub-1490.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smarter-home.png" alt="SmarterHOME logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 斯洛伐克 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.domadoo.fr/fr/box-domotique/7046-nabu-casa-box-domotique-home-assistant-green-0794677011758.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/domadoo.jpg" alt="Domadoo logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 法国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.kubii.com/en/consoles-systems/4776-home-assistant-green-860011789703.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/kubii.webp" alt="Kubii logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 法国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://botland.com.pl/centralki-i-bramki-sieciowe/24319-home-assistant-green-inteligentna-centralka-nabu-casa-nc-green-1175-794677011758.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/botland.webp" alt="Botland logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 波兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.inet.se/produkt/8310063/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/inet.webp" alt="Inet.se logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.kjell.com/se/produkter/smarta-hem/controllers/nabu-casa-home-assistant-green-smarta-hem-hubb-p88430" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/kjell-company.webp" alt="Kjell logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://en.m.nu/controllers-smart-hubs/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/m-nu.webp" alt="m.nu logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.webhallen.com/se/product/364271-Nabu-Casa-Home-Assistant-Green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/webhallen.webp" alt="Webhallen logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞典 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.pi-shop.ch/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/pi-shop.webp" alt="Pi-Shop.ch logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞士 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://shop.swiss-domotique.ch/smarthome-hub/2295-nabu-casa-home-assistant-green.html" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/swiss-domotique.webp" alt="Swiss-Domotique logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 瑞士 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.wifishop.ro/cumpara/home-assistant-green-259" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/wifishop.webp" alt="WIFIShop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 罗马尼亚 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://verkkokauppa.nurkantakaa.fi/tuote/nabu-casa-home-assistant-green/" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/nurkantakaa.webp" alt="Nurkan takaa logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 芬兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.verkkokauppa.com/fi/product/1055515" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/verkkokauppa.webp" alt="Verkkokauppa.com logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 芬兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://shop.everythingsmart.io/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/est.webp" alt="Everything Smart Technology logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 英国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://shop.pimoroni.com/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/pimoroni.webp" alt="Pimoroni logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 英国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://thepihut.com/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/pi-hut.webp" alt="The Pi Hut logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 英国 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.hashop.nl/Home-Assistant-Green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/ha-shop.webp" alt="HAshop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 荷兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://www.robbshop.nl/home-assistant-green-smart-hub" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/robb.webp" alt="ROBBshop logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 荷兰 发货
+                            </span>
+                        </a>
+                        
+                        <a rel="external nofollow" href="https://mauser.pt/catalog/product_info.php?products_id=095-3152" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/mauser.webp" alt="Mauser logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 葡萄牙 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="ha-buy-dialog-tab-content " id="非洲">
+                    
+                    <div class="ha-buy-dialog-distributor-items">
+                        
+                        <a rel="external nofollow" href="https://smart-homes.co.za/products/home-assistant-green" target="_blank" class="ha-buy-dialog-distributor-item">
+                            
+                            <img src="/home-assistant/images/distributors/smarthomes.webp" alt="Smarthomes logo" class="ha-buy-dialog-distributor-logo">
+                            
+                            <span>
+                                从 南非 发货
+                            </span>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet" href="/home-assistant/stylesheets/nice-select2.css" />
+<script src="/home-assistant/javascripts/nice-select2.js" defer></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let dialog = document.querySelector('.ha-buy-dialog');
+        let tabs = dialog.querySelectorAll('.ha-buy-dialog-sidebar-tab');
+        let tabContents = dialog.querySelectorAll('.ha-buy-dialog-tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                tabs = dialog.querySelectorAll('.ha-buy-dialog-sidebar-tab');
+
+                tabs.forEach(tab => tab.classList.remove('active'));
+                tabContents.forEach(tabContent => tabContent.classList.remove('active'));
+
+                let tabContent = dialog.querySelector(tab.getAttribute('data-tab'));
+                if(!tabContent) return;
+
+                tab.classList.add('active');
+                tabContent.classList.add('active');
+            })
+        });
+
+        let close = dialog.querySelector('.close');
+        close.addEventListener('click', function () {
+            dialog.classList.remove('open');
+            document.documentElement.style.overflow = "";
+        });
+
+        function openDialog(context) {
+            dialog.classList.add('open');
+            document.documentElement.style.overflow = "hidden";
+            focusDistributors(dialog);
+
+            if (typeof window.plausible === "function") {
+                if (context) window.plausible("Buy Dialog", { props: { context } });
+                else window.plausible("Buy Dialog");
+            }
+        }
+
+        let openTargets = document.querySelectorAll('.buy');
+        openTargets.forEach(target => {
+            target.addEventListener('click', function (e) {
+                e.preventDefault();
+                openDialog(target.dataset.context);
+            });
+        });
+
+        if (window.location.hash === '#buy') {
+            openDialog('fragment');
+        }
+
+        dialog.addEventListener('click', function (e) {
+            if (!e.target.closest('.ha-buy-dialog-inner')) {
+                dialog.classList.remove('open');
+                document.documentElement.style.overflow = "";
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                dialog.classList.remove('open');
+                document.documentElement.style.overflow = "";
+            }
+        });
+
+    });
+
+    function focusDistributors(dialog){
+        let tabs = dialog.querySelectorAll('.ha-buy-dialog-sidebar-tab');
+        let tabContents = dialog.querySelectorAll('.ha-buy-dialog-tab-content');
+        let timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        let region = timezone.split('/')[0].toLowerCase();
+        
+        let defaultTab = dialog.querySelector(`.ha-buy-dialog-sidebar-tab[data-tab="#${region}"]`);
+        if (defaultTab) {
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabContents.forEach(tabContent => tabContent.classList.remove('active'));
+
+            defaultTab.classList.add('active');
+            let tabContent = document.querySelector(defaultTab.getAttribute('data-tab'));
+            tabContent.classList.add('active');
+        }
+    }
+</script>
+
+
+<script src="/home-assistant/green/script.js" type="text/javascript"></script>
+</div>
+<div class="spacer"></div><div class="spacer"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const href = this.getAttribute('href');
+          if (href === "#") {
+            return;
+          }
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+            });
+          }
+      });
+  });
+  if (document.documentElement.clientWidth < 480) {
+    document.querySelector(".page-content").addEventListener(
+      "scroll",
+      function (e) {
+        const header = document.querySelector(".site-header");
+        if (e.currentTarget.scrollTop > 180) {
+          header.style.backgroundColor = "#ffffff";
+        } else {
+          header.style.backgroundColor = "#ffffff66";
+        }
+      },
+      { passive: true, capture: true }
+    );
+  }
+</script>
+
+
+  
+
+
+
+  
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+        </div>
+      </div>
+
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+
+  </body>
+</html>

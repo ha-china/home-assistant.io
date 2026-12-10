@@ -1,0 +1,954 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>面向智能家居的 AI 智能体 - Home Assistant</title>
+    <meta name="author" content="Paulus Schoutsen">
+    <meta name="description" content="AI 风头正劲，人人都在把它加进各种东西。我们做了调研，决定专注于支持实验探索。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2024/06/07/ai-agents-for-the-smart-home/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="面向智能家居的 AI 智能体">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2024/06/07/ai-agents-for-the-smart-home/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="AI 风头正劲，人人都在把它加进各种东西。我们做了调研，决定专注于支持实验探索。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/art.jpg">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="面向智能家居的 AI 智能体">
+<meta name="twitter:description" content="AI 风头正劲，人人都在把它加进各种东西。我们做了调研，决定专注于支持实验探索。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/art.jpg">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~2 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Paulus Schoutsen">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85%E4%B8%AD-ai-%E5%AE%9E%E9%AA%8C%E7%9A%84%E5%9F%BA%E7%A1%80">智能家居中 AI 实验的基础</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%91%E7%AB%AF%E4%B8%8E%E6%9C%AC%E5%9C%B0">云端与本地</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%80%E4%B9%88%E6%98%AF-ai">什么是 AI？</a></li>
+<li class="toc-entry toc-h2"><a href="#ai-%E6%99%BA%E8%83%BD%E4%BD%93">AI 智能体</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AE%9A%E4%B9%89-ai-%E6%99%BA%E8%83%BD%E4%BD%93">定义 AI 智能体</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A0%94%E7%A9%B6-ai">研究 AI</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA-llm-%E5%AE%9A%E4%B9%89-api">为 LLM 定义 API</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%8F%90%E4%BE%9B%E8%87%AA%E5%B7%B1-llm-api-%E7%9A%84%E8%87%AA%E5%AE%9A%E4%B9%89%E9%9B%86%E6%88%90">提供自己 LLM API 的自定义集成</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9C%AA%E6%9D%A5%E7%9A%84%E7%A0%94%E7%A9%B6">未来的研究</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A0%E5%85%A5%E6%88%91%E4%BB%AC">加入我们</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "面向智能家居的 AI 智能体",
+        "item": "https://www.hasscn.top/home-assistant/blog/2024/06/07/ai-agents-for-the-smart-home/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>面向智能家居的 AI 智能体</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/balloob" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/balloob?size=64" alt="Paulus Schoutsen">Paulus Schoutsen</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2024-06-07T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> June 7, 2024</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/assist/">Assist</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <img src="/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/art.jpg" alt="Art generated by Clelia with Midjourney" style="border: 0;box-shadow: none;">
+<p>过去人们常说_计算机不会说谎_。它们是确定性的，零和一按照我们给定的规则执行。而 AI 则恰恰相反。AI 模型会产生幻觉，其输出无法被完全信任——然而当前的潮流却是把 AI 塞进所有能想象到的产品中。Home Assistant 不会追逐最新的潮流，而是专注于打造持久且可持续的智能家居。我们对此确实有自己的想法，所以让我们来聊聊智能家居中的 AI。</p>
+<p>Home Assistant 在成为 AI 智能家居平台方面具有得天独厚的优势。作为<a target="_blank" href="https://www.openhomefoundation.org/">我们开放家庭（Open Home）价值观</a>的一部分，我们相信用户拥有自己的数据（我们知道这是个新颖的概念），并且可以决定如何处理这些数据。这就是为什么 Home Assistant 将所有用户数据存储在本地，包括丰富的历史记录，并为任何人提供强大的 API，让他们可以在其之上构建任何东西——没有任何限制。<a href="/home-assistant/blog/2016/01/19/perfect-home-automation/#limit-the-impact-of-false-positives-and-negatives">赋予用户对家庭的真正控制权</a>是我们 DNA 的一部分，这也有助于减少由幻觉导致的误报的影响。所有这些使 Home Assistant 成为任何想要为智能家居构建强大 AI 解决方案的人的完美基础——这是其他任何大型平台都无法做到的。</p>
+<p>在我们研究了 AI 之后（<a href="#the-foundation-for-ai-experimentation-in-the-smart-home">更多信息见下文</a>），我们得出结论：目前_还没有_值得使用的 AI 驱动的解决方案。如果它可能出错、让你花钱，甚至<a rel="external nofollow" target="_blank" href="https://www.theguardian.com/commentisfree/article/2024/may/30/ugly-truth-ai-chatgpt-guzzling-resources-environment">伤害地球</a>，你还会想要在仪表盘顶部显示你家的摘要吗？</p>
+<p>相反，我们正把精力集中在让任何人都能在 Home Assistant 中体验 AI 上，方法是让它更容易集成到现有工作流中并在本地运行模型。要在今天体验 AI，最新版本的 Home Assistant 允许你连接并控制 OpenAI 或 Google AI 的设备。对于未来的本地 AI 解决方案，我们正在与 NVIDIA 合作，他们已经取得了惊人的进展。这将释放我们社区的力量，发挥我们的集体智慧，创造出富有创意的用例。</p>
+<p>进一步了解我们的方法、你今天如何使用 AI，以及未来会带来什么。或者直接动手，将 <a href="/home-assistant/integrations/google_generative_ai_conversation/">Google AI</a>、<a href="/home-assistant/integrations/openai_conversation/">OpenAI</a> 添加到你的 Home Assistant 安装中（或使用 <a href="/home-assistant/integrations/ollama">Ollama</a> 进行本地 AI，但目前尚无法控制 HA）。</p>
+<p><em>特别感谢以下贡献者：<a rel="external nofollow" target="_blank" href="https://github.com/Shulyaka">@shulyaka</a>、<a rel="external nofollow" target="_blank" href="https://github.com/tronikos">@tronikos</a>、<a rel="external nofollow" target="_blank" href="https://github.com/allenporter">@allenporter</a>、<a rel="external nofollow" target="_blank" href="https://github.com/synesthesiam">@synesthesiam</a>、<a rel="external nofollow" target="_blank" href="https://github.com/jlpouffier">@jlpouffier</a> 和 <a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a>。</em></p>
+<a name="read-more"></a>
+<h2>智能家居中 AI 实验的基础 <a class="title-link" name="-ai-" href="#-ai-"></a>
+</h2>
+<p>我们希望让 LLM 与 Home Assistant 一起使用变得简单。到目前为止，Home Assistant 允许你配置由 LLM 驱动的 <a href="#ai-agents">AI 智能体</a>，你可以与之对话，但 LLM 无法控制 Home Assistant。随着 <a href="/home-assistant/blog/2024/06/05/release-20246/">Home Assistant 2024.6</a> 的发布，这一切在本周发生了改变，它使来自 Google Gemini 和 OpenAI ChatGPT 的 AI 智能体能够与你的家进行交互。你可以在 Assist（<a href="/home-assistant/voice_control/">我们的语音助手</a>）中使用它，或者在脚本和自动化中与智能体交互，以做出决策或标注数据。</p>
+<p>在 Assist 中使用智能体，你可以告诉 Home Assistant 要做什么，而不必担心确切的命令语句是否被理解。甚至组合命令和引用之前的命令也能正常工作！</p>
+<p>而且因为这_只是_ Assist，它可以在 <a href="/home-assistant/blog/2023/07/20/year-of-the-voice-chapter-3/">Android</a>、<a href="/home-assistant/blog/2024/05/22/companion-app-for-ios-20245-assist/#assist-on-ios">iOS</a>、<a href="/home-assistant/voice_control/worlds-most-private-voice-assistant/">传统座机电话</a>和<a href="/home-assistant/voice_control/thirteen-usd-voice-remote/">13 美元的语音卫星设备</a>上运行 😁</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/01-assist.png" alt="Assist interface showing LLM command processing">LLM 让 Assist 能够理解更丰富多样的命令。</p>
+<p>允许 LLM 控制 Home Assistant 的架构，正如大家对我们所期望的那样，是完全可定制的。默认 API 基于 Assist，专注于语音控制，可以使用<a href="/home-assistant/integrations/intent_script/">在 YAML 中定义</a>或<a href="https://developers.home-assistant.io/docs/intent_handling">用 Python 编写</a>的意图进行扩展（<a href="#defining-the-api-for-llms">示例见下文</a>）。</p>
+<p>我们目前提供的 API 只是一种方法，根据所使用的 LLM 模型，它可能不是最佳选择。这就是为什么它的架构允许自定义集成<a href="https://developers.home-assistant.io/docs/core/llm/">提供自己的 LLM API</a>。这允许对不同类型的任务进行实验，比如创建自动化。Home Assistant 中的所有 LLM 集成都可以使用任何已注册的自定义 API 进行配置。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/02-options.png" alt="Options screen for AI agent configuration">AI 智能体的选项界面允许你选择它可以访问的 Home Assistant API。</p>
+<p>AI 智能体的选项界面允许你选择它可以访问的 Home Assistant API。</p>
+<h2>云端与本地 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>Home Assistant 目前提供两个云端 LLM 提供商，具有多种模型选项：Google 和 OpenAI。两个集成都附带一个推荐的模型，在价格、准确性和速度之间取得平衡。我们推荐的 OpenAI 模型在非家庭相关的问题上表现更好，但 Google 的模型便宜 14 倍，而语音助手性能相近。</p>
+<p>我们发现基于云端的 LLM 效果最好，因为与开源方案相比，它们目前更强大且更容易运行。但本地和开源 LLM 正以惊人的速度改进。这一点很重要，因为本地 AI 更有利于你的隐私，从长远来看，也更利于你的钱包。本地模型通常也小得多，这意味着运行它们所消耗的电力要少得多。</p>
+<p>为了改进 Home Assistant 的本地 AI 选项，我们一直在与 NVIDIA 的 <a rel="external nofollow" target="_blank" href="https://www.jetson-ai-lab.com/research.html">Jetson AI Lab Research Group</a> 合作，并且已经取得了巨大的进展。他们发布了<a rel="external nofollow" target="_blank" href="https://github.com/dusty-nv/jetson-containers/tree/78159ca37d3195afdade81688e22a34cd7a89dbc/packages/smart-home/wyoming">支持我们的 Wyoming 协议</a>的文本转语音和语音转文本引擎，<a rel="external nofollow" target="_blank" href="https://github.com/dusty-nv/jetson-containers/tree/dev/packages/llm/ollama">在其 Jetson 平台上添加了对 Ollama 的支持</a>，并且就在上周展示了他们在让本地 Llama 3 模型控制 Home Assistant 方面的进展：</p>
+<p><lite-youtube videoid="aq7QS9AtwE8" videotitle="The first 5 minutes Dustin shows his prototype of controlling Home Assistant using a local LLM."></lite-youtube></p>
+<p style="text-align: center;"><i>在前 5 分钟，Dustin 展示了他使用本地 LLM 控制 Home Assistant 的原型。</i></p>
+<h2>什么是 AI？ <a class="title-link" name="-ai" href="#-ai"></a>
+</h2>
+<p>当前的 AI 热潮围绕着大语言模型（LLM）展开，它们是通过摄取海量数据而创建的。当你运行这些模型时，你给它文本，它会预测接下来的词语。如果你给它一个问题作为输入，生成的接下来的词语就是答案。为了让它更聪明一点，AI 公司会在其上叠加对其他服务的 API 访问，使 LLM 能够进行数学运算或集成网络搜索。</p>
+<p>大语言模型最大的好处之一是，由于它是用人类语言训练的，你可以用人类语言来控制它。想让它用超级马里奥的风格回答吗？只需在输入文本中加上”像超级马里奥一样回答”，它就会照做。</p>
+<p>LLM 有一个很大的缺点：由于它的工作原理是预测下一个词，这个预测可能是错误的，它就会”产生幻觉”。因为它不知道更好的答案，它会把幻觉当作真相呈现出来，而判断其是否正确就取决于用户了。在这个问题被解决之前，我们创建的任何解决方案都需要应对这个问题。</p>
+<p>另一个缺点是，根据 AI 模型及其运行的位置，生成答案可能非常慢。这意味着目前使用 LLM 生成语音响应要么昂贵，要么极其缓慢。我们不能指望用户在使用语音时等待 8 秒钟才把灯打开。</p>
+<h2>AI 智能体 <a class="title-link" name="ai-" href="#ai-"></a>
+</h2>
+<p>去年一月，HackerNews 上点赞最多的文章是关于使用 LLM 控制 Home Assistant 的。<a rel="external nofollow" target="_blank" href="https://news.ycombinator.com/item?id=38985152">我在这条新闻下发表了评论</a>，分享我们对 LLM 的兴奋之情以及我们计划用它做的事情。作为对该评论的回应，NVIDIA Holoscan 团队的两位机器学习工程师 Nigel Nelson 和 Sean Huver 主动联系我们，分享他们的一些经验来帮助 Home Assistant。话题围绕着 AI 智能体展开。</p>
+<p>AI 智能体是独立运行的程序。用户或其他程序可以与它们交互，让它们描述图像、回答问题或控制你的家。在这种情况下，智能体由 LLM 模型驱动，智能体的响应方式由自然语言（英语！）的指令引导。</p>
+<p>Nigel 和 Sean 曾试验过让 AI 负责多个任务。他们的测试表明，给单个智能体复杂的指令以处理多个任务会让 AI 模型感到困惑。一个智能体是不够的，你需要多个 AI 智能体，每个负责一个任务，才能把事情做好。如果一个传入的查询可以由多个智能体处理，采用选择器智能体的方法可以确保查询被发送到正确的智能体。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/03-agents.png" alt="Diagram of AI agent framework">所描述的智能体框架的高级概览。</p>
+<p>正如人们对一家销售运行 AI 的 GPU 的公司所期望的那样，NVIDIA 的工程师们一心想在本地运行 LLM。但他们说得有道理：在本地运行 LLM 消除了使用 LLM 能做什么的限制。如果你不必担心累积数千美元的云端账单，你就会开始考虑不同的方法。</p>
+<p>例如，想象一下，我们把家里的每一个状态变化都传给一个 LLM。如果深夜前门打开而每个人都在家，这可疑吗？为此创建一个基于规则的系统很难对每个人都适用，但 LLM 或许能解决问题。</p>
+<p>正是这次对话引导我们走向了当前的方法：在 Home Assistant 中，我们想要 AI 智能体。很多 AI 智能体。</p>
+<h2>定义 AI 智能体 <a class="title-link" name="-ai--1" href="#-ai--1"></a>
+</h2>
+<p>作为去年<a href="/home-assistant/blog/2022/12/20/year-of-voice/">语音之年</a>的一部分，我们开发了一个对话集成，允许用户通过对话智能体与 Home Assistant 聊天和交谈。除了 Home Assistant 使用字符串匹配的对话引擎之外，用户还可以选择要与之对话的 LLM 提供商。这些是我们的第一批 AI 智能体。</p>
+<p>设置 <a href="/home-assistant/integrations/google_generative_ai_conversation/">Google Generative AI</a>、<a href="/home-assistant/integrations/openai_conversation/">OpenAI</a> 或 <a href="/home-assistant/integrations/ollama/">Ollama</a>，你就会得到一个在 Home Assistant 中表示为对话实体的 AI 智能体。对于每个智能体，用户都可以配置 LLM 模型和指令提示词。提示词可以设置为一个即时渲染的模板，允许用户与 LLM 分享关于他们房子的实时信息。</p>
+<p>对话实体可以包含在 Assist 流水线（我们的语音助手）中。或者你可以在自动化和脚本中通过服务直接与它们交互。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/04-setup.png" alt="Instructions screen for AI agents"></p>
+<p>作为用户，你可以控制智能体何时被调用。这可以通过利用 Home Assistant 的跳动心脏来实现：自动化引擎。你可以编写一个自动化，监听特定的触发器，然后将该信息提供给 AI 智能体。</p>
+<p>以下示例基于<a rel="external nofollow" target="_blank" href="https://www.reddit.com/r/homeautomation/comments/1at0re0/out_of_my_42_automations_this_is_my_best_one_by/">最初由 /u/Detz 在 Home Assistant subreddit 上分享</a>的一个自动化。每当媒体播放器上的歌曲改变时，它会检查乐队是否是乡村乐队，如果是，就跳过这首歌。这里幻觉的影响很低，用户可能最终会听一首乡村歌曲，或者一首非乡村歌曲被跳过。</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="python"><span class="n">trigger</span><span class="p">:</span>
+<span class="err">  </span><span class="o">-</span> <span class="n">platform</span><span class="p">:</span> <span class="n">state</span>
+<span class="err">    </span><span class="n">entity_id</span><span class="p">:</span> <span class="n">media_player</span><span class="p">.</span><span class="n">sonos_roam</span>
+<span class="n">condition</span><span class="p">:</span> <span class="sh">'</span><span class="s">{{ trigger.to_state.state == </span><span class="sh">"</span><span class="s">playing</span><span class="sh">"</span><span class="s"> }}</span><span class="sh">'</span>
+<span class="n">action</span><span class="p">:</span>
+<span class="err">  </span><span class="o">-</span> <span class="n">service</span><span class="p">:</span> <span class="n">conversation</span><span class="p">.</span><span class="n">process</span>
+<span class="err">    </span><span class="n">data</span><span class="p">:</span>
+<span class="err">      </span><span class="n">agent_id</span><span class="p">:</span> <span class="n">conversation</span><span class="p">.</span><span class="n">openai_mario_en</span>
+<span class="err">      </span><span class="n">text</span><span class="p">:</span> <span class="o">&gt;-</span>
+<span class="err">        </span><span class="n">You</span> <span class="n">are</span> <span class="n">passed</span> <span class="n">the</span> <span class="n">state</span> <span class="n">of</span> <span class="n">a</span> <span class="n">media</span> <span class="n">player</span> <span class="ow">and</span> <span class="n">have</span> <span class="n">to</span> <span class="n">answer</span> <span class="sh">"</span><span class="s">yes</span><span class="sh">"</span> <span class="k">if</span>
+<span class="err">        </span><span class="n">the</span> <span class="n">song</span> <span class="ow">is</span> <span class="n">country</span><span class="p">:</span>
+<span class="err">        </span><span class="n">{{</span> <span class="n">trigger</span><span class="p">.</span><span class="n">to_state</span> <span class="n">}}</span>
+<span class="err">    </span><span class="n">response_variable</span><span class="p">:</span> <span class="n">response</span>
+<span class="err">  </span><span class="o">-</span> <span class="k">if</span><span class="p">:</span>
+<span class="err">      </span><span class="o">-</span> <span class="n">condition</span><span class="p">:</span> <span class="n">template</span>
+<span class="err">        </span><span class="n">value_template</span><span class="p">:</span> <span class="sh">'</span><span class="s">{{ response.response.speech.plain.speech.lower().startswith(</span><span class="sh">"</span><span class="s">yes</span><span class="sh">"</span><span class="s">) }}</span><span class="sh">'</span>
+<span class="err">    </span><span class="n">then</span><span class="p">:</span>
+<span class="err">      </span><span class="o">-</span> <span class="n">service</span><span class="p">:</span> <span class="n">media_player</span><span class="p">.</span><span class="n">media_next_track</span>
+<span class="err">        </span><span class="n">target</span><span class="p">:</span>
+<span class="err">          </span><span class="n">entity_id</span><span class="p">:</span> <span class="sh">'</span><span class="s">{{ trigger.entity_id }}</span><span class="sh">'</span>
+</code></pre></div></div>
+<p>我们已将此自动化制作成一个蓝图，你可以自己尝试。它允许你配置何时跳过歌曲的条件。</p>
+<p><a href="https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fcommunity.home-assistant.io%2Ft%2Fautomatically-skip-songs-that-match-criteria%2F736522" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/blueprint_import.svg"></a></p>
+<h2>研究 AI <a class="title-link" name="-ai-1" href="#-ai-1"></a>
+</h2>
+<p>LLM 的一个奇怪之处在于，它们究竟如何工作是不透明的，而且它们的有用程度因任务而异。即使是模型的创建者也需要运行测试来了解他们的新模型能做什么。鉴于我们的任务相当独特，我们必须创建自己的可复现基准来比较 LLM。</p>
+<p>为了实现这一点，Allen Porter 创建了<a rel="external nofollow" target="_blank" href="https://github.com/allenporter/home-assistant-datasets?tab=readme-ov-file#home-assistant-datasets">一套评估工具</a>，其中包括一个名为<a rel="external nofollow" target="_blank" href="https://github.com/allenporter/home-assistant-synthetic-home/tree/main">“Synthetic home”</a>的新集成。这个集成允许我们基于 YAML 文件中的定义启动一个 Home Assistant 实例。该文件指定了区域、设备（包括制造商/型号）及其状态。这使我们能够在完全相同的 Home Assistant 状态下测试每个 LLM。</p>
+<p class="img"><img src="/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/05-testing.png" alt="Graph showing accuracy between different assist options">比较 Home Assistant 的语句匹配、Google Gemini 1.5 Flash 和 OpenAI GPT-4o 在一组用于控制 Home Assistant 的困难语句上的结果。</p>
+<p>我们广泛使用这些工具来微调我们提供给 LLM 用于控制 Home Assistant 的提示词和 API。这些研究的可复现性使我们能够更改某些内容并重复测试，看看是否能产生更好的结果。我们可以用它来测试不同的提示词、不同的 AI 模型以及任何其他方面。</p>
+<h2>为 LLM 定义 API <a class="title-link" name="-llm--api" href="#-llm--api"></a>
+</h2>
+<p>Home Assistant 有不同的 API 接口。我们有 Home Assistant Python 对象、WebSocket API、REST API 和意图。我们决定将 LLM API 基于意图系统，因为它是我们最小的 API。意图被我们的语句匹配语音助手使用，仅限于控制设备和查询信息。它们不涉及创建自动化、管理设备或其他管理任务。</p>
+<p>利用意图还意味着我们已经在 UI 中有一个地方可以配置哪些实体是可访问的，有一个用多种语言将语句匹配到意图的测试套件，以及一个 LLM 使用该 API 应能达到什么程度的基本基准。</p>
+<img src="/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/06-expose.png" alt="Exposing devices to Assist to limit control" class="no-shadow">
+<p>Home Assistant 已经有多种方式让你定义自己的意图，允许你扩展 LLM 可以访问的 Assist API。第一种是<a href="/home-assistant/integrations/intent_script/">意图脚本集成</a>。使用 YAML，用户可以定义在意图被调用时运行的脚本，并使用模板来定义响应。</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="python"><span class="n">intent_script</span><span class="p">:</span>
+<span class="err">  </span><span class="n">EventCountToday</span><span class="p">:</span>
+<span class="err">    </span><span class="n">action</span><span class="p">:</span>
+<span class="err">      </span><span class="o">-</span> <span class="n">service</span><span class="p">:</span> <span class="n">calendar</span><span class="p">.</span><span class="n">get_events</span>
+<span class="err">        </span><span class="n">target</span><span class="p">:</span>
+<span class="err">          </span><span class="n">entity_id</span><span class="p">:</span> <span class="n">calendar</span><span class="p">.</span><span class="n">my_calendar</span>
+<span class="err">        </span><span class="n">data_template</span><span class="p">:</span>
+<span class="err">          </span><span class="n">start_date_time</span><span class="p">:</span> <span class="sh">"</span><span class="s">{{ today_at(</span><span class="sh">'</span><span class="s">00:00</span><span class="sh">'</span><span class="s">) }}</span><span class="sh">"</span>
+<span class="err">          </span><span class="n">duration</span><span class="p">:</span> <span class="p">{</span> <span class="sh">"</span><span class="s">hours</span><span class="sh">"</span><span class="p">:</span> <span class="mi">24</span> <span class="p">}</span>
+<span class="err">        </span><span class="n">response_variable</span><span class="p">:</span> <span class="n">result</span>
+<span class="err">      </span><span class="o">-</span> <span class="n">stop</span><span class="p">:</span> <span class="sh">""</span>
+<span class="err">        </span><span class="n">response_variable</span><span class="p">:</span> <span class="n">result</span>
+<span class="err">    </span><span class="n">speech</span><span class="p">:</span>
+<span class="err">      </span><span class="n">text</span><span class="p">:</span> <span class="sh">"</span><span class="s">{{ action_response[</span><span class="sh">'</span><span class="s">calendar.my_calendar</span><span class="sh">'</span><span class="s">].events | length }} events</span><span class="sh">"</span>
+</code></pre></div></div>
+<p>我们也没有忘记自定义组件。它们可以<a href="https://developers.home-assistant.io/docs/intent_handling">注册自己的意图</a>，或者更好的是，定义自己的 API。</p>
+<h3>提供自己 LLM API 的自定义集成 <a class="title-link" name="-llm-api-" href="#-llm-api-"></a>
+</h3>
+<p>内置的 LLM API 专注于简单性，并擅长它所做的事情。API 面越大，AI 模型（尤其是较小的模型）就越容易混淆并错误地调用它们。</p>
+<p>我们的目标不是一个大型的 API，而是许多专注的 API。为了确保更高的成功率，一个 AI 智能体一次只能访问一个 API。找出用于创建自动化、查询历史记录、甚至可能创建仪表盘的最佳 API 需要实验。当所有这些 API 都就位后，我们就可以开始尝试使用选择器智能体，将传入的请求路由到正确的智能体和 API。</p>
+<p>找出哪些 API 效果最好是我们作为一个社区需要完成的任务。这就是为什么我们将 API 系统设计为<a href="https://developers.home-assistant.io/docs/core/llm/">任何自定义组件都可以提供它们</a>。在配置支持控制 Home Assistant 的 LLM 时，用户可以选择任何可用的 API。</p>
+<p>自定义 LLM API 用 Python 编写。当用户与 LLM 对话时，API 会被要求提供一组供 LLM 访问的工具，以及一个将附加到用户提示词之后的部分提示词。部分提示词可以为 LLM 提供关于何时以及如何使用这些工具的额外指令。</p>
+<h2>未来的研究 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>改善 Home Assistant 中 AI 的一件事就是等待。LLM，无论是本地的还是可远程访问的，都在快速改进，新的模型定期发布（有趣的是，我在 GPT4o 和 Gemini 1.5 发布之前就开始写这篇文章了）。等上几个月，新的 Llama、Gemini 或 GPT 版本可能会解锁许多新的可能性。</p>
+<p>我们将继续与 NVIDIA 合作，以启用更多本地 AI 功能。我们清单上的首要任务是让具有函数调用能力的本地 LLM 轻松地为所有 Home Assistant 用户所用。</p>
+<p>我们使用的本地模型也有改进的空间。我们想探索针对特定任务（如语音命令或区域摘要）微调模型。这将使我们能够使用小得多的模型，同时获得更好的性能和可靠性。而我们社区最棒的地方是什么？<a rel="external nofollow" target="_blank" href="https://github.com/acon96/home-llm">人们已经在做这件事了</a>。</p>
+<p>我们还想看看是否可以使用 RAG 让用户教 LLM 了解他们关心的个人物品或人物。如果 Home Assistant 能帮你找到你的眼镜，那不是很棒吗？</p>
+<h2>加入我们 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>我们希望你试用我们的新 AI 工具，并加入<a href="https://community.home-assistant.io/c/configuration/voice-assistant/49">论坛</a>以及<a href="/home-assistant/join-chat/">我们的 Discord 服务器</a>上的 #voice-assistants 频道。如果你发现了什么很酷的东西，请与社区分享，让我们一起找到那个杀手级用例！</p>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2024/06/07/ai-agents-for-the-smart-home/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2024%2F06%2F07%2Fai-agents-for-the-smart-home%2F&text=%E9%9D%A2%E5%90%91%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85%E7%9A%84+AI+%E6%99%BA%E8%83%BD%E4%BD%93+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2024%2F06%2F07%2Fai-agents-for-the-smart-home%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85%E4%B8%AD-ai-%E5%AE%9E%E9%AA%8C%E7%9A%84%E5%9F%BA%E7%A1%80">智能家居中 AI 实验的基础</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%91%E7%AB%AF%E4%B8%8E%E6%9C%AC%E5%9C%B0">云端与本地</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BB%80%E4%B9%88%E6%98%AF-ai">什么是 AI？</a></li>
+<li class="toc-entry toc-h2"><a href="#ai-%E6%99%BA%E8%83%BD%E4%BD%93">AI 智能体</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AE%9A%E4%B9%89-ai-%E6%99%BA%E8%83%BD%E4%BD%93">定义 AI 智能体</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A0%94%E7%A9%B6-ai">研究 AI</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%B8%BA-llm-%E5%AE%9A%E4%B9%89-api">为 LLM 定义 API</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%8F%90%E4%BE%9B%E8%87%AA%E5%B7%B1-llm-api-%E7%9A%84%E8%87%AA%E5%AE%9A%E4%B9%89%E9%9B%86%E6%88%90">提供自己 LLM API 的自定义集成</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%9C%AA%E6%9D%A5%E7%9A%84%E7%A0%94%E7%A9%B6">未来的研究</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A0%E5%85%A5%E6%88%91%E4%BB%AC">加入我们</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

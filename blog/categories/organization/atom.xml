@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Organization | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/organization/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[用户体验与设计师]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2021/10/13/user-experiences-and-designers/"/>
+    <updated>2021-10-13T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2021/10/13/user-experiences-and-designers</id>
+    <content type="html"><![CDATA[<img src='/home-assistant/images/blog/2021-10-ux/social.png' style='border: 0;box-shadow: none;'>
+
+大约两个月前，我的手机不断收到通知提醒。在我宣布以首位全职 UX 设计师的身份加入 Home Assistant 后，我收到了最暖心的推文。这份热情也体现在我们[用户研究小组](https://forms.gle/5NSabxHJ3qkp7Vke9)收到的 500 多份注册，以及大家对我[在 Twitter 上分享](https://twitter.com/matthiasdebaat)的设计想法的众多评论中。
+
+## 用户体验
+Home Assistant 拥有一个庞大的用户群体，他们有着共同的目标：以本地控制和隐私为先的家居自动化。从我们的[分析数据](https://analytics.home-assistant.io)来看，有超过 85,000 名用户选择匿名分享他们的数据，但我们知道实际用户远不止这些。这些家庭和用户各不相同，可能有着不同甚至相互冲突的利益诉求。这正是 UX 的力量所在。正如 [Scott Jenson](https://youtu.be/Mjup7Mrj7uU) 在他精彩的主题演讲中所分享的，UX 提供了视角。用户是谁？他们的任务是什么？他们的痛点是什么？他们想要实现什么？
+
+在接下来的一段时间里，我将研究智能家居用户的类型、他们的需求，以及实现这些需求的障碍。
+
+## 设计师
+仅去年一年，Home Assistant 就有超过 8,000 名 GitHub 贡献者。这真是太棒了！在设计师与开发者比例为 1 比 8,000 的情况下，很容易迷失在设计后端中而忽略用户。这可能导致用户界面不一致，或者设计本可以更加用户友好。目前我们正在三个方面开展工作。
+
+### UX 贡献者
+我们希望设计师能像开发者一样轻松地做出贡献。设计师可以贡献的内容有很多。例如，让灯组的使用更简单，或者帮助用户入门家居自动化。如果你有一个非常希望我们关注的设计？你想帮忙构建我们自己的设计系统吗？你有用户测试的经验吗？你有战略性设计想法吗？想组织一场线上设计工作坊吗？或者只是想认识其他设计师？欢迎在 [devs_ux Discord 频道](/home-assistant/join-chat)与我们见面，或在 [GitHub discussions](https://github.com/home-assistant/frontend/discussions/10147) 上加入我们。
+
+### 工具
+我们希望让为 Home Assistant 创建和迭代设计稿变得简单。我们希望任何感兴趣的人都能参与进来。为此，我们一直在努力将构成 Home Assistant 界面的组件重新制作成 [DesignKit for Figma](https://www.figma.com/community/file/967153512097289521/Home-Assistant-DesignKit)。这让任何人都可以体验 Home Assistant 界面，并快速尝试不同的概念。亲自试试吧，欢迎分享你的设计。
+
+### 文档
+有了清晰的准则，就能确保速度和质量。因此，我们正在编写设计文档，很快就会发布。它的目标是帮助设计师和开发者做出更好的选择。有建议或想帮忙完善我们的准则？欢迎在 [devs_ux Discord 频道](/home-assistant/join-chat)与我们见面。
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Home Assistant Code of Conduct 2.0]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2020/05/25/code-of-conduct-updated/"/>
+    <updated>2020-05-25T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2020/05/25/code-of-conduct-updated</id>
+    <content type="html"><![CDATA[2017年1月21日，Home Assistant [宣布](/home-assistant/blog/2017/01/21/home-assistant-governance/)我们已实施行为准则。通过这篇博文，我们想告知大家，我们正在更新我们的行为准则。
+
+## 为什么需要行为准则？
+
+我们不断壮大的社区由来自世界各地的人们组成，我们希望确保我们的社区对每个人来说都是不受骚扰的体验，无论年龄、体型、显性或隐性残疾、种族、性别特征、性别认同与表达、经验水平、教育程度、社会经济地位、国籍、个人外貌、种族、宗教，或性取向与性别认同如何。
+
+行为准则描述了在我们的社区中哪些行为被视为不可接受、我们将如何处理违规行为，以及如何举报事件。
+
+这使我们的社区保持开放、友好、多元、包容和健康。
+
+## 更新了哪些内容？
+
+我们的行为准则改编自 [Contributor Covenant](https://www.contributor-covenant.org/)，全球已有超过 200,000 个开源项目采用了它。他们已将其更新至 2.0 版本，Home Assistant 现在也将跟进。
+
+总体而言，[与我们已有的内容相比](https://github.com/home-assistant/home-assistant.io/pull/13588/files)变化不大，主要是措辞得到了改进。最主要的改动是新增了执行指南，这有助于 Home Assistant 的成员、贡献者、版主、管理员和维护者了解如何执行这些规定。
+
+今后，这份更新后的行为准则将适用于 Home Assistant 组织的所有项目、社交渠道和社区交流渠道。
+
+[阅读我们的行为准则](/home-assistant/code_of_conduct/)
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Home Assistant 治理 [更新]]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2017/01/21/home-assistant-governance/"/>
+    <updated>2017-01-21T23:05:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2017/01/21/home-assistant-governance</id>
+    <content type="html"><![CDATA[### 2017 年 1 月 28 日更新
+
+根据社区的反馈，我们更新了[CLA][cla]以及 Home Assistant 所使用的发行许可证。对于 CLA，我们不再对授权和代码强制要求，而是要求贡献基于 Apache 2.0 许可证进行授权。特别感谢 [Matthew Garrett][mjg59] 的反馈和建议。
+
+从 0.37 版本开始，Home Assistant 将把当前代码重新授权为[Apache 2.0 许可证][license]。这是我们组织下所有项目今后将使用的许可证。
+
+---
+
+Home Assistant 项目和社区在过去三年中经历了巨大的增长。许多志愿者每天都在不知疲倦地工作，为您带来今天所看到的这一切精彩内容。其中涉及的工作远比许多人想象的要多。除了编写 Home Assistant 代码之外，志愿者们还持续维护相关项目、更新文档、发布示例、撰写博客文章，以及管理论坛和聊天。即使在我们不断壮大的过程中，我们也希望保持这一切的安全和正常运转。
+
+从今天开始，我们宣布几项举措，以帮助保护我们的用户、贡献者和社区成员。
+
+<!--more-->
+## 行为准则
+
+每天都有更多的人了解并爱上 Home Assistant，我们的社区也在不断壮大。我们的社区由来自世界各地、不同背景的人组成，我们希望 Home Assistant 能成为一个人人都感到宾至如归的地方。为此，我们引入了行为准则。行为准则描述了哪些行为是不可接受的、我们将如何执行它，以及在哪里报告事件。
+
+今后，该行为准则将对 Home Assistant 组织内的所有项目生效。
+
+[阅读行为准则][coc]
+
+[coc]: /developers/code_of_conduct/
+
+## 贡献者许可协议
+
+今后，我们还将要求所有项目的贡献者以电子方式签署我们的[贡献者许可协议（CLA）][cla]。~~我们采用了 GitHub 为其项目使用的 CLA~~（见顶部更新）。目前我们没有计划追溯要求对以前的贡献签署 CLA，仅针对今后的贡献。
+
+在签署的 CLA 存档之前，您的拉取请求（pull request）将不会被审核或接受。当您发起新的拉取请求时，如果您没有存档的 CLA，我们的友好机器人将引导您完成整个流程。
+
+**我们打算从下一个版本（0.37）开始，要求所有贡献者签署电子版的贡献者许可协议，该版本目前计划于 2017 年 1 月 28 日星期六（距今天一周）发布。** CLA 将于今天添加到所有代码仓库中。
+
+CLA 很难描述，但 GitHub 做得非常出色，所以接下来的内容摘自 [https://cla.github.com][gh-cla]：
+
+### 什么是贡献者许可协议？
+
+贡献者许可协议（简称 CLA）要求贡献者确认：
+
+1. 任何人都可以在任何地方免费、永久地使用您的贡献。
+2. 您的贡献不侵犯他人的权利。
+
+GitHub 的 CLA 有助于确保我们所维护的开源项目顺利运行和可用。
+
+### 为什么需要 CLA？
+
+这取决于司法管辖区，但在美国，贡献归作者或其雇主所有。当贡献被接受后，项目就变成了衍生作品的集合。要维持完整项目的分发以及任何许可协议，需要所有贡献者的同意。
+
+### 这难道不是开源许可证的目的吗？
+
+大多数开源许可证只涉及原始代码的使用，而不涉及贡献或原始代码的衍生作品。
+
+### CLA 如何保护项目？
+
+如果贡献的所有者决定不希望其贡献成为项目或任何特定发行版的一部分，法律是站在他们一边的。项目、贡献者和用户可能会面临法律诉讼。这可能需要支付赔偿金，并可能阻止进一步的使用或贡献，直到问题得到解决。
+
+即使没有法律追诉，过多的不确定性也可能危及甚至毁掉一个项目，因为它会让那些无法承担法律风险的人不敢参与。
+
+### 为什么似乎只有"企业"项目才有 CLA？
+
+有许多没有企业背景的项目也使用 CLA 甚至版权转让，例如 jQuery 和 Eclipse。然而，确实有资金支持的项目往往更容易成为攻击目标，因此它们对法律不确定性的容忍度可能更低。
+
+## 安全要求
+
+随着越来越多的协作者参与 Home Assistant，由于拥有写权限的人越来越多，我们也面临更多风险。因此，我们采取以下措施。
+
+ 1. 自 2016 年 11 月 3 日起，所有协作者都必须在其 GitHub 账户上启用双因素认证（2FA）。
+ 2. 今后，我们将不定期进行审核，如果协作者一段时间没有做出贡献，将取消其写权限。这绝不是要踢掉任何人，当您将来希望重新开始贡献时，您完全有资格重新获得该权限。
+
+## 许可
+
+我们现在将确保 Home Assistant 组织下的所有项目中都存在 `LICENSE.md` 文件，并且使用的是 [OSI 认可的开源许可证](https://opensource.org/licenses)或 [Creative Commons](https://creativecommons.org) 许可证。
+
+### 代码许可证
+
+Home Assistant 组织下所有代码项目选择的许可证是[Apache 2.0 许可证][license]。
+
+### 文档许可证
+
+home-assistant.io 上的所有内容以及 Home Assistant 组织下所有其他文档/资源项目都将采用 Creative Commons 许可证，具体为[署名-非商业性使用-相同方式共享 4.0 国际](https://creativecommons.org/licenses/by-nc-sa/4.0/)许可证。
+
+## 致谢贡献者
+
+我们现在已基本实现了 [Credits](/home-assistant/developers/credits/) 页面更新的自动化，以便贡献者能更快地获得署名。
+
+## 结语
+
+我们希望您理解，我们做出这些改变的愿望只是为了帮助保护围绕 Home Assistant 建立起来的这个了不起的社区。如果您有任何问题，请通过电子邮件、[Twitter][twitter] 或 [Discord][discord] 联系我们。
+
+[cla]: /developers/cla/
+[mjg59]: https://twitter.com/mjg59
+[gh-cla]: https://cla.github.com/
+[license]: /developers/license/
+[twitter]: https://twitter.com/home_assistant
+[discord]: https://discord.gg/home-assistant
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[更新程序（Updater）详解]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/10/25/explaining-the-updater/"/>
+    <updated>2016-10-25T21:30:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/10/25/explaining-the-updater</id>
+    <content type="html"><![CDATA[上周六，我们发布了 [Home Assistant 0.31][0.31]，其中包含改进后的更新程序组件，它会通过 Home Assistant 服务器检查新版本。我们希望向社区通报其推广情况，并解答一些已经出现的问题。作为版本检查的一部分，除非您选择退出，否则有关您操作系统和 Python 版本的匿名信息将被提交到 Home Assistant 服务器。
+
+<!--more-->
+## 我们为什么更改更新程序
+此次变更由两个重要因素驱动。
+
+### 提升用户的安全性。
+
+作为用户，如果您正在运行的 Home Assistant 版本中包含存在已知安全缺陷的组件，您将能够收到通知。
+
+虽然我们希望不必经常使用此功能，但能够联系到受影响的用户对我们来说非常重要。过去我们曾有过一次这样的需求。由于一个 bug，forecast.io 传感器发出了大量的 API 请求，导致我们的一些用户因超出免费配额而被收费。
+
+请注意，此功能尚未完成，但将在未来的版本中提供。
+
+### 将资源集中在重要的地方
+
+作为 Home Assistant 的开发者，我们将能够了解 Home Assistant 运行在什么样的环境中。以下是一些我们此前没有的数据点：
+
+- 实例总数
+- 正在使用哪些操作系统版本和变体
+- Python 版本
+- 哪种方式更受欢迎：Docker、Virtualenv 还是裸机安装？
+- 我们新的 [Raspberry Pi 镜像][rpi-image] 有多受欢迎？
+
+
+## 我们为什么用 GeoIP 查询您的 IP 地址
+我们存储城市信息，以便了解我们的用户来自哪里。这些信息将用于让我们更好地了解用户的来源。这将帮助我们收集数据，以判断例如是否应该优先考虑国际化。此外，我们之前在 `sun` 组件中有一个恼人的 bug，导致位于特定纬度以上的用户每天多次发生崩溃。如果当时更新程序组件已经就位，我们本可以只向他们发送特殊的优先更新通知。
+
+正如发布博客文章中所述，位置信息_并非_由您本地的 Home Assistant 安装提供，而是通过将您的 IP 地址与 [MaxMind 创建的 GeoLite2 数据][geolite] 进行比对获得的。根据他们的文档：
+
+> IP 地理定位本质上是不精确的。位置通常接近人口中心。GeoIP 数据库提供的任何位置都不应用于识别特定地址或住户。
+
+## 为什么它默认启用
+我们决定默认启用它，因为我们认为所收集的信息并无危害。我们理解并非所有人都会同意我们的看法，因此我们提供了[多种退出方式][opt-out]。
+
+在我们的短期计划中，将在前端添加一个控制此功能的选项。
+
+[0.31]: /blog/2016/10/22/flash-briefing-updater-hacktoberfest/#comment-2965607849
+[geolite]: https://dev.maxmind.com/geoip/geoip2/geolite2/
+[opt-out]: /integrations/updater/
+[rpi-image]: /blog/2016/10/01/we-have-raspberry-image-now/
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[飞向无穷，超越极限 🚀]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2016/04/19/to-infinity-and-beyond/"/>
+    <updated>2016-04-19T22:44:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2016/04/19/to-infinity-and-beyond</id>
+    <content type="html"><![CDATA[经过 2.5 年的发展，我想我们可以自豪地说：Home Assistant 是一个成功的项目。我之所以用_我们_，是因为 Home Assistant 已经不再是一个人的业余项目。它已经成为许多人的业余项目，他们花费无数时间，让 Home Assistant 成为市面上最好的家庭自动化软件。为了认可这一点，我们将代码仓库从我的个人名下迁移到了我们自己的 [GitHub 组织][gh-ha]。
+
+在旅途中，我们达成了许多值得铭记的里程碑：
+
+ - HackerNews 第一名
+ - 登上 ProductHunt 精选
+ - GitHub 热门仓库
+ - GitHub 上 3000 颗星
+ - 网站页面浏览量达 150 万
+ - 2016 年 OpenIoT Summit 演讲嘉宾
+
+所有这些成就都是对我们莫大的鼓励，但我们的旅程远未结束。如果我们想成为_每个人_的首选家庭自动化方案，前方还有许多挑战。
+
+到目前为止，我们的重点一直是打造一个开发者喜爱使用的平台。一个简单但可定制的平台。一个既强大又可靠的平台。但最重要的是：一个本地化且开放的平台。Home Assistant 在所有这些方面都表现出色。
+
+要面向开发者以外的群体，我们前方还有一些重大挑战，其中首当其冲的就是易于安装和易于配置。我相信我们最终能够实现这些目标，但目前还无法说清如何或何时实现。正如 Home Assistant 的一贯做法，我们会小步前进，在此过程中不断收集反馈，以确保我们解决的是正确的问题。
+
+我坚信我们会到达终点，因为我们已经为成功做好了准备：我们拥有稳健的架构、很高的测试覆盖率，以及一个由世界级开发者和用户组成的活跃社区。除此之外，我们使用 Python，这让我们能够快速迭代，并以优雅的方式解决复杂问题。Python 非常容易学习，任何程序员，无论经验深浅，都可以为设备和服务贡献支持。简单到只需[填空即可]。
+
+我要向所有贡献者致以衷心的感谢，是他们让 Home Assistant 成为今天的模样。无论是贡献代码、文档，还是在我们的[聊天室]或[论坛]中提供支持，都同样重要。你们，每一个，都了不起。
+
+为未来干杯！
+
+Paulus
+
+[gh-ha]: https://github.com/home-assistant/
+[filling in the blanks]: /developers/platform_example_sensor/#code
+[chat room]: https://discord.gg/home-assistant
+[forums]: https://community.home-assistant.io/
+]]></content>
+  </entry>
+  
+</feed>

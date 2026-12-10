@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  <title><![CDATA[Category: Announcements | Home Assistant]]></title>
+  <link href="https://www.hasscn.top/home-assistant/blog/categories/announcements/atom.xml" rel="self"/>
+  <link href="https://www.hasscn.top/home-assistant/"/>
+  <updated>2026-12-10T15:52:44+00:00</updated>
+  <id>https://www.hasscn.top/home-assistant/</id>
+  <author>
+    <name><![CDATA[Home Assistant]]></name>
+    
+  </author>
+
+  
+  <entry>
+    <title type="html"><![CDATA[摩擦也能成为特性？关于 Home Assistant 能源管理的新研究]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/"/>
+    <updated>2026-12-10T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management</id>
+    <content type="html"><![CDATA[<p>你如何使用 Home Assistant 管理家中的能源？这正是来自德国魏玛包豪斯大学的一群人机交互（HCI）硕士生花了一个学期探索的问题，他们与我们合作开展了一个 <a href="https://www.openhomefoundation.org/research/projects/energy-management/#overview" target="_blank" rel="noopener">研究项目</a>，该项目从 2025 年 10 月持续到 2026 年 2 月。<!--more--></p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[OpenDisplay 的新家]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/"/>
+    <updated>2026-12-03T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay</id>
+    <content type="html"><![CDATA[<p>我们在开放之家基金会（Open Home Foundation）所做的一切，都离不开人们自愿贡献自己的时间、代码和资源，让智能家居变得对每个人都更好。我们为社区维护着 250 多个项目和标准，其中许多是由它们的创建者托付给我们的——而从今天起，又多了一个。</p>
+<p>我们非常高兴地宣布，OpenDisplay 的创建者 Jonas Niesner 和 Gabriel Lackermeier 已将他们的无线电子墨水屏开放标准捐赠给开放之家基金会 🎉<!--more--></p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[Companion app：结束对 Android 6.0 的支持]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/"/>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6</id>
+    <content type="html"><![CDATA[<img src="/home-assistant/images/blog/2026-12-companion-app-ending-support-for-android-6/art.webp" alt="Companion app: Ending support for Android 6.0" style="border: 0;box-shadow: none;">
+<p>为了给所有人打造更好的 <a href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android" target="_blank" rel="noopener">Home Assistant Companion app</a>，我们正在更新该应用所支持的 Android 版本。开放是我们运营的核心理念，因此我们希望清楚地说明有哪些变化，以及这对用户意味着什么。<!--more--></p>
+<p>从 Companion 应用的 2026.11.2 版本开始，我们将不再支持 Android 6.0。Android 6.0 支持的最后一个版本将是 2026.11.1。</p>
+<p>以下是您需要了解的全部内容。</p>
+<h2>我们为什么要做出这一改变</h2>
+<p>帮助您长期使用自己的设备是我们认真对待的承诺。您不应该仅仅为了继续使用 Companion 应用而需要一部新的手机或平板电脑。这就是为什么我们尽可能长时间地支持较旧的 Android 版本。但有时，我们所使用的构建工具会改变其要求，我们也必须随之改变。</p>
+<p>Companion 应用基于 <a href="https://developer.android.com/jetpack" target="_blank" rel="noopener">Jetpack</a> 构建，这是 Google 的 Android 核心库集合。Google 正在将其中许多库的最低要求从 Android 6.0（API 23，2015 年发布）提升到 Android 7.0（API 24，2016 年发布）。我们对 Jetpack 库有很深的依赖，继续支持 Android 6.0 将意味着不得不使用这些库的旧版本，并错过新版本中的修复、功能和安全更新。这与我们去年<a href="/home-assistant/blog/2025/07/23/companion-app-for-android/">结束对 Android 5.0 和 5.1 的支持</a>的原因相同。</p>
+<p>根据 Google 的设备分布数据，将 Android 7.0 作为最低要求意味着我们仍然可以覆盖全球 99.2% 的活跃 Android 设备。在 Companion 应用每月 160 万活跃设备中，大约有 650 台（0.04%）运行 Android 6.0。做出这一改变使我们能够为绝大多数用户群体保持应用的最新状态。</p>
+<h2>这对您意味着什么</h2>
+<p>以下是变化的概览：</p>
+<ul>
+<li>Android 6.0 的最后一次 Companion 应用更新将是 2026.11.1 版本。</li>
+<li>从 2026.11.2 版本开始，最低支持版本将为 Android 7.0。</li>
+</ul>
+<p>这_并不意味着_您的 Android 6.0 设备将停止工作。Companion 应用将保持安装并继续正常运行——只是不会再收到新的更新。</p>
+<p>最后一个兼容版本（2026.11.1）将仍然可以在 Play 商店获取，也可以在 GitHub 上以 <a href="https://github.com/home-assistant/android/releases/tag/2026.11.1" target="_blank" rel="noopener">APK 文件</a> 的形式获取。<a href="https://github.com/home-assistant/android" target="_blank" rel="noopener">源代码</a> 也将继续在 GitHub 上开放，供任何想要自行构建该应用的人使用。</p>
+<h2>展望未来</h2>
+<p>这样的改变确保了 Companion 应用在未来对每个人都能保持快速和强大。没有您的支持，这些工作都不可能实现，我们感谢您的理解，让我们继续共同发展 Home Assistant。我们期待未来的发展。</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[不让任何设备掉队：Home Assistant Connect AUX-2]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/11/11/no-device-left-behind-home-assistant-connect-aux-2/"/>
+    <updated>2026-11-11T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/11/11/no-device-left-behind-home-assistant-connect-aux-2</id>
+    <content type="html"><![CDATA[<p>今天，Nabu Casa 正式推出 <a href="/home-assistant/connect/aux-2/">Home Assistant Connect AUX-2</a>，这是一个小盒子，能让你家中的那些”不太智能”的设备焕发新生。可以把它想象成智能家居的多功能工具：它可以串流音频、控制 RS-232 串口设备、连接 Z-Wave 适配器，同时还能充当蓝牙枢纽。<em>而且</em>应大家的热切要求 🥁，它还配备了以太网供电（PoE）🎉，不过你也可以使用 USB 供电和 Wi-Fi。</p>
+<p>Connect AUX-2 的核心就是让你的旧设备重获新生。例如，它的音频串流功能可以让你那台音质出色却被遗忘的 hi-fi 音响，与现代智能扬声器同步播放。而借助串口控制，你可以把那些老旧（但仍然能用）的太阳能或暖通设备接入你的自动化系统，从而降低能耗。</p>
+<p>AUX-2 不仅仅是让旧设备变得更好。很多<em>新</em>设备也能借此获得新技能。跳过电视上的间谍软件，把它屏蔽在互联网之外，改用 AUX-2 来控制它；或者把你的 Connect ZWA-2 放到家中信号最佳的位置，同时用 PoE 供电。</p>
+<p style="text-align: center;"><strong>Connect AUX-2 今日起在全球发售，售价 $69 / €59。</strong></p>
+<p>我是 Shay，<a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Nabu Casa</a> 的产品经理。你们可能知道我们是制造官方 Home Assistant 硬件并运营 <a href="https://www.nabucasa.com/link/" target="_blank" rel="noopener">Home Assistant Link</a> 的团队。作为 Open Home Foundation 的商业合作伙伴之一，我们的工作有助于资助其使命——让智能家居保持私密、可持续，并由<em>你</em>来塑造。选择权与可持续性是该基金会的三大核心原则中的两项，它们也正是 Connect AUX-2 的核心：你可以按照<em>自己的</em>方式运营你的家，充分利用你已有的技术。在这篇文章中，我们将介绍 AUX-2 的诞生过程、它能为你的智能家居解锁的所有酷炫功能，以及我们为何如此兴奋地把它分享给社区。</p>
+<p style="text-align: center;"><a href="/home-assistant/connect/aux-2/#buy" class="button" style="display: inline-block; padding: 18px 48px; border-radius: 100px; font-size: 1.5rem; background-color: #005ebe; color: #fff; text-transform: uppercase;">立即购买</a></p>
+<!--more-->
+<h2>每个接口都有其用途</h2>
+<p>Connect AUX-2 最初源于一个简单得多的想法。去年十月我们展示了<a href="/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/">便携式 Z-Wave</a> 之后，最初的概念是一个紧凑的小盒子，让 Connect ZWA-2 或 ZBT-2 能够通过以太网供电运行。大约在同一时间，我们也在探索如何把串口设备接入 Home Assistant。由于 PoE 占了 Connect AUX-2 大部分硬件成本，增加额外的接口竟然出奇地便宜。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-features.webp" alt="Diagram of Connect AUX-2 showing its Bluetooth antenna, digital and analog audio jack, Grove port, two serial ports, and USB-A port"/>接口众多，可能性更多</p>
+<p>这催生了我们的第一个想法：<em>把串口和 USB 设计合并起来（毕竟那个缩写里的 S 本来就代表 serial 串口 😁）</em>。但为什么要止步于此呢？随着 <a href="https://www.music-assistant.io/" target="_blank" rel="noopener">Music Assistant</a> 和 <a href="https://www.sendspin-audio.com/" target="_blank" rel="noopener">Sendspin</a> 迅速变得越来越强大，增加一个模拟/数字二合一音频接口也就顺理成章。经过更多迭代之后，我们又为第二个串口、一个 Grove 接口和升级版蓝牙天线找到了用武之地。最终，我们不得不划下界线……否则它可能永远无法真正上市。这也引出了它的名字：AUX 代表 Audio（音频）和 USB，X 代表串口（serial）……而且听起来也很酷 😎</p>
+<p>所以，虽然我们增加了很多接口，但每一个都是经过深思熟虑的：我们认真考虑了它们如何独立工作、如何协同配合，以及它们在家中能承担的各种任务。打造一个具备所有这些功能的产品，也支撑着一个更大的愿景——确保 <a href="https://www.openhomefoundation.org/blog/proxy-all-the-things-no-device-left-behind/" target="_blank" rel="noopener">没有任何设备被落下</a>。最可持续的设备就是你已经拥有的设备，我们相信你应该有权选择让你那台完好无损的设备变得智能，而不是被迫更换它。现在，你可以用 Connect AUX-2 把一台设备从报废堆里拯救出来，或者把它从某个糟糕的专有云中拉回来，重新<em>置于</em>你的掌控之下（如果你这么做了，请一定告诉我们！）。无论是功放、串口设备还是传感器——AUX-2 都有一个接口能把它接入你的智能系统。</p>
+<h2>被遗忘的音频设备变智能了</h2>
+<p>市面上有很多被忽视的音频设备，音质出色，而且在本地二手市场上能以极低的价格淘到。这类设备很多都带有光纤数字音频输入（一种通过光纤线缆以光的形式传输声音的接口）和串口控制端口（一种用于命令的双向连接）。通过同时连接两者，Connect AUX-2 可以轻松把这些经典设备变成足以媲美大多数智能扬声器的东西。</p>
+<p>光纤音频为设备带来纯净、无损的 CD 级音质。而串口则让你能够控制音量、音源和电源，甚至从待机状态也能控制。这还让你可以关掉某些音频设备上维护不善的智能功能——这些功能在联网待机时往往浪费大量电能。而 AUX-2 的功耗从不超过一两瓦 🤏</p>
+<p>AUX-2 的数模转换器（DAC）——也就是把数字音频转换成声音的芯片——比 Voice Preview Edition 中使用的那个有了不小的提升，让你可以把它插入几乎任何 AUX 接口 😁 它的数字输出是真正的明星，让你自托管的 FLAC 音乐库能够以完美的清晰度播放。它还能感知音频线是模拟还是数字的，并自动把播放切换到正确的输出。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-music-assistant.webp" alt="Music Assistant grouping Connect AUX-2 with two Apple HomePods and a WiiM Amp Pro"/>许多扬声器通过 AUX-2 同步播放</p>
+<p><a href="https://www.music-assistant.io/" target="_blank" rel="noopener">Music Assistant</a> 是让整套系统如虎添翼的关键。它支持市面上 <a href="https://www.music-assistant.io/music-providers/" target="_blank" rel="noopener">几乎所有的流媒体服务</a>，还支持本地文件，把它们整合成一个统一的曲库，并始终选择质量最好的文件在 AUX-2 上播放。如果你有一段时间没用过 Music Assistant 了，那么在过去几个月里它取得了巨大的进步。具体来说，它引入了新的 <a href="https://www.sendspin-audio.com/" target="_blank" rel="noopener">Sendspin 协议</a>，现在可以跨智能扬声器品牌同步音频。这意味着你可以把多个 AUX-2 组合在一起同步播放音乐，或者把它们与 HomePod、Sonos 扬声器等配对使用。看来声音也能穿越围墙花园 🎶</p>
+<h2>串口给你真正的控制权</h2>
+<p>说实话，你不会仅仅因为某个应用很难用就去更换你的太阳能逆变器或崭新的电视。但我们可以替换掉那个应用，顺便把你的数据也拿回来。几十年来，串口一直藏在这类设备的背面，而专业控制系统多年来依赖的正是它。我们甚至找到了将它与 Modbus 配合使用的方法（更多内容请看我们的深度解析 👇）。</p>
+<p>Home Assistant 已经支持一份快速增长的串口设备列表，而且它们的设置和使用极其简单。由于自带两个接口，你可以同时控制两台设备。只需为你的串口设备准备合适的线缆，插入 AUX-2，然后在 Home Assistant 中添加对应的集成即可。有些设备需要先在其设置中开启串口控制，然后就大功告成了。所以，如果你受够了你的 LG 电视监听你的家，就把它从网络中断开，改用 <a href="/home-assistant/integrations/lg_tv_rs232/">LG TV 串口集成</a> 😏</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon='mdi:serial-port'></iconify-icon> Serial technical deep dive</p>
+  <div class="alert-content">
+<p><em>这对串口开发者来说是有用的信息，但大多数人大概可以跳过这一段。</em></p>
+<p>首先，我们选择了 RS-232 标准，因为它在我们测试的设备上是最常见的接口，但我们也发现了连接 RS-485 设备的方法。具体来说，使用 USB 接口搭配一个 15 美元的 RS-485 适配器，你就可以轻松连接 Modbus 设备。有了这两种标准，大多数串口设备都可以连接。</p>
+<p>另一个选择是 3.5 mm 串口接口，让你可以用已有的音频线缆连接 AV 功放和电视。别担心，出厂时我们在 3.5 mm 串口上贴了贴纸，以免人们把它误当成音频接口（这大概不会造成问题……但最好还是别试 😬）。</p>
+<p>其他设备会使用 DB9、RJ11、mini-DIN 等等，不胜枚举。我们曾尝试在背面加入其他接口（特别是想塞进 DB9），但最终发现转换线缆是应对这种多样性的更好方案。测试中我们还注意到，有些线缆会交换 RX 和 TX 的功能，于是我们决定在底部增加拨动开关，让人们可以放心购买任何线缆，确信它能正常工作（无需拆开检查 ✂️）。</p>
+  </div>
+</div>
+<h2>Z-Wave 放在最佳位置</h2>
+<p>我们的 Zigbee 和 Z-Wave 适配器是市面上最强大的产品之一，在覆盖范围、简便性和可靠性方面都处于领先地位。但有时你的 Home Assistant 系统位于地下室或厚墙之后，而我们的 Connect ZWA-2 和 ZBT-2 只能通过 USB 工作，这意味着你被束缚在那个不太理想的位置。Connect AUX-2 让这些适配器可以放置在家中任何有网络连接的地方。</p>
+<p><em><strong>需要注意的重要一点：</strong></em> 我们已经用这种方案测试 Z-Wave 好几个月了，效果非常好。Zigbee 仍然很新，所以我们目前没有在营销页面上宣传这项功能。它确实能用，但我们希望有更多人测试之后，再宣传它适合日常使用。所以，任何能够测试的人，请在评论中告诉我们你的体验。</p>
+<p>我们强烈建议通过有线连接使用这些设备，而 PoE 能带来非常简洁的部署方案。虽然也可以使用 Wi-Fi（我们对 Connect ZWA-2 的测试显示<a href="/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/#performance">延迟仅有轻微增加</a>），但仍然存在不稳定的可能，或者在 Zigbee 的情况下干扰会增加。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-zwa-2.webp" alt="Connect AUX-2 with a Connect ZWA-2 plugged into its USB port, using a single Ethernet cable for power and data"/>PoE 让你获得相当干净的双线缆方案。</p>
+<p>我们一直没能搞定的是 Thread 连接；它对延迟实在太敏感，无法通过网络连接可靠运行。理论上，可以把 Connect ZBT-2 和 AUX-2 组合起来，做成一个独立于 Home Assistant 系统运行的 OpenThread 边界路由器，但这需要对串口通信进行大规模重写，而这项工作甚至还没有开始。</p>
+<h2>替换你的蓝牙枢纽</h2>
+<p>各种智能家居设备都在使用蓝牙；有些甚至让人以为它们云端连接的枢纽是连接它们的唯一方式。事实上，蓝牙设备直接连接到 Home Assistant 时往往工作得更好。Connect AUX-2 是我们首款专门用于连接蓝牙设备的设备（在 Home Assistant 中称为<a href="/home-assistant/connectivity/bluetooth/#bluetooth-proxy-remote-adapter">蓝牙代理</a>）。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-bluetooth.webp" alt="Close-up of the Connect AUX-2 circuit board with its metal Bluetooth antenna on the right"/>右边那块金属是一根非常强大的天线。</p>
+<p>无需刷机或配置：当你把 AUX-2 添加到 Home Assistant 时，它就会开始发现你家中周围的蓝牙设备。它配备了一根优化过的天线，你可以在家中放置多个以改善蓝牙连接。此外，当你使用以太网时，它就不再需要在 Wi-Fi 和蓝牙之间共享同一根天线，确保天线专注于本职工作。</p>
+<h2>为折腾而生</h2>
+<p>和所有官方 Home Assistant 设备一样，我们把 Connect AUX-2 打造成一款可以随意折腾的设备。它完全解锁，随时可以尝试新固件。想把它变成专用的 Squeezelite 或 Snapcast 串流器？尽情发挥吧 🛠️</p>
+<p>AUX-2 上的 Grove 接口提供了一种无需拆机就能为设备添加传感器的简便方法。它支持 GPIO 和 I2C 传感器，可以通过 AUX-2 测量温度、湿度或光照等。这些读数随后会显示在 Home Assistant 中，你可以在仪表盘和自动化中使用它们。例如，如果你正在用 AUX-2 监控机架上的不间断电源（UPS）或配电单元（PDU），为什么不加一个温度传感器来关注它的散热呢？这一切只需一个 5 美元的传感器和一点 ESPHome 构建就能实现。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-bottom.webp" alt="The underside of Connect AUX-2 showing four Phillips head screws and the RS-232 TX/RX swap switches"/>这几颗螺丝是你与内部构造之间唯一的阻隔。</p>
+<p>一如既往，我们从不使用卡扣或胶水；只需四颗十字螺丝，你就可以把整台设备拆开。我们还会发布所有 PCB 和 3D 打印文件，为改装社区助力。</p>
+<h2>哦对了……它有 PoE</h2>
+<p>我们最近四款产品可能都跳过了以太网供电（PoE），但 AUX-2 是<em>四合一产品</em>……所以按我们的计算，我们现在 PoE 和非 PoE 设备正好各占一半 😉 开个玩笑，我们知道你们当中有多少人热爱 PoE，我们自己也是忠实粉丝。对于刚接触它的人来说，PoE 允许你用一根以太网线缆同时向设备传输电力<em>和</em>数据，这意味着你可以把它放在任何能布线的地方，而无需附近有电源插座。对于安装人员或 DIY 高手来说，它提供了极佳的灵活性，而我们觉得这款设备与它完美契合，因为你可以用 AUX-2 做一些非常高级的事情。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-poe.webp" alt="The back of Connect AUX-2 with a reset button, USB-C power port, and PoE Ethernet port"/>用 USB 或 PoE 供电，用以太网或 Wi-Fi 连接。</p>
+<p>我们为把它做对付出了大量努力：我们在各种硬件上测试了 PoE 接口，确保它工作可靠，即使面对挑剔的网络设备也是如此。所以我们学到了很多，并能把经验应用到未来的产品中。现在我们只需要确保市场需求足够大。</p>
+<h2>为每个人而打造</h2>
+<p>Connect AUX-2 对每个人来说都有点用处，但如果它超出了你的需求，那也没关系。你可能只想为你的 Connect ZWA-2 提供 PoE，或者需要一个蓝牙枢纽的替代品。我们的硬件始终着眼于推动开发，今年串口功能突飞猛进、更多 Zigbee 适配器现在可以通过网络工作，这些都不是巧合。这些能力现在已经内置于 ESPHome 和 Home Assistant 中，所以你可以 DIY 一个适合自己的方案。</p>
+<p>正如我们常说的，购买我们的产品就是在为开发投资。这就是这个社区的力量：每个人都能从我们共同构建的东西中受益。而我们都有着同一个目标——充分利用家中已有的设备。所以，快到评论区告诉我们你用 AUX-2 做出了什么吧！</p>
+]]></content>
+  </entry>
+  
+  <entry>
+    <title type="html"><![CDATA[由您的反馈塑造的 Home Assistant 命名方式]]></title>
+    <link href="https://www.hasscn.top/home-assistant/blog/2026/11/03/naming-things-in-home-assistant/"/>
+    <updated>2026-11-03T00:00:01+00:00</updated>
+    <id>https://www.hasscn.top/home-assistant/blog/2026/11/03/naming-things-in-home-assistant</id>
+    <content type="html"><![CDATA[<img src="/home-assistant/images/blog/2026-11-naming-things-in-home-assistant/art.webp" alt="Naming things in Home Assistant, shaped by your feedback" style="border: 0;box-shadow: none;">
+<p>就在 <a href="/home-assistant/blog/2026/04/01/release-20264/">2026.4 版本</a>发布前夕，我们撤回了一项关于 Home Assistant 实体命名的改动。你们在 beta 版中测试过它，告诉我们不喜欢的地方，我们听取了意见。虽然多花了几个月，但我们相信现在它处于一个更好的状态。</p>
+<p>我们已经填补了你们发现的空白，包括那些没有显示足够上下文的界面。我们还添加了子设备，让设备的每个部分——比如插线板上的插座——都拥有自己的名称和区域。</p>
+<p>至关重要的是，你的实体 ID、自动化、脚本、场景和仪表盘都将继续正常工作。</p>
+<!--more-->
+<p>从明天的 2026.11 版本开始，<em>真正</em>变化的是 Home Assistant 中的命名将变得更简单：你只需按照事物的实际用途为每个设备和实体命名，Home Assistant 会自动在周围添加上下文。</p>
+<p>你最可能首先注意到这一点的地方是仪表盘和其他界面。它们会根据各个部分（例如区域、设备和实体名称）来构建每个名称，这意味着有些名称会比以前包含更多上下文。</p>
+<p>我们知道你们中许多人花费数小时把名称调整得恰到好处。大多数名称会按你预期的方式保留下来。有些看起来会不一样：尤其是那些目前不以设备名称开头的实体名称。下文我们会解释原因，以及如何快速整理它们。</p>
+<p>但在继续之前，有一点：在 beta 测试期间我们经常听到，命名术语令人困惑。设备名称、实体名称、友好名称、实体 ID：它们有什么区别？这里有一份快速指南。</p>
+<h2>名称里有什么？</h2>
+<p>假设一个智能插座为你的咖啡机供电，并放在厨房里。</p>
+<ul>
+<li>**区域：**智能插座所在的房间/空间。<em>厨房。</em></li>
+<li>**设备：**物理对象。<em>智能插座 3</em>，或者你给它起的名字，比如<em>咖啡机。</em></li>
+<li>**实体：**设备能做或能测量的东西。这个智能插座有三个实体：一个<em>开关</em>、一个<em>功率传感器</em>和一个<em>能耗传感器</em>。</li>
+</ul>
+<p>每个实体都有自己的名称、ID 和友好名称。以智能插座的功率传感器为例：</p>
+<ul>
+<li>**实体名称：**那一个东西的名称。<em>功率。</em></li>
+<li>**实体 ID：**你的自动化所使用的固定 ID。<em>sensor.kitchen_smart_plug_3_power。</em></li>
+<li>**友好名称：**一个由设备名称和实体名称组合而成的状态属性。旧版卡片和模板仍在使用它，但我们正在逐步弃用。<em>智能插座 3 功率。</em></li>
+</ul>
+<h2>命名从何而来</h2>
+<p>我们怎么会有这么多名称？一切开始时其实很简单……</p>
+<p>在早期，Home Assistant 只认识实体。那时没有设备、区域或楼层，所以实体的名称必须承载它的全部上下文。为了区分不同的功率传感器，你会把其中一个命名为”厨房咖啡机功率”。社区甚至编写了完整的命名策略指南来保持一致性。</p>
+<p>从 2018 年起，Home Assistant 开始在实体周围添加结构。属于同一物理对象的实体被归组为一个设备。区域、楼层和标签被添加进来，用于描述你家的布局。但这种结构也引入了重复：如果你把咖啡机搬到另一个房间，它的每个实体名称就都错了。</p>
+<p>为了解决这个问题，集成开始单独命名每个实体，不带设备名称。集成按实体的实际用途命名，比如”功率”，然后 Home Assistant 在前面加上设备名称，显示为”智能插座 3 功率”。</p>
+<p>还剩一个空白：重命名实体会去掉它的设备名称。如果你把智能插座的开关重命名为”咖啡机”，设备的其他实体可能仍显示为”智能插座 3 功率”和”智能插座 3 能耗”。结果，你们中许多人不得不手动重命名每个实体以保持一致。</p>
+<h3>一览：</h3>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>新增内容</th>
+<th>对名称的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td>在 YAML 中配置的实体</td>
+<td>每个实体一个名称，承载全部上下文</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>实体注册表和设备</td>
+<td>可在 UI 中重命名实体；设备对实体进行分组</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>区域</td>
+<td>区域已知，但仍常被手动输入到名称中</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>集成的实体命名</td>
+<td>集成独立命名实体；设备名称被添加在前面</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>楼层和标签</td>
+<td>更多上下文可用，但仍会在名称中重复</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>子设备和本次迁移</td>
+<td>每个名称都独立成立，无论是否重命名</td>
+</tr>
+</tbody>
+</table>
+<p>每一步在当时都是合理的，但合在一起，它们留下了一些彼此不一致的规则。我们已经花了好几年理清它们，这个版本就是下一步。</p>
+<h2>我们的方向</h2>
+<p>从现在开始，一套一致的规则将应用于 Home Assistant 的所有地方，从仪表盘到设置页面。你只需为每样东西命名一次，按它的实际用途：你的楼层是”一楼”，你的区域是”厨房”，你的设备是”咖啡机”，它的实体是”功率”和”能耗”。没有任何名称会重复另一个。</p>
+<p>Home Assistant 会按需显示上下文：</p>
+<ul>
+<li>在厨房的区域页面上，区域已经明确，所以设备只显示为”咖啡机”，而不是”厨房咖啡机”。</li>
+<li>在咖啡机的设备页面上，页眉已经标明了设备及其区域，所以实体只显示为”功率”和”能耗”。</li>
+<li>在列出家中所有功率传感器的实体选择器中，每一行还会显示设备和区域，方便你区分它们。</li>
+<li>在仪表盘卡片上，你可以选择显示哪些部分：实体、设备、父设备、区域或楼层，顺序由你决定。</li>
+</ul>
+<p>有些实体不需要自己的名称。插座的开关就是用来开关咖啡机的，所以它将仅以设备名称显示：“咖啡机”。我们称之为设备的主实体，你可以在任何实体的设置中通过”设备的主实体”开关来启用它。这就是为什么重命名设备（而不是开关）对大多数人来说能得到想要的结果。</p>
+<p>由多个部分组成的设备现在会为每个部分获得一个单独的子设备。例如，一个有四个插座的插线板会变成一个设备，带有四个子设备，每个插座一个。每个插座可以有自己的名称，比如”水壶”，以及自己的区域，而不是叫”插座 3”之类的实体。把一个插座放到另一个区域，比如餐厅里的一盏灯，它在那里就只会显示为”灯”，不带插线板的名称。</p>
+<p>我们的目标是让你不再需要命名方案来保持整洁。默认值应该是正确的，如果你确实想重命名某些东西，你只需要做一次，在一个地方，因为没有任何名称包含另一个名称的副本。你仍然可以随意命名。如果区域不够具体，比如一个厨房里有两个射灯，你可以把细节保留在设备名称中：“橱柜射灯”和”台面射灯”。</p>
+<p>新的实体 ID 也由这些部分构成：自 2026.8 起，它们包含区域，而且如果你真的愿意，可以选择哪些部分进入 ID。这样，不同房间里的两个”电视”设备就能得到清晰的 ID，而不用 _2。</p>
+<h2>这对你意味着什么</h2>
+<p>从 2026.11 版本开始，这一变化将主要体现在四个方面。</p>
+<h3>仪表盘显示新名称</h3>
+<p>没有手动设置名称的卡片、徽章和行将显示新的默认实体名称及其上下文，而不是友好名称。当你在卡片上设置名称时，名称选择器让你挑选想要的部分。你随时可以一键恢复默认。你已经在卡片上设置的名称将保持原样。Home Assistant 的其余部分遵循相同的规则：设置页面、活动日志、自动化描述、语音助手设置、工具页面和地图——以及 Android 和 iOS 的 Home Assistant 应用。</p>
+<h3>重命名实体只命名实体本身</h3>
+<p>当你重命名一个实体时，你只需要为实体部分提供一个名称，比如”用电量”，其他什么都不用。Home Assistant 会保留你输入的名称，并在需要的地方添加上下文，比如设备或区域名称。如果你真正想改的是设备名称，你需要重命名设备。</p>
+<h3>复杂设备被拆分为子设备</h3>
+<p>从这个版本开始，Z-Wave、MQTT 和 ESPHome 将支持上述子设备，一些 Tuya 设备和其他一些集成也将支持。对 Matter 和 ZHA 的支持正在进行中，后续会有更多集成跟进。因此，原始的父设备将保留，但其结构性元素——比如插线板上的多个插座——将被拆分为彼此独立组织的子设备。</p>
+<h3>友好名称即将退出</h3>
+<p>许多自定义卡片和模板仍在使用友好名称。为了向后兼容，我们暂时会保留它，但计划弃用友好名称并最终将其移除。我们会在移除前提前公告，以便卡片作者和模板用户先行更新。</p>
+<h2>更新后需要检查的事项</h2>
+<p>更新后可以期待什么，以及一些你可能需要留意的地方。</p>
+<h3>实体 ID、自动化和仪表盘将继续正常工作</h3>
+<p>现有的实体 ID 不会改变。自动化、脚本、场景和仪表盘通过 ID 引用实体，所以它们会继续找到正确的实体。只有你看到的名称可能会改变，如下所述。</p>
+<h3>你现有的名称将被迁移</h3>
+<p>更新时，Home Assistant 会迁移你过去重命名过的实体名称。正如我们在开头提到的，大多数应该会按你预期的方式迁移过来，但有些可能看起来不同。这取决于名称的开头：</p>
+<ol>
+<li>如果实体名称已经以其设备名称开头，比如咖啡机上的”咖啡机用电量”，设备部分将被移除——所以该实体现在将命名为”用电量”，并显示为”咖啡机 用电量”，与之前基本一致。</li>
+<li>如果它不以设备名称开头，除了 Home Assistant 会在需要的地方添加正确的上下文之外，不会有任何变化——所以你在设备”智能插座 3”上重命名为”咖啡机”的开关将显示为”智能插座 3 咖啡机”。</li>
+</ol>
+<p>如果第二种情况看起来很奇怪，修复起来很快。把设备（在这个例子中是智能插座）重命名为”咖啡机”，并为该开关打开”设备的主实体”。然后它在所有地方都只会显示为”咖啡机”。如果你有时间，现在也是把区域名称从你的实体和设备名称中移除的好时机。Home Assistant 会在需要的地方显示正确的内容。</p>
+<p>对于你暴露给 <a href="/home-assistant/voice_control/">Assist</a>、Alexa 或 Google Assistant 的实体，旧名称也会被添加为别名，因此语音命令将继续有效。</p>
+<p>我们的<a href="/home-assistant/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements">命名文档</a>更详细地解释了命名的工作方式，以及你可能想要重命名的内容。</p>
+<h3>一些自定义卡片可能显示不同的名称</h3>
+<p>内置卡片允许你用各个部分组合名称：将实体、设备、父设备、区域和楼层拖动到你想要的顺序，或者输入你自己的自定义名称。一些自定义卡片可能仍在读取友好名称，因此可能显示与内置卡片不同的名称，而且一旦你重命名实体或其设备，该名称就会改变。在卡片上设置名称即可解决，或者等卡片作者支持新命名后更新卡片。</p>
+<h3>使用友好名称的模板可能需要修改</h3>
+<p>如果你的模板仍在使用友好名称，例如在通知中显示实体名称，这些名称可能与 Home Assistant 显示的不同，并且一旦你重命名实体或其设备就会改变。要只选取你需要的部分，请改用 entity_name()、device_name() 和 area_name()。</p>
+<h2>接下来呢？</h2>
+<p>我们知道命名是很个人化的事情，而这一变化涉及每一个安装——即使对许多用户来说它并不显眼。它不会对每种配置都完美，但我们相信这是一个向好的改变。在接下来的几个版本中，我们会继续让更多集成迁移到子设备，并帮助自定义卡片作者采用新命名。</p>
+<p>感谢所有测试了 2026.4 beta、报告问题并坦诚告诉我们想法的人：谢谢你们。是你们让这个变化变得更好。</p>
+<p>再提一个请求：如果更新后有什么看起来不对劲，请告诉我们。一如既往，你可以在 <a href="https://community.home-assistant.io" target="_blank" rel="noopener">community forums</a> 或 <a href="https://discord.gg/home-assistant" target="_blank" rel="noopener">Discord</a> 上找到我们。</p>
+]]></content>
+  </entry>
+  
+</feed>

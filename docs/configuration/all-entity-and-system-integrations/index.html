@@ -1,0 +1,1593 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>所有实体和系统集成 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="搜索所有实体集成、系统集成以及不在集成列表中的其他集成页面列表，并查找每个集成的文档。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/docs/configuration/all-entity-and-system-integrations/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="所有实体和系统集成">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/docs/configuration/all-entity-and-system-integrations/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="搜索所有实体集成、系统集成以及不在集成列表中的其他集成页面列表，并查找每个集成的文档。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="所有实体和系统集成">
+<meta name="twitter:description" content="搜索所有实体集成、系统集成以及不在集成列表中的其他集成页面列表，并查找每个集成的文档。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a class="active" href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#entity-integrations">实体集成</a></li>
+<li class="toc-entry toc-h2"><a href="#system-integrations">系统集成</a></li>
+<li class="toc-entry toc-h2"><a href="#additional-integration-pages">附加集成页面</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/docs/">Documentation</a>
+          
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/docs/configuration/">Configuration</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Documentation",
+            "item": "https://www.hasscn.top/home-assistant/docs/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Configuration",
+            "item": "https://www.hasscn.top/home-assistant/docs/configuration/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "所有实体和系统集成",
+            "item": "https://www.hasscn.top/home-assistant/docs/configuration/all-entity-and-system-integrations/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        所有实体和系统集成
+      
+    </h1>
+  </header>
+  
+  
+  <p>实体集成、系统集成和附加集成页面不属于<a href="/home-assistant/integrations/">集成列表</a>。要了解它们是什么，请参阅<a href="/home-assistant/docs/configuration/entity-and-system-integrations/">实体集成和系统集成</a>。</p>
+<p>在以下列表中搜索，以查找实体集成、系统集成或附加集成页面的文档。</p>
+<div class="component-search">
+  <form onsubmit="event.preventDefault(); return false">
+    <input type="text" name="search" id="search" class="search text-input" aria-label="搜索实体集成、系统集成和附加集成页面" placeholder="搜索实体集成、系统集成和附加页面...">
+  </form>
+</div>
+<div id="tf-container">
+  <div class="tf-category">
+    <h2 id="entity-integrations">实体集成 <a class="title-link" name="" href="#"></a>
+</h2>
+    <ul class="tf-list">
+      <li class="tf-item" data-title="ai task ai_task" data-desc="有关如何在 home assistant 中设置 ai 任务实体的说明。">
+        <a href="/home-assistant/integrations/ai_task/"><span class="tf-title">AI Task</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中设置 AI 任务实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="air quality air_quality" data-desc="通过 home assistant 的空气质量（air quality）集成监测空气污染物，并接收来自燃气、烟雾和一氧化碳传感器的警报。">
+        <a href="/home-assistant/integrations/air_quality/"><span class="tf-title">Air quality</span></a>
+        <span class="tf-desc">通过 Home Assistant 的空气质量（Air quality）集成监测空气污染物，并接收来自燃气、烟雾和一氧化碳传感器的警报。</span>
+      </li>
+      <li class="tf-item" data-title="alarm control panel alarm_control_panel" data-desc="将家中的报警系统连接到 home assistant，实现自动布防、撤防，以及在报警触发时即时通知。">
+        <a href="/home-assistant/integrations/alarm_control_panel/"><span class="tf-title">Alarm control panel</span></a>
+        <span class="tf-desc">将家中的报警系统连接到 Home Assistant，实现自动布防、撤防，以及在报警触发时即时通知。</span>
+      </li>
+      <li class="tf-item" data-title="assist satellite assist_satellite" data-desc="使用 assist 的远程卫星设备。">
+        <a href="/home-assistant/integrations/assist_satellite/"><span class="tf-title">Assist Satellite</span></a>
+        <span class="tf-desc">使用 Assist 的远程卫星设备。</span>
+      </li>
+      <li class="tf-item" data-title="binary sensor binary_sensor" data-desc="如何在 home assistant 中设置二进制传感器的说明。">
+        <a href="/home-assistant/integrations/binary_sensor/"><span class="tf-title">Binary sensor</span></a>
+        <span class="tf-desc">如何在 Home Assistant 中设置二进制传感器的说明。</span>
+      </li>
+      <li class="tf-item" data-title="button button" data-desc="关于如何在 home assistant 中设置按钮（button）的说明。">
+        <a href="/home-assistant/integrations/button/"><span class="tf-title">Button</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置按钮（button）的说明。</span>
+      </li>
+      <li class="tf-item" data-title="calendar calendar" data-desc="关于如何在 home assistant 中集成日历的说明。">
+        <a href="/home-assistant/integrations/calendar/"><span class="tf-title">Calendar</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中集成日历的说明。</span>
+      </li>
+      <li class="tf-item" data-title="camera camera" data-desc="有关如何在 home assistant 中集成摄像头的说明。">
+        <a href="/home-assistant/integrations/camera/"><span class="tf-title">Camera</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中集成摄像头的说明。</span>
+      </li>
+      <li class="tf-item" data-title="climate climate" data-desc="如何在 home assistant 中设置温控设备的说明。">
+        <a href="/home-assistant/integrations/climate/"><span class="tf-title">Climate</span></a>
+        <span class="tf-desc">如何在 Home Assistant 中设置温控设备的说明。</span>
+      </li>
+      <li class="tf-item" data-title="conversation conversation" data-desc="如何与 home assistant 进行对话的说明。">
+        <a href="/home-assistant/integrations/conversation/"><span class="tf-title">Conversation</span></a>
+        <span class="tf-desc">如何与 Home Assistant 进行对话的说明。</span>
+      </li>
+      <li class="tf-item" data-title="cover cover" data-desc="关于如何将卷帘（cover）集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/cover/"><span class="tf-title">Cover</span></a>
+        <span class="tf-desc">关于如何将卷帘（cover）集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="date date" data-desc="关于如何在 home assistant 中设置日期（date）实体的说明。">
+        <a href="/home-assistant/integrations/date/"><span class="tf-title">Date</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置日期（date）实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="date/time datetime" data-desc="在 home assistant 中设置日期/时间实体的说明。">
+        <a href="/home-assistant/integrations/datetime/"><span class="tf-title">Date/Time</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置日期/时间实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="device tracker device_tracker" data-desc="在 home assistant 中设置设备追踪的说明。">
+        <a href="/home-assistant/integrations/device_tracker/"><span class="tf-title">Device tracker</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置设备追踪的说明。</span>
+      </li>
+      <li class="tf-item" data-title="event event" data-desc="关于如何在 home assistant 中使用事件（event）实体的说明。">
+        <a href="/home-assistant/integrations/event/"><span class="tf-title">Event</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中使用事件（event）实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="fan fan" data-desc="在 home assistant 中设置风扇设备的说明。">
+        <a href="/home-assistant/integrations/fan/"><span class="tf-title">Fan</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置风扇设备的说明。</span>
+      </li>
+      <li class="tf-item" data-title="geolocation geo_location" data-desc="在地图上显示您家附近的事件（如地震和森林火灾），并在自动化中使用它们。">
+        <a href="/home-assistant/integrations/geo_location/"><span class="tf-title">Geolocation</span></a>
+        <span class="tf-desc">在地图上显示您家附近的事件（如地震和森林火灾），并在自动化中使用它们。</span>
+      </li>
+      <li class="tf-item" data-title="humidifier humidifier" data-desc="在 home assistant 中设置湿度控制设备的说明。">
+        <a href="/home-assistant/integrations/humidifier/"><span class="tf-title">Humidifier</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置湿度控制设备的说明。</span>
+      </li>
+      <li class="tf-item" data-title="image image" data-desc="关于如何在 home assistant 中集成图像的说明。">
+        <a href="/home-assistant/integrations/image/"><span class="tf-title">Image</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中集成图像的说明。</span>
+      </li>
+      <li class="tf-item" data-title="image processing image_processing" data-desc="有关如何使用 home assistant 设置图像处理的说明。">
+        <a href="/home-assistant/integrations/image_processing/"><span class="tf-title">Image processing</span></a>
+        <span class="tf-desc">有关如何使用 Home Assistant 设置图像处理的说明。</span>
+      </li>
+      <li class="tf-item" data-title="infrared infrared" data-desc="如何在 home assistant 中使用红外实体的说明。">
+        <a href="/home-assistant/integrations/infrared/"><span class="tf-title">Infrared</span></a>
+        <span class="tf-desc">如何在 Home Assistant 中使用红外实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="lawn mower lawn_mower" data-desc="在 home assistant 中设置和使用割草机的说明。">
+        <a href="/home-assistant/integrations/lawn_mower/"><span class="tf-title">Lawn mower</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置和使用割草机的说明。</span>
+      </li>
+      <li class="tf-item" data-title="light light" data-desc="关于如何在 home assistant 中设置灯的说明。">
+        <a href="/home-assistant/integrations/light/"><span class="tf-title">Light</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置灯的说明。</span>
+      </li>
+      <li class="tf-item" data-title="lock lock" data-desc="关于如何在 home assistant 中设置您的锁的说明。">
+        <a href="/home-assistant/integrations/lock/"><span class="tf-title">Lock</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置您的锁的说明。</span>
+      </li>
+      <li class="tf-item" data-title="media player media_player" data-desc="在 home assistant 中控制和自动化您的电视、扬声器和其他媒体播放器。">
+        <a href="/home-assistant/integrations/media_player/"><span class="tf-title">Media player</span></a>
+        <span class="tf-desc">在 Home Assistant 中控制和自动化您的电视、扬声器和其他媒体播放器。</span>
+      </li>
+      <li class="tf-item" data-title="notifications notify" data-desc="关于如何向 home assistant 添加用户通知的说明。">
+        <a href="/home-assistant/integrations/notify/"><span class="tf-title">Notifications</span></a>
+        <span class="tf-desc">关于如何向 Home Assistant 添加用户通知的说明。</span>
+      </li>
+      <li class="tf-item" data-title="number number" data-desc="关于如何使用 home assistant 管理 number（数字）实体的说明。">
+        <a href="/home-assistant/integrations/number/"><span class="tf-title">Number</span></a>
+        <span class="tf-desc">关于如何使用 Home Assistant 管理 Number（数字）实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="radio frequency radio_frequency" data-desc="关于如何在 home assistant 中使用射频（radio frequency）实体的说明。">
+        <a href="/home-assistant/integrations/radio_frequency/"><span class="tf-title">Radio frequency</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中使用射频（radio frequency）实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="remote remote" data-desc="关于如何在 home assistant 中设置遥控器的说明。">
+        <a href="/home-assistant/integrations/remote/"><span class="tf-title">Remote</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置遥控器的说明。</span>
+      </li>
+      <li class="tf-item" data-title="scenes scene" data-desc="场景（scene）可以一步将一组实体设置为保存的状态。了解场景集成提供了什么功能、如何在 yaml 中定义场景，以及如何在自动化中使用场景。">
+        <a href="/home-assistant/integrations/scene/"><span class="tf-title">Scenes</span></a>
+        <span class="tf-desc">场景（Scene）可以一步将一组实体设置为保存的状态。了解场景集成提供了什么功能、如何在 YAML 中定义场景，以及如何在自动化中使用场景。</span>
+      </li>
+      <li class="tf-item" data-title="select select" data-desc="有关如何使用 home assistant 管理选择（select）实体的说明。">
+        <a href="/home-assistant/integrations/select/"><span class="tf-title">Select</span></a>
+        <span class="tf-desc">有关如何使用 Home Assistant 管理选择（Select）实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="sensor sensor" data-desc="关于如何在 home assistant 中设置传感器的说明。">
+        <a href="/home-assistant/integrations/sensor/"><span class="tf-title">Sensor</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置传感器的说明。</span>
+      </li>
+      <li class="tf-item" data-title="siren siren" data-desc="在 home assistant 中设置警报器（siren）设备的说明。">
+        <a href="/home-assistant/integrations/siren/"><span class="tf-title">Siren</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置警报器（siren）设备的说明。</span>
+      </li>
+      <li class="tf-item" data-title="speech-to-text (stt) stt" data-desc="有关如何在 home assistant 中设置语音转文字（stt）的说明。">
+        <a href="/home-assistant/integrations/stt/"><span class="tf-title">Speech-to-text (STT)</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中设置语音转文字（STT）的说明。</span>
+      </li>
+      <li class="tf-item" data-title="switch switch" data-desc="关于如何在 home assistant 中设置开关的说明。">
+        <a href="/home-assistant/integrations/switch/"><span class="tf-title">Switch</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置开关的说明。</span>
+      </li>
+      <li class="tf-item" data-title="tags tag" data-desc="关于如何在 home assistant 中开始使用标签（tag）的说明">
+        <a href="/home-assistant/integrations/tag/"><span class="tf-title">Tags</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中开始使用标签（tag）的说明</span>
+      </li>
+      <li class="tf-item" data-title="text text" data-desc="有关如何在 home assistant 中设置文本实体的说明。">
+        <a href="/home-assistant/integrations/text/"><span class="tf-title">Text</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中设置文本实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="text-to-speech (tts) tts" data-desc="有关如何在 home assistant 中设置文本转语音（tts）的说明。">
+        <a href="/home-assistant/integrations/tts/"><span class="tf-title">Text-to-speech (TTS)</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中设置文本转语音（TTS）的说明。</span>
+      </li>
+      <li class="tf-item" data-title="time time" data-desc="在 home assistant 中设置时间实体的说明。">
+        <a href="/home-assistant/integrations/time/"><span class="tf-title">Time</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置时间实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="timer list timer_list" data-desc="在一个计时器列表实体中管理多个倒计时计时器。">
+        <a href="/home-assistant/integrations/timer_list/"><span class="tf-title">Timer list</span></a>
+        <span class="tf-desc">在一个计时器列表实体中管理多个倒计时计时器。</span>
+      </li>
+      <li class="tf-item" data-title="to-do list todo" data-desc="在 home assistant 中使用待办列表的说明。">
+        <a href="/home-assistant/integrations/todo/"><span class="tf-title">To-do list</span></a>
+        <span class="tf-desc">在 Home Assistant 中使用待办列表的说明。</span>
+      </li>
+      <li class="tf-item" data-title="update update" data-desc="关于如何在 home assistant 中使用更新实体的说明。">
+        <a href="/home-assistant/integrations/update/"><span class="tf-title">Update</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中使用更新实体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="vacuum vacuum" data-desc="关于如何在 home assistant 中设置和使用吸尘器的说明。">
+        <a href="/home-assistant/integrations/vacuum/"><span class="tf-title">Vacuum</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置和使用吸尘器的说明。</span>
+      </li>
+      <li class="tf-item" data-title="valve valve" data-desc="将阀门集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/valve/"><span class="tf-title">Valve</span></a>
+        <span class="tf-desc">将阀门集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="wake-word detection wake_word" data-desc="在流式音频中检测唤醒词。">
+        <a href="/home-assistant/integrations/wake_word/"><span class="tf-title">Wake-word detection</span></a>
+        <span class="tf-desc">在流式音频中检测唤醒词。</span>
+      </li>
+      <li class="tf-item" data-title="water heater water_heater" data-desc="在 home assistant 中设置热水器设备的说明。">
+        <a href="/home-assistant/integrations/water_heater/"><span class="tf-title">Water heater</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置热水器设备的说明。</span>
+      </li>
+      <li class="tf-item" data-title="weather weather" data-desc="关于如何在 home assistant 中设置天气（weather）平台的说明。">
+        <a href="/home-assistant/integrations/weather/"><span class="tf-title">Weather</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置天气（Weather）平台的说明。</span>
+      </li>
+    </ul>
+  </div>
+  <div class="tf-category">
+    <h2 id="system-integrations">系统集成 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+    <ul class="tf-list">
+      <li class="tf-item" data-title="activity logbook" data-desc="有关如何为 home assistant 启用 activity 集成的说明。">
+        <a href="/home-assistant/integrations/logbook/"><span class="tf-title">Activity</span></a>
+        <span class="tf-desc">有关如何为 Home Assistant 启用 Activity 集成的说明。</span>
+      </li>
+      <li class="tf-item" data-title="amazon alexa alexa" data-desc="如何将 alexa/amazon echo 连接到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/alexa/"><span class="tf-title">Amazon Alexa</span></a>
+        <span class="tf-desc">如何将 Alexa/Amazon Echo 连接到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="analytics analytics" data-desc="共享系统分析和诊断数据">
+        <a href="/home-assistant/integrations/analytics/"><span class="tf-title">Analytics</span></a>
+        <span class="tf-desc">共享系统分析和诊断数据</span>
+      </li>
+      <li class="tf-item" data-title="application credentials application_credentials" data-desc="允许用户通过支持 oauth2 的集成关联账户">
+        <a href="/home-assistant/integrations/application_credentials/"><span class="tf-title">Application credentials</span></a>
+        <span class="tf-desc">允许用户通过支持 OAuth2 的集成关联账户</span>
+      </li>
+      <li class="tf-item" data-title="assist pipeline assist_pipeline" data-desc="assist pipeline 集成。">
+        <a href="/home-assistant/integrations/assist_pipeline/"><span class="tf-title">Assist pipeline</span></a>
+        <span class="tf-desc">Assist pipeline 集成。</span>
+      </li>
+      <li class="tf-item" data-title="auth auth" data-desc="此集成负责提供身份验证端点。">
+        <a href="/home-assistant/integrations/auth/"><span class="tf-title">Auth</span></a>
+        <span class="tf-desc">此集成负责提供身份验证端点。</span>
+      </li>
+      <li class="tf-item" data-title="battery battery" data-desc="此集成提供电池自动化触发器和条件。">
+        <a href="/home-assistant/integrations/battery/"><span class="tf-title">Battery</span></a>
+        <span class="tf-desc">此集成提供电池自动化触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="bluetooth adapters bluetooth_adapters" data-desc="蓝牙适配器提供对本地和远程蓝牙适配器的访问">
+        <a href="/home-assistant/integrations/bluetooth_adapters/"><span class="tf-title">Bluetooth Adapters</span></a>
+        <span class="tf-desc">蓝牙适配器提供对本地和远程蓝牙适配器的访问</span>
+      </li>
+      <li class="tf-item" data-title="brands brands" data-desc="为集成和硬件提供品牌图像，例如图标和徽标。">
+        <a href="/home-assistant/integrations/brands/"><span class="tf-title">Brands</span></a>
+        <span class="tf-desc">为集成和硬件提供品牌图像，例如图标和徽标。</span>
+      </li>
+      <li class="tf-item" data-title="configuration config" data-desc="关于如何为 home assistant 设置配置面板的说明。">
+        <a href="/home-assistant/integrations/config/"><span class="tf-title">Configuration</span></a>
+        <span class="tf-desc">关于如何为 Home Assistant 设置配置面板的说明。</span>
+      </li>
+      <li class="tf-item" data-title="configurator configurator" data-desc="关于如何将 configurator 集成到你的集成中的说明。">
+        <a href="/home-assistant/integrations/configurator/"><span class="tf-title">Configurator</span></a>
+        <span class="tf-desc">关于如何将 configurator 集成到你的集成中的说明。</span>
+      </li>
+      <li class="tf-item" data-title="custom panel panel_custom" data-desc="有关如何将自定义面板添加到 home assistant 前端的说明。">
+        <a href="/home-assistant/integrations/panel_custom/"><span class="tf-title">Custom panel</span></a>
+        <span class="tf-desc">有关如何将自定义面板添加到 Home Assistant 前端的说明。</span>
+      </li>
+      <li class="tf-item" data-title="dhcp discovery dhcp" data-desc="使用 dhcp 协议发现网络上的集成。">
+        <a href="/home-assistant/integrations/dhcp/"><span class="tf-title">DHCP discovery</span></a>
+        <span class="tf-desc">使用 DHCP 协议发现网络上的集成。</span>
+      </li>
+      <li class="tf-item" data-title="default config default_config" data-desc="默认配置集成会为 home assistant 设置一组默认的集成。">
+        <a href="/home-assistant/integrations/default_config/"><span class="tf-title">Default Config</span></a>
+        <span class="tf-desc">默认配置集成会为 Home Assistant 设置一组默认的集成。</span>
+      </li>
+      <li class="tf-item" data-title="device automation device_automation" data-desc="有关设备自动化插件的信息。">
+        <a href="/home-assistant/integrations/device_automation/"><span class="tf-title">Device automation</span></a>
+        <span class="tf-desc">有关设备自动化插件的信息。</span>
+      </li>
+      <li class="tf-item" data-title="diagnostics diagnostics" data-desc="诊断（diagnostics）集成允许您下载集成和设备的诊断信息，用于调试。">
+        <a href="/home-assistant/integrations/diagnostics/"><span class="tf-title">Diagnostics</span></a>
+        <span class="tf-desc">诊断（diagnostics）集成允许您下载集成和设备的诊断信息，用于调试。</span>
+      </li>
+      <li class="tf-item" data-title="door door" data-desc="此集成为门提供自动化触发器和条件。">
+        <a href="/home-assistant/integrations/door/"><span class="tf-title">Door</span></a>
+        <span class="tf-desc">此集成为门提供自动化触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="doorbell doorbell" data-desc="此集成提供门铃自动化触发器。">
+        <a href="/home-assistant/integrations/doorbell/"><span class="tf-title">Doorbell</span></a>
+        <span class="tf-desc">此集成提供门铃自动化触发器。</span>
+      </li>
+      <li class="tf-item" data-title="energy energy" data-desc="">
+        <a href="/home-assistant/integrations/energy/"><span class="tf-title">Energy</span></a>
+        <span class="tf-desc"></span>
+      </li>
+      <li class="tf-item" data-title="ffmpeg ffmpeg" data-desc="关于如何在 home assistant 中集成 ffmpeg 的说明。">
+        <a href="/home-assistant/integrations/ffmpeg/"><span class="tf-title">FFmpeg</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中集成 FFmpeg 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="file upload file_upload" data-desc="文件上传（file upload）集成支持 home assistant 中的各种前端功能">
+        <a href="/home-assistant/integrations/file_upload/"><span class="tf-title">File upload</span></a>
+        <span class="tf-desc">文件上传（File upload）集成支持 Home Assistant 中的各种前端功能</span>
+      </li>
+      <li class="tf-item" data-title="garage door garage_door" data-desc="此集成为车库门提供自动化触发器和条件。">
+        <a href="/home-assistant/integrations/garage_door/"><span class="tf-title">Garage door</span></a>
+        <span class="tf-desc">此集成为车库门提供自动化触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="gate gate" data-desc="在 home assistant 自动化中使用大门触发器和条件。">
+        <a href="/home-assistant/integrations/gate/"><span class="tf-title">Gate</span></a>
+        <span class="tf-desc">在 Home Assistant 自动化中使用大门触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="google home google_assistant" data-desc="google home 集成的设置">
+        <a href="/home-assistant/integrations/google_assistant/"><span class="tf-title">Google Home</span></a>
+        <span class="tf-desc">Google Home 集成的设置</span>
+      </li>
+      <li class="tf-item" data-title="http http" data-desc="配置为 home assistant 前端和 api 提供服务的 http 服务器。">
+        <a href="/home-assistant/integrations/http/"><span class="tf-title">HTTP</span></a>
+        <span class="tf-desc">配置为 Home Assistant 前端和 API 提供服务的 HTTP 服务器。</span>
+      </li>
+      <li class="tf-item" data-title="hardware hardware" data-desc="如何设置硬件（hardware）集成的说明">
+        <a href="/home-assistant/integrations/hardware/"><span class="tf-title">Hardware</span></a>
+        <span class="tf-desc">如何设置硬件（Hardware）集成的说明</span>
+      </li>
+      <li class="tf-item" data-title="history history" data-desc="有关如何为 home assistant 启用历史记录支持的说明。">
+        <a href="/home-assistant/integrations/history/"><span class="tf-title">History</span></a>
+        <span class="tf-desc">有关如何为 Home Assistant 启用历史记录支持的说明。</span>
+      </li>
+      <li class="tf-item" data-title="home assistant api api" data-desc="关于如何在 home assistant 中设置 restful api 的说明。">
+        <a href="/home-assistant/integrations/api/"><span class="tf-title">Home Assistant API</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置 RESTful API 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="home assistant alerts homeassistant_alerts" data-desc="home assistant alerts 会通知您 home assistant 团队发布的、影响您系统的警报。">
+        <a href="/home-assistant/integrations/homeassistant_alerts/"><span class="tf-title">Home Assistant Alerts</span></a>
+        <span class="tf-desc">Home Assistant Alerts 会通知您 Home Assistant 团队发布的、影响您系统的警报。</span>
+      </li>
+      <li class="tf-item" data-title="home assistant core integration homeassistant" data-desc="设置 home assistant 核心设置、自动化触发器和通用动作。">
+        <a href="/home-assistant/integrations/homeassistant/"><span class="tf-title">Home Assistant Core Integration</span></a>
+        <span class="tf-desc">设置 Home Assistant 核心设置、自动化触发器和通用动作。</span>
+      </li>
+      <li class="tf-item" data-title="home assistant hardware homeassistant_hardware" data-desc="home assistant hardware 提供在 home assistant yellow 和 home assistant connect zbt-1 之间共享的功能。">
+        <a href="/home-assistant/integrations/homeassistant_hardware/"><span class="tf-title">Home Assistant Hardware</span></a>
+        <span class="tf-desc">Home Assistant Hardware 提供在 Home Assistant Yellow 和 Home Assistant Connect ZBT-1 之间共享的功能。</span>
+      </li>
+      <li class="tf-item" data-title="home assistant labs labs" data-desc="在新功能成为 home assistant 标准功能之前抢先体验。">
+        <a href="/home-assistant/integrations/labs/"><span class="tf-title">Home Assistant Labs</span></a>
+        <span class="tf-desc">在新功能成为 Home Assistant 标准功能之前抢先体验。</span>
+      </li>
+      <li class="tf-item" data-title="home assistant link cloud" data-desc="启用 home assistant link 集成。">
+        <a href="/home-assistant/integrations/cloud/"><span class="tf-title">Home Assistant Link</span></a>
+        <span class="tf-desc">启用 Home Assistant Link 集成。</span>
+      </li>
+      <li class="tf-item" data-title="home assistant onboarding onboarding" data-desc="此集成负责提供入门引导（onboarding）端点。">
+        <a href="/home-assistant/integrations/onboarding/"><span class="tf-title">Home Assistant Onboarding</span></a>
+        <span class="tf-desc">此集成负责提供入门引导（onboarding）端点。</span>
+      </li>
+      <li class="tf-item" data-title="home assistant websocket api websocket_api" data-desc="关于如何在 home assistant 中设置 websocket api 的说明。">
+        <a href="/home-assistant/integrations/websocket_api/"><span class="tf-title">Home Assistant WebSocket API</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置 WebSocket API 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="home assistant frontend frontend" data-desc="为 home assistant 提供官方前端。">
+        <a href="/home-assistant/integrations/frontend/"><span class="tf-title">Home Assistant frontend</span></a>
+        <span class="tf-desc">为 Home Assistant 提供官方前端。</span>
+      </li>
+      <li class="tf-item" data-title="humidity humidity" data-desc="此集成为您提供湿度自动化触发器和条件。">
+        <a href="/home-assistant/integrations/humidity/"><span class="tf-title">Humidity</span></a>
+        <span class="tf-desc">此集成为您提供湿度自动化触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="illuminance illuminance" data-desc="此集成提供照度自动化触发器和条件。">
+        <a href="/home-assistant/integrations/illuminance/"><span class="tf-title">Illuminance</span></a>
+        <span class="tf-desc">此集成提供照度自动化触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="image upload image_upload" data-desc="图像上传集成用于在 home assistant 中处理图像资源。">
+        <a href="/home-assistant/integrations/image_upload/"><span class="tf-title">Image upload</span></a>
+        <span class="tf-desc">图像上传集成用于在 Home Assistant 中处理图像资源。</span>
+      </li>
+      <li class="tf-item" data-title="intelligent storage acceleration isal" data-desc="智能存储加速">
+        <a href="/home-assistant/integrations/isal/"><span class="tf-title">Intelligent Storage Acceleration</span></a>
+        <span class="tf-desc">智能存储加速</span>
+      </li>
+      <li class="tf-item" data-title="llm llm" data-desc="提供对话代理和 ai 应用用来读取信息、控制实体以及管理 home assistant 的 ai 工具。">
+        <a href="/home-assistant/integrations/llm/"><span class="tf-title">LLM</span></a>
+        <span class="tf-desc">提供对话代理和 AI 应用用来读取信息、控制实体以及管理 Home Assistant 的 AI 工具。</span>
+      </li>
+      <li class="tf-item" data-title="logger logger" data-desc="关于如何在 home assistant 中启用 logger 集成的说明。">
+        <a href="/home-assistant/integrations/logger/"><span class="tf-title">Logger</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中启用 logger 集成的说明。</span>
+      </li>
+      <li class="tf-item" data-title="map tiles map_tiles" data-desc="为 home assistant 地图提供底图服务。">
+        <a href="/home-assistant/integrations/map_tiles/"><span class="tf-title">Map tiles</span></a>
+        <span class="tf-desc">为 Home Assistant 地图提供底图服务。</span>
+      </li>
+      <li class="tf-item" data-title="marketplace marketplace" data-desc="查找并安装社区创建的集成、仪表盘卡片、主题和模板。">
+        <a href="/home-assistant/integrations/marketplace/"><span class="tf-title">Marketplace</span></a>
+        <span class="tf-desc">查找并安装社区创建的集成、仪表盘卡片、主题和模板。</span>
+      </li>
+      <li class="tf-item" data-title="media source media_source" data-desc="有关如何使用 home assistant 访问媒体的说明。">
+        <a href="/home-assistant/integrations/media_source/"><span class="tf-title">Media source</span></a>
+        <span class="tf-desc">有关如何使用 Home Assistant 访问媒体的说明。</span>
+      </li>
+      <li class="tf-item" data-title="moisture moisture" data-desc="此集成提供与湿度（moisture）相关的自动化触发器和条件。">
+        <a href="/home-assistant/integrations/moisture/"><span class="tf-title">Moisture</span></a>
+        <span class="tf-desc">此集成提供与湿度（moisture）相关的自动化触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="motion motion" data-desc="此集成提供运动自动化触发器。">
+        <a href="/home-assistant/integrations/motion/"><span class="tf-title">Motion</span></a>
+        <span class="tf-desc">此集成提供运动自动化触发器。</span>
+      </li>
+      <li class="tf-item" data-title="my home assistant my" data-desc="支持my.home-assistant.io重定向服务。">
+        <a href="/home-assistant/integrations/my/"><span class="tf-title">My Home Assistant</span></a>
+        <span class="tf-desc">支持my.home-assistant.io重定向服务。</span>
+      </li>
+      <li class="tf-item" data-title="network configuration network" data-desc="home assistant 的网络配置">
+        <a href="/home-assistant/integrations/network/"><span class="tf-title">Network Configuration</span></a>
+        <span class="tf-desc">Home Assistant 的网络配置</span>
+      </li>
+      <li class="tf-item" data-title="occupancy occupancy" data-desc="此集成为具有占用（occupancy）设备类别的二进制传感器提供自动化触发器和条件。">
+        <a href="/home-assistant/integrations/occupancy/"><span class="tf-title">Occupancy</span></a>
+        <span class="tf-desc">此集成为具有占用（occupancy）设备类别的二进制传感器提供自动化触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="persistent notification persistent_notification" data-desc="有关如何将持久通知集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/persistent_notification/"><span class="tf-title">Persistent Notification</span></a>
+        <span class="tf-desc">有关如何将持久通知集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="person person" data-desc="在 home assistant 中设置人员追踪的说明。">
+        <a href="/home-assistant/integrations/person/"><span class="tf-title">Person</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置人员追踪的说明。</span>
+      </li>
+      <li class="tf-item" data-title="power power" data-desc="该集成提供功率自动化触发器和条件。">
+        <a href="/home-assistant/integrations/power/"><span class="tf-title">Power</span></a>
+        <span class="tf-desc">该集成提供功率自动化触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="recorder recorder" data-desc="配置 home assistant 数据记录器（recorder）的说明。">
+        <a href="/home-assistant/integrations/recorder/"><span class="tf-title">Recorder</span></a>
+        <span class="tf-desc">配置 Home Assistant 数据记录器（recorder）的说明。</span>
+      </li>
+      <li class="tf-item" data-title="recovery mode recovery_mode" data-desc="当配置无法加载时，home assistant 如何以恢复模式启动。">
+        <a href="/home-assistant/integrations/recovery_mode/"><span class="tf-title">Recovery mode</span></a>
+        <span class="tf-desc">当配置无法加载时，Home Assistant 如何以恢复模式启动。</span>
+      </li>
+      <li class="tf-item" data-title="repairs repairs" data-desc="home assistant repairs（修复）会告知您在 home assistant 安装中发现的问题。">
+        <a href="/home-assistant/integrations/repairs/"><span class="tf-title">Repairs</span></a>
+        <span class="tf-desc">Home Assistant Repairs（修复）会告知您在 Home Assistant 安装中发现的问题。</span>
+      </li>
+      <li class="tf-item" data-title="scripts script" data-desc="在 home assistant 中创建脚本，通过字段请求输入，选择模式，并从仪表盘、assist 和自动化中启动脚本。">
+        <a href="/home-assistant/integrations/script/"><span class="tf-title">Scripts</span></a>
+        <span class="tf-desc">在 Home Assistant 中创建脚本，通过字段请求输入，选择模式，并从仪表盘、Assist 和自动化中启动脚本。</span>
+      </li>
+      <li class="tf-item" data-title="search search" data-desc="home assistant 的内部搜索模块。">
+        <a href="/home-assistant/integrations/search/"><span class="tf-title">Search</span></a>
+        <span class="tf-desc">Home Assistant 的内部搜索模块。</span>
+      </li>
+      <li class="tf-item" data-title="simple service discovery protocol (ssdp) ssdp" data-desc="使用 ssdp 协议发现网络上的集成。">
+        <a href="/home-assistant/integrations/ssdp/"><span class="tf-title">Simple Service Discovery Protocol (SSDP)</span></a>
+        <span class="tf-desc">使用 SSDP 协议发现网络上的集成。</span>
+      </li>
+      <li class="tf-item" data-title="stream stream" data-desc="关于如何在 home assistant 中集成实时直播流的说明。">
+        <a href="/home-assistant/integrations/stream/"><span class="tf-title">Stream</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中集成实时直播流的说明。</span>
+      </li>
+      <li class="tf-item" data-title="system health system_health" data-desc="system health 集成将报告系统信息，并允许您运行系统诊断。">
+        <a href="/home-assistant/integrations/system_health/"><span class="tf-title">System Health</span></a>
+        <span class="tf-desc">System Health 集成将报告系统信息，并允许您运行系统诊断。</span>
+      </li>
+      <li class="tf-item" data-title="system log system_log" data-desc="home assistant 运行时错误和警告的摘要。">
+        <a href="/home-assistant/integrations/system_log/"><span class="tf-title">System Log</span></a>
+        <span class="tf-desc">Home Assistant 运行时错误和警告的摘要。</span>
+      </li>
+      <li class="tf-item" data-title="temperature temperature" data-desc="该集成提供温度自动化触发器和条件。">
+        <a href="/home-assistant/integrations/temperature/"><span class="tf-title">Temperature</span></a>
+        <span class="tf-desc">该集成提供温度自动化触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="usb discovery usb" data-desc="在主机上发现 usb 设备。">
+        <a href="/home-assistant/integrations/usb/"><span class="tf-title">USB Discovery</span></a>
+        <span class="tf-desc">在主机上发现 USB 设备。</span>
+      </li>
+      <li class="tf-item" data-title="unifi discovery unifi_discovery" data-desc="使用 unifi discovery 协议发现网络中的 unifi 设备。">
+        <a href="/home-assistant/integrations/unifi_discovery/"><span class="tf-title">UniFi Discovery</span></a>
+        <span class="tf-desc">使用 UniFi Discovery 协议发现网络中的 UniFi 设备。</span>
+      </li>
+      <li class="tf-item" data-title="usage prediction usage_prediction" data-desc="关于如何为 home assistant 配置 usage prediction 集成的说明。">
+        <a href="/home-assistant/integrations/usage_prediction/"><span class="tf-title">Usage Prediction</span></a>
+        <span class="tf-desc">关于如何为 Home Assistant 配置 usage prediction 集成的说明。</span>
+      </li>
+      <li class="tf-item" data-title="vibration vibration" data-desc="此集成为振动自动化提供触发器和条件。">
+        <a href="/home-assistant/integrations/vibration/"><span class="tf-title">Vibration</span></a>
+        <span class="tf-desc">此集成为振动自动化提供触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="webrtc web_rtc" data-desc="如何为 home assistant 配置 webrtc 集成的说明。">
+        <a href="/home-assistant/integrations/web_rtc/"><span class="tf-title">WebRTC</span></a>
+        <span class="tf-desc">如何为 Home Assistant 配置 WebRTC 集成的说明。</span>
+      </li>
+      <li class="tf-item" data-title="window window" data-desc="在 home assistant 自动化中使用窗户触发器和条件。">
+        <a href="/home-assistant/integrations/window/"><span class="tf-title">Window</span></a>
+        <span class="tf-desc">在 Home Assistant 自动化中使用窗户触发器和条件。</span>
+      </li>
+      <li class="tf-item" data-title="zero-configuration networking (zeroconf) zeroconf" data-desc="通过 zeroconf 协议暴露 home assistant。">
+        <a href="/home-assistant/integrations/zeroconf/"><span class="tf-title">Zero-configuration networking (zeroconf)</span></a>
+        <span class="tf-desc">通过 Zeroconf 协议暴露 Home Assistant。</span>
+      </li>
+      <li class="tf-item" data-title="zone zone" data-desc="关于如何在 home assistant 中设置地理位置区域的说明。">
+        <a href="/home-assistant/integrations/zone/"><span class="tf-title">Zone</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中设置地理位置区域的说明。</span>
+      </li>
+      <li class="tf-item" data-title="go2rtc go2rtc" data-desc="在 home assistant 中设置 go2rtc 的说明。">
+        <a href="/home-assistant/integrations/go2rtc/"><span class="tf-title">go2rtc</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置 go2rtc 的说明。</span>
+      </li>
+    </ul>
+  </div>
+  <div class="tf-category">
+    <h2 id="additional-integration-pages">附加集成页面 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+    <ul class="tf-list">
+      <li class="tf-item" data-title="amazon alexa 快讯简报 alexa" data-desc="有关如何使用 home assistant 创建快讯简报技能的说明。">
+        <a href="/home-assistant/integrations/alexa.flash_briefings/"><span class="tf-title">Amazon Alexa 快讯简报</span></a>
+        <span class="tf-desc">有关如何使用 Home Assistant 创建快讯简报技能的说明。</span>
+      </li>
+      <li class="tf-item" data-title="amazon alexa 智能家居技能 alexa" data-desc="有关如何构建智能家居技能以将 amazon alexa 与 home assistant 连接的说明。">
+        <a href="/home-assistant/integrations/alexa.smart_home/"><span class="tf-title">Amazon Alexa 智能家居技能</span></a>
+        <span class="tf-desc">有关如何构建智能家居技能以将 Amazon Alexa 与 Home Assistant 连接的说明。</span>
+      </li>
+      <li class="tf-item" data-title="amazon alexa 自定义技能 alexa" data-desc="关于如何构建您的 alexa/amazon echo 自定义命令以连接 home assistant 的说明。">
+        <a href="/home-assistant/integrations/alexa.intent/"><span class="tf-title">Amazon Alexa 自定义技能</span></a>
+        <span class="tf-desc">关于如何构建您的 Alexa/Amazon Echo 自定义命令以连接 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="ffmpeg 摄像头 ffmpeg" data-desc="如何在 home assistant 中通过 ffmpeg 将视频源集成为摄像头的说明。">
+        <a href="/home-assistant/integrations/camera.ffmpeg/"><span class="tf-title">FFmpeg 摄像头</span></a>
+        <span class="tf-desc">如何在 Home Assistant 中通过 FFmpeg 将视频源集成为摄像头的说明。</span>
+      </li>
+      <li class="tf-item" data-title="ifttt 报警控制面板 ifttt" data-desc="如何将 ifttt 控制的安全系统集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/alarm_control_panel.ifttt/"><span class="tf-title">IFTTT 报警控制面板</span></a>
+        <span class="tf-desc">如何将 IFTTT 控制的安全系统集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 事件 mqtt" data-desc="如何将 mqtt 事件集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/event.mqtt/"><span class="tf-title">MQTT 事件</span></a>
+        <span class="tf-desc">如何将 MQTT 事件集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 二进制传感器 mqtt" data-desc="有关如何在 home assistant 中集成 mqtt 二进制传感器的说明。">
+        <a href="/home-assistant/integrations/binary_sensor.mqtt/"><span class="tf-title">MQTT 二进制传感器</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中集成 MQTT 二进制传感器的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 传感器 mqtt" data-desc="有关如何在 home assistant 中集成 mqtt 传感器的说明。">
+        <a href="/home-assistant/integrations/sensor.mqtt/"><span class="tf-title">MQTT 传感器</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中集成 MQTT 传感器的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 割草机 mqtt" data-desc="如何将 mqtt 割草机集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/lawn_mower.mqtt/"><span class="tf-title">MQTT 割草机</span></a>
+        <span class="tf-desc">如何将 MQTT 割草机集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 加湿器 mqtt" data-desc="如何将 mqtt 加湿器集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/humidifier.mqtt/"><span class="tf-title">MQTT 加湿器</span></a>
+        <span class="tf-desc">如何将 MQTT 加湿器集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 吸尘器 mqtt" data-desc="如何在 home assistant 中集成支持 mqtt 的吸尘器。">
+        <a href="/home-assistant/integrations/vacuum.mqtt/"><span class="tf-title">MQTT 吸尘器</span></a>
+        <span class="tf-desc">如何在 Home Assistant 中集成支持 MQTT 的吸尘器。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 图像 mqtt" data-desc="有关如何在 home assistant 中将 mqtt 图像消息用作图像的说明。">
+        <a href="/home-assistant/integrations/image.mqtt/"><span class="tf-title">MQTT 图像</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中将 MQTT 图像消息用作图像的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 场景 mqtt" data-desc="如何将 mqtt 场景集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/scene.mqtt/"><span class="tf-title">MQTT 场景</span></a>
+        <span class="tf-desc">如何将 MQTT 场景集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 开关 mqtt" data-desc="有关如何将 mqtt 开关集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/switch.mqtt/"><span class="tf-title">MQTT 开关</span></a>
+        <span class="tf-desc">有关如何将 MQTT 开关集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 按钮 mqtt" data-desc="如何将 mqtt 按钮集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/button.mqtt/"><span class="tf-title">MQTT 按钮</span></a>
+        <span class="tf-desc">如何将 MQTT 按钮集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 摄像头 mqtt" data-desc="在 home assistant 中使用 mqtt 图像消息作为摄像头的说明。">
+        <a href="/home-assistant/integrations/camera.mqtt/"><span class="tf-title">MQTT 摄像头</span></a>
+        <span class="tf-desc">在 Home Assistant 中使用 MQTT 图像消息作为摄像头的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 数字（number） mqtt" data-desc="在 home assistant 中通过 mqtt 与暴露数字（number）的设备进行交互的说明。">
+        <a href="/home-assistant/integrations/number.mqtt/"><span class="tf-title">MQTT 数字（Number）</span></a>
+        <span class="tf-desc">在 Home Assistant 中通过 MQTT 与暴露数字（Number）的设备进行交互的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 文本 mqtt" data-desc="在 home assistant 中通过 mqtt 与提供文本能力的设备进行交互的说明。">
+        <a href="/home-assistant/integrations/text.mqtt/"><span class="tf-title">MQTT 文本</span></a>
+        <span class="tf-desc">在 Home Assistant 中通过 MQTT 与提供文本能力的设备进行交互的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 日期 mqtt" data-desc="有关如何在 home assistant 中通过 mqtt 与暴露日期控制能力的设备进行交互的说明。">
+        <a href="/home-assistant/integrations/date.mqtt/"><span class="tf-title">MQTT 日期</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中通过 MQTT 与暴露日期控制能力的设备进行交互的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 日期/时间 mqtt" data-desc="有关如何在 home assistant 中通过 mqtt 与提供日期/时间控制功能的设备进行交互的说明。">
+        <a href="/home-assistant/integrations/datetime.mqtt/"><span class="tf-title">MQTT 日期/时间</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中通过 MQTT 与提供日期/时间控制功能的设备进行交互的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 时间 mqtt" data-desc="有关如何在 home assistant 中通过 mqtt 与暴露时间控制功能的设备进行交互的说明。">
+        <a href="/home-assistant/integrations/time.mqtt/"><span class="tf-title">MQTT 时间</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中通过 MQTT 与暴露时间控制功能的设备进行交互的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 更新 mqtt" data-desc="有关如何在 home assistant 中通过 mqtt 与提供更新（update）实体的设备进行交互的说明。">
+        <a href="/home-assistant/integrations/update.mqtt/"><span class="tf-title">MQTT 更新</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中通过 MQTT 与提供更新（Update）实体的设备进行交互的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 标签扫描器 mqtt" data-desc="有关如何在 home assistant 中集成 mqtt 扫描器的说明。">
+        <a href="/home-assistant/integrations/tag.mqtt/"><span class="tf-title">MQTT 标签扫描器</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中集成 MQTT 扫描器的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 气候（hvac） mqtt" data-desc="如何将 mqtt 气候集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/climate.mqtt/"><span class="tf-title">MQTT 气候（HVAC）</span></a>
+        <span class="tf-desc">如何将 MQTT 气候集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 灯 mqtt" data-desc="在 home assistant 中使用默认 schema 设置 mqtt 灯的说明。">
+        <a href="/home-assistant/integrations/light.mqtt/"><span class="tf-title">MQTT 灯</span></a>
+        <span class="tf-desc">在 Home Assistant 中使用默认 schema 设置 MQTT 灯的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 热水器 mqtt" data-desc="如何将 mqtt 热水器集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/water_heater.mqtt/"><span class="tf-title">MQTT 热水器</span></a>
+        <span class="tf-desc">如何将 MQTT 热水器集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 窗帘 mqtt" data-desc="如何将 mqtt 窗帘集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/cover.mqtt/"><span class="tf-title">MQTT 窗帘</span></a>
+        <span class="tf-desc">如何将 MQTT 窗帘集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 红外 mqtt" data-desc="有关如何在 home assistant 中通过 mqtt 与暴露红外功能的设备进行交互的说明。">
+        <a href="/home-assistant/integrations/infrared.mqtt/"><span class="tf-title">MQTT 红外</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中通过 MQTT 与暴露红外功能的设备进行交互的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 警笛 mqtt" data-desc="将 mqtt 警笛集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/siren.mqtt/"><span class="tf-title">MQTT 警笛</span></a>
+        <span class="tf-desc">将 MQTT 警笛集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 设备触发器 mqtt" data-desc="关于如何在 home assistant 中集成 mqtt 设备触发器的说明。">
+        <a href="/home-assistant/integrations/device_trigger.mqtt/"><span class="tf-title">MQTT 设备触发器</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中集成 MQTT 设备触发器的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 设备跟踪器 mqtt" data-desc="有关如何在 home assistant 中使用 mqtt 跟踪设备的说明。">
+        <a href="/home-assistant/integrations/device_tracker.mqtt/"><span class="tf-title">MQTT 设备跟踪器</span></a>
+        <span class="tf-desc">有关如何在 Home Assistant 中使用 MQTT 跟踪设备的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 选择 mqtt" data-desc="在 home assistant 中通过 mqtt 与提供选择（select）功能的设备交互的说明。">
+        <a href="/home-assistant/integrations/select.mqtt/"><span class="tf-title">MQTT 选择</span></a>
+        <span class="tf-desc">在 Home Assistant 中通过 MQTT 与提供选择（Select）功能的设备交互的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 通知 mqtt" data-desc="有关如何将 mqtt 通知实体集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/notify.mqtt/"><span class="tf-title">MQTT 通知</span></a>
+        <span class="tf-desc">有关如何将 MQTT 通知实体集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 锁 mqtt" data-desc="如何将 mqtt 锁集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/lock.mqtt/"><span class="tf-title">MQTT 锁</span></a>
+        <span class="tf-desc">如何将 MQTT 锁集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 阀门 mqtt" data-desc="将 mqtt 阀门集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/valve.mqtt/"><span class="tf-title">MQTT 阀门</span></a>
+        <span class="tf-desc">将 MQTT 阀门集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 防盗报警控制面板 mqtt" data-desc="介绍如何将支持 mqtt 的报警面板集成到 home assistant 中。">
+        <a href="/home-assistant/integrations/alarm_control_panel.mqtt/"><span class="tf-title">MQTT 防盗报警控制面板</span></a>
+        <span class="tf-desc">介绍如何将支持 MQTT 的报警面板集成到 Home Assistant 中。</span>
+      </li>
+      <li class="tf-item" data-title="mqtt 风扇 mqtt" data-desc="如何将 mqtt 风扇集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/fan.mqtt/"><span class="tf-title">MQTT 风扇</span></a>
+        <span class="tf-desc">如何将 MQTT 风扇集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="restful 二元传感器 rest" data-desc="如何将 rest 二元传感器集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/binary_sensor.rest/"><span class="tf-title">RESTful 二元传感器</span></a>
+        <span class="tf-desc">如何将 REST 二元传感器集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="restful 传感器 rest" data-desc="如何将 rest 传感器集成到 home assistant 中的说明。">
+        <a href="/home-assistant/integrations/sensor.rest/"><span class="tf-title">RESTful 传感器</span></a>
+        <span class="tf-desc">如何将 REST 传感器集成到 Home Assistant 中的说明。</span>
+      </li>
+      <li class="tf-item" data-title="restful 开关 rest" data-desc="如何将 rest 开关集成到 home assistant 的说明。">
+        <a href="/home-assistant/integrations/switch.rest/"><span class="tf-title">RESTful 开关</span></a>
+        <span class="tf-desc">如何将 REST 开关集成到 Home Assistant 的说明。</span>
+      </li>
+      <li class="tf-item" data-title="restful 通知 rest" data-desc="有关如何向 home assistant 添加 restful 通知的说明。">
+        <a href="/home-assistant/integrations/notify.rest/"><span class="tf-title">RESTful 通知</span></a>
+        <span class="tf-desc">有关如何向 Home Assistant 添加 RESTful 通知的说明。</span>
+      </li>
+      <li class="tf-item" data-title="ios 传感器 ios" data-desc="如何在 home assistant 中使用 ios 传感器的说明。">
+        <a href="/home-assistant/integrations/sensor.ios/"><span class="tf-title">iOS 传感器</span></a>
+        <span class="tf-desc">如何在 Home Assistant 中使用 iOS 传感器的说明。</span>
+      </li>
+      <li class="tf-item" data-title="使用 tts 发送通知 notify" data-desc="关于如何在 home assistant 中使用 tts 动作和 media_player 设置 notify 集成的说明。">
+        <a href="/home-assistant/integrations/notify.tts/"><span class="tf-title">使用 TTS 发送通知</span></a>
+        <span class="tf-desc">关于如何在 Home Assistant 中使用 TTS 动作和 media_player 设置 Notify 集成的说明。</span>
+      </li>
+      <li class="tf-item" data-title="小米传感器 xiaomi_aqara" data-desc="在 home assistant 中设置小米传感器的说明。">
+        <a href="/home-assistant/integrations/sensor.xiaomi_aqara/"><span class="tf-title">小米传感器</span></a>
+        <span class="tf-desc">在 Home Assistant 中设置小米传感器的说明。</span>
+      </li>
+    </ul>
+  </div>
+  <div class="tf-no-results" style="display:none">
+    <div class="alert alert-note"><p class="alert-content">没有与您的搜索匹配的集成。</p></div>
+  </div>
+</div>
+<script>
+(function () {
+  var searchEl = document.getElementById('search');
+  var categories = document.querySelectorAll('.tf-category');
+  var noResults = document.querySelector('.tf-no-results');
+
+  function applyFilter() {
+    var search = searchEl.value.toLowerCase().trim();
+    var visibleCount = 0;
+
+    categories.forEach(function (cat) {
+      var catVisible = false;
+
+      cat.querySelectorAll('.tf-item').forEach(function (row) {
+        var title = row.getAttribute('data-title');
+        var desc = row.getAttribute('data-desc');
+
+        if (!search || title.indexOf(search) !== -1 || desc.indexOf(search) !== -1) {
+          row.classList.remove('hidden');
+          catVisible = true;
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      cat.classList.toggle('hidden', !catVisible);
+    });
+
+    noResults.style.display = visibleCount === 0 ? '' : 'none';
+  }
+
+  var debounceTimer;
+  searchEl.addEventListener('input', function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(applyFilter, 200);
+  });
+})();
+</script>
+
+
+  
+
+<div class="text related-topics">
+  <h2>相关主题<a class="title-link" href="#related-topics" name="related-topics"></a>
+</h2>
+  <ul>
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/docs/configuration/entity-and-system-integrations/" class="topic">
+        Entity and system integrations
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/integrations/" class="topic">
+        Integrations
+      </a>
+    </li>
+    </ul>
+</div>
+
+
+
+  
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+  <ul>
+    <li><a  href='/home-assistant/docs/apps-and-integrations/'>Apps and integrations </a></li>
+    <li>
+      <a  href='/home-assistant/docs/configuration/entity-and-system-integrations/'>Entity and system integrations </a>
+      <ul class="sidebar-all-list">
+        <li><a class='active' href='/home-assistant/docs/configuration/all-entity-and-system-integrations/'>All entity and system integrations </a></li>
+      </ul>
+    </li>
+    <li><a  href='/home-assistant/docs/configuration/entities_domains/'>Entities and domains </a></li>
+    <li><a  href='/home-assistant/docs/configuration/events/'>Events </a></li>
+    <li><a  href='/home-assistant/docs/configuration/long-term-statistics/'>Long-term statistics </a></li>
+    <li><a  href='/home-assistant/docs/configuration/state_object/'>State and state object </a></li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+  <ul>
+    <li><a  href='/home-assistant/docs/configuration/overview/'>概述 </a></li>
+    <li><a  href='/home-assistant/docs/configuration/basic/'>家庭信息 </a></li>
+    <li><a  href='/home-assistant/docs/configuration/network/'>网络 </a></li>
+    <li><a  href='/home-assistant/docs/configuration/user-configuration/'>人员和用户配置 </a></li>
+    <li><a  href='/home-assistant/docs/configuration/customizing-entities/'>自定义实体 </a></li>
+    <li><a  href='/home-assistant/docs/configuration/helpers/'>辅助元素 </a></li>
+    <li>
+      远程访问与安全
+      <ul>
+        <li><a  href='/home-assistant/docs/configuration/remote/'>远程访问 Home Assistant </a></li>
+        <li><a  href='/home-assistant/docs/configuration/securing/'>保护您的 Home Assistant </a></li>
+      </ul>
+    </li>
+    <li>
+      YAML 配置
+      <ul>
+        <li><a  href='/home-assistant/docs/configuration/'>configuration.yaml 文件 </a></li>
+        <li><a  href='/home-assistant/docs/configuration/yaml/'>YAML 语法 </a></li>
+        <li><a  href='/home-assistant/docs/configuration/secrets/'>在 YAML 中存储密钥 </a></li>
+        <li><a  href='/home-assistant/docs/configuration/splitting_configuration/'>拆分配置 </a></li>
+        <li><a  href='/home-assistant/docs/configuration/packages/'>软件包 </a></li>
+        <li><a  href='/home-assistant/docs/configuration/platform_options/'>实体组件平台选项 </a></li>
+      </ul>
+    </li>
+    <li><a  href='/home-assistant/docs/configuration/troubleshooting/'>配置故障排除 </a></li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#entity-integrations">实体集成</a></li>
+<li class="toc-entry toc-h2"><a href="#system-integrations">系统集成</a></li>
+<li class="toc-entry toc-h2"><a href="#additional-integration-pages">附加集成页面</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

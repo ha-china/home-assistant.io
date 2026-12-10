@@ -1,0 +1,46 @@
+blueprint:
+  name: "Casper Glow 睡前例程"
+  description: "在设定的时间打开 Casper Glow，并按配置的调光时长为入睡调暗灯光。"
+  domain: automation
+  input:
+    bedtime:
+      name: 就寝时间
+      selector:
+        time:
+    glow_device:
+      name: Casper Glow
+      selector:
+        device:
+          filter:
+            - integration: casper_glow
+    dimming_minutes:
+      name: 调光时长
+      default: "30"
+      selector:
+        select:
+          options:
+            - "15"
+            - "30"
+            - "45"
+            - "60"
+            - "90"
+variables:
+  glow_device: !input glow_device
+triggers:
+  - trigger: time
+    at: !input bedtime
+actions:
+  - action: select.select_option
+    target:
+      entity_id: >
+        {{ device_entities(glow_device)
+           | select('match', 'select\\..*')
+           | first }}
+    data:
+      option: !input dimming_minutes
+  - action: light.turn_on
+    target:
+      entity_id: >
+        {{ device_entities(glow_device)
+           | select('match', 'light\\..*')
+           | first }}

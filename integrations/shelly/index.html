@@ -1,0 +1,1903 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Shelly - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="集成 Shelly 设备">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/integrations/shelly/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="Shelly">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/integrations/shelly/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="集成 Shelly 设备">
+<meta property="og:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fshelly%2F">
+
+
+
+<meta property="og:image:installs" content="25.6%">
+
+
+<meta property="og:image:codeowners" content="@bieniu, @thecode, @chemelli74, @bdraco">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="Shelly">
+<meta name="twitter:description" content="集成 Shelly 设备">
+<meta name="twitter:image" content="https://assets.openhomefoundation.org/opengraph?url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fshelly%2F">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class=" integration-page  ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a class="active" href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%80%89%E9%A1%B9">选项</a></li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E8%AE%BE%E5%A4%87%E4%B8%96%E4%BB%A3">Shelly 设备世代</a></li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E5%A2%9E%E5%BC%BA%E5%AE%89%E5%85%A8%E6%80%A7enhanced-security">Shelly 增强安全性（Enhanced Security）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0">数据更新</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#shelly-%E8%AE%BE%E5%A4%87%E9%85%8D%E7%BD%AE%E7%AC%AC-1-%E4%BB%A3">Shelly 设备配置（第 1 代）</a></li>
+<li class="toc-entry toc-h3"><a href="#shelly-%E8%AE%BE%E5%A4%87%E9%85%8D%E7%BD%AE%E7%AC%AC-2-%E4%BB%A3%E5%8F%8A%E4%BB%A5%E5%90%8E">Shelly 设备配置（第 2 代及以后）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E%E8%AE%BE%E5%A4%87%E8%BD%AE%E8%AF%A2%E6%95%B0%E6%8D%AE%E7%9A%84-shelly-%E5%AE%9E%E4%BD%93%E7%AC%AC-1-%E4%BB%A3">从设备轮询数据的 Shelly 实体（第 1 代）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E%E8%AE%BE%E5%A4%87%E8%BD%AE%E8%AF%A2%E6%95%B0%E6%8D%AE%E7%9A%84-shelly-%E5%AE%9E%E4%BD%93%E7%AC%AC-2-%E4%BB%A3%E5%8F%8A%E4%BB%A5%E5%90%8E">从设备轮询数据的 Shelly 实体（第 2 代及以后）</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%93%9D%E7%89%99%E6%94%AF%E6%8C%81">蓝牙支持</a></li>
+<li class="toc-entry toc-h2"><a href="#range-extender-%E6%94%AF%E6%8C%81">Range Extender 支持</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AE%9E%E4%BD%93%E5%91%BD%E5%90%8D%E7%AC%AC-1-%E4%BB%A3">实体命名（第 1 代）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AE%9E%E4%BD%93%E5%91%BD%E5%90%8D%E7%AC%AC-2-%E4%BB%A3%E5%8F%8A%E4%BB%A5%E5%90%8E">实体命名（第 2 代及以后）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8D%B7%E5%B8%98%E5%AE%9E%E4%BD%93">卷帘实体</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%A3%8E%E6%89%87%E5%AE%9E%E4%BD%93">风扇实体</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8">二进制输入传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%AC%AC%E4%B8%80%E4%BB%A3">二进制输入传感器（第一代）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%AC%AC%E4%BA%8C%E4%BB%A3%E5%8F%8A%E6%9B%B4%E6%96%B0">二进制输入传感器（第二代及更新）</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%BE%93%E5%85%A5%E9%94%81%E5%AE%9A">输入锁定</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%BC%80%E5%85%B3%E4%BD%BF%E7%94%A8%E8%AE%A1%E6%95%B0%E5%99%A8">开关使用计数器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8F%92%E5%BA%A7%E5%92%8C%E6%8F%92%E6%8E%92%E7%9A%84-led-%E6%A8%A1%E5%BC%8F">插座和插排的 LED 模式</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%92%AD%E6%94%BE%E5%99%A8%E5%AE%9E%E4%BD%93">媒体播放器实体</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8-media_playerplay_media-%E5%8A%A8%E4%BD%9C%E6%92%AD%E6%94%BE%E5%AA%92%E4%BD%93">使用 media_player.play_media 动作播放媒体</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#wall-display-%E4%BA%AE%E5%BA%A6">Wall Display 亮度</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6%E5%AE%9E%E4%BD%93">事件实体</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8B%E4%BB%B6%E5%AE%9E%E4%BD%93%E7%AC%AC%E4%B8%80%E4%BB%A3">事件实体（第一代）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8B%E4%BB%B6%E5%AE%9E%E4%BD%93%E7%AC%AC%E4%BA%8C%E4%BB%A3%E5%8F%8A%E6%9B%B4%E6%96%B0">事件实体（第二代及更新）</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6">事件</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%9B%91%E5%90%AC%E4%BA%8B%E4%BB%B6">监听事件</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96">自动化</a></li>
+<li class="toc-entry toc-h3"><a href="#click_type-%E7%9A%84%E5%8F%AF%E8%83%BD%E5%80%BC">click_type 的可能值</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E5%99%A8%E7%B1%BB%E5%9E%8B%E7%AC%AC%E4%B8%80%E4%BB%A3">电器类型（第一代）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%A8%E7%94%B5%E7%B1%BB%E5%9E%8B%E7%AC%AC%E4%BA%8C%E4%BB%A3%E5%8F%8A%E6%9B%B4%E6%96%B0">用电类型（第二代及更新）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%81%AF%E5%85%89%E8%BF%87%E6%B8%A1">灯光过渡</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E5%A4%87%E5%8A%A8%E4%BD%9C">设备动作</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#ota-%E5%9B%BA%E4%BB%B6%E6%9B%B4%E6%96%B0">OTA 固件更新</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%87%8D%E5%90%AF">重启</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E6%91%84%E5%83%8F%E5%A4%B4">Shelly 摄像头</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%B5%8F%E8%A7%88%E5%BD%95%E5%83%8F%E5%92%8C%E5%BF%AB%E7%85%A7">浏览录像和快照</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E6%96%AD%E8%B7%AF%E5%99%A8">Shelly 断路器</a></li>
+<li class="toc-entry toc-h2"><a href="#shelly-ir-controller-gen4">Shelly IR Controller Gen4</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#ir-%E8%AE%BE%E5%A4%87%E5%92%8C-ir-%E4%BB%A3%E7%A0%81">IR 设备和 IR 代码</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%BA%A2%E5%A4%96%E5%AE%9E%E4%BD%93">红外实体</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E6%B8%A9%E6%8E%A7%E9%98%80trv">Shelly 温控阀（TRV）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%A6%E9%98%80%E9%97%A8%E9%99%84%E5%8A%A0%E7%BB%84%E4%BB%B6%E7%9A%84-shelly-gas">带阀门附加组件的 Shelly Gas</a></li>
+<li class="toc-entry toc-h2"><a href="#coap-%E7%AB%AF%E5%8F%A3%E7%AC%AC-1-%E4%BB%A3">CoAP 端口（第 1 代）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%99%9A%E6%8B%9F%E7%BB%84%E4%BB%B6">虚拟组件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%84%9A%E6%9C%AC%E7%AC%AC-2-%E4%BB%A3%E5%8F%8A%E6%9B%B4%E9%AB%98%E7%89%88%E6%9C%AC">脚本（第 2 代及更高版本）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%99%84%E5%8A%A0%E4%BF%A1%E6%81%AF">附加信息</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%94%B6%E9%9B%86%E8%B0%83%E8%AF%95%E6%97%A5%E5%BF%97">收集调试日志</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%97%87%E7%8A%B6unsupported-firmware-for-device">症状：“Unsupported firmware for device”</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E5%92%8C%E9%99%90%E5%88%B6">已知问题和限制</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/integrations/">Integrations</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://www.hasscn.top/home-assistant/integrations/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Shelly",
+            "item": "https://www.hasscn.top/home-assistant/integrations/shelly/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        Shelly
+      
+    </h1>
+  </header>
+  
+    
+    
+    
+  
+  
+  <p>将 <a rel="external nofollow" target="_blank" href="https://shelly.com">Shelly 设备</a>集成到 Home Assistant 中。</p>
+<h2>配置 <a class="title-link" name="" href="#"></a>
+</h2>
+<p>要将 Shelly device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start?domain=shelly" class="my badge" target="_blank"><img src="https://my.home-assistant.io/badges/config_flow_start.svg"></a></p>
+<p>Shelly 可以被 Home Assistant 自动发现。如果发现了一个实例，
+它将显示为 <strong>已发现</strong>。然后您就可以立即进行设置。</p>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span><iconify-icon inline icon="mdi:cursor-hand"></iconify-icon> Manual configuration steps</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<p>如果没有被自动发现，别担心！您可以设置一个
+手动集成条目：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><iconify-icon inline icon="mdi:devices"></iconify-icon> Settings &gt; Devices &amp; services</a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start?domain=shelly" class="my" target="_blank"><iconify-icon inline icon="mdi:plus"></iconify-icon> Add Integration</a> 按钮。</p>
+</li>
+<li>
+<p>Search for <strong>Shelly</strong> and select it.</p>
+</li>
+<li>
+<p>Follow the instructions on screen to complete the setup.</p>
+</li>
+</ul>
+</div>
+  </details>
+</div>
+<div class="config-vars basic">
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name">Host</span><a name="host" class="title-link" href="#host"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>Shelly 设备的主机名或 IP 地址。您可以在路由器中找到它。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name">Port</span><a name="port" class="title-link" href="#port"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>设备的自定义 TCP 端口。仅当设备通过 Shelly Range Extender 连接时才需要更改。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name">Verify SSL</span><a name="verify-ssl" class="title-link" href="#verify-ssl"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>通过 HTTPS（端口 443，Gen2+）连接时验证 SSL/TLS 证书。仅当设备使用的证书由您的 Home Assistant 实例信任的证书颁发机构签名时才启用此选项。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h2>选项 <a class="title-link" name="-1" href="#-1"></a>
+</h2>
+<p>要为 Shelly 定义选项，请按照以下步骤操作：</p>
+<ol>
+<li>
+<p>在 Home Assistant 中，前往 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank">Settings &gt; Devices &amp; services</a>。</p>
+</li>
+<li>
+<p>如果配置了多个 Shelly 实例，请选择要配置的实例。</p>
+</li>
+<li>
+<p>在卡片上，选择齿轮图标 <iconify-icon inline icon="mdi:cog-outline" title="Cog outline"></iconify-icon>。</p>
+<ul>
+<li>如果卡片上没有齿轮图标，则该集成不支持此设备的选项。</li>
+</ul>
+<p><img src="/home-assistant/images/screenshots/device-options.png" alt="屏幕截图：显示”设置 &gt; 设备与服务”页面中集成卡片上的齿轮图标"></p>
+</li>
+<li>
+<p>编辑选项，然后选择 <strong>提交</strong> 以保存更改。</p>
+</li>
+</ol>
+<div class="config-vars basic">
+  <div class=""><div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name">Bluetooth scanner mode</span><a name="bluetooth-scanner-mode" class="title-link" href="#bluetooth-scanner-mode"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>选择 Shelly 扫描蓝牙设备的方式。<br> 大多数情况下推荐使用 <strong>Auto</strong>。Shelly 被动监听，仅在需要时短暂切换到主动扫描，可为您蓝牙设备节省约 95% 的扫描相关电量消耗，同时仍能快速发现设备和更新。<br> <strong>Active</strong> 持续向设备请求完整信息。更新最快，但会消耗您周围设备更多的电量。<br> <strong>Passive</strong> 仅监听，从不向设备请求额外信息。对您的设备电量消耗最少，但某些细节可能缺失，因为部分集成需要主动扫描才能工作。<br> <strong>Disabled</strong> 关闭 Shelly 蓝牙扫描器。</p>
+</span></div>
+</div></div>
+</div>
+<h2>Shelly 设备世代 <a class="title-link" name="shelly-" href="#shelly-"></a>
+</h2>
+<p>共有四个世代的设备，本集成支持所有世代。不同世代之间在设备配置方式以及实体和设备的命名上存在一些差异。</p>
+<p>Shelly BLU 系列设备（例如 Shelly BLU H&amp;T）不受支持；请使用 BTHome 集成将此类设备配置到 Home Assistant。例外情况是 Shelly BLU TRV，它可通过 Shelly BLU Gateway Gen3 或 Shelly IR Controller Gen4 由本集成支持。</p>
+<h2>Shelly 增强安全性（Enhanced Security） <a class="title-link" name="shelly-enhanced-security" href="#shelly-enhanced-security"></a>
+</h2>
+<p>增强安全性是 Gen2+ 设备的 2.0.0 版固件功能，可启用符合欧盟无线电设备指令（RED）合规要求所需的额外安全措施。启用后，设备将使用 HTTPS 并强制安全通信。出厂预装 2.0.0+ 固件的设备已默认启用 HTTPS，使用由 Shelly 内部 PKI 签发的证书。升级到 2.0.0+ 固件的设备（出厂时并非预装该固件）没有出厂预置的证书，默认仅提供纯 HTTP 服务，因此您必须手动启用增强安全性并上传自己的证书才能启用 HTTPS。有关创建和安装证书的说明，请参阅<a rel="external nofollow" target="_blank" href="https://shelly-api-docs.shelly.cloud/gen2/General/CustomHTTPSCertificates/">官方指南</a>。增强安全性也可以在不上传 HTTPS 证书的情况下启用，从而保持与仅支持 HTTP 的第三方集成的兼容性。</p>
+<p>Shelly 集成会自动检测设备上是否配置了 HTTPS，并始终通过端口 443 使用 HTTPS 与该设备通信。如果您上传了由您的 Home Assistant 实例信任的证书颁发机构签名的证书，请启用 <strong>Verify SSL</strong>；否则请保持禁用。</p>
+<h2>数据更新 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>Shelly 设备会在设备所有主要功能发生变化时向 Home Assistant 推送更新。为了使推送更新正常工作，某些设备需要额外配置：</p>
+<h3>Shelly 设备配置（第 1 代） <a class="title-link" name="shelly--1-" href="#shelly--1-"></a>
+</h3>
+<p>第 1 代设备使用 <code>CoIoT</code> 协议与集成通信。必须在设备设置中启用 <code>CoIoT</code>。导航到 Shelly 设备的本地 IP 地址，进入 <strong>Internet &amp; Security</strong> &gt; <strong>ADVANCED - DEVELOPER SETTINGS</strong>，并勾选 <strong>Enable CoIoT</strong>。</p>
+<p>我们建议使用 <code>unicast</code> 进行通信。要启用此功能，请在 <strong>CoIoT peer</strong> 字段中输入 Home Assistant 服务器的本地 IP 地址和端口 <code>5683</code>，然后点击 <strong>SAVE</strong> 按钮。<strong>对于电池供电的设备这是必须的</strong>（即使通过 USB 供电）。更改 <strong>CoIoT peer</strong> 后，需要手动重启 Shelly 设备。</p>
+<p>如果来自该设备的推送更新未到达 Home Assistant 服务器，Home Assistant 将为该 Shelly 设备显示修复问题。</p>
+<p>以下列表可帮助您诊断和解决问题：</p>
+<ul>
+<li>检查您的 Shelly 设备是否正确配置了 <code>CoIoT peer</code>。</li>
+<li>如果在设备的网页面板中找不到 <code>CoIoT peer</code> 设置，则设备可能使用的是非常旧的固件版本，您应将其更新到当前版本。</li>
+<li>如果 Shelly 设备与 Home Assistant 服务器位于不同的子网中，您应确保这些子网之间在 <code>UDP</code> 端口 <code>5683</code> 上可以通信。</li>
+<li>如果 Home Assistant 作为虚拟机或服务运行在 Home Assistant OS 以外的操作系统上，您应在设备的防火墙上打开 <code>UDP</code> 端口 <code>5683</code>，并/或确保来自该端口的通信被重定向到 Home Assistant 服务。</li>
+<li>推送更新缺失可能与 WiFi 网络覆盖范围有关。如果使用具有多个接入点的 WiFi 网络，请启用 <strong>Internet &amp; Security</strong> &gt;&gt; <strong>WiFi Client AP Roaming</strong> 选项。考虑将 Shelly 设备移近 WiFi 接入点。考虑添加另一个 WiFi 接入点，以改善与设备的连接质量。</li>
+<li>如果您认为您的 Shelly 设备工作正常，且不想更改网络/配置，可以忽略该修复问题。但您必须知道，这意味着您放弃了在 Home Assistant 中使用第一代 Shelly 设备的最佳体验。</li>
+</ul>
+<h3>Shelly 设备配置（第 2 代及以后） <a class="title-link" name="shelly--2-" href="#shelly--2-"></a>
+</h3>
+<p>第 2 代及以后的设备使用 <code>RPC</code> 协议与 Home Assistant 通信。默认情况下无需额外配置。</p>
+<p><strong>仅电池供电的设备</strong>（即使通过 USB 供电）可能需要手动配置出站 WebSocket，如果 Home Assistant 无法正确确定您实例的内部 URL，或者出站 WebSocket 之前是为另一个 Home Assistant 实例配置的。在这种情况下，导航到 Shelly 设备的本地 IP 地址，进入 <strong>Settings</strong> &gt; <strong>Connectivity</strong> &gt; <strong>Outbound WebSocket</strong>，并选择 <strong>Enable Outbound WebSocket</strong>。在 <strong>Server</strong> 下输入以下地址：</p>
+<p><code>ws://</code> + <code>Home_Assistant_local_ip_address:Port</code> + <code>/api/shelly/ws</code>（例如：<code>ws://192.168.1.100:8123/api/shelly/ws</code>），点击 <strong>Apply</strong> 保存设置。
+如果您的安装配置为使用 SSL 加密（带证书的 HTTP<strong>S</strong>），则还需要在 WebSocket 协议中添加一个 <code>s</code>，使其变为 <code>wss://</code>（例如：<code>wss://192.168.1.100:8123/api/shelly/ws</code>）。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>集成直接与设备通信；无需云连接。</p>
+  </div>
+</div>
+<h3>从设备轮询数据的 Shelly 实体（第 1 代） <a class="title-link" name="-shelly--1-" href="#-shelly--1-"></a>
+</h3>
+<p>以下默认禁用的实体每 60 秒<span class="terminology">poll<span class="terminology-tooltip">数据轮询是定期查询设备或服务以检查更新或获取数据的过程。通过定义自定义轮询间隔，你可以控制系统检查新数据的频率，这有助于优化性能并减少不必要的网络流量。<a class="terminology-link" href="/home-assistant/common-tasks/general/#defining-a-custom-polling-interval"> [Learn more]</a></span></span>一次设备数据：</p>
+<ul>
+<li>云连接传感器</li>
+<li>RSSI 传感器</li>
+<li>运行时间传感器</li>
+<li>固件更新</li>
+</ul>
+<h3>从设备轮询数据的 Shelly 实体（第 2 代及以后） <a class="title-link" name="-shelly--2-" href="#-shelly--2-"></a>
+</h3>
+<p>以下默认禁用的实体每 60 秒<span class="terminology">poll<span class="terminology-tooltip">数据轮询是定期查询设备或服务以检查更新或获取数据的过程。通过定义自定义轮询间隔，你可以控制系统检查新数据的频率，这有助于优化性能并减少不必要的网络流量。<a class="terminology-link" href="/home-assistant/common-tasks/general/#defining-a-custom-polling-interval"> [Learn more]</a></span></span>一次设备数据：</p>
+<ul>
+<li>设备温度传感器</li>
+<li>RSSI 传感器</li>
+<li>运行时间传感器</li>
+</ul>
+<h2>蓝牙支持 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>Shelly Gen 2 及更新设备（电池供电型号除外）可以充当蓝牙代理，转发广播数据。您可以通过设备的选项流程启用主动或被动监听。</p>
+<div class="alert alert-tip">
+  <p class="alert-title"><iconify-icon inline icon="mdi:lightbulb-outline"></iconify-icon> Tip</p>
+  <div class="alert-content">
+<p>Shelly 设备<strong>不</strong>支持代理主动（GATT）连接。</p>
+  </div>
+</div>
+<p>更多详情，请参阅<a href="/home-assistant/integrations/bluetooth">蓝牙集成</a>中的<a href="/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies">远程适配器</a>。</p>
+<h2>Range Extender 支持 <a class="title-link" name="range-extender-" href="#range-extender-"></a>
+</h2>
+<p>非电池供电的 Shelly 第 2 代及以后设备可以充当 Range Extender。
+相同世代的设备可以通过这些 Range Extender 进行配置，在配置流程中指定自定义 TCP 端口。
+目前，主设备仅支持静态 IP 或 DHCP 保留 IP。</p>
+<h2>实体命名（第 1 代） <a class="title-link" name="-1-" href="#-1-"></a>
+</h2>
+<p>如果设备只有一个继电器（通道）或没有继电器，集成将使用以下策略为其设备和实体命名：</p>
+<ul>
+<li>如果设备中设置了 <code>Device Name</code>，集成将使用它生成设备名称和实体名称。</li>
+<li>如果未设置 <code>Device Name</code>，集成将使用 <code>Device ID</code> 生成设备名称和实体名称。</li>
+</ul>
+<p>如果设备有多个继电器，集成会为每个继电器（通道）创建一个子设备。多通道灯具（如白色模式下的 Shelly RGBW2）以及电能表通道也是如此。子设备是父设备的一部分，例如多继电器开关中的一个继电器。子设备共享父设备的型号和固件，并跟随其所在区域，除非您为它们分配自己的区域。如果设备不在区域中，子设备的实体 ID 将以父设备名称开头。集成使用以下策略为设备和实体命名：</p>
+<ul>
+<li>如果设备中设置了 <code>Device Name</code>，集成将使用它生成父设备名称和分配给父设备的实体名称。</li>
+<li>如果未设置 <code>Device Name</code>，集成将使用 <code>Device ID</code> 生成父设备名称和分配给父设备的实体名称。</li>
+<li>如果设备中设置了 <code>Channel Name</code>，集成将使用它生成子设备名称和分配给该子设备（通道/继电器）的实体名称。</li>
+<li>如果设备中未设置 <code>Channel Name</code>，集成将使用通道/继电器编号（例如 <code>Channel 1</code>）生成子设备名称和分配给该子设备（通道/继电器）的实体名称。在 Shelly 3EM 上，子设备以相位命名，例如 <code>Phase A</code>。</li>
+</ul>
+<p>示例：</p>
+<table>
+<thead>
+<tr>
+<th>Device Name</th>
+<th>Channel Name</th>
+<th>Parent Device Name</th>
+<th>Child Device Name</th>
+<th>Entity Name</th>
+<th>Entity ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Not set</code></td>
+<td><code>Not Set</code></td>
+<td>shellyswitch25-ABC123</td>
+<td>Channel 1</td>
+<td>Channel 1</td>
+<td><code>switch.shellyswitch25_abc123_channel_1</code></td>
+</tr>
+<tr>
+<td><code>Not set</code></td>
+<td>Kids Room Bulb</td>
+<td>shellyswitch25-ABC123</td>
+<td>Kids Room Bulb</td>
+<td>Kids Room Bulb</td>
+<td><code>switch.shellyswitch25_abc123_kids_room_bulb</code></td>
+</tr>
+<tr>
+<td>Kitchen</td>
+<td><code>Not Set</code></td>
+<td>Kitchen</td>
+<td>Channel 1</td>
+<td>Channel 1</td>
+<td><code>switch.kitchen_channel_1</code></td>
+</tr>
+<tr>
+<td>Bedroom</td>
+<td>Round Bulb</td>
+<td>Bedroom</td>
+<td>Round Bulb</td>
+<td>Round Bulb</td>
+<td><code>switch.bedroom_round_bulb</code></td>
+</tr>
+</tbody>
+</table>
+<p>名称可在设备网页上设置：</p>
+<ul>
+<li>设备名称可在 <strong>Settings</strong> &gt;&gt; <strong>DEVICE NAME</strong> 中设置</li>
+<li>单通道设备的通道名称可在 <strong>Settings</strong> &gt;&gt; <strong>CHANNEL NAME</strong> 中设置</li>
+<li>多通道设备的通道名称可在选择通道后，点击通道名称，在 <strong>Settings</strong> &gt;&gt; <strong>CHANNEL NAME</strong> 中设置</li>
+</ul>
+<h2>实体命名（第 2 代及以后） <a class="title-link" name="-2-" href="#-2-"></a>
+</h2>
+<p>如果设备只有一个继电器（通道）或没有继电器，集成将使用以下策略为其设备和实体命名：</p>
+<ul>
+<li>如果设备中设置了 <code>Device Name</code>，集成将使用它生成设备名称和实体名称。</li>
+<li>如果未设置 <code>Device Name</code>，集成将使用 <code>Device ID</code> 生成设备名称和实体名称。</li>
+<li>如果设备中设置了 <code>Channel Name</code>，集成会将其作为后缀添加到实体名称中。</li>
+</ul>
+<p>示例：</p>
+<table>
+<thead>
+<tr>
+<th>Device Name</th>
+<th>Channel Name</th>
+<th>Integration Device Name</th>
+<th>Entity Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Not set</code></td>
+<td><code>Not Set</code></td>
+<td>shelly1g3-aabbccddeeff</td>
+<td>shelly1g3-aabbccddeeff</td>
+</tr>
+<tr>
+<td><code>Not set</code></td>
+<td>Kids Room Bulb</td>
+<td>shelly1g3-aabbccddeeff</td>
+<td>shelly1g3-aabbccddeeff Kids Room Bulb</td>
+</tr>
+<tr>
+<td>Kitchen</td>
+<td><code>Not Set</code></td>
+<td>Kitchen</td>
+<td>Kitchen</td>
+</tr>
+<tr>
+<td>Bedroom</td>
+<td>Round Bulb</td>
+<td>Bedroom</td>
+<td>Bedroom Round Bulb</td>
+</tr>
+</tbody>
+</table>
+<p>如果设备有多个继电器，集成会为每个继电器（通道）创建一个子设备。其他多通道组件也是如此，例如卷帘、灯具、电能表、电能表相位和灌溉区域。子设备是父设备的一部分，例如插线板上的一个输出。子设备共享父设备的型号和固件，并跟随其所在区域，除非您为它们分配自己的区域。如果设备不在区域中，子设备的实体 ID 将以父设备名称开头。集成使用以下策略为设备和实体命名：</p>
+<ul>
+<li>如果设备中设置了 <code>Device Name</code>，集成将使用它生成父设备名称和分配给父设备的实体名称。</li>
+<li>如果未设置 <code>Device Name</code>，集成将使用 <code>Device ID</code> 生成父设备名称和分配给父设备的实体名称。</li>
+<li>如果设备中设置了 <code>Channel Name</code>，集成将使用它生成子设备名称和分配给该子设备（通道/继电器）的实体名称。</li>
+<li>如果设备中未设置 <code>Channel Name</code>，集成将使用组件类型和通道编号（例如 <code>Output 0</code>）生成子设备名称和分配给该子设备（通道/继电器）的实体名称。</li>
+<li>电能表相位始终以相位命名，例如 <code>Phase A</code>，即使在设备中为电能表设置了名称。</li>
+</ul>
+<p>示例：</p>
+<table>
+<thead>
+<tr>
+<th>Device Name</th>
+<th>Channel Name</th>
+<th>Parent Device Name</th>
+<th>Child Device Name</th>
+<th>Entity Name</th>
+<th>Entity ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Not set</code></td>
+<td><code>Not Set</code></td>
+<td>shelly2pmg3-aabbccddeeff</td>
+<td>Output 0</td>
+<td>Output 0</td>
+<td><code>switch.shelly2pmg3_aabbccddeeff_output_0</code></td>
+</tr>
+<tr>
+<td><code>Not set</code></td>
+<td>Kids Room Bulb</td>
+<td>shelly2pmg3-aabbccddeeff</td>
+<td>Kids Room Bulb</td>
+<td>Kids Room Bulb</td>
+<td><code>switch.shelly2pmg3_aabbccddeeff_kids_room_bulb</code></td>
+</tr>
+<tr>
+<td>Kitchen</td>
+<td><code>Not Set</code></td>
+<td>Kitchen</td>
+<td>Output 0</td>
+<td>Output 0</td>
+<td><code>switch.kitchen_output_0</code></td>
+</tr>
+<tr>
+<td>Bedroom</td>
+<td>Round Bulb</td>
+<td>Bedroom</td>
+<td>Round Bulb</td>
+<td>Round Bulb</td>
+<td><code>switch.bedroom_round_bulb</code></td>
+</tr>
+</tbody>
+</table>
+<p>集成还会为每个 IR 设备创建一个子设备，即使只有一个。子设备以 IR 设备命名，如果 IR 设备没有名称，则命名为 <code>IR Device</code> 加上其 ID。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>Shelly BLU TRV 设备不是子设备。BLU TRV 是一个独立的物理设备，Home Assistant 通过 Shelly BLU Gateway Gen3 或 Shelly IR Controller Gen4 访问它。集成将其创建为通过该 Shelly 设备连接的子设备。与子设备不同，BLU TRV 拥有自己的型号和固件，并且不会继承其所连接的 Shelly 设备的区域。</p>
+  </div>
+</div>
+<h2>卷帘实体 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>Shelly 2PM Gen3 支持 <code>cover</code> 实体的 <code>tilt</code>。要启用此功能，您需要配置设备：</p>
+<ul>
+<li>将设备配置文件更改为 <code>Cover</code>（<strong>Settings</strong> &gt; <strong>Device profile</strong>）</li>
+<li>校准卷帘（<strong>Home</strong> &gt; <strong>Cover</strong> &gt; <strong>Calibration</strong> &gt; <strong>Start</strong>）</li>
+<li>启用并配置 <strong>Slat control</strong>（<strong>Home</strong> &gt; <strong>Cover</strong> &gt; <strong>Slat control</strong>）</li>
+</ul>
+<p>要通过单条命令将卷帘及其倾斜角度移动到目标位置，请使用 <a href="/home-assistant/actions/shelly.set_cover_position_and_tilt/"><strong>Set cover position and tilt</strong></a> 动作。</p>
+<h2>风扇实体 <a class="title-link" name="-5" href="#-5"></a>
+</h2>
+<p>带有风扇组件的第二代及更新设备会创建一个 <code>fan</code> 实体。</p>
+<p>风扇实体允许您打开或关闭风扇，并以百分比设置其速度。它还有两种预设模式：</p>
+<ul>
+<li>
+<strong>Manual</strong>：您自己控制风扇，通过打开或关闭风扇并设置速度。</li>
+<li>
+<strong>Auto</strong>：设备自动控制风扇。</li>
+</ul>
+<p>从 Home Assistant 打开或关闭风扇，或设置速度，会将其切换到 <strong>Manual</strong> 模式。要让设备重新控制风扇，请选择 <strong>Auto</strong> 预设模式。当您从 <strong>Auto</strong> 切换到 <strong>Manual</strong> 时，风扇会保持当前的开关状态和速度，直到您进行更改。</p>
+<p>该集成还会为风扇创建以下实体：</p>
+<ul>
+<li>
+<strong>Boost</strong>：一个 <code>switch</code> 实体，用于打开或关闭设备的增强功能。仅在风扇处于 <strong>Auto</strong> 模式时可用。</li>
+<li>
+<strong>Illuminance level</strong>：一个 <code>sensor</code> 实体，具有 <strong>Dark</strong>、<strong>Twilight</strong> 和 <strong>Bright</strong> 状态。</li>
+<li>
+<strong>Humidity level</strong>：一个 <code>sensor</code> 实体，具有 <strong>Low</strong>、<strong>Medium</strong>、<strong>High</strong> 和 <strong>Very high</strong> 状态。</li>
+<li>
+<strong>Energy</strong>：一个 <code>sensor</code> 实体，显示风扇消耗的总能量，默认单位为 kWh。</li>
+</ul>
+<h2>二进制输入传感器 <a class="title-link" name="-6" href="#-6"></a>
+</h2>
+<h3>二进制输入传感器（第一代） <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<p>根据设备按钮类型的配置方式，集成会创建与这些输入对应的二进制传感器。当按钮类型为 <code>momentary</code> 或 <code>momentary_on_release</code> 时，不会创建二进制传感器；对于这些类型，您需要在自动化中使用事件。</p>
+<h3>二进制输入传感器（第二代及更新） <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>对于第二代及更新的硬件，可以选择设备的输入连接的是按钮还是开关。仅当 <strong>Input Mode</strong> 设置为 <code>Switch</code> 时才会创建二进制传感器。当 <strong>Input Mode</strong> 设置为 <code>Button</code> 时，您需要在自动化中使用事件。</p>
+<h2>输入锁定 <a class="title-link" name="-9" href="#-9"></a>
+</h2>
+<p>带有物理输入的第二代及更新设备提供一个 <strong>Input lock</strong> 开关。当它开启时，设备会忽略对其物理输入的所有更改。输出仍然可以从 Home Assistant、Shelly 应用和自动化中进行控制。</p>
+<p>该开关会为每个支持此功能的开关或卷帘通道创建。此实体<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity">默认禁用</a>。在 Shelly 应用或网页界面中所做的更改也会反映到 Home Assistant 中。</p>
+<h2>开关使用计数器 <a class="title-link" name="-10" href="#-10"></a>
+</h2>
+<p>报告使用计数器的第二代及更新开关通道会获得以下诊断传感器：</p>
+<ul>
+<li>
+<strong>Total runtime</strong>：输出已开启的时长。</li>
+<li>
+<strong>Switching cycles</strong>：输出被开启的次数。</li>
+<li>
+<strong>Runtime above power threshold</strong>：输出在功率高于设备上设置的阈值时保持开启的时长。</li>
+</ul>
+<p>运行时长传感器默认以小时显示。集成只会创建设备固件报告的传感器。这些实体<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity">默认禁用</a>。</p>
+<h2>插座和插排的 LED 模式 <a class="title-link" name="-led-" href="#-led-"></a>
+</h2>
+<p>带有 LED 设置的第二代及更新插座和插排提供一个 <strong>LED mode</strong> 选择实体。使用它来选择 LED 显示的内容：</p>
+<ul>
+<li>
+<strong>Power consumption</strong>：LED 显示功耗。</li>
+<li>
+<strong>Switch state</strong>：LED 显示输出是开启还是关闭。</li>
+<li>
+<strong>Off</strong>：LED 关闭。</li>
+</ul>
+<p>在 Shelly 应用或网页界面中所做的更改会反映到 Home Assistant 中，无需重新加载设备。</p>
+<h2>媒体播放器实体 <a class="title-link" name="-11" href="#-11"></a>
+</h2>
+<p>固件版本为 2.2 或更新版本的 Wall Display 设备可以用作媒体播放器。集成会为它们创建媒体播放器实体。</p>
+<p>Wall Display 媒体播放器可以播放以下音频格式：</p>
+<ul>
+<li>上传到 Wall Display 媒体库的本地音频文件</li>
+<li>添加到您收藏夹的网络电台</li>
+</ul>
+<p>这些音频文件和您收藏的电台在 Home Assistant 媒体浏览器中可见。</p>
+<h3>使用 <code>media_player.play_media</code> 动作播放媒体 <a class="title-link" name="-media_playerplay_media-" href="#-media_playerplay_media-"></a>
+</h3>
+<p>此动作将开始播放 ID 为 <code>2</code> 的您收藏的电台：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">action</span><span class="pi">:</span> <span class="s">media_player.play_media</span>
+<span class="na">data</span><span class="pi">:</span>
+  <span class="na">media</span><span class="pi">:</span>
+    <span class="na">media_content_id</span><span class="pi">:</span> <span class="m">2</span>
+    <span class="na">media_content_type</span><span class="pi">:</span> <span class="s">radio</span>
+<span class="na">target</span><span class="pi">:</span>
+  <span class="na">entity_id</span><span class="pi">:</span> <span class="s">media_player.shelly_wall_display</span>
+</code></pre></div></div>
+<p>此动作将开始播放 ID 为 <code>15</code> 的您的音频文件：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">action</span><span class="pi">:</span> <span class="s">media_player.play_media</span>
+<span class="na">data</span><span class="pi">:</span>
+  <span class="na">media</span><span class="pi">:</span>
+    <span class="na">media_content_id</span><span class="pi">:</span> <span class="m">15</span>
+    <span class="na">media_content_type</span><span class="pi">:</span> <span class="s">audio</span>
+<span class="na">target</span><span class="pi">:</span>
+  <span class="na">entity_id</span><span class="pi">:</span> <span class="s">media_player.shelly_wall_display</span>
+</code></pre></div></div>
+<h2>Wall Display 亮度 <a class="title-link" name="wall-display-" href="#wall-display-"></a>
+</h2>
+<p>固件版本为 2.6.2 或更新版本的 Wall Display 设备提供用于控制屏幕亮度的实体：</p>
+<ul>
+<li>
+<strong>Auto display brightness</strong> 开关：开启时，设备会根据环境光线自动调节亮度。</li>
+<li>
+<strong>Display brightness</strong>（0–100%）：自动亮度关闭时的屏幕亮度。当自动亮度开启时，此实体不可用，因为设备会自行设置亮度。</li>
+<li>
+<strong>Minimum auto display brightness</strong>（1–50%）：自动亮度使用的最低亮度。此实体仅在设备报告支持该功能时可用。</li>
+</ul>
+<h2>事件实体 <a class="title-link" name="-12" href="#-12"></a>
+</h2>
+<h3>事件实体（第一代） <a class="title-link" name="-13" href="#-13"></a>
+</h3>
+<p>如果连接到设备的开关的 <strong>BUTTON TYPE</strong> 设置为 <code>Momentary</code> 或 <code>Detached Switch</code>，集成会为该开关创建一个事件实体。您可以在自动化中使用此实体。</p>
+<h3>事件实体（第二代及更新） <a class="title-link" name="-14" href="#-14"></a>
+</h3>
+<p>如果连接到设备的开关的 <strong>Input Mode</strong> 设置为 <code>Button</code>，集成会为该开关创建一个事件实体。您可以在自动化中使用此实体。</p>
+<p>每个使用 <a rel="external nofollow" target="_blank" href="https://shelly-api-docs.shelly.cloud/gen2/Scripts/ShellyScriptLanguageFeatures#shellyemitevent">Shelly.emitEvent()</a> 生成事件的脚本也会获得一个对应的事件实体。此实体<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity">默认禁用</a>。更改脚本后，需要手动重新加载设备，新的事件类型才会显示。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>为避免启动时间增加，脚本仅下载并分析前 5 KB。如果您的脚本超过 5 KB，请将事件发送函数放在开头，以确保它被处理。</p>
+  </div>
+</div>
+<p>例如，以下脚本会在设备上的输入（按钮或开关）每次发生变化时发送一个事件。</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="javascript"><span class="c1">// Example shelly script</span>
+<span class="kd">function</span> <span class="nf">eventHandler</span><span class="p">(</span><span class="nx">event</span><span class="p">,</span> <span class="nx">userdata</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">if </span><span class="p">(</span>
+    <span class="k">typeof</span> <span class="nx">event</span><span class="p">.</span><span class="nx">component</span> <span class="o">===</span> <span class="dl">"</span><span class="s2">string</span><span class="dl">"</span> <span class="o">&amp;&amp;</span>
+    <span class="nx">event</span><span class="p">.</span><span class="nx">component</span><span class="p">.</span><span class="nf">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">===</span> <span class="dl">"</span><span class="s2">input</span><span class="dl">"</span>
+  <span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="nx">id</span> <span class="o">=</span> <span class="nc">Number</span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">component</span><span class="p">.</span><span class="nf">substring</span><span class="p">(</span><span class="mi">6</span><span class="p">));</span>
+    <span class="nx">Shelly</span><span class="p">.</span><span class="nf">emitEvent</span><span class="p">(</span><span class="dl">"</span><span class="s2">input_event</span><span class="dl">"</span><span class="p">,</span> <span class="p">{</span> <span class="na">id</span><span class="p">:</span> <span class="nx">id</span> <span class="p">});</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+<span class="nx">Shelly</span><span class="p">.</span><span class="nf">addEventHandler</span><span class="p">(</span><span class="nx">eventHandler</span><span class="p">);</span>
+</code></pre></div></div>
+<h2>事件 <a class="title-link" name="-15" href="#-15"></a>
+</h2>
+<p>当开关被使用时，如果满足以下条件，集成会以 <code>shelly.click</code> 类型触发事件：</p>
+<ul>
+<li>连接到设备的开关的 <strong>BUTTON TYPE</strong> 设置为 <code>Momentary</code> 或 <code>Detached Switch</code> —— 适用于第一代设备。</li>
+<li>连接到设备的开关的 <strong>Input Mode</strong> 设置为 <code>Button</code> —— 适用于第二代及更新设备。</li>
+</ul>
+<p>您可以在自动化中使用这些事件。</p>
+<p>此外，有些设备不会为按钮/开关添加实体。例如，Shelly Button1 只有一个电池电量实体，没有按钮本身的实体。要基于按钮按压触发自动化，请使用 <code>shelly.click</code> 事件。</p>
+<h3>监听事件 <a class="title-link" name="-16" href="#-16"></a>
+</h3>
+<p>您可以在<a href="/home-assistant/docs/tools/dev-tools/">工具</a>的 <strong>Events</strong> 标签页中订阅 <code>shelly.click</code> 事件类型，以查看事件数据 JSON，从而找到在自动化中使用的正确参数。例如，当您按下 Shelly Button1 时，<code>shelly.click</code> 返回的事件数据 JSON 类似于以下内容。</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="json"><span class="err">Event</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="err">fired</span><span class="w"> </span><span class="mi">9</span><span class="err">:</span><span class="mi">53</span><span class="w"> </span><span class="err">AM:</span><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"event_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shelly.click"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"device_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e09c64a22553484d804353ef97f6fcd6"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"device"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shellybutton1-A4C12A45174"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"click_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"single"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"generation"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"origin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LOCAL"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"time_fired"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-04-28T08:53:12.755729+00:00"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"context"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e0f379706563aaa0c2c1fda5174b5a0e"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"parent_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+<p><code>generation</code> 值表示作为事件来源的设备的代数。</p>
+<h3>自动化 <a class="title-link" name="-17" href="#-17"></a>
+</h3>
+<p>创建自动化最简单的方法是使用 Home Assistant 自动化编辑器。例如，要设置一个由特定 Shelly Button1 双击触发的自动化：</p>
+<ol>
+<li>在自动化的触发器部分，将触发器类型设置为 <code>Device</code>。</li>
+<li>在设备下拉菜单中，找到 Shelly Button1。</li>
+<li>在触发器下拉菜单中，选择 <code>Button double clicked</code>。</li>
+<li>设置任意条件和动作以完成您的自动化。</li>
+</ol>
+<p>您也可以使用 YAML 创建自动化，例如：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Toggle</span><span class="nv"> </span><span class="s">living</span><span class="nv"> </span><span class="s">room</span><span class="nv"> </span><span class="s">light"</span>
+  <span class="na">triggers</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
+      <span class="na">event_type</span><span class="pi">:</span> <span class="s">shelly.click</span>
+      <span class="na">event_data</span><span class="pi">:</span>
+        <span class="na">device</span><span class="pi">:</span> <span class="s">shellyswitch25-AABBCC</span>
+        <span class="na">channel</span><span class="pi">:</span> <span class="m">1</span>
+        <span class="na">click_type</span><span class="pi">:</span> <span class="s">single</span>
+  <span class="na">actions</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">light.toggle</span>
+      <span class="na">target</span><span class="pi">:</span>
+        <span class="na">entity_id</span><span class="pi">:</span> <span class="s">light.living_room</span>
+
+<span class="pi">-</span> <span class="na">alias</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Toggle</span><span class="nv"> </span><span class="s">living</span><span class="nv"> </span><span class="s">room</span><span class="nv"> </span><span class="s">lamp"</span>
+  <span class="na">triggers</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
+      <span class="na">event_type</span><span class="pi">:</span> <span class="s">shelly.click</span>
+      <span class="na">event_data</span><span class="pi">:</span>
+        <span class="na">device</span><span class="pi">:</span> <span class="s">shellyswitch25-AABBCC</span>
+        <span class="na">channel</span><span class="pi">:</span> <span class="m">2</span>
+        <span class="na">click_type</span><span class="pi">:</span> <span class="s">long</span>
+  <span class="na">actions</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">light.toggle</span>
+      <span class="na">target</span><span class="pi">:</span>
+        <span class="na">entity_id</span><span class="pi">:</span> <span class="s">light.lamp_living_room</span>
+</code></pre></div></div>
+<h3>
+<code>click_type</code> 的可能值 <a class="title-link" name="click_type-" href="#click_type-"></a>
+</h3>
+<table>
+<thead>
+<tr>
+<th>Shelly 输入事件</th>
+<th>Click Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S</code></td>
+<td><code>single</code></td>
+</tr>
+<tr>
+<td><code>SS</code></td>
+<td><code>double</code></td>
+</tr>
+<tr>
+<td><code>SSS</code></td>
+<td><code>triple</code></td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td><code>long</code></td>
+</tr>
+<tr>
+<td><code>SL</code></td>
+<td><code>single_long</code></td>
+</tr>
+<tr>
+<td><code>LS</code></td>
+<td><code>long_single</code></td>
+</tr>
+</tbody>
+</table>
+<p>第二代和第三代设备使用 <code>btn_down</code>、<code>btn_up</code>、<code>single_push</code>、<code>double_push</code>、<code>triple_push</code> 和 <code>long_push</code> 作为 <code>click_type</code>。</p>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>并非所有设备都支持所有输入事件。您可以在 <a rel="external nofollow" target="_blank" href="https://shelly-api-docs.shelly.cloud/">Shelly API Reference</a> 网站上查看您的设备支持哪些类型的 Shelly 输入事件。</p>
+  </div>
+</div>
+<h2>电器类型（第一代） <a class="title-link" name="-18" href="#-18"></a>
+</h2>
+<p>Shelly 设备继电器默认作为 <code>switch</code> 实体添加到 Home Assistant。如果设备 WebUI 中 <strong>Settings</strong> &gt;&gt; <strong>APPLIANCE TYPE</strong> 的值设置为 <code>light</code>，继电器可以作为 <code>light</code> 实体添加。</p>
+<h2>用电类型（第二代及更新） <a class="title-link" name="-19" href="#-19"></a>
+</h2>
+<p>Shelly 设备继电器默认作为 <code>switch</code> 实体添加到 Home Assistant。如果设备 WebUI 中 <strong>EXTERNAL CONSUMPTION TYPE</strong> 的值设置为 <code>light</code>，继电器可以作为 <code>light</code> 实体添加。</p>
+<h2>灯光过渡 <a class="title-link" name="-20" href="#-20"></a>
+</h2>
+<p>支持灯光过渡的 Shelly 灯具：</p>
+<ul>
+<li>Shelly Bulb RGBW</li>
+<li>Shelly DUO</li>
+<li>Shelly Dimmer</li>
+<li>Shelly Dimmer 2</li>
+<li>Shelly RGBW2</li>
+<li>Shelly Vintage</li>
+</ul>
+<div class="alert alert-note">
+  <p class="alert-title"><iconify-icon inline icon="mdi:information-outline"></iconify-icon> Note</p>
+  <div class="alert-content">
+<p>固件将过渡时间限制为 5 秒。</p>
+  </div>
+</div>
+<h2>设备动作 <a class="title-link" name="-21" href="#-21"></a>
+</h2>
+<p>该集成提供可通过配置按钮触发的设备动作。</p>
+<h3>OTA 固件更新 <a class="title-link" name="ota-" href="#ota-"></a>
+</h3>
+<p>触发设备 OTA 固件更新。</p>
+<h4>更新实体 <a class="title-link" name="-22" href="#-22"></a>
+</h4>
+<ul>
+<li>固件更新
+<ul>
+<li>触发 OTA 固件更新过程，更新到最新稳定版本</li>
+</ul>
+</li>
+<li>Beta 固件更新（<em>默认禁用</em>）
+<ul>
+<li>触发 OTA 固件更新过程，更新到最新 beta 版本</li>
+</ul>
+</li>
+</ul>
+<h3>重启 <a class="title-link" name="-23" href="#-23"></a>
+</h3>
+<p>触发设备重启。</p>
+<h4>按钮 <a class="title-link" name="-24" href="#-24"></a>
+</h4>
+<ul>
+<li>Reboot
+<ul>
+<li>触发重启</li>
+</ul>
+</li>
+</ul>
+<h2>动作列表 <a class="title-link" name="-25" href="#-25"></a>
+</h2>
+<p>Shelly <span class="terminology">integration<span class="terminology-tooltip">集成将 Home Assistant 与你的设备、服务等连接和整合起来。<a class="terminology-link" href="/home-assistant/getting-started/concepts-terminology/#integrations"> [Learn more]</a></span></span> 提供以下动作。下方每个链接都会打开一个专门的页面，其中包含示例、参数以及分步的 UI 操作指南。</p>
+<ul>
+<li>
+<p><a href="/home-assistant/actions/shelly.command/">发送命令</a>（<code>shelly.command</code>，可返回数据）
+向 Shelly 设备发送命令并返回设备的响应。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/shelly.get_kvs_value/">获取 Shelly KVS 值</a>（<code>shelly.get_kvs_value</code>，返回数据）
+从 Shelly 设备的键值存储（Key-Value Storage）中读取一个值。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/shelly.set_cover_position_and_tilt/">设置卷帘位置和倾斜角度</a>（<code>shelly.set_cover_position_and_tilt</code>）
+通过单条命令将 Shelly 卷帘移动到目标位置和倾斜角度。</p>
+</li>
+<li>
+<p><a href="/home-assistant/actions/shelly.set_kvs_value/">设置 Shelly KVS 值</a>（<code>shelly.set_kvs_value</code>）
+将一个值存储到 Shelly 设备的键值存储（Key-Value Storage）中。</p>
+</li>
+</ul>
+<p>有关所有集成中全部动作的概览，请参阅<a href="/home-assistant/actions/">动作参考</a>。</p>
+<h2>Shelly 摄像头 <a class="title-link" name="shelly--1" href="#shelly--1"></a>
+</h2>
+<p>该集成为每个可用的流创建一个摄像头实体。流 1 默认禁用。</p>
+<p>该集成使用 <abbr title="real-time streaming protocol">RTSP</abbr> 流。要使用它们，请在设备网页面板的 <strong>Camera</strong> &gt; <strong>Settings</strong> 下启用 <strong>RTSP Streaming</strong>。</p>
+<h3>浏览录像和快照 <a class="title-link" name="-26" href="#-26"></a>
+</h3>
+<p>您可以在 Home Assistant 媒体浏览器中浏览保存在摄像头存储上的录像和快照，并从那里播放或查看它们。</p>
+<ol>
+<li>在侧边栏中，转到 <a href="https://my.home-assistant.io/redirect/media_browser" class="my" target="_blank"><strong>Media</strong></a>。</li>
+<li>选择 <strong>Shelly</strong>，然后选择您的摄像头。</li>
+<li>选择一个视频或图像进行播放或查看。要在浏览器中查看，请选择 <strong>Web browser</strong> 作为播放器。更多详情，请参阅<a href="/home-assistant/integrations/media_source/#browsing-your-media">浏览您的媒体</a>。</li>
+</ol>
+<p>每个摄像头显示为一个以设备命名的文件夹。只有当设备报告其存储（例如 microSD 卡）已挂载并就绪时，才会列出该摄像头。</p>
+<p>文件夹中列出视频（录像）和图像（快照），最新的排在最前面。它最多显示最近的 500 个项目，如果设备提供缩略图则会显示缩略图。</p>
+<p>每个项目的标题显示 Home Assistant 时区的日期和时间、设备报告的触发事件，以及设备报告时的持续时间（以秒为单位）。例如，<code>2025-06-15 15:13:40 - motion_detected - 5s</code>。没有触发事件的项目显示 <code>manual</code>。</p>
+<p>如果 Home Assistant 无法读取存储，媒体浏览器会显示错误 “Storage unavailable for”，后跟设备名称。</p>
+<h2>Shelly 断路器 <a class="title-link" name="shelly--2" href="#shelly--2"></a>
+</h2>
+<p>Shelly 断路器会创建一个 <code>switch</code> 实体，让您可以控制断路器。当设备的安全开关被锁定时，此实体显示为 <code>unavailable</code>。</p>
+<p>该集成还会创建两个二进制传感器：</p>
+<ul>
+<li>安全开关锁定状态。锁定时，设备无法被远程控制。</li>
+<li>输出状态。</li>
+</ul>
+<h2>Shelly IR Controller Gen4 <a class="title-link" name="shelly-ir-controller-gen4" href="#shelly-ir-controller-gen4"></a>
+</h2>
+<p><a rel="external nofollow" target="_blank" href="https://kb.shelly.cloud/knowledge-base/shelly-ir-controller-gen4">Shelly IR Controller Gen4</a> 发送红外（IR）信号以控制电视、空调和音响系统等电器。
+它还可以从您现有的手持遥控器学习红外代码。</p>
+<h3>IR 设备和 IR 代码 <a class="title-link" name="ir--ir-" href="#ir--ir-"></a>
+</h3>
+<p>在 Shelly 应用或设备的网页界面中，您可以添加 IR 设备（例如电视），并为每个设备存储 IR 代码。
+集成会为每个 IR 设备创建一个子设备，并为该 IR 设备存储的每个 IR 代码创建一个 <code>button</code> 实体。
+按下按钮会将 IR 代码发送到您的电器。</p>
+<p>当您在 Shelly 设备上添加、重命名或删除 IR 设备或 IR 代码时，Home Assistant 会自动更新子设备和按钮。</p>
+<h3>红外实体 <a class="title-link" name="-27" href="#-27"></a>
+</h3>
+<p>该集成还会为 Shelly IR Controller Gen4 创建红外实体：</p>
+<ul>
+<li>
+<strong>Infrared emitter</strong>：允许其他集成通过 Shelly 设备发送 IR 命令。</li>
+<li>
+<strong>Infrared receiver</strong>：允许其他集成接收 Shelly 设备拾取的 IR 信号，例如来自手持遥控器的信号。</li>
+</ul>
+<p>借助这些实体，您可以将 Shelly IR Controller Gen4 用作<a href="/home-assistant/connectivity/infrared/#infrared-remote-adapters">红外遥控适配器</a>，供控制红外设备的集成使用，例如 <a href="/home-assistant/integrations/lg_infrared/">LG Infrared</a> 或 <a href="/home-assistant/integrations/samsung_infrared/">Samsung Infrared</a>。
+更多详情，请参阅 <a href="/home-assistant/integrations/infrared/">Infrared</a> 集成。</p>
+<p><strong>Infrared receiver</strong> 实体仅在 Shelly 设备上启用 RAW 接收时才会创建。
+如果 RAW 接收被禁用且设备运行最新固件，Home Assistant 会为该设备显示一个修复问题。
+要从 Home Assistant 启用 RAW 接收，请打开修复问题并选择 <strong>Enable RAW receive</strong>。</p>
+<h2>Shelly 温控阀（TRV） <a class="title-link" name="shelly-trv" href="#shelly-trv"></a>
+</h2>
+<p>Shelly TRV 生成 2 个可用于控制设备行为的实体：<code>climate</code> 和 <code>number</code>。
+前者允许指定温度，后者用于指定阀门位置的百分比。</p>
+<p><strong>注意</strong>：如果您更改了阀门位置，自动温度控制将被禁用。
+一旦您更改温度，它将重新启用。</p>
+<h2>带阀门附加组件的 Shelly Gas <a class="title-link" name="-shelly-gas" href="#-shelly-gas"></a>
+</h2>
+<p>如果您将阀门加载项连接到 Shelly Gas，该集成将为阀门创建两个实体。<code>valve</code> 实体允许您控制阀门，<code>sensor</code> 实体显示阀门的精确状态。</p>
+<h2>CoAP 端口（第 1 代） <a class="title-link" name="coap--1-" href="#coap--1-"></a>
+</h2>
+<p>在某些情况下，可能需要自定义 Home Assistant 实例监听的 CoAP UDP 端口（默认：<code>5683</code>）。</p>
+<p>要更改它，请将以下键添加到您的 <span class="terminology"><code>configuration.yaml</code><span class="terminology-tooltip">configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。<a class="terminology-link" href="/home-assistant/docs/configuration/"> [Learn more]</a></span></span>：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="c1"># Example configuration.yaml entry</span>
+<span class="na">shelly</span><span class="pi">:</span>
+  <span class="na">coap_port</span><span class="pi">:</span> <span class="m">12345</span>
+</code></pre></div></div>
+<h2>虚拟组件 <a class="title-link" name="-28" href="#-28"></a>
+</h2>
+<p>Shelly 第 2 代设备（固件为 1.4.0 或更高版本的 Pro 型号）和第 3 代设备（固件为 1.2.0 或更高版本）允许创建虚拟组件。虚拟组件是一组特殊的组件，它们最初并不存在于设备上，而是由用户动态创建以与 Shelly 脚本交互。您可以在设备 Web 面板的 <strong>Components</strong> 部分将虚拟组件添加到设备配置中。</p>
+<p>该集成支持以下虚拟组件：</p>
+<ul>
+<li>
+<code>toggle</code> 模式的 <code>boolean</code>，会为其创建一个 <code>switch</code> 平台实体</li>
+<li>
+<code>label</code> 模式的 <code>boolean</code>，会为其创建一个 <code>binary_sensor</code> 平台实体</li>
+<li>
+<code>button</code> 模式的 <code>button</code>，会为其创建一个 <code>button</code> 平台实体</li>
+<li>
+<code>dropdown</code> 模式的 <code>enum</code>，会为其创建一个 <code>select</code> 平台实体</li>
+<li>
+<code>label</code> 模式的 <code>enum</code>，会为其创建一个 <code>sensor</code> 平台实体</li>
+<li>
+<code>field</code> 模式的 <code>number</code>，会为其创建一个 <code>box</code> 模式的 <code>number</code> 平台实体</li>
+<li>
+<code>slider</code> 模式的 <code>number</code>，会为其创建一个 <code>slider</code> 模式的 <code>number</code> 平台实体</li>
+<li>
+<code>label</code> 模式的 <code>number</code>，会为其创建一个 <code>sensor</code> 平台实体</li>
+<li>
+<code>field</code> 模式的 <code>text</code>，会为其创建一个 <code>text</code> 平台实体</li>
+<li>
+<code>label</code> 模式的 <code>text</code>，会为其创建一个 <code>sensor</code> 平台实体</li>
+</ul>
+<h2>脚本（第 2 代及更高版本） <a class="title-link" name="-2--1" href="#-2--1"></a>
+</h2>
+<p>对于每个设备脚本，该集成都会创建一个 <code>switch</code> 实体，允许您控制该脚本。这些实体默认处于禁用状态。</p>
+<h2>附加信息 <a class="title-link" name="-29" href="#-29"></a>
+</h2>
+<p>Shelly 设备依赖 <a rel="external nofollow" target="_blank" href="https://en.wikipedia.org/wiki/Network_Time_Protocol#SNTP">SNTP</a> 来实现功率测量等功能。
+请从设备 Web UI 检查所配置的服务器是否可访问。</p>
+<h2>故障排除 <a class="title-link" name="-30" href="#-30"></a>
+</h2>
+<h3>收集调试日志 <a class="title-link" name="-31" href="#-31"></a>
+</h3>
+<ol>
+<li>
+<a href="/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging">启用调试日志记录</a>。</li>
+<li>采取必要的步骤/操作来重现该问题。</li>
+<li>
+<a href="/home-assistant/docs/configuration/troubleshooting/#disable-debug-logging-and-download-logs">禁用调试日志记录并下载日志</a>。</li>
+</ol>
+<div class="details-block">
+  <details class="details-block-item">
+    <summary class="details-block-title">
+      <span>Unsupported firmware</span>
+      <div class="details-block-arrow">
+      <svg class="down" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+      <svg class="up" width="24" height="24" viewbox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg>
+      </div>
+    </summary>
+    <div class="details-block-content" id="content_0">
+<h3>症状：“Unsupported firmware for device” <a class="title-link" name="unsupported-firmware-for-device" href="#unsupported-firmware-for-device"></a>
+</h3>
+<p>Home Assistant 显示一个名为 <strong>Unsupported firmware for device</strong> 的修复问题，后跟设备名称。您可以在 <a href="https://my.home-assistant.io/redirect/repairs" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>System</strong> &gt; <strong>Repairs</strong></a> 中找到它。</p>
+<h4>描述 <a class="title-link" name="-32" href="#-32"></a>
+</h4>
+<p>每个 Shelly 型号都需要最低固件版本才能与 Home Assistant 配合使用，而您的设备运行的是较旧的固件。</p>
+<ul>
+<li>对于始终在线的设备，该集成仅创建固件更新实体。</li>
+<li>对于电池供电的设备，在固件更新之前，实体不会接收新数据。</li>
+</ul>
+<h4>解决方法 <a class="title-link" name="-33" href="#-33"></a>
+</h4>
+<ul>
+<li>对于始终在线的设备，打开该修复问题并选择 <strong>Submit</strong>。设备将更新到最新的稳定固件。如果设备未提供更新，请检查它是否可以访问互联网，包括其网关、DNS 服务器和时间设置，然后重启设备。</li>
+<li>电池供电的设备大部分时间处于休眠状态，因此 Home Assistant 无法为它们启动更新。请从 Shelly 应用或设备的 Web 界面更新固件。</li>
+</ul>
+<p>在设备运行受支持的固件后，该集成会自动完成设备设置并创建所有实体。您无需执行任何其他操作。</p>
+</div>
+  </details>
+</div>
+<h2>已知问题和限制 <a class="title-link" name="-34" href="#-34"></a>
+</h2>
+<ul>
+<li>第 1 代设备仅支持固件 1.9 及更高版本</li>
+<li>第 2 代设备仅支持固件 1.0 及更高版本</li>
+<li>以下第 1 代设备仅支持固件 1.11 及更高版本（由于 API 不兼容）：
+<ul>
+<li>Shelly DUO</li>
+<li>Shelly Bulb RGBW</li>
+<li>Shelly Dimmer</li>
+<li>Shelly Dimmer 2</li>
+<li>Shelly RGBW2</li>
+<li>Shelly Vintage</li>
+</ul>
+</li>
+<li>不支持第 1 代的 Shelly 4Pro 和 Shelly Sense（基于旧 CoAP v1 协议的设备）。</li>
+<li>不支持 Shelly AZ H&amp;T（该设备不支持 Outbound WebSocket，而这是与集成进行实时通信所必需的）。</li>
+<li>在设置之前，必须通过按下设备上的按钮来唤醒电池供电的设备。</li>
+<li>对于电池供电的设备，<code>update</code> 平台实体仅告知固件更新的可用性，但无法触发更新过程。</li>
+<li>无法对属于电池供电设备的实体使用 <code>homeassistant.update_entity</code> 动作，因为这些设备大部分时间处于休眠状态（离线）。</li>
+</ul>
+<h2>移除集成 <a class="title-link" name="-35" href="#-35"></a>
+</h2>
+<p>此集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3>从 Home Assistant 中移除集成实例 <a class="title-link" name="-home-assistant-" href="#-home-assistant-"></a>
+</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations" class="my" target="_blank"><strong>Settings</strong> &gt; <strong>Devices &amp; services</strong></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 <iconify-icon inline icon="mdi:dots-vertical" title="Dots vertical"></iconify-icon> 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+
+
+  
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_integrations/shelly.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fintegrations%2Fshelly%2F&amp;version=2026.12.1&amp;labels=current,integration%3A%20shelly" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22integration%3A+shelly%22" target="_blank" title="查看本页面的待处理反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看待处理反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="integration-sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+              
+            <div class="grid">
+  
+
+
+
+
+  
+
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='brand-logo-container section'>
+      <img src='https://brands.home-assistant.io/_/shelly//logo.png' srcset='https://brands.home-assistant.io/_/shelly/logo@2x.png 2x' /><a href='https://my.home-assistant.io/redirect/config_flow_start?domain=shelly' class='my badge' target='_blank'><img src='https://my.home-assistant.io/badges/config_flow_start.svg' /></a></div>
+
+  <div class='section'>Shelly  device 于 Home Assistant 0.115 中推出，目前被 <a title="打开 analytics.home-assistant.io" href="https://analytics.home-assistant.io/integrations" target="_blank" rel="noopener">
+        
+          占活跃安装的 25.6%</a>。
+        
+      
+    
+  </div>
+    <div class='section'>
+      <iconify-icon icon='mdi:upload-network-outline'></iconify-icon>&nbsp;其 IoT 类别为 <a href='/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>Local Push。</a>
+    </div>
+  <div class='section'>
+    <a href='/home-assistant/docs/quality_scale/#-platinum'>🏆 铂金质量</a><br /></div>
+  <div class='section'>
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/tree/dev/homeassistant/components/shelly" target="_blank"><iconify-icon inline icon='simple-icons:github' title='Github'></iconify-icon> 在 GitHub 上查看源码</a><br />
+    <a rel="external nofollow" href="https://github.com/orgs/home-assistant/discussions?discussions_q=label%3A%22integration%3A+shelly%22" target="_blank"><iconify-icon inline icon='mdi:lightbulb-question' title='Lightbulb question'></iconify-icon> 查看功能请求</a>
+  </div>
+
+  <div class="section">
+    <h2 class="h1 title epsilon">获取帮助</h2>
+    <a href="https://community.home-assistant.io/"><iconify-icon inline icon='mdi:forum-outline' title='Forum outline'></iconify-icon> 向社区提问</a><br />
+    <a rel="external nofollow" href="https://github.com/home-assistant/core/issues?q=is%3Aissue+label%3A%22integration%3A+shelly%22" target="_blank"><iconify-icon inline icon='mdi:format-list-bulleted' title='Format list bulleted'></iconify-icon> 查看已知问题</a><br />
+    <a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/core/issues/new?template=bug_report.yml"><iconify-icon inline icon='mdi:bug' title='Bug'></iconify-icon> 报告集成缺陷</a>
+  </div></section>
+
+<section class="aside-module grid__item one-whole lap-one-half">
+  <div class='section'>
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:person-heart' title='Person heart'></iconify-icon> 集成维护者</h2>
+    
+        
+        
+
+          
+          <div class="section">
+            我们非常感谢以下目前维护此集成的贡献者：<br />
+          </div>
+          <div class="section"><a rel="external nofollow" href="https://github.com/bieniu" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/bieniu?size=96" alt="@bieniu"/> @bieniu</a><br /><a rel="external nofollow" href="https://github.com/thecode" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/thecode?size=96" alt="@thecode"/> @thecode</a><br /><a rel="external nofollow" href="https://github.com/chemelli74" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/chemelli74?size=96" alt="@chemelli74"/> @chemelli74</a><br /><a rel="external nofollow" href="https://github.com/bdraco" target="_blank"><img class="codeowner-avatar" src="https://avatars.githubusercontent.com/bdraco?size=96" alt="@bdraco"/> @bdraco</a><br /></div>
+        
+    
+  </div>
+</section>
+
+
+<section id="category-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> 分类</h2>
+        <p class="integration-categories-intro">Shelly 列在以下分类下：</p>
+        <ul class="integration-categories">
+          <li>
+            <a href='/home-assistant/integrations/category/plugs_switches/'>
+              <iconify-icon icon='mdi:power-socket-eu'></iconify-icon>
+              <span>Plugs & switches</span>
+            </a>
+          </li>
+          <li>
+            <a href='/home-assistant/integrations/category/lighting/'>
+              <iconify-icon icon='mdi:lightbulb'></iconify-icon>
+              <span>Lighting</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/lighting/bulbs_lamps/'>
+                  <iconify-icon icon='mdi:lamp'></iconify-icon>
+                  <span>Bulbs & lamps</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href='/home-assistant/integrations/category/energy/'>
+              <iconify-icon icon='mdi:lightning-bolt'></iconify-icon>
+              <span>Energy</span>
+            </a>
+            <ul class="integration-subcategories">
+              <li>
+                <a href='/home-assistant/integrations/category/energy/meters_monitoring/'>
+                  <iconify-icon icon='mdi:meter-electric'></iconify-icon>
+                  <span>Meters & monitoring</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section><section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
+      <div class='section'>
+        <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接性</h2>
+        <p class="integration-categories-intro">Shelly 通过以下方式连接：</p>
+        <ul class="integration-categories">
+          <li>
+            <iconify-icon icon='mdi:lan'></iconify-icon>
+            <span>Local network</span>
+          </li>
+        </ul>
+      </div>
+    </section><section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%80%89%E9%A1%B9">选项</a></li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E8%AE%BE%E5%A4%87%E4%B8%96%E4%BB%A3">Shelly 设备世代</a></li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E5%A2%9E%E5%BC%BA%E5%AE%89%E5%85%A8%E6%80%A7enhanced-security">Shelly 增强安全性（Enhanced Security）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0">数据更新</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#shelly-%E8%AE%BE%E5%A4%87%E9%85%8D%E7%BD%AE%E7%AC%AC-1-%E4%BB%A3">Shelly 设备配置（第 1 代）</a></li>
+<li class="toc-entry toc-h3"><a href="#shelly-%E8%AE%BE%E5%A4%87%E9%85%8D%E7%BD%AE%E7%AC%AC-2-%E4%BB%A3%E5%8F%8A%E4%BB%A5%E5%90%8E">Shelly 设备配置（第 2 代及以后）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E%E8%AE%BE%E5%A4%87%E8%BD%AE%E8%AF%A2%E6%95%B0%E6%8D%AE%E7%9A%84-shelly-%E5%AE%9E%E4%BD%93%E7%AC%AC-1-%E4%BB%A3">从设备轮询数据的 Shelly 实体（第 1 代）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E%E8%AE%BE%E5%A4%87%E8%BD%AE%E8%AF%A2%E6%95%B0%E6%8D%AE%E7%9A%84-shelly-%E5%AE%9E%E4%BD%93%E7%AC%AC-2-%E4%BB%A3%E5%8F%8A%E4%BB%A5%E5%90%8E">从设备轮询数据的 Shelly 实体（第 2 代及以后）</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%93%9D%E7%89%99%E6%94%AF%E6%8C%81">蓝牙支持</a></li>
+<li class="toc-entry toc-h2"><a href="#range-extender-%E6%94%AF%E6%8C%81">Range Extender 支持</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AE%9E%E4%BD%93%E5%91%BD%E5%90%8D%E7%AC%AC-1-%E4%BB%A3">实体命名（第 1 代）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AE%9E%E4%BD%93%E5%91%BD%E5%90%8D%E7%AC%AC-2-%E4%BB%A3%E5%8F%8A%E4%BB%A5%E5%90%8E">实体命名（第 2 代及以后）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%8D%B7%E5%B8%98%E5%AE%9E%E4%BD%93">卷帘实体</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%A3%8E%E6%89%87%E5%AE%9E%E4%BD%93">风扇实体</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8">二进制输入传感器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%AC%AC%E4%B8%80%E4%BB%A3">二进制输入传感器（第一代）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%AC%AC%E4%BA%8C%E4%BB%A3%E5%8F%8A%E6%9B%B4%E6%96%B0">二进制输入传感器（第二代及更新）</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%BE%93%E5%85%A5%E9%94%81%E5%AE%9A">输入锁定</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%BC%80%E5%85%B3%E4%BD%BF%E7%94%A8%E8%AE%A1%E6%95%B0%E5%99%A8">开关使用计数器</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%8F%92%E5%BA%A7%E5%92%8C%E6%8F%92%E6%8E%92%E7%9A%84-led-%E6%A8%A1%E5%BC%8F">插座和插排的 LED 模式</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%92%AD%E6%94%BE%E5%99%A8%E5%AE%9E%E4%BD%93">媒体播放器实体</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8-media_playerplay_media-%E5%8A%A8%E4%BD%9C%E6%92%AD%E6%94%BE%E5%AA%92%E4%BD%93">使用 media_player.play_media 动作播放媒体</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#wall-display-%E4%BA%AE%E5%BA%A6">Wall Display 亮度</a></li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6%E5%AE%9E%E4%BD%93">事件实体</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8B%E4%BB%B6%E5%AE%9E%E4%BD%93%E7%AC%AC%E4%B8%80%E4%BB%A3">事件实体（第一代）</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BA%8B%E4%BB%B6%E5%AE%9E%E4%BD%93%E7%AC%AC%E4%BA%8C%E4%BB%A3%E5%8F%8A%E6%9B%B4%E6%96%B0">事件实体（第二代及更新）</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BA%8B%E4%BB%B6">事件</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%9B%91%E5%90%AC%E4%BA%8B%E4%BB%B6">监听事件</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%8A%A8%E5%8C%96">自动化</a></li>
+<li class="toc-entry toc-h3"><a href="#click_type-%E7%9A%84%E5%8F%AF%E8%83%BD%E5%80%BC">click_type 的可能值</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E5%99%A8%E7%B1%BB%E5%9E%8B%E7%AC%AC%E4%B8%80%E4%BB%A3">电器类型（第一代）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%A8%E7%94%B5%E7%B1%BB%E5%9E%8B%E7%AC%AC%E4%BA%8C%E4%BB%A3%E5%8F%8A%E6%9B%B4%E6%96%B0">用电类型（第二代及更新）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%81%AF%E5%85%89%E8%BF%87%E6%B8%A1">灯光过渡</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E5%A4%87%E5%8A%A8%E4%BD%9C">设备动作</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#ota-%E5%9B%BA%E4%BB%B6%E6%9B%B4%E6%96%B0">OTA 固件更新</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%87%8D%E5%90%AF">重启</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%A8%E4%BD%9C%E5%88%97%E8%A1%A8">动作列表</a></li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E6%91%84%E5%83%8F%E5%A4%B4">Shelly 摄像头</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%B5%8F%E8%A7%88%E5%BD%95%E5%83%8F%E5%92%8C%E5%BF%AB%E7%85%A7">浏览录像和快照</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E6%96%AD%E8%B7%AF%E5%99%A8">Shelly 断路器</a></li>
+<li class="toc-entry toc-h2"><a href="#shelly-ir-controller-gen4">Shelly IR Controller Gen4</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#ir-%E8%AE%BE%E5%A4%87%E5%92%8C-ir-%E4%BB%A3%E7%A0%81">IR 设备和 IR 代码</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%BA%A2%E5%A4%96%E5%AE%9E%E4%BD%93">红外实体</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#shelly-%E6%B8%A9%E6%8E%A7%E9%98%80trv">Shelly 温控阀（TRV）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%B8%A6%E9%98%80%E9%97%A8%E9%99%84%E5%8A%A0%E7%BB%84%E4%BB%B6%E7%9A%84-shelly-gas">带阀门附加组件的 Shelly Gas</a></li>
+<li class="toc-entry toc-h2"><a href="#coap-%E7%AB%AF%E5%8F%A3%E7%AC%AC-1-%E4%BB%A3">CoAP 端口（第 1 代）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%99%9A%E6%8B%9F%E7%BB%84%E4%BB%B6">虚拟组件</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%84%9A%E6%9C%AC%E7%AC%AC-2-%E4%BB%A3%E5%8F%8A%E6%9B%B4%E9%AB%98%E7%89%88%E6%9C%AC">脚本（第 2 代及更高版本）</a></li>
+<li class="toc-entry toc-h2"><a href="#%E9%99%84%E5%8A%A0%E4%BF%A1%E6%81%AF">附加信息</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4">故障排除</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E6%94%B6%E9%9B%86%E8%B0%83%E8%AF%95%E6%97%A5%E5%BF%97">收集调试日志</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%97%87%E7%8A%B6unsupported-firmware-for-device">症状：“Unsupported firmware for device”</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E5%92%8C%E9%99%90%E5%88%B6">已知问题和限制</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90">移除集成</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E4%BB%8E-home-assistant-%E4%B8%AD%E7%A7%BB%E9%99%A4%E9%9B%86%E6%88%90%E5%AE%9E%E4%BE%8B">从 Home Assistant 中移除集成实例</a></li>
+</ul>
+</li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

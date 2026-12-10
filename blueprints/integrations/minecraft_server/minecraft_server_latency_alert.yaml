@@ -1,0 +1,63 @@
+blueprint:
+  name: Minecraft 服务器延迟警报
+  description: |
+    当 Minecraft 服务器延迟超过所选阈值并持续所选时长时执行操作。
+    包含一个可编辑的默认操作，可在 UI 中自定义或删除。
+  domain: automation
+  author: elmurato
+
+  input:
+    latency_sensor:
+      name: 延迟传感器
+      description: 选择要监控的 Minecraft 服务器延迟传感器。
+      selector:
+        entity:
+          filter:
+            - integration: minecraft_server
+              domain: sensor
+              unit_of_measurement: ms
+
+    latency_threshold:
+      name: 延迟阈值
+      description: 当延迟持续高于此值时触发。
+      default: 200
+      selector:
+        number:
+          min: 1
+          max: 10000
+          step: 1
+          unit_of_measurement: ms
+          mode: box
+
+    latency_duration:
+      name: 持续时间
+      description: >
+        在执行操作之前，延迟必须高于阈值多长时间。
+      default:
+        minutes: 3
+      selector:
+        duration:
+
+    actions:
+      name: 操作
+      description: >
+        当延迟超过阈值时要执行的操作。
+        默认示例可在 UI 中修改或删除。
+      selector:
+        action: {}
+      default:
+        - action: persistent_notification.create
+          data:
+            title: "Minecraft 服务器延迟警报"
+            message: "服务器延迟过高。"
+            notification_id: "minecraft_server_latency_alert_{{ trigger.entity_id }}"
+
+mode: single
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input latency_sensor
+    above: !input latency_threshold
+    for: !input latency_duration
+
+actions: !input actions

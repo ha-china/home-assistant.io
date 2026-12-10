@@ -1,0 +1,1 @@
+import{n as e}from"./motion.CKiACyCT.js";for(let t of document.querySelectorAll(`[data-connect-price]`))e(t,{threshold:.35});

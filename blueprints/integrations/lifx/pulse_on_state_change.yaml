@@ -1,0 +1,91 @@
+blueprint:
+  name: 当某事发生时闪烁 LIFX 灯
+  description: >
+    当传感器打开时，在一个或多个灯上运行 LIFX 脉冲效果，
+    例如门铃按钮、门磁传感器或运动传感器。
+
+    当您听不到声音时，例如门铃响起或门未关上时，
+    可作为视觉信号使用。
+  domain: automation
+  author: Djelibeybi
+  homeassistant:
+    min_version: 2024.10.0
+
+  input:
+    trigger_entity:
+      name: 传感器
+      description: >
+        启动该效果的传感器。当此传感器打开时效果会运行，
+        例如按下门铃按钮时。
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+
+    lifx_lights:
+      name: LIFX 灯
+      description: >
+        运行脉冲效果的 LIFX 灯。您可以选择一个区域、
+        一个设备或单个灯实体。
+      selector:
+        target:
+          entity:
+            - integration: lifx
+              domain: light
+
+    effect_mode:
+      name: 模式
+      description: >
+        颜色变化的方式。Breathe 会淡入颜色再淡出，blink 直接切换到该颜色，
+        而 strobe 会在颜色变化之间关闭灯。
+      default: breathe
+      selector:
+        select:
+          options:
+            - blink
+            - breathe
+            - ping
+            - strobe
+            - solid
+
+    color_name:
+      name: 颜色
+      description: >
+        要闪烁的颜色。从列出的颜色中选择一个，或输入其他颜色名称。
+      default: white
+      selector:
+        select:
+          custom_value: true
+          options:
+            - blue
+            - green
+            - orange
+            - pink
+            - purple
+            - red
+            - white
+            - yellow
+
+    cycles:
+      name: 循环次数
+      description: 效果运行的次数。
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 10
+          mode: slider
+
+triggers:
+  - trigger: state
+    entity_id: !input trigger_entity
+    from: "off"
+    to: "on"
+
+actions:
+  - action: lifx.effect_pulse
+    target: !input lifx_lights
+    data:
+      mode: !input effect_mode
+      color_name: !input color_name
+      cycles: !input cycles

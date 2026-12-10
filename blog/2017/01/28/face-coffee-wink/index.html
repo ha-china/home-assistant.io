@@ -1,0 +1,990 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>0.37：人脸检测、咖啡、Wink - Home Assistant</title>
+    <meta name="author" content="Fabian Affolter et al.">
+    <meta name="description" content="治理、人脸识别、改进的摄像头安全性，以及一台咖啡机">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2017/01/28/face-coffee-wink/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="0.37：人脸检测、咖啡、Wink">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2017/01/28/face-coffee-wink/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="治理、人脸识别、改进的摄像头安全性，以及一台咖啡机">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2017-01-0.37/social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+<meta name="twitter:creator" content="@fabaff">
+<meta name="twitter:title" content="0.37：人脸检测、咖啡、Wink">
+<meta name="twitter:description" content="治理、人脸识别、改进的摄像头安全性，以及一台咖啡机">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2017-01-0.37/social.png">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~2 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Fabian Affolter et al.">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#%E6%B2%BB%E7%90%86">治理</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8-microsoft-face-api-%E8%BF%9B%E8%A1%8C%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB">使用 Microsoft Face API 进行人脸识别</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%94%B9%E8%BF%9B%E7%9A%84%E6%91%84%E5%83%8F%E5%A4%B4%E5%AE%89%E5%85%A8%E6%80%A7">改进的摄像头安全性</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%96%B0%E7%9A%84%E8%87%AA%E5%AE%9A%E4%B9%89%E9%80%89%E9%A1%B9">新的自定义选项</a></li>
+<li class="toc-entry toc-h3"><a href="#wink-%E5%92%8C-hdmi-cec-%E7%9A%84%E9%87%8D%E5%A4%A7%E6%94%B9%E8%BF%9B">Wink 和 HDMI-CEC 的重大改进</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%A6%96%E6%AC%BE%E5%8F%97%E6%94%AF%E6%8C%81%E7%9A%84%E5%92%96%E5%95%A1%E6%9C%BA">首款受支持的咖啡机</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%89%80%E6%9C%89%E5%8F%98%E6%9B%B4">所有变更</a></li>
+<li class="toc-entry toc-h3"><a href="#0371-%E7%89%88%E6%9C%AC---2-%E6%9C%88-2-%E6%97%A5">0.37.1 版本 - 2 月 2 日</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%8D%E5%90%91%E5%90%8E%E5%85%BC%E5%AE%B9%E7%9A%84%E5%8F%98%E6%9B%B4">不向后兼容的变更</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A6%82%E6%9E%9C%E4%BD%A0%E9%9C%80%E8%A6%81%E5%B8%AE%E5%8A%A9">如果你需要帮助…</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8A%A5%E5%91%8A%E9%97%AE%E9%A2%98">报告问题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "0.37：人脸检测、咖啡、Wink",
+        "item": "https://www.hasscn.top/home-assistant/blog/2017/01/28/face-coffee-wink/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>0.37：人脸检测、咖啡、Wink</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard"><iconify-icon inline icon="mdi:person" title="Person"></iconify-icon> Fabian Affolter et al.</span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2017-01-28T08:04:05+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> January 28, 2017</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/core/">Core</a></li>
+      
+        <li><a class="category" href="/home-assistant/blog/categories/release-notes/">Release-Notes</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <p>这次没有统计数据，也没有各种数字。好吧，只有一个数字：0.37。我们恢复了双周发布周期。除了一些组织上的变化之外，本次发布再次带来了很酷的功能和新的集成。请留意”不向后兼容的变更”部分，因为一些平台和组件也有重大改进。</p>
+<h3>治理 <a class="title-link" name="" href="#"></a>
+</h3>
+<p>正如之前宣布的，新的<a href="/home-assistant/blog/2017/01/21/home-assistant-governance/">治理</a>要求开发者签署 CLA。<a href="/home-assistant/developers/code_of_conduct/">行为准则</a>、<a href="/home-assistant/developers/cla/">贡献者许可协议</a>以及适当的<a href="/home-assistant/developers/license/">许可</a>将保护 Home Assistant 生态系统中所有相关方，从用户、社区成员到贡献者。</p>
+<h3>使用 Microsoft Face API 进行人脸识别 <a class="title-link" name="-microsoft-face-api-" href="#-microsoft-face-api-"></a>
+</h3>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a> 在图像处理集成方面一直进展顺利。这次是 <a href="/home-assistant/integrations/microsoft_face/">Microsoft Face API</a>。这意味着现在可以用你想要识别的人来训练该 API，并将摄像头拍摄的图像发送到该 API，作为自动化的另一种来源。</p>
+<p>想在有人进屋时播放个性化的音乐吗？现在可以了 😎</p>
+<h3>改进的摄像头安全性 <a class="title-link" name="-1" href="#-1"></a>
+</h3>
+<p>在 Stephen O’Conner 进行安全审计后，他发现我们为摄像头画面随机生成的访问令牌相当容易被预测，可以在 2.5 周内被暴力破解。本次发布包含了一个修复，使用系统提供的随机数生成器以获得最大程度的随机性，并每 10 分钟轮换一次密钥，以缩短暴力破解可能发生的时间窗口。</p>
+<p>虽然旧方法并非不安全，但新方法要安全得多。建议升级到最新版本。</p>
+<h3>新的自定义选项 <a class="title-link" name="-2" href="#-2"></a>
+</h3>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/andrey-git">@Andrey-git</a> 为自定义功能添加了一些很棒的新选项。现在可以为实体（entity）指定通配符自定义，或为特定域（domain）指定自定义。</p>
+<h3>Wink 和 HDMI-CEC 的重大改进 <a class="title-link" name="wink--hdmi-cec-" href="#wink--hdmi-cec-"></a>
+</h3>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/w1ll1am23">@w1ll1am23</a> 做了非常出色的工作，修复了 Wink 集成中的大量错误和问题。最大的改进是它现在能够自动刷新身份验证令牌。这意味着，如果你的 <code>configuration.yaml</code> 文件中已有电子邮件地址和密码，则不再需要 <code>client_id</code> 和 <code>client_secret</code>，也不需要使用 <a href="/home-assistant/integrations/wink/">Wink</a> 文档中生成器生成的令牌。</p>
+<p>新的 Wink 支持将导致所有二进制传感器重命名，并且还会为旧版本中未检测到或不支持的设备创建新的传感器。</p>
+<p>感谢 <a rel="external nofollow" target="_blank" href="https://github.com/konikvranik">@konikvranik</a>，<a href="/home-assistant/integrations/hdmi_cec/">HDMI-CEC</a> 集成得到了包含大量改进的重大更新。此更新应使 HDMI-CEC 更易于使用，并为你提供更多控制。</p>
+<h3>首款受支持的咖啡机 <a class="title-link" name="-3" href="#-3"></a>
+</h3>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/stu-gott">@stu-gott</a> 为 Home Assistant 添加了首款咖啡机的支持：<a href="/home-assistant/integrations/wemo">Mr. Coffee Smart Optimal Brew</a>。祝您冲泡愉快！</p>
+<h3>所有变更 <a class="title-link" name="-4" href="#-4"></a>
+</h3>
+<h4>新平台/组件 <a class="title-link" name="-5" href="#-5"></a>
+</h4>
+<ul>
+<li>Netatmo：<a href="/home-assistant/integrations/netatmo/">Netatmo</a> Presence 支持（<a rel="external nofollow" target="_blank" href="https://github.com/gieljnssns">@gieljnssns</a>）</li>
+<li>传感器：<a href="/home-assistant/integrations/amcrest/#binary_sensors">Amcrest</a> 摄像头传感器（<a rel="external nofollow" target="_blank" href="https://github.com/tchellomello">@tchellomello</a>）</li>
+<li>通知：新的 <a href="/home-assistant/integrations/discord">Discord</a> 通知组件（<a rel="external nofollow" target="_blank" href="https://github.com/Deinara">@Deinara</a>）</li>
+<li>设备追踪器：<a href="/home-assistant/integrations/tado">Tado</a> 设备追踪器支持（<a rel="external nofollow" target="_blank" href="https://github.com/jmvermeulen">@jmvermeulen</a>）</li>
+<li>传感器：添加 <a href="/home-assistant/integrations/skybeacon">Skybeacon</a> BLE 温度/湿度传感器（<a rel="external nofollow" target="_blank" href="https://github.com/anpetrov">@anpetrov</a>）</li>
+<li>新的 <a href="/home-assistant/integrations/zabbix/">Zabbix</a> 组件（<a rel="external nofollow" target="_blank" href="https://github.com/Whytey">@Whytey</a>）</li>
+<li>媒体播放器：新平台 <a href="/home-assistant/integrations/anthemav">Anthemav</a> 媒体播放器（<a rel="external nofollow" target="_blank" href="https://github.com/nugget">@nugget</a>）</li>
+<li>灯光：添加对 <a href="/home-assistant/integrations/avion">Avion</a> 蓝牙调光开关的支持（<a rel="external nofollow" target="_blank" href="https://github.com/mjg59">@mjg59</a>）</li>
+<li>二进制传感器：<a href="/home-assistant/integrations/bbb_gpio#binary-sensor">Beaglebone Black</a> 二进制传感器（<a rel="external nofollow" target="_blank" href="https://github.com/MatoKafkac">@MatoKafkac</a>）</li>
+<li>灯光：<a href="/home-assistant/integrations/piglow">Piglow</a> 支持（<a rel="external nofollow" target="_blank" href="https://github.com/xarnze">@xarnze</a>）</li>
+<li>用于自动化的人脸识别 <a href="/home-assistant/integrations/microsoft_face/">Face</a>（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>）</li>
+<li>传感器：新的 <a href="/home-assistant/integrations/wsdot">Washington State DOT</a> 传感器（<a rel="external nofollow" target="_blank" href="https://github.com/partofthething">@partofthething</a>）</li>
+<li>支持 Wemo CoffeeMaker 设备（<a rel="external nofollow" target="_blank" href="https://github.com/stu-gott">@stu-gott</a>）</li>
+<li>设备追踪器：<a href="/home-assistant/integrations/sky_hub">Sky hub</a> 支持（<a rel="external nofollow" target="_blank" href="https://github.com/alexmogavero">@alexmogavero</a>）</li>
+<li>支持 <a href="/home-assistant/integrations/lutron/">Lutron</a> RadioRA 2（<a rel="external nofollow" target="_blank" href="https://github.com/thecynic">@thecynic</a>）</li>
+<li>TTS：Amazon <a href="/home-assistant/integrations/amazon_polly">Polly TTS</a> 平台（<a rel="external nofollow" target="_blank" href="https://github.com/robbiet480">@robbiet480</a>）</li>
+<li>设备追踪器：支持 Linksys 接入点（<a rel="external nofollow" target="_blank" href="https://github.com/lukas-hetzenecker">@lukas-hetzenecker</a>）</li>
+<li>通知：使用 <a href="/home-assistant/integrations/twilio_call">Twilio</a> 拨打电话（<a rel="external nofollow" target="_blank" href="https://github.com/fakezeta">@fakezeta</a>）</li>
+</ul>
+<h4>改进 <a class="title-link" name="-6" href="#-6"></a>
+</h4>
+<ul>
+<li>脚本：修复脚本发布（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a>）</li>
+<li>摄像头 - Amcrest：添加对来自 Amcrest 摄像头的直接 MJPEG 流的支持（<a rel="external nofollow" target="_blank" href="https://github.com/colinodell">@colinodell</a>）</li>
+<li>传感器 - Miflora：移除节流装饰器（<a rel="external nofollow" target="_blank" href="https://github.com/freol35241">@freol35241</a>）</li>
+<li>通知 - Lannouncer：修复 <code>get_service</code> 方法（<a rel="external nofollow" target="_blank" href="https://github.com/mKeRix">@mKeRix</a>）</li>
+<li>传感器 - WAQI：为 waqi 传感器添加站点参数（<a rel="external nofollow" target="_blank" href="https://github.com/whhsw">@whhsw</a>）</li>
+<li>传感器 - USPS：使用绝对路径保存 USPS 传感器所用的 cookie（<a rel="external nofollow" target="_blank" href="https://github.com/tchellomello">@tchellomello</a>）</li>
+<li>Nest：修复 python-nest 版本号（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a>）</li>
+<li>键盘遥控：改进支持（<a rel="external nofollow" target="_blank" href="https://github.com/MrMep">@MrMep</a>）</li>
+<li>设备追踪器 - VolvoOnCall：修复 timedelta（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>）</li>
+<li>温控 - eq3btsmart：公开 away 属性（<a rel="external nofollow" target="_blank" href="https://github.com/rytilahti">@rytilahti</a>）</li>
+<li>遥控：为损坏的 API 保留测试端口以修复竞态（<a rel="external nofollow" target="_blank" href="https://github.com/armills">@armills</a>）</li>
+<li>温控 - Ecobee：使目标温度对自动模式敏感（<a rel="external nofollow" target="_blank" href="https://github.com/Duoxilian">@Duoxilian</a>）</li>
+<li>配置：修复 load_yaml 默认值（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a>）</li>
+<li>通知 - Facebook：修复编码错误（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a>）</li>
+<li>Emulated_hue：添加 <code>upnp_bind_multicast</code> 选项、默认类型设为 Google，并持久化模拟 Hue ID（<a rel="external nofollow" target="_blank" href="https://github.com/hoopty">@hoopty</a>, <a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a>）</li>
+<li>Docker：在 Docker 容器中安装 phantomjs（<a rel="external nofollow" target="_blank" href="https://github.com/jnewland">@jnewland</a>）</li>
+<li>媒体播放器 - MPD：添加可用 MPD 播放列表的列出和选择（<a rel="external nofollow" target="_blank" href="https://github.com/partofthething">@partofthething</a>）</li>
+<li>媒体播放器 - Denon AVR：Denon 改进（<a rel="external nofollow" target="_blank" href="https://github.com/glance-">@glance-</a>）</li>
+<li>灯光 - x10.py：改进 x10 状态监控（<a rel="external nofollow" target="_blank" href="https://github.com/martst">@martst</a>）</li>
+<li>传感器 - DSMR：TCP、重连和 V4 CRC 支持（<a rel="external nofollow" target="_blank" href="https://github.com/aequitas">@aequitas</a>）</li>
+<li>媒体播放器 - Yamaha.py：修复 Yamaha 在事件循环中进行 I/O 操作（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a>）</li>
+<li>设备追踪器 UPC：使 upc 更加健壮（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>）</li>
+<li>温控 - 通用恒温器：更新（<a rel="external nofollow" target="_blank" href="https://github.com/MrMep">@MrMep</a>）</li>
+<li>设备追踪器 - Xiaomi.py：Xiaomi Mi Router 令牌刷新（<a rel="external nofollow" target="_blank" href="https://github.com/RiRomain">@RiRomain</a>）</li>
+<li>摄像头 - MJPEG：支持缩略图使用静态图像（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>）</li>
+<li>传感器 - ZAMG：更新有效站点 ID 列表（<a rel="external nofollow" target="_blank" href="https://github.com/HerrHofrat">@HerrHofrat</a>）</li>
+<li>灯光 - ISY994：不覆盖 <code>state_attributes</code>（<a rel="external nofollow" target="_blank" href="https://github.com/rmkraus">@rmkraus</a>）<a href="/home-assistant/integrations/emulated_hue/">emul-hue</a>
+</li>
+<li>灯光 - Zwave：仅使用设备支持的功能（<a rel="external nofollow" target="_blank" href="https://github.com/turbokongen">@turbokongen</a>）</li>
+<li>媒体播放器 - Kodi：支持音量步进（<a rel="external nofollow" target="_blank" href="https://github.com/armills">@armills</a>）</li>
+<li>媒体播放器 - roku：使用 <code>is_screensaver</code>、更新 IDLE 状态并使用设备名称（<a rel="external nofollow" target="_blank" href="https://github.com/robbiet480">@robbiet480</a>, <a rel="external nofollow" target="_blank" href="https://github.com/xhostplus">@xhostplus</a>）</li>
+<li>开关 - HDMI-CEC：支持设备和命令（<a rel="external nofollow" target="_blank" href="https://github.com/konikvranik">@konikvranik</a>）</li>
+<li>锁 - Zwave：改进 Zwave 锁平台（<a rel="external nofollow" target="_blank" href="https://github.com/turbokongen">@turbokongen</a>）</li>
+<li>TTS：使损坏的文件缓存条目失效（<a rel="external nofollow" target="_blank" href="https://github.com/stu-gott">@stu-gott</a>）</li>
+<li>灯光 - Hue：改进（<a rel="external nofollow" target="_blank" href="https://github.com/robbiet480">@robbiet480</a>）</li>
+<li>TTS - YandexTTS：为 Yandex TTS 添加速度和情感（<a rel="external nofollow" target="_blank" href="https://github.com/lupin-de-mid">@lupin-de-mid</a>）</li>
+<li>灯光 - tellstick.py：Tellstick 灯光修复（<a rel="external nofollow" target="_blank" href="https://github.com/stefan-jonasson">@stefan-jonasson</a>）</li>
+<li>开关 - insteon_local.py：仅在配置中未定义设备时才检查设备（<a rel="external nofollow" target="_blank" href="https://github.com/craigjmidwinter">@craigjmidwinter</a>）</li>
+<li>通知 - Twitter：允许向用户发送私信（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a>）</li>
+<li>风扇 - MQTT：风扇开启时不设置速度（<a rel="external nofollow" target="_blank" href="https://github.com/robbiet480">@robbiet480</a>）</li>
+<li>配置：允许更轻松地自定义整个域、实体列表、通配符（<a rel="external nofollow" target="_blank" href="https://github.com/andrey-git">@andrey-git</a>）</li>
+<li>传感器 - Homematic：更新设备支持（<a rel="external nofollow" target="_blank" href="https://github.com/danielperna84">@danielperna84</a>）</li>
+<li>二进制传感器 - ISS：在属性中添加位置，并添加在地图上显示位置的选项（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a>）</li>
+<li>媒体播放器 - Kodi：添加 SSL 配置选项（<a rel="external nofollow" target="_blank" href="https://github.com/ecksun">@ecksun</a>）</li>
+<li>传感器 - WAQI：添加缺失的颗粒物数值（<a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a>）</li>
+<li>Wink：支持 python-wink 1.0.0（<a rel="external nofollow" target="_blank" href="https://github.com/w1ll1am23">@w1ll1am23</a>）</li>
+<li>二进制传感器 - RPi GPIO：在读取传感器之前添加短暂休眠（<a rel="external nofollow" target="_blank" href="https://github.com/snagytx">@snagytx</a>）</li>
+<li>传感器 - USPS：在配置中添加名称（<a rel="external nofollow" target="_blank" href="https://github.com/happyleavesaoc">@happyleavesaoc</a>）</li>
+<li>传感器 - Miflora：从 miflora 平台移除节流装饰器（<a rel="external nofollow" target="_blank" href="https://github.com/freol35241">@freol35241</a>）</li>
+<li>设备追踪器 - asuswrt.py：解析邻居时添加 IPv6 支持（<a rel="external nofollow" target="_blank" href="https://github.com/leppa">@leppa</a>）</li>
+<li>iOS：iOS 组件加载时发现 notify.ios（<a rel="external nofollow" target="_blank" href="https://github.com/robbiet480">@robbiet480</a>）</li>
+<li>Homematic：添加 MAX 窗磁接触类（<a rel="external nofollow" target="_blank" href="https://github.com/jannau">@jannau</a>）</li>
+<li>传感器 - Darksky：添加预报支持（<a rel="external nofollow" target="_blank" href="https://github.com/nordlead2005">@nordlead2005</a>）</li>
+<li>开关 - Pilight：实现 echo 配置选项（<a rel="external nofollow" target="_blank" href="https://github.com/janLo">@janLo</a>）</li>
+<li>核心：支持在包（package）中自定义（<a rel="external nofollow" target="_blank" href="https://github.com/kellerza">@kellerza</a>）</li>
+<li>开关 - Flux：允许禁用设置亮度（<a rel="external nofollow" target="_blank" href="https://github.com/rytilahti">@rytilahti</a>）</li>
+<li>媒体播放器 - Sonos：添加 <code>is_coordinator</code>、在加入/退出后设置协调器，以及不显示空图像（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>, <a rel="external nofollow" target="_blank" href="https://github.com/andrey-git">@andrey-git</a>, <a rel="external nofollow" target="_blank" href="https://github.com/robbiet480">@robbiet480</a>）</li>
+<li>温控：保持模式（<a rel="external nofollow" target="_blank" href="https://github.com/Duoxilian">@Duoxilian</a>）</li>
+<li>开关 - TPlink：不再在事件总线中进行 I/O 操作（<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a>）</li>
+<li>灯光 - Insteon local：改进 Insteon 配置（<a rel="external nofollow" target="_blank" href="https://github.com/craigjmidwinter">@craigjmidwinter</a>）</li>
+<li>Emulated Hue：在 Docker 中未使用 <code>--net=host</code> 运行时，Emulated Hue 的 “host-ip” 绑定失败（<a rel="external nofollow" target="_blank" href="https://github.com/jeremydk">@jeremydk</a>）</li>
+<li>温控 - EQ3 BT smart：添加可用性报告（<a rel="external nofollow" target="_blank" href="https://github.com/rytilahti">@rytilahti</a>）</li>
+</ul>
+<p>错误修复：<a rel="external nofollow" target="_blank" href="https://github.com/balloob">@balloob</a>, <a rel="external nofollow" target="_blank" href="https://github.com/fabaff">@fabaff</a>, <a rel="external nofollow" target="_blank" href="https://github.com/freol35241">@freol35241</a>, <a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>, <a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@Danielhiversen</a>, <a rel="external nofollow" target="_blank" href="https://github.com/tdickman">@tdickman</a>, <a rel="external nofollow" target="_blank" href="https://github.com/armills">@armills</a>, <a rel="external nofollow" target="_blank" href="https://github.com/rytilahti">@rytilahti</a>, <a rel="external nofollow" target="_blank" href="https://github.com/EarthlingRich">@EarthlingRich</a>, <a rel="external nofollow" target="_blank" href="https://github.com/asbach">@asbach</a>, <a rel="external nofollow" target="_blank" href="https://github.com/happyleavesaoc">@happyleavesaoc</a>, <a rel="external nofollow" target="_blank" href="https://github.com/robbiet480">@robbiet480</a>, <a rel="external nofollow" target="_blank" href="https://github.com/colinodell">@colinodell</a>, <a rel="external nofollow" target="_blank" href="https://github.com/joopert">@joopert</a>, <a rel="external nofollow" target="_blank" href="https://github.com/dale3h">@dale3h</a>, <a rel="external nofollow" target="_blank" href="https://github.com/pavoni">@pavoni</a>, <a rel="external nofollow" target="_blank" href="https://github.com/jaharkes">@jaharkes</a>, <a rel="external nofollow" target="_blank" href="https://github.com/MartinHjelmare">@MartinHjelmare</a>, <a rel="external nofollow" target="_blank" href="https://github.com/mezz64">@mezz64</a>, <a rel="external nofollow" target="_blank" href="https://github.com/jabesq">@jabesq</a>，以及如果这份名单中遗漏了你，也感谢你。</p>
+<h3>0.37.1 版本 - 2 月 2 日 <a class="title-link" name="0371----2--2-" href="#0371----2--2-"></a>
+</h3>
+<ul>
+<li>不再拒绝 PiLight 的字母数字 ID（<a rel="external nofollow" target="_blank" href="https://github.com/DavidLP">@DavidLP</a>）</li>
+<li>修复损坏的 Hue 发现功能（<a rel="external nofollow" target="_blank" href="https://github.com/Danielhiversen">@DanielHiversen</a>）</li>
+<li>修复 Amcrest（<a rel="external nofollow" target="_blank" href="https://github.com/tchellomello">@tchellomello</a>）</li>
+<li>修复 Telldus Live 启动时的调光级别错误（<a rel="external nofollow" target="_blank" href="https://github.com/molobrakos">@molobrakos</a>）</li>
+<li>修复 Sonos 组协调器（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>）</li>
+<li>UPC Connect：在事件循环之外解析 XML（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>）</li>
+<li>修复 Netatmo 使用 VPN URL 时的 SSL 问题（<a rel="external nofollow" target="_blank" href="https://github.com/jabesq">@jabesq</a>）</li>
+<li>Homematic：修复 UNREACH 设备状态/恢复以及变量不更新的错误（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>）</li>
+<li>Sonos：防止收藏列表中出现重复条目（<a rel="external nofollow" target="_blank" href="https://github.com/pvizeli">@pvizeli</a>）</li>
+<li>修复通过 Z-Wave 集成的 Schlage Connect 死锁（<a rel="external nofollow" target="_blank" href="https://github.com/turbokongen">@turbokongen</a>）</li>
+<li>防止交叉配置的 mqtt 事件流中出现无限循环（<a rel="external nofollow" target="_blank" href="https://github.com/aequitas">@aequitas</a>）</li>
+<li>修复 Hue 灯组启动时失败的问题（@tboyce1）</li>
+</ul>
+<h3>不向后兼容的变更 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<ul>
+<li>
+<a href="/home-assistant/integrations/emulated_hue/"><code>emulated_hue</code></a> 组件有一个<strong>重大</strong>破坏性变更：除非在启动较新版本的 Home Assistant 之前设置 <code>type: alexa</code>，否则你将丢失 Alexa 已发现的所有设备，并且需要重新添加它们以及创建新的组。</li>
+<li>
+<a href="/home-assistant/integrations/iss">ISS</a> 集成的平台已更改为 <code>binary_sensor</code>。请查看平台文档。</li>
+<li>
+<a href="/home-assistant/integrations/roku#media-player">Roku</a> 媒体播放器现在使用新的实体 ID 格式。</li>
+<li>
+<a href="/home-assistant/integrations/#image-processing">OpenALPR</a> 不再是一个组件。它现在是<a href="/home-assistant/integrations/image_processing/">图像处理</a>的一个平台。</li>
+<li>由于 <a href="/home-assistant/integrations/wink/">Wink</a> 集成的重大改进，你的二进制传感器名称将会改变，并且可能会出现新设备。</li>
+<li>
+<a href="/home-assistant/integrations/mysensors/">MySensors</a> 组件现在要求：如果用户设置了任何持久化文件路径，则必须设置所有持久化文件路径。这是为了避免路径名称冲突。如果未设置任何路径，Home Assistant 会为你设置所有路径。</li>
+<li>
+<a href="/home-assistant/integrations/sonos">Sonos</a> 服务 <code>sonos_group_players</code> 已被移除。请改用 <code>sonos_join</code> 来实现此功能。</li>
+<li>TTS 缓存最后一次变更。文件名现在也包含一个选项哈希。如果你想使用缓存，需要将其重命名或清除后重新创建。例如 <code>HASH_LANG_PLATFORM.xxx</code> -&gt; <code>HASH_LANG_OPTIONS_PLATFORM.xxx</code>，将现有平台中的 <em>OPTIONS</em> 替换为 <code>-</code>。</li>
+</ul>
+<h3>如果你需要帮助… <a class="title-link" name="-8" href="#-8"></a>
+</h3>
+<p>…请随时使用我们的<a href="https://community.home-assistant.io/">论坛</a>或加入我们的<a rel="external nofollow" target="_blank" href="https://discord.gg/home-assistant">聊天</a>。发布说明已启用评论，但更建议你使用上述沟通渠道。谢谢。</p>
+<h3>报告问题 <a class="title-link" name="-9" href="#-9"></a>
+</h3>
+<p>遇到此版本引入的问题？请在我们的<a rel="external nofollow" target="_blank" href="https://github.com/home-assistant/home-assistant/issues">问题追踪器</a>中报告。请确保填写问题模板中的所有字段。</p>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2017/01/28/face-coffee-wink/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2017%2F01%2F28%2Fface-coffee-wink%2F&text=0.37%EF%BC%9A%E4%BA%BA%E8%84%B8%E6%A3%80%E6%B5%8B%E3%80%81%E5%92%96%E5%95%A1%E3%80%81Wink+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2017%2F01%2F28%2Fface-coffee-wink%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#%E6%B2%BB%E7%90%86">治理</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%BD%BF%E7%94%A8-microsoft-face-api-%E8%BF%9B%E8%A1%8C%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB">使用 Microsoft Face API 进行人脸识别</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%94%B9%E8%BF%9B%E7%9A%84%E6%91%84%E5%83%8F%E5%A4%B4%E5%AE%89%E5%85%A8%E6%80%A7">改进的摄像头安全性</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%96%B0%E7%9A%84%E8%87%AA%E5%AE%9A%E4%B9%89%E9%80%89%E9%A1%B9">新的自定义选项</a></li>
+<li class="toc-entry toc-h3"><a href="#wink-%E5%92%8C-hdmi-cec-%E7%9A%84%E9%87%8D%E5%A4%A7%E6%94%B9%E8%BF%9B">Wink 和 HDMI-CEC 的重大改进</a></li>
+<li class="toc-entry toc-h3"><a href="#%E9%A6%96%E6%AC%BE%E5%8F%97%E6%94%AF%E6%8C%81%E7%9A%84%E5%92%96%E5%95%A1%E6%9C%BA">首款受支持的咖啡机</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%89%80%E6%9C%89%E5%8F%98%E6%9B%B4">所有变更</a></li>
+<li class="toc-entry toc-h3"><a href="#0371-%E7%89%88%E6%9C%AC---2-%E6%9C%88-2-%E6%97%A5">0.37.1 版本 - 2 月 2 日</a></li>
+<li class="toc-entry toc-h3"><a href="#%E4%B8%8D%E5%90%91%E5%90%8E%E5%85%BC%E5%AE%B9%E7%9A%84%E5%8F%98%E6%9B%B4">不向后兼容的变更</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%A6%82%E6%9E%9C%E4%BD%A0%E9%9C%80%E8%A6%81%E5%B8%AE%E5%8A%A9">如果你需要帮助…</a></li>
+<li class="toc-entry toc-h3"><a href="#%E6%8A%A5%E5%91%8A%E9%97%AE%E9%A2%98">报告问题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

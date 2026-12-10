@@ -1,0 +1,993 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>我们的语音助手迎来新迭代 - Voice 第 10 章 - Home Assistant</title>
+    <meta name="author" content="Mike Hansen">
+    <meta name="description" content="这款新工具为低端硬件带来快速的本地语音处理，并附带一些实用的新语音和 AI 功能">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/blog/2025/06/25/voice-chapter-10/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="我们的语音助手迎来新迭代 - Voice 第 10 章">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/blog/2025/06/25/voice-chapter-10/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="这款新工具为低端硬件带来快速的本地语音处理，并附带一些实用的新语音和 AI 功能">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/blog/2025-06-voice-chapter-10/art.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="我们的语音助手迎来新迭代 - Voice 第 10 章">
+<meta name="twitter:description" content="这款新工具为低端硬件带来快速的本地语音处理，并附带一些实用的新语音和 AI 功能">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/blog/2025-06-voice-chapter-10/art.png">
+
+
+
+
+
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~2 分钟">
+<meta name="twitter:label2" value="作者">
+<meta name="twitter:data2" value="Mike Hansen">
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="   blog-post ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a  href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a class="active" href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%B8%AE%E5%8A%A9%E5%BC%95%E5%AF%BC-open-voice">帮助引导 Open Voice</a></li>
+<li class="toc-entry toc-h2"><a href="#esphome-%E8%8E%B7%E5%BE%97%E8%AF%AD%E9%9F%B3%E8%83%BD%E5%8A%9B">ESPHome 获得语音能力</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%89%93%E9%80%A0%E4%BD%A0%E8%87%AA%E5%B7%B1%E7%9A%84-voice-preview-edition">打造你自己的 Voice Preview Edition</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%8E%B0%E5%9C%A8%E4%BD%A0%E8%AF%B4%E7%9A%84%E6%98%AF%E6%88%91%E7%9A%84%E8%AF%AD%E8%A8%80">现在你说的是我的语言</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#speech-to-phrase-%E6%9B%B4%E5%8A%A0%E6%B5%81%E7%95%85">Speech-to-Phrase 更加流畅</a></li>
+<li class="toc-entry toc-h3"><a href="#piper-%E7%9A%84%E9%9F%B3%E9%87%8F%E5%9C%A8%E5%A2%9E%E9%95%BF">Piper 的音量在增长</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AF%AD%E8%A8%80%E6%94%AF%E6%8C%81%E8%AF%84%E5%88%86">语言支持评分</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%90%8D%E5%AD%97%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88">名字里有什么</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%BF%9E%E7%BB%AD%E5%AF%B9%E8%AF%9D%E6%9B%B4%E6%96%B0">连续对话更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%90%9C%E7%B4%A2%E4%B8%8E%E6%92%AD%E6%94%BE%E6%84%8F%E5%9B%BE">媒体搜索与播放意图</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9C%AA%E6%9D%A5%E7%9A%84%E5%B7%A5%E4%BD%9C---assist-%E5%B0%86%E6%9C%89%E8%AF%9D%E8%A6%81%E8%AF%B4">未来的工作 - Assist 将有话要说</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%85%B3%E9%94%AE%E7%A1%AE%E8%AE%A4">关键确认</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%AF%B9%E7%BC%BA%E5%A4%B1%E5%8F%82%E6%95%B0%E7%9A%84%E5%90%8E%E7%BB%AD%E8%BF%BD%E9%97%AE">对缺失参数的后续追问</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AF%B9%E8%AF%9D">自定义对话</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%A9%E6%88%91%E4%BB%AC%E7%BB%A7%E7%BB%AD%E6%8E%A8%E8%BF%9B-open-voice">让我们继续推进 Open Voice</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="post">
+  
+  <header>
+  
+  <div class="breadcrumbs">
+    <a href="/home-assistant/">首页</a> ▸ <a href="/home-assistant/blog/">博客</a>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://www.hasscn.top/home-assistant/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "博客",
+        "item": "https://www.hasscn.top/home-assistant/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "我们的语音助手迎来新迭代 - Voice 第 10 章",
+        "item": "https://www.hasscn.top/home-assistant/blog/2025/06/25/voice-chapter-10/"
+      }
+    ]
+  }
+  </script>
+  
+
+  
+  <h1>我们的语音助手迎来新迭代 - Voice 第 10 章</h1>
+  
+
+  
+  <div class="meta clearfix">
+    
+
+  
+  
+    
+    
+      <span class="byline author vcard">
+        <a rel="external nofollow" href="https://github.com/synesthesiam" target="_blank"><img class="author-avatar" src="https://avatars.githubusercontent.com/synesthesiam?size=64" alt="Mike Hansen">Mike Hansen</a>
+      </span>
+    
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<time datetime="2025-06-25T00:00:01+00:00" pubdate><iconify-icon inline icon="mdi:calendar" title="Calendar"></iconify-icon> June 25, 2025</time>
+    
+
+  <span>
+    <i class="icon-tags"></i>
+    <ul class="tags unstyled">
+    
+      
+        <li><a class="category" href="/home-assistant/blog/categories/assist/">Assist</a></li>
+      
+    
+    </ul>
+  </span>
+
+
+    
+      <a class="comments" href="#post-comments">评论</a>
+    
+  </div>
+  
+
+  
+</header>
+
+
+  
+  <img src="/home-assistant/images/blog/2025-06-voice-chapter-10/art.png" style="border: 0;box-shadow: none;" alt="Chapter 10 of our ongoing voice series">
+<p>欢迎来到语音第 10 章 🎉，<a href="/home-assistant/blog/categories/assist/">本系列</a>分享 Open Voice 的所有关键进展。本章涵盖了 Open Voice 各个方面的改进。这些改进使其支持更多语言、可在更多硬件上使用、更易于贡献，同时速度更快、更可靠。</p>
+<h2>帮助引导 Open Voice <a class="title-link" name="-open-voice" href="#-open-voice"></a>
+</h2>
+<p>在开始之前，我们想说，语音第 10 章不只是一次广播；<strong>它是一份邀请</strong> ✉️。我们的<strong>公开语音项目看板</strong>位于 GitHub 上，展示了我们正在修复的内容、正在构建的内容以及接下来要做的工作。每张卡片都可以评论，欢迎随时查看并参与讨论。</p>
+<p>👉 <strong>项目看板</strong>：<a rel="external nofollow" target="_blank" href="https://github.com/orgs/OHF-Voice/projects/2">https://github.com/orgs/OHF-Voice/projects/2</a><a name="read-more"></a></p>
+<h2>ESPHome 获得语音能力 <a class="title-link" name="esphome-" href="#esphome-"></a>
+</h2>
+<p>当我们开始为开源语音助手硬件 <a href="/home-assistant/voice-pe/">Home Assistant Voice Preview Edition</a> 设计和构建固件时，我们心中有几个特定的功能目标：</p>
+<ol>
+<li>在设备上运行唤醒词。</li>
+<li>使用完全开源的媒体播放器平台，能够解码来自高质量来源的音乐。</li>
+<li>唤醒词可以动态启用和禁用；例如，“stop” 仅在长时间播报正在播放或计时器响铃时才激活。</li>
+<li>在降低音量（即”压低”）的音乐之上混合语音助手播报。</li>
+</ol>
+<p>这些功能需要在驱动该设备的软件 ESPHome 中运行。起初，ESPHome 只能做到 1 和 2，甚至无法同时做到！</p>
+<p>为了实现所有这些功能，我们最初将它们构建为外部组件，以便快速迭代（当然过程中也弄坏了不少东西）。我们一直打算将这些组件纳入 ESPHome，这个纳入过程称为<em>上游化</em>。这将使任何人都能轻松构建一个包含 Voice Preview Edition 所有功能的语音助手，这也是自去年 12 月发布以来我们一直在做的工作。</p>
+<p class="img"><img src="/home-assistant/images/blog/2025-06-voice-chapter-10/devices.jpg" alt="S3 Box 3 next to Voice Preview Edition">不让任何设备掉队！</p>
+<p>ESPHome 2025.5.0 版本已包含所有这些组件！我们不仅仅是把代码复制过去，还努力改进了它，使其更具通用性、更易于配置，而且快得多。</p>
+<p>举一个速度改进的例子：Voice Preview Edition 上最高的 CPU 负载出现在音乐与长播报混合时。在这种情况下，它需要解码两个不同的 FLAC 音频流，同时运行三个 microWakeWord 模型（一个语音活动检测器、“Okay Nabu” 和 “Stop”）。使用去年 12 月的原始固件，这会占用 72% 的 CPU 😅。借助现在已在 ESPHome 中提供的新优化，当前的 Voice Preview Edition 固件只占用 35%❗ 这些改进甚至让资源极其受限的 ATOM Echo 也能支持其中许多功能，包括媒体播放和连续对话。</p>
+<h2>打造你自己的 Voice Preview Edition <a class="title-link" name="-voice-preview-edition" href="#-voice-preview-edition"></a>
+</h2>
+<p class="img"><img src="/home-assistant/images/blog/2025-06-voice-chapter-10/circuits.png" alt="Circuit schematics to help display how components work together">我就假装我全都懂了</p>
+<p>说到语音硬件越来越像 Voice Preview Edition，为什么不把这款领先的硬件作为你自己创作的基础呢？我们现在已将 KiCad 项目文件（包括电路原理图和电路板布局）以及其他有用的文档<a rel="external nofollow" target="_blank" href="https://github.com/NabuCasa/home-assistant-voice-pe">放在 GitHub 上供下载</a>。结合我们的开源固件文件，任何人都可以在我们的工作基础上继续构建，打造梦想中的开源语音助手。更大的扬声器、内置人体存在传感器、带有微笑 Nabu 吉祥物的显示屏——选择几乎无穷无尽。构建 Voice Preview Edition 本来就是为了孵化一个完整的语音硬件生态系统，我们已经看到了一些使用这项开放技术的精彩作品。</p>
+<h2>现在你说的是我的语言 <a class="title-link" name="" href="#"></a>
+</h2>
+<h3>Speech-to-Phrase 更加流畅 <a class="title-link" name="speech-to-phrase-" href="#speech-to-phrase-"></a>
+</h3>
+<p><a href="/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#voice-for-the-masses">如果你错过了</a>，我们构建了自己的本地运行的语音转文本（STT）工具，即使在硬件受限的设备上也能快速运行。<a rel="external nofollow" target="_blank" href="https://github.com/OHF-Voice/speech-to-phrase">Speech-to-Phrase</a> 的工作方式与其他 STT 工具略有不同，它只接受特定的预定短语，因此得名。我们一直在大步前进，使其成为家庭本地隐私语音控制的最佳选择。</p>
+<p>Speech-to-Phrase 的句子格式正在升级！除了让社区成员更容易贡献之外，它现在还允许更全面的测试，以确保与现有 Home Assistant 命令的兼容性。</p>
+<p>我们还开始尝试更精确的句子生成，例如将”把 {light} 设为红色”这样的句子限制为仅适用于支持设置颜色的灯。另一项改进是让 Speech-to-Phrase 在某些语言中更谨慎地组合名称和冠词。例如，在法语中，以元音或 “h” 开头的设备或实体开头会带有 “l” 撇号，例如 l’humidificateur 或 l’entrée。让 Speech-to-Phrase 理解这一点可以避免它为无意义的组合猜测发音。</p>
+<p>Speech-to-Phrase 目前支持<strong>六种语言</strong>，即英语、法语、德语、荷兰语、西班牙语和意大利语。我们现在正与语言负责人合作，以增加对俄语、捷克语、加泰罗尼亚语、希腊语、罗马尼亚语、葡萄牙语、波兰语、印地语、巴斯克语、芬兰语、蒙古语、斯洛文尼亚语、斯瓦希里语、泰语和土耳其语的支持——这将使我们的语言支持达到 <strong>21 种语言</strong> 🥳！</p>
+<p>这些新模型最初由 <a rel="external nofollow" target="_blank" href="https://github.com/coqui-ai/STT-models">Coqui STT</a> 项目的社区成员训练（该项目现已停止运营，但幸运的是他们的工作是开源的——<em>这是 FOSS 拯救局面的又一个例子</em>），我们非常感激有机会使用它们！性能和准确性因语言而异，我们可能需要根据社区的反馈训练自己的模型。</p>
+<h3>Piper 的音量在增长 <a class="title-link" name="piper-" href="#piper-"></a>
+</h3>
+<p><a rel="external nofollow" target="_blank" href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> 是我们为家庭本地隐私语音构建的另一个工具，它能快速将文本转换为自然听感的语音。Piper 正在成为最全面的开源文本转语音选项之一，并且势头强劲。最近，我们增加了对新语言的支持，并为现有语言提供了更多语音，包括：</p>
+<ul>
+<li>
+<strong>荷兰语</strong> - Pim 和 Ronnie - <em>新语音</em>
+</li>
+<li>
+<strong>葡萄牙语（巴西）</strong> - Cadu 和 Jeff - <em>新语音</em>
+</li>
+<li>
+<strong>波斯语</strong> - Reza_ibrahim 和 Ganji - <em>新语言</em>
+</li>
+<li>
+<strong>威尔士语</strong> - Bu_tts - <em>新语音</em>
+</li>
+<li>
+<strong>瑞典语</strong> - Lisa - <em>新语音</em>
+</li>
+<li>
+<strong>马拉雅拉姆语</strong> - Arjun 和 Meera - <em>新语言</em>
+</li>
+<li>
+<strong>尼泊尔语</strong> - Chitwan - <em>新语音</em>
+</li>
+<li>
+<strong>拉脱维亚语</strong> - aivar - <em>新语音</em>
+</li>
+<li>
+<strong>斯洛文尼亚语</strong> - artur - <em>新语音</em>
+</li>
+<li>
+<strong>斯洛伐克语</strong> - lili - <em>新语音</em>
+</li>
+<li>
+<strong>英语</strong> - Sam（非二元性别）和 Reza_ibrahim - <em>新语音</em>
+</li>
+</ul>
+<p>这使 Piper 支持的语言和方言从 34 种增加到现在的 39 种 🙌！这让世界上相当大一部分人口（大约 30 亿人）能够用自己的母语生成语音 😎！</p>
+<h3>语言支持评分 <a class="title-link" name="-1" href="#-1"></a>
+</h3>
+<p class="img"><img src="/home-assistant/images/blog/2025-06-voice-chapter-10/intents.png" alt="Scoring table of our supported intents by language">这只是意图的评分表……事情可能变得很复杂</p>
+<p>Home Assistant 用户在开始语音之旅时，通常首先会问一个问题：“我的语言受支持吗？“由于 Home Assistant 中的语音助手非常灵活，这个看似简单的问题其实很难回答！从高层次来看，语音助手需要将你的语音转换为文本（语音转文本），弄清楚你想让它做什么（意图识别），然后回复你（文本转语音）。这条流水线的每个部分都可以混搭，意图识别甚至可以通过回退到大语言模型（LLM）来增强，LLM 非常擅长理清被误解的词语或复杂的查询。</p>
+<p>考虑到整条流水线，“我的语言受支持吗？“这个问题就变成了”每个部分对我的语言支持得有多好？“对于使用 Microsoft Azure 语音服务的 Home Assistant Link（前身为 Home Assistant Cloud），我们可以确信所有支持的语言都能良好工作。</p>
+<p>像 <a rel="external nofollow" target="_blank" href="https://github.com/openai/whisper">Whisper</a>（语音转文本）这样的本地选项，以及程度稍低的 Piper（文本转语音），可能在技术上支持某种语言，但在实践中或在用户硬件的限制下表现不佳。例如，Whisper 有不同大小的模型，模型越大需要越强大的硬件来运行。像法语这样的语言在最大的 Whisper 模型（需要 GPU）下可能工作良好，但在 Raspberry Pi 甚至 N100 级别的 PC 上无法使用。</p>
+<p>我们自己的 Speech-to-Phrase 系统对法语支持良好，并且能在 Raspberry Pi 4 或 <a href="/home-assistant/green/">Home Assistant Green</a> 上良好运行。代价是只支持有限的预定义语音命令，因此无法使用 LLM 作为回退（因为意外的命令无法转换为文本供 LLM 处理）。</p>
+<p>最后，当然，并非每个人都想（或能）依赖云端，他们需要完全本地的语音助手。这意味着语言支持既取决于用户的偏好，也取决于他们的硬件和可用的语音服务。基于这些原因，我们根据特定的服务组合将语言支持分为三个类别：</p>
+<ul>
+<li>
+<em><strong>Link</strong></em> - Home Assistant Link</li>
+<li>
+<em><strong>聚焦本地</strong></em> - Speech-to-Phrase 和 Piper</li>
+<li>
+<em><strong>完全本地</strong></em> - Whisper 和 Piper</li>
+</ul>
+<p>每个类别都会得到 0 到 3 的评分，0 表示不支持，3 表示完全支持。选择 Home Assistant Link 的用户可以查看 Link 评分来确定语言支持水平。想要本地语音助手的用户则需要在聚焦本地（低功耗硬件上的有限命令）和完全本地（高功耗硬件上的开放式命令）之间做出选择。重要的是，这些评分考虑了由我们的语言负责人翻译的语音命令的可用性。如果某种语言对实用语音命令的覆盖很少，它在每个类别中的评分都会降低。</p>
+<p>有了这些语言评分，我们希望用户在开始 Home Assistant 语音之旅时能够做出明智的决定。它们目前展示在 Home Assistant 的语音设置向导以及我们的<a href="/home-assistant/voice_control/#supported-languages-and-sentences">语言支持页面</a>上。</p>
+<h2>名字里有什么 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p>Home Assistant 中的语音命令会触发<em>意图</em>，这是使用名称而非 ID 的灵活动作。意图处理诸如打开或关闭设备、调节灯光颜色等事情。到目前为止，句子翻译只关注某种语言是否支持某个意图（如打开/关闭设备），但没有清楚地显示该命令是否支持设备名称、区域名称，或两者都支持。这可能因语言而异，使得差距难以发现。我们正在切换到一种突出这些组合的新格式，让贡献者更容易看到支持哪些名称，这应该会让翻译更简单。</p>
+<h2>连续对话更新 <a class="title-link" name="-3" href="#-3"></a>
+</h2>
+<p>自上一章语音章节以来，语音团队一直致力于让 Assist 对基于 LLM 的代理更具对话性。我们从基于 LLM 的代理开始，因为迭代起来更简单。如果 LLM 返回一个问题，我们会检测到并保持对话继续，无需你再次说”Ok Nabu”。</p>
+<p>除此之外，你现在可以通过一个名为 <code>start_conversation</code> 的新动作，直接从自动化或仪表盘发起对话。这为基于 LLM 的代理提供了完整的对话能力。</p>
+<p>下面是两个功能协同工作的快速演示：</p>
+<p><lite-youtube videoid="dq7--T_pVNA" videotitle="Continued conversations demo"></lite-youtube></p>
+<h2>媒体搜索与播放意图 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p>Home Assistant 和开源的伟大之处在于，有时最好的想法来自社区中的其他项目。早期，很多人有兴趣用语音驱动 Music Assistant，但 Home Assistant 缺少一些核心功能，例如搜索媒体库的能力。</p>
+<p>我们努力将这一功能带入 Home Assistant 的核心体验，并创建了一个新的意图：<strong>搜索与播放</strong>意图。你现在可以对语音助手说话，让它播放家中任何房间的音乐。</p>
+<p><lite-youtube videoid="bPMXz2nI-6w" videotitle="Media search and play demo"></lite-youtube></p>
+<p>该意图可以被基于 LLM 的对话代理使用，但我们也有无需任何 LLM 魔法即可工作的句子。你可以在<a rel="external nofollow" target="_blank" href="https://github.com/OHF-Voice/intents/tree/main/sentences/en/HassMediaSearchAndPlay">这里找到英语句子</a>。由于这是一项新功能，支持程度可能因你的语言而异，请耐心等待我们出色的语言负责人完成这些翻译。</p>
+<h2>未来的工作 - Assist 将有话要说 <a class="title-link" name="---assist-" href="#---assist-"></a>
+</h2>
+<p>与你的家对话应该像隔着厨房台面与朋友聊天一样自然。大语言模型（LLM）已经证明了这种来回交流可以多么流畅，现在我们希望每个 Home Assistant 安装都能享受同样的体验。因此，我们正聚焦于默认对话代理的三个关键用例，包括关键确认、后续追问和自定义对话。请注意，这些仍处于开发的早期阶段，可能需要一段时间你才能看到其中一些功能。</p>
+<h3>关键确认 <a class="title-link" name="-5" href="#-5"></a>
+</h3>
+<p>有些动作太重要，不能不快速二次确认就执行。解锁前门、关闭百叶窗，或运行”离家”脚本。我们希望你能将这些实体标记为<strong>受保护</strong>。每当你发出涉及这些实体的命令时，Assist 会在执行前要求口头确认：</p>
+  <blockquote style="font-style: normal;">
+    Ok Nabu，解锁前门<br>
+    <i>你确定吗？</i><br>
+    是的<br>
+    <i>已解锁</i>
+  </blockquote>
+<p>因为每个家庭都不同，我们正在考虑<strong>按实体</strong>管理这些确认，并使其完全可由用户配置。</p>
+<h3>对缺失参数的后续追问 <a class="title-link" name="-6" href="#-6"></a>
+</h3>
+<p>有时 Assist 明白你想要什么，但需要更多细节才能执行。我们希望 Assist 不要失败，而是主动询问缺失的部分。这里有一个例子来说明。</p>
+  <blockquote style="font-style: normal;">
+    Ok Nabu，设置一个计时器<br>
+    <i>要多久？</i><br>
+    15 分钟<br>
+    <i>计时器已启动</i>
+  </blockquote>
+<p>目前，我们仍在评估该用例的相关句子。我们正在为计时器实现后续追问，不过寻找更多用例目前不是我们的首要任务。当然，我们欢迎建议。</p>
+<h3>自定义对话 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<p>与 Home Assistant 的其他部分一样，我们希望 Assist 的对话方面能够个性化。简单的语音事务已经可以通过我们的自动化引擎使用 <code>conversation</code> 触发器和 <code>set_conversation_response</code> 动作来创建。</p>
+<p>我们希望为对话带来同样程度的自定义，让你可以创建完全本地的、预定义的对话，在你需要时触发，例如当你进入一个房间、开始睡前例行程序等。</p>
+<p>我们首先专注于让自定义对话成为可能，让你向我们展示你用这个强大新工具构建的东西。然后我们将处理关键确认用例，最后处理参数缺失时的后续追问。</p>
+<h2>让我们继续推进 Open Voice <a class="title-link" name="-open-voice-1" href="#-open-voice-1"></a>
+</h2>
+<p>仅仅几年前，语音控制还是数据饥渴型公司的领地，这些开放技术基本上都不存在。现在，作为一个社区，我们已经构建了拥有一个高度实用的语音助手所需的全部组件，它完全开放，任何人都可以免费使用（甚至在其基础上构建）。<br>
+每一章，我们都在稳步前进，这只有在你们的支持下才有可能。无论是通过支持 Open Home Foundation 资助其开发的人（订阅 <a href="/home-assistant/cloud/">Home Assistant Link</a>、购买<a href="/home-assistant/voice-pe/">官方 Home Assistant 硬件</a>），还是贡献时间改进它的人。一如既往，我们希望支持尽可能多的语言，如果你在我们的支持列表中没有看到你的母语，请考虑<a href="/home-assistant/voice_control/contribute-voice">为这个项目做贡献</a>。</p>
+
+  
+
+
+</article>
+
+<div id="post-comments"></div>
+
+
+<div id="discourse-comments"></div>
+
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.home-assistant.io/',
+                     discourseEmbedUrl: 'https://www.home-assistant.io/blog/2025/06/25/voice-chapter-10/' };
+
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+</script>
+
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  
+    
+      <section class="sharing aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:ios-share' title='Ios share'></iconify-icon> 分享这篇文章</h2>
+  <ul class="divided">
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2025%2F06%2F25%2Fvoice-chapter-10%2F&text=%E6%88%91%E4%BB%AC%E7%9A%84%E8%AF%AD%E9%9F%B3%E5%8A%A9%E6%89%8B%E8%BF%8E%E6%9D%A5%E6%96%B0%E8%BF%AD%E4%BB%A3+-+Voice+%E7%AC%AC+10+%E7%AB%A0+via+%40home_assistant"
+      >推文</a>
+    </li>
+  
+  
+    <li>
+      <a rel="external nofollow"
+        target="_blank"
+        href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.home-assistant.io%2Fblog%2F2025%2F06%2F25%2Fvoice-chapter-10%2F"
+      >分享到 Facebook</a>
+    </li>
+  
+  </ul>
+</section>
+
+      
+      
+
+<section class="recent-posts aside-module grid__item one-whole lap-one-half">
+  <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:newspaper-variant-multiple' title='Newspaper variant multiple'></iconify-icon> 最新文章</h2>
+  <ul class="divided">
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/wago-joins-works-with-home-assistant/">WAGO 加入 Works with Home Assistant</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/">摩擦也能成为特性？关于 Home Assistant 能源管理的新研究</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/03/a-new-home-for-opendisplay/">OpenDisplay 的新家</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/02/release-202612/">2026.12：遮阳帘之下 🪟</a>
+        </li>
+      
+    
+      
+        <li class="post">
+          <a href="/home-assistant/blog/2026/12/01/companion-app-ending-support-for-android-6/">Companion app：结束对 Android 6.0 的支持</a>
+        </li>
+      
+    
+  </ul>
+</section>
+
+    
+  
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E5%B8%AE%E5%8A%A9%E5%BC%95%E5%AF%BC-open-voice">帮助引导 Open Voice</a></li>
+<li class="toc-entry toc-h2"><a href="#esphome-%E8%8E%B7%E5%BE%97%E8%AF%AD%E9%9F%B3%E8%83%BD%E5%8A%9B">ESPHome 获得语音能力</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%89%93%E9%80%A0%E4%BD%A0%E8%87%AA%E5%B7%B1%E7%9A%84-voice-preview-edition">打造你自己的 Voice Preview Edition</a></li>
+<li class="toc-entry toc-h2"><a href="#%E7%8E%B0%E5%9C%A8%E4%BD%A0%E8%AF%B4%E7%9A%84%E6%98%AF%E6%88%91%E7%9A%84%E8%AF%AD%E8%A8%80">现在你说的是我的语言</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#speech-to-phrase-%E6%9B%B4%E5%8A%A0%E6%B5%81%E7%95%85">Speech-to-Phrase 更加流畅</a></li>
+<li class="toc-entry toc-h3"><a href="#piper-%E7%9A%84%E9%9F%B3%E9%87%8F%E5%9C%A8%E5%A2%9E%E9%95%BF">Piper 的音量在增长</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%AF%AD%E8%A8%80%E6%94%AF%E6%8C%81%E8%AF%84%E5%88%86">语言支持评分</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%90%8D%E5%AD%97%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88">名字里有什么</a></li>
+<li class="toc-entry toc-h2"><a href="#%E8%BF%9E%E7%BB%AD%E5%AF%B9%E8%AF%9D%E6%9B%B4%E6%96%B0">连续对话更新</a></li>
+<li class="toc-entry toc-h2"><a href="#%E5%AA%92%E4%BD%93%E6%90%9C%E7%B4%A2%E4%B8%8E%E6%92%AD%E6%94%BE%E6%84%8F%E5%9B%BE">媒体搜索与播放意图</a></li>
+<li class="toc-entry toc-h2"><a href="#%E6%9C%AA%E6%9D%A5%E7%9A%84%E5%B7%A5%E4%BD%9C---assist-%E5%B0%86%E6%9C%89%E8%AF%9D%E8%A6%81%E8%AF%B4">未来的工作 - Assist 将有话要说</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E5%85%B3%E9%94%AE%E7%A1%AE%E8%AE%A4">关键确认</a></li>
+<li class="toc-entry toc-h3"><a href="#%E5%AF%B9%E7%BC%BA%E5%A4%B1%E5%8F%82%E6%95%B0%E7%9A%84%E5%90%8E%E7%BB%AD%E8%BF%BD%E9%97%AE">对缺失参数的后续追问</a></li>
+<li class="toc-entry toc-h3"><a href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AF%B9%E8%AF%9D">自定义对话</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%A9%E6%88%91%E4%BB%AC%E7%BB%A7%E7%BB%AD%E6%8E%A8%E8%BF%9B-open-voice">让我们继续推进 Open Voice</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>

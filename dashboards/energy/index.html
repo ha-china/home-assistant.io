@@ -1,0 +1,2914 @@
+
+
+<!doctype html>
+  <!--[if lt IE 7]>      <html lang="en" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+  <!--[if IE 7]>         <html lang="en" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+  <!--[if IE 8]>         <html lang="en" class="no-js lt-ie9"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html lang="en"> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>能源卡片 - Home Assistant</title>
+    <meta name="author" content="Home Assistant">
+    <meta name="description" content="可用能源卡片和徽章的概览。">
+    
+    <meta name="viewport" content="width=device-width">
+    
+    <link rel="canonical" href="https://www.home-assistant.io/dashboards/energy/">
+    
+
+    
+
+
+
+
+<meta property="fb:app_id" content="338291289691179">
+<meta property="og:title" content="能源卡片">
+<meta property="og:site_name" content="Home Assistant">
+
+<meta property="og:url" content="https://www.home-assistant.io/dashboards/energy/">
+
+<meta property="og:type" content="article">
+<meta property="og:description" content="可用能源卡片和徽章的概览。">
+<meta property="og:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@home_assistant">
+
+<meta name="twitter:title" content="能源卡片">
+<meta name="twitter:description" content="可用能源卡片和徽章的概览。">
+<meta name="twitter:image" content="https://www.hasscn.top/home-assistant/images/default-social.png">
+
+
+
+<link rel="me" href="https://fosstodon.org/@homeassistant">
+
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/@docsearch/css@3/dist/style.min.css" rel="stylesheet" />
+    <link href="/home-assistant/stylesheets/prism.css?1304e8e8c717584921b418a0a8dca04b" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/photoswipe/photoswipe.css?d8960b9a37d34b26e2dfc8a8991843cc" rel="stylesheet">
+    <link href="/home-assistant/stylesheets/screen.css?154890c1c97222a4c4df5e5518aea082" media="screen, projection, print" rel="stylesheet">
+    <link href="/home-assistant/atom.xml" rel="alternate" title="Home Assistant" type="application/atom+xml">
+    <link rel='shortcut icon' href='/home-assistant/images/favicon.ico' />
+    <link rel='icon' type='image/svg+xml' href='/home-assistant/images/favicon.svg' sizes='any' />
+    <link rel='icon' type='image/png' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/home-assistant/images/favicon-192x192.png' sizes='192x192' />
+    <meta name='apple-mobile-web-app-title' content='Home Assistant' />
+    <meta name='theme-color' content='#18bcf2' />
+    <link rel='manifest' href='/home-assistant/site.webmanifest' />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Instrument+Sans:ital,wdth,wght@0,99,400..700;1,99,400..700&amp;" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83" crossorigin="anonymous"></script>
+
+    <script async src="https://www.openhomefoundation.org/plausible.js?site=home-assistant.io"></script>
+<script type="text/javascript">
+  // Queues events sent before the loader has run, such as the 404 event.
+  window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    };
+</script>
+
+  </head>
+
+  <body  class="documentation-page   ">
+    <header class='site-header '>
+      
+
+<div class="bar">
+  <div class="brand">
+    <a class="site-title" href="/home-assistant/">
+      <img class="logo" src="/home-assistant/images/home-assistant-logo.svg" alt="Home Assistant" width="1705" height="241">
+      <img class="logo logo-inverse" src="/home-assistant/images/home-assistant-logo-white.svg" alt="Home Assistant" width="1705" height="241">
+    </a>
+    <a class="version" href="/home-assistant/blog/2026/12/02/release-202612/" title="最新版本 2026.12.1 发布于 December  7, 2026">2026.12.1</a>
+  </div>
+
+  <nav aria-label="主导航">
+    <input class="menu-state" type="checkbox" id="site-menu" aria-label="主菜单">
+    <label class="menu-button" for="site-menu">
+      <span class="bars" aria-hidden="true"></span>
+    </label>
+
+    <ul class="menu">
+      <li>
+        <a class="active" href="/home-assistant/docs/">文档 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/installation/"><iconify-icon inline icon='simple-icons:homeassistant' title='Homeassistant'></iconify-icon> 安装</a></li>
+          <li><a href="/home-assistant/connectivity/"><iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> 连接</a></li>
+          <li><a href="/home-assistant/docs/automation/"><iconify-icon inline icon='mdi:robot-happy' title='Robot happy'></iconify-icon> 自动化</a></li>
+          <li><a href="/home-assistant/dashboards/"><iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> 仪表盘</a></li>
+          <li><a href="/home-assistant/voice_control/"><iconify-icon inline icon='mdi:comment-processing-outline' title='Comment processing outline'></iconify-icon> 语音助手</a></li>
+          <li><a href="/home-assistant/docs/organizing/"><iconify-icon inline icon='mdi:view-grid' title='View grid'></iconify-icon> 设备管理</a></li>
+          <li><a href="/home-assistant/docs/energy/"><iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> 能源管理</a></li>
+          <li><a href="/home-assistant/docs/templating/"><iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> 模板</a></li>
+          <li><a href="/home-assistant/docs/configuration/"><iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 使用 YAML 文件进行配置</a></li>
+        </ul>
+      </li>
+      <li>
+        <a  href="/home-assistant/products/">产品 <iconify-icon inline icon='mdi:chevron-down' title='Chevron down'></iconify-icon></a>
+        <ul>
+          <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          <li><a href="/home-assistant/green/">Home Assistant Green</a></li>
+          <li><a href="/home-assistant/connect/zbt-2/">Connect ZBT-2</a></li>
+          <li><a href="/home-assistant/connect/zwa-2/">Connect ZWA-2</a></li>
+          <li><a href="/home-assistant/connect/aux-2/">Connect AUX-2</a></li>
+          <li><a href="/home-assistant/voice-pe/">Voice Preview Edition</a></li>
+        </ul>
+      </li>
+      <li><a  href="/home-assistant/integrations/">集成</a></li>
+      <li><a  href="/home-assistant/blog/">博客</a></li>
+      <li><a  href="/home-assistant/help/">需要帮助？</a></li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
+      </li>
+      <li class="nav-cta">
+        <a class="nav-button" href="/home-assistant/installation/"><span class="label">开始使用</span><span class="icon" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    </header>
+
+    <div class="page-content">
+
+      
+
+      <div class="grid-wrapper">
+        <div class="grid grid-center">
+
+          <aside id="toc-bar" class="grid__item desk-wide-one-sixth">
+                
+                <section class="aside-module grid__item one-whole">
+                  <div class='section'>
+                    <label for="toc-toggle"><span class="title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E6%97%A5%E6%9C%9F%E9%80%89%E6%8B%A9%E5%99%A8">能源日期选择器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E6%AF%94%E8%BE%83%E6%8F%90%E9%86%92">能源比较提醒</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-1">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-1">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E4%BD%BF%E7%94%A8%E5%9B%BE%E8%A1%A8">能源使用图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-2">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-2">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%A4%AA%E9%98%B3%E8%83%BD%E5%8F%91%E7%94%B5%E5%9B%BE%E8%A1%A8">太阳能发电图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-3">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-3">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%87%83%E6%B0%94%E6%B6%88%E8%80%97%E5%9B%BE%E8%A1%A8">燃气消耗图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-4">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-4">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%87%83%E6%B0%94%E6%A1%91%E5%9F%BA%E5%9B%BE">燃气桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-5">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-5">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%87%83%E6%B0%94%E6%B5%81%E9%87%8F%E6%A1%91%E5%9F%BA%E5%9B%BE">燃气流量桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-6">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-6">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%A8%E6%B0%B4%E6%B6%88%E8%80%97%E5%9B%BE%E8%A1%A8">用水消耗图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-7">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-7">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%A8%E6%B0%B4%E6%A1%91%E5%9F%BA%E5%9B%BE">用水桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-8">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-8">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%B0%B4%E6%B5%81%E6%A1%91%E5%9F%BA%E5%9B%BE">水流桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-9">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-9">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E5%88%86%E5%B8%83">能源分布</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-10">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-10">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E6%9D%A5%E6%BA%90%E8%A1%A8%E6%A0%BC">能源来源表格</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-11">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-11">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E7%BD%91%E4%B8%AD%E5%92%8C%E4%BB%AA%E8%A1%A8">电网中和仪表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-12">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E7%BD%91%E8%83%BD%E6%BA%90%E5%B9%B3%E8%A1%A1">电网能源平衡</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-13">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%A4%AA%E9%98%B3%E8%83%BD%E6%B6%88%E8%80%97%E4%BB%AA%E8%A1%A8">太阳能消耗仪表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-14">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A2%B3%E6%B6%88%E8%80%97%E4%BB%AA%E8%A1%A8">碳消耗仪表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-15">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%87%AA%E7%BB%99%E8%87%AA%E8%B6%B3%E4%BB%AA%E8%A1%A8">自给自足仪表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-16">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E5%A4%87%E8%83%BD%E6%BA%90%E5%9B%BE%E8%A1%A8">设备能源图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-12">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-17">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%AF%A6%E7%BB%86%E8%AE%BE%E5%A4%87%E8%83%BD%E6%BA%90%E5%9B%BE%E8%A1%A8">详细设备能源图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-13">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-18">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%A1%91%E5%9F%BA%E8%83%BD%E9%87%8F%E5%9B%BE">桑基能量图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-14">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-19">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%9F%E7%8E%87%E6%A1%91%E5%9F%BA%E5%9B%BE">功率桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-15">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-20">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%9F%E7%8E%87%E6%A6%82%E5%86%B5%E5%9B%BE">功率概况图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-16">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-21">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%9F%E7%8E%87%E6%B6%88%E8%80%97%E5%BE%BD%E7%AB%A0">功率消耗徽章</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-17">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-22">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%87%83%E6%B0%94%E6%B5%81%E9%80%9F%E5%BE%BD%E7%AB%A0">燃气流速徽章</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-18">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-23">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%B0%B4%E6%B5%81%E6%B5%81%E9%80%9F%E5%BE%BD%E7%AB%A0">水流流速徽章</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-19">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-24">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E5%A4%9A%E4%B8%AA%E9%9B%86%E5%90%88">使用多个集合</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-25">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+                  </div>
+                </section>
+              </aside>
+
+          
+          
+
+          
+          <div class="grid__item two-thirds desk-wide-seven-twelfths lap-one-whole palm-one-whole">
+          
+
+            
+              <article class="page">
+  
+  <header>
+    
+    
+      <div class="breadcrumbs">
+        <a href="/home-assistant/">首页</a>
+        
+          
+          
+            
+            ▸ <a href="/home-assistant/dashboards/">Dashboards</a>
+          
+        
+          
+          
+        
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hasscn.top/home-assistant/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Dashboards",
+            "item": "https://www.hasscn.top/home-assistant/dashboards/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "能源卡片",
+            "item": "https://www.hasscn.top/home-assistant/dashboards/energy/"
+          }
+        ]
+      }
+      </script>
+    
+    <h1 class="title indent">
+      
+        能源卡片
+      
+    </h1>
+  </header>
+  
+  
+  <p>这是能源仪表盘中使用的所有卡片和徽章的列表。你也可以将它们放置在仪表盘中的任意位置。</p>
+<p>你可以使用可视化卡片编辑器或直接编辑 YAML 来添加这些卡片。在可视化编辑器中，它们位于卡片选择器对话框的<strong>能源卡片</strong>部分。</p>
+<p>你可以在 <a href="https://my.home-assistant.io/redirect/config_energy" class="my" target="_blank">能源配置页面</a> 上配置它们。</p>
+<p>要在内置的能源仪表盘上显示或隐藏卡片，请参阅<a href="/home-assistant/docs/energy/#customizing-the-energy-dashboard">自定义能源仪表盘</a>。</p>
+<h2>能源日期选择器 <a class="title-link" name="" href="#"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/date-selection.png" alt="能源日期选择卡片的截图">
+  能源日期选择卡片的截图。
+</p>
+<p>此卡片允许你选择要显示的数据。在此卡片中更改设置将影响所有其他卡片中的数据。
+可以通过打开日期范围选择器来选择特定日期和范围，并且在查看单日时，显示的日期包含星期几。可以使用菜单中的比较数据选项将当前周期与前一个周期进行比较。
+使用 <code>show_combine_sources</code> 时，菜单中还会有一个<strong>合并来源</strong>选项，用于链接到此日期选择器的能源卡片。当能源仪表盘的<strong>电力</strong>、<strong>燃气</strong>和<strong>水</strong>标签页具有两个或更多相同类型的来源时，会为其开启该选项。更多信息请参阅<a href="/home-assistant/docs/energy/#combining-sources-of-the-same-type">合并相同类型的来源</a>。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml-" href="#yaml-"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-date-selection</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> vertical_opening_direction </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: auto</span>)</span><a name="vertical_opening_direction" class="title-link" href="#vertical_opening_direction"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>up</code>、<code>down</code> 或 <code>auto</code>。决定日期范围选择器打开的垂直方向。<code>auto</code> 会根据屏幕大小自动更改。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> opening_direction </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: auto</span>)</span><a name="opening_direction" class="title-link" href="#opening_direction"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>left</code>、<code>right</code>、<code>center</code> 或 <code>auto</code>。决定日期范围选择器打开的水平方向。<code>auto</code> 会根据屏幕大小自动更改。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> disable_compare </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="disable_compare" class="title-link" href="#disable_compare"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>当为 true 时，将禁用比较数据周期的选项。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="show_combine_sources" class="title-link" href="#show_combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>当为 true 时，菜单中会有一个针对已链接能源卡片的<strong>合并来源</strong>选项。当至少有一种来源类型具有两个或更多来源时，该选项会显示。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-1" href="#-1"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-date-selection</span>
+</code></pre></div></div>
+<h2>能源比较提醒 <a class="title-link" name="-2" href="#-2"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/energy-compare.png" alt="能源比较提醒卡片的截图">
+  能源比较提醒卡片的截图。
+</p>
+<p>此卡片显示正在比较哪些日期范围，并提供在不同比较模式之间切换的选项。</p>
+<p>该卡片仅在进行数据周期比较时可见，否则将被隐藏。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--1" href="#yaml--1"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-compare-card</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-3" href="#-3"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-compare-card</span>
+</code></pre></div></div>
+<h2>能源使用图表 <a class="title-link" name="-4" href="#-4"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/usage-graph.png" alt="能源使用图表卡片的截图">
+  能源使用图表卡片的截图。
+</p>
+<p>能源使用图表卡片显示你的房屋消耗的能源量，以及这些能源来自哪些来源。
+它还会显示你回馈到电网的能源量。
+图例允许你在图表中显示或隐藏各个组件，例如太阳能和电池，以便专注于电网使用情况。
+当卡片具有标题且你的电网来源包含成本或输出补偿数据时，卡片标题还会在所选周期的总能耗旁边显示净电网成本（电网购电成本减去输出补偿）。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--2" href="#yaml--2"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-usage-graph</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>定义后，显示一个带有标题字符串的卡片标题、一个总能耗标签，以及（在配置了电网成本数据时）一个净电网成本标签。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_legend </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="show_legend" class="title-link" href="#show_legend"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>显示或隐藏图例。你可以在图例中选择项目以显示或隐藏图表中的组件，例如太阳能和电池，以便更清晰地专注于电网使用情况。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> expand_legend </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="expand_legend" class="title-link" href="#expand_legend"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片加载时显示所有图例项。默认情况下，较长的图例会折叠，你需要选择<strong>更多</strong>才能查看其余项目。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>当为 true 时，将所有电网来源和所有电池显示为每个方向一个条目，例如一个<strong>电网消耗</strong>系列，而不是每个电网费率一个系列。如果未设置，一旦链接的<a href="#energy-date-picker">能源日期选择器</a>显示<strong>合并来源</strong>选项，卡片将遵循该选项。只有单一来源的来源类型不会更改。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-5" href="#-5"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-usage-graph</span>
+</code></pre></div></div>
+<h2>太阳能发电图表 <a class="title-link" name="-6" href="#-6"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/solar-graph.png" alt="太阳能图表卡片的截图">
+  太阳能发电图表卡片的截图。
+</p>
+<p>太阳能发电图表卡片显示你的太阳能电池板每个来源产生的能源量，以及在已设置且可用的情况下显示太阳能发电预测。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--3" href="#yaml--3"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-solar-graph</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>定义后，显示一个带有标题字符串和太阳能总发电量标签的卡片标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>当为 true 时，将所有太阳能电池板显示为一个发电系列和一条预测线。如果未设置，一旦链接的<a href="#energy-date-picker">能源日期选择器</a>显示<strong>合并来源</strong>选项，卡片将遵循该选项。只有单一来源的来源类型不会更改。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-7" href="#-7"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-solar-graph</span>
+</code></pre></div></div>
+<h2>燃气消耗图表 <a class="title-link" name="-8" href="#-8"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/gas-graph.png" alt="燃气消耗图表卡片的截图">
+  燃气消耗图表卡片的截图。
+</p>
+<p>燃气消耗图表卡片显示每个来源消耗的燃气量。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--4" href="#yaml--4"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-gas-graph</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>定义后，显示一个带有标题字符串和燃气总消耗量标签的卡片标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>当为 true 时，将所有燃气来源显示为一个系列。如果未设置，一旦链接的<a href="#energy-date-picker">能源日期选择器</a>显示<strong>合并来源</strong>选项，卡片将遵循该选项。只有单一来源的来源类型不会更改。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-9" href="#-9"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-gas-graph</span>
+</code></pre></div></div>
+<h2>燃气桑基图 <a class="title-link" name="-10" href="#-10"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/gas-sankey.png" alt="燃气桑基图卡片的截图">
+  燃气桑基图卡片的截图。
+</p>
+<p>燃气桑基图显示你家中燃气消耗的流动。它将燃气如何从来源流向各个用气设备进行可视化。如果已配置楼层和区域，设备将按楼层和区域分组。合并到<strong>其他</strong>节点中的设备不属于任何楼层或区域。</p>
+<p>此卡片根据从能源日期选择器中选择的日期范围显示历史燃气数据。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--5" href="#yaml--5"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>gas-sankey</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> layout </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: auto</span>)</span><a name="layout" class="title-link" href="#layout"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>vertical</code>、<code>horizontal</code> 或 <code>auto</code>。决定卡片的方向（流动方向）。<code>auto</code> 会根据屏幕大小自动更改。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_area </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_area" class="title-link" href="#group_by_area"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按区域对设备进行分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_floor </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_floor" class="title-link" href="#group_by_floor"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按楼层对设备进行分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> max_devices </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 20</span>)</span><a name="max_devices" class="title-link" href="#max_devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>在你的住宅下以及每个上游设备下显示的最大设备数量。超出限制的设备会从小到大依次合并到一个<strong>其他</strong>节点中，因此它们的总量仍然包含在内。在设备能源图表上，<code>max_devices</code> 则是隐藏多余的设备。该限制适用于每个上游设备，而不是每个楼层或区域。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_values </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="show_values" class="title-link" href="#show_values"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否在每个节点上显示数值。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-11" href="#-11"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">gas-sankey</span>
+</code></pre></div></div>
+<p>以下示例将流动方向设置为从左到右：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">gas-sankey</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">horizontal</span>
+</code></pre></div></div>
+<h2>燃气流量桑基图 <a class="title-link" name="-12" href="#-12"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/gas-sankey.png" alt="燃气流量桑基图卡片的截图">
+  燃气流量桑基图卡片的截图。
+</p>
+<p>燃气流量桑基图显示你家中燃气的实时流动。与基于所选日期范围显示历史燃气数据的燃气桑基卡片不同，此卡片显示当前流量值，且不受日期选择器选择的影响。</p>
+<p>要使用此卡片，请在 <a href="https://my.home-assistant.io/redirect/config_energy" class="my" target="_blank">能源配置页面</a> 上为要显示的每个来源或单个设备配置燃气流量传感器。仅靠累计燃气消耗传感器无法为此卡片提供数据。</p>
+<p>它将燃气从来源到各个用气设备的瞬时流量进行可视化。如果已配置楼层和区域，设备将按楼层和区域分组。合并到<strong>其他</strong>节点中的设备不属于任何楼层或区域。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--6" href="#yaml--6"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>gas-flow-sankey</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> layout </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: auto</span>)</span><a name="layout" class="title-link" href="#layout"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>vertical</code>、<code>horizontal</code> 或 <code>auto</code>。决定卡片的方向（流动方向）。<code>auto</code> 会根据屏幕大小自动更改。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_area </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_area" class="title-link" href="#group_by_area"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按区域对设备进行分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_floor </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_floor" class="title-link" href="#group_by_floor"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按楼层对设备进行分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> max_devices </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 20</span>)</span><a name="max_devices" class="title-link" href="#max_devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>在你的住宅下以及每个上游设备下显示的最大设备数量。超出限制的设备会从小到大依次合并到一个<strong>其他</strong>节点中，因此它们的总量仍然包含在内。在设备能源图表上，<code>max_devices</code> 则是隐藏多余的设备。该限制适用于每个上游设备，而不是每个楼层或区域。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_values </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="show_values" class="title-link" href="#show_values"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否在每个节点上显示数值。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-13" href="#-13"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">gas-flow-sankey</span>
+</code></pre></div></div>
+<p>以下示例将流动方向设置为从左到右：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">gas-flow-sankey</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">horizontal</span>
+</code></pre></div></div>
+<h2>用水消耗图表 <a class="title-link" name="-14" href="#-14"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/water-graph.png" alt="用水消耗图表卡片的截图">
+  用水消耗图表卡片的截图。
+</p>
+<p>用水消耗图表卡片显示每个来源消耗的水量。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--7" href="#yaml--7"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-water-graph</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>定义后，显示一个带有标题字符串和用水总消耗量标签的卡片标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>当为 true 时，将所有水源显示为一个系列。如果未设置，一旦链接的<a href="#energy-date-picker">能源日期选择器</a>显示<strong>合并来源</strong>选项，卡片将遵循该选项。只有单一来源的来源类型不会更改。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-15" href="#-15"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-water-graph</span>
+</code></pre></div></div>
+<h2>用水桑基图 <a class="title-link" name="-16" href="#-16"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/water-sankey.png" alt="Screenshot of the water Sankey graph card">
+  用水桑基图卡片截图。
+</p>
+<p>用水桑基图显示您家中的用水消耗流向。它将水从水源到各个用水设备的流动可视化。如果已配置楼层和区域，设备将按楼层和区域分组。合并到<strong>其他</strong>节点中的设备不属于任何楼层或区域。</p>
+<p>此卡片根据能源日期选择器中选定的日期范围显示历史用水数据。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--8" href="#yaml--8"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>water-sankey</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> layout </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: auto</span>)</span><a name="layout" class="title-link" href="#layout"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>vertical</code>、<code>horizontal</code> 或 <code>auto</code>。决定卡片的方向（流向）。<code>auto</code> 会根据屏幕大小自动改变。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_area </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_area" class="title-link" href="#group_by_area"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按区域对设备分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_floor </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_floor" class="title-link" href="#group_by_floor"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按楼层对设备分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> max_devices </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 20</span>)</span><a name="max_devices" class="title-link" href="#max_devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>在您的住宅下方以及每个上游设备下方显示的最大设备数量。超出限制的设备会按从小到大的顺序合并到一个<strong>其他</strong>节点中，因此它们的总量仍会被计入。在设备能源图表中，<code>max_devices</code> 则是隐藏多余的设备。该限制按每个上游设备计算，而不是按楼层或区域计算。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_values </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="show_values" class="title-link" href="#show_values"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否在每个节点上显示数值。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为 true 时，将所有水源显示为一个<strong>水</strong>节点。如果未设置，一旦关联的<a href="#energy-date-picker">能源日期选择器</a>显示<strong>合并来源</strong>选项，卡片将遵循该选项。只有一个来源的来源类型不会改变。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-17" href="#-17"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">water-sankey</span>
+</code></pre></div></div>
+<p>以下示例将流向设置为从左到右：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">water-sankey</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">horizontal</span>
+</code></pre></div></div>
+<h2>水流桑基图 <a class="title-link" name="-18" href="#-18"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/water-sankey.png" alt="Screenshot of the water flow Sankey graph card">
+  水流桑基图卡片截图。
+</p>
+<p>水流桑基图显示您家中水的实时流量。与基于所选日期范围显示历史用水数据的用水桑基卡片不同，此卡片显示当前流量值，且不受日期选择器选择的影响。</p>
+<p>它将水从水源到各个用水设备的瞬时流量可视化。如果已配置楼层和区域，设备将按楼层和区域分组。合并到<strong>其他</strong>节点中的设备不属于任何楼层或区域。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--9" href="#yaml--9"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>water-flow-sankey</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> layout </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: auto</span>)</span><a name="layout" class="title-link" href="#layout"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>vertical</code>、<code>horizontal</code> 或 <code>auto</code>。决定卡片的方向（流向）。<code>auto</code> 会根据屏幕大小自动改变。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_area </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_area" class="title-link" href="#group_by_area"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按区域对设备分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_floor </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_floor" class="title-link" href="#group_by_floor"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按楼层对设备分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> max_devices </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 20</span>)</span><a name="max_devices" class="title-link" href="#max_devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>在您的住宅下方以及每个上游设备下方显示的最大设备数量。超出限制的设备会按从小到大的顺序合并到一个<strong>其他</strong>节点中，因此它们的总量仍会被计入。在设备能源图表中，<code>max_devices</code> 则是隐藏多余的设备。该限制按每个上游设备计算，而不是按楼层或区域计算。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_values </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="show_values" class="title-link" href="#show_values"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否在每个节点上显示数值。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为 true 时，将所有水源显示为一个<strong>水</strong>节点。如果未设置，一旦关联的<a href="#energy-date-picker">能源日期选择器</a>显示<strong>合并来源</strong>选项，卡片将遵循该选项。只有一个来源的来源类型不会改变。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-19" href="#-19"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">water-flow-sankey</span>
+</code></pre></div></div>
+<p>以下示例将流向设置为从左到右：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">water-flow-sankey</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">horizontal</span>
+</code></pre></div></div>
+<h2>能源分布 <a class="title-link" name="-20" href="#-20"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/distribution.png" alt="Screenshot of the energy distribution card">
+  能源分布卡片截图。
+</p>
+<p>能源分布卡片显示能源的流动情况：从电网到您的住宅、从太阳能电池板到您的住宅，以及/或回送到电网。</p>
+<p>如果已设置，它还会告诉您从电网获取的能源中有多少 kWh 是在不使用化石燃料的情况下生产的。</p>
+<p>如果您有家用电池，该卡片还会显示其能量的来源和去向。如果您的电池具有<a href="/home-assistant/docs/energy/battery/#sensors-for-each-direction">每个方向的传感器</a>，则这些流动会被测量。否则，卡片会根据电池的总量进行估算。</p>
+<p>该卡片不显示电池之间的流动。如果一个电池为另一个电池充电，卡片显示的内容取决于您的电池：</p>
+<ul>
+<li>如果有每个方向的传感器，卡片会显示这些传感器测量的数据。例如，从第一个电池到您住宅的能量，以及从电网或太阳能进入第二个电池的能量。</li>
+<li>如果只有总输入和总输出，充电和放电可能会相互抵消。此时卡片可能完全不会显示该传输。</li>
+</ul>
+<h3>YAML 配置 <a class="title-link" name="yaml--10" href="#yaml--10"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-distribution</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> link_dashboard </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="link_dashboard" class="title-link" href="#link_dashboard"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否包含指向能源仪表盘的链接。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-21" href="#-21"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-distribution</span>
+<span class="na">link_dashboard</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+<h2>能源来源表格 <a class="title-link" name="-22" href="#-22"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/sources-table.png" alt="Screenshot of the energy sources table card">
+  能源来源表格卡片截图。
+</p>
+<p>能源来源表格卡片显示您所有的能源来源以及相应的能源量。
+如果已设置，它还会显示每个来源的成本和补偿以及总计。
+当关联的<a href="#energy-date-picker">能源日期选择器</a>中启用了周期对比时，表格会保留其<strong>来源</strong>、<strong>能源</strong>和<strong>成本</strong>列，并在同一单元格中每个当前值的正下方显示上一周期的能源和成本。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--11" href="#yaml--11"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-sources-table</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> types </span><span class="config-vars-type">list</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="types" class="title-link" href="#types"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>如果定义，表格仅显示列出的消耗类型。有效值为：<code>grid</code>、<code>solar</code>、<code>battery</code>、<code>gas</code> 和 <code>water</code>。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_only_totals </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="show_only_totals" class="title-link" href="#show_only_totals"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>以仅列出资源总量的汇总形式显示表格。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为 true 时，每种类型和方向显示一行，而不是每个来源显示一行。如果未设置，一旦关联的<a href="#energy-date-picker">能源日期选择器</a>显示<strong>合并来源</strong>选项，卡片将遵循该选项。只有一个来源的来源类型不会改变。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-23" href="#-23"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-sources-table</span>
+<span class="na">types</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">gas</span>
+  <span class="pi">-</span> <span class="s">water</span>
+</code></pre></div></div>
+<h2>电网中和仪表 <a class="title-link" name="-24" href="#-24"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/grid-neutrality-gauge.png" alt="Screenshot of the grid neutrality gauge card">
+  电网中和仪表卡片截图。
+</p>
+<p>电网中和仪表卡片表示您的能源依赖程度。如果指针位于紫色区域，说明您回送到电网的能源多于从电网消耗的能源。如果指针位于蓝色区域，说明您从电网消耗的能源多于回送的能源。</p>
+<h3>示例 <a class="title-link" name="-25" href="#-25"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-grid-neutrality-gauge</span>
+</code></pre></div></div>
+<h2>电网能源平衡 <a class="title-link" name="-26" href="#-26"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/grid-balance.png" alt="Screenshot of the grid energy balance card">
+  电网能源平衡卡片截图。
+</p>
+<p>电网能源平衡卡片以等式的形式显示您的净电网能源：输入能源减去输出能源。正值表示您从电网输入的能源多于输出的能源。负值表示您输出到电网的能源多于输入的能源。它包含一个可视化条形仪表，表示输入与输出能源之间的比例，条形从中心线向占主导的方向填充。</p>
+<h3>示例 <a class="title-link" name="-27" href="#-27"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-grid-balance</span>
+</code></pre></div></div>
+<h2>太阳能消耗仪表 <a class="title-link" name="-28" href="#-28"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/solar-consumed-gauge.png" alt="Screenshot of the solar consumed gauge card">
+  太阳能消耗仪表卡片截图。
+</p>
+<p>太阳能消耗仪表表示您的住宅使用了多少太阳能，以及有多少未回送到电网。如果您经常回送大量太阳能，请尝试通过安装电池或购买电动汽车充电来节约这些能源。</p>
+<h3>示例 <a class="title-link" name="-29" href="#-29"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-solar-consumed-gauge</span>
+</code></pre></div></div>
+<h2>碳消耗仪表 <a class="title-link" name="-30" href="#-30"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/carbon-consumed-gauge.png" alt="Screenshot of the carbon consumed gauge card">
+  碳消耗仪表卡片截图。
+</p>
+<p>碳消耗仪表卡片表示您的住宅消耗的能源中有多少是由太阳能、风能和核能等非化石燃料产生的。它包括您自己产生的太阳能。</p>
+<h3>示例 <a class="title-link" name="-31" href="#-31"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-carbon-consumed-gauge</span>
+</code></pre></div></div>
+<h2>自给自足仪表 <a class="title-link" name="-32" href="#-32"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/self-sufficiency-gauge.png" alt="Screenshot of the self-sufficiency gauge card">
+  自给自足仪表卡片截图。
+</p>
+<p>自给自足仪表表示您住宅的自给自足程度。如果您依赖电网输入，该数值会降低。您可以通过增加更多太阳能容量或电池储能来提高该数值。</p>
+<h3>示例 <a class="title-link" name="-33" href="#-33"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-self-sufficiency-gauge</span>
+</code></pre></div></div>
+<h2>设备能源图表 <a class="title-link" name="-34" href="#-34"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/devices-graph.png" alt="Screenshot of the devices energy graph card">
+  设备能源图表卡片截图。
+</p>
+<p>设备能源图表显示每个设备的能源使用情况。它按使用量排序。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--12" href="#yaml--12"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-devices-graph</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> max_devices </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="max_devices" class="title-link" href="#max_devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>默认情况下，此卡片将显示您的所有设备。可选地，可以通过添加 <code>max_devices</code> 选项并指定要显示的最大设备数量来限制设备数量。如果可用设备多于显示的设备，则显示能源使用量最高的设备。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> hide_compound_stats </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="hide_compound_stats" class="title-link" href="#hide_compound_stats"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>隐藏上游能源设备，例如断路器。这些是被设置为另一个设备的 <code>included_in_stat</code> 的设备。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> expand_legend </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="expand_legend" class="title-link" href="#expand_legend"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片加载时显示所有图例项。这适用于饼图，长图例会被折叠，您需要选择<strong>更多</strong>才能查看其余项目。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-35" href="#-35"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-devices-graph</span>
+</code></pre></div></div>
+<p>以下示例将显示的设备数量限制为 5 个：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-devices-graph</span>
+<span class="na">max_devices</span><span class="pi">:</span> <span class="m">5</span>
+</code></pre></div></div>
+<h2>详细设备能源图表 <a class="title-link" name="-36" href="#-36"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/devices-detail-graph.png" alt="Screenshot of the devices energy graph card">
+  详细设备能源图表卡片截图。
+</p>
+<p><strong>详细设备能源图表</strong>卡片与<strong>设备能源图表</strong>卡片类似，但在时间刻度上显示各个设备的使用情况。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--13" href="#yaml--13"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-devices-detail-graph</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> max_devices </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="max_devices" class="title-link" href="#max_devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>默认情况下，此卡片将显示您的所有设备。可选地，可以通过添加 <code>max_devices</code> 选项并指定要显示的最大设备数量来限制设备数量。如果可用设备多于显示的设备，则显示能源使用量最高的设备。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> expand_legend </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="expand_legend" class="title-link" href="#expand_legend"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片加载时显示所有图例项。默认情况下，长图例会被折叠，您需要选择<strong>更多</strong>才能查看其余项目，这可能会隐藏诸如未追踪消耗之类的条目。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-37" href="#-37"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-devices-detail-graph</span>
+</code></pre></div></div>
+<p>以下示例将显示的设备数量限制为 5 个：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-devices-detail-graph</span>
+<span class="na">max_devices</span><span class="pi">:</span> <span class="m">5</span>
+</code></pre></div></div>
+<h2>桑基能量图 <a class="title-link" name="-38" href="#-38"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/sankey.png" alt="桑基能量图卡片截图">
+  桑基能量图卡片的截图。
+</p>
+<p>桑基能量图显示您家中的能量流动。它从各个能源开始，流向各个用能设备。如果已配置楼层和区域，设备将按楼层和区域分组。合并到<strong>其他</strong>节点中的设备不属于任何楼层或区域。</p>
+<p>如果您的电池具有<a href="/home-assistant/docs/energy/battery/#sensors-for-each-direction">每个方向的传感器</a>，则会测量流入和流出电池的能量。否则，卡片会根据电池的总量估算这些流动。</p>
+<p>图中没有从一个电池到另一个电池的流动。如果一个电池为另一个电池充电，图表显示的内容取决于您的电池：</p>
+<ul>
+<li>如果有每个方向的传感器，图表会显示这些传感器测量的内容。例如，从第一个电池到您家的能量，以及从电网或太阳能进入第二个电池的能量。</li>
+<li>如果只有总输入和总输出，充电和放电可能会相互抵消。此时图表可能完全不会显示该传输。</li>
+</ul>
+<h3>YAML 配置 <a class="title-link" name="yaml--14" href="#yaml--14"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>energy-sankey</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> layout </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: auto</span>)</span><a name="layout" class="title-link" href="#layout"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>vertical</code>、<code>horizontal</code> 或 <code>auto</code>。决定卡片的方向（流动方向）。<code>auto</code> 会根据屏幕大小自动更改。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_area </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_area" class="title-link" href="#group_by_area"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按区域对设备进行分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_floor </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_floor" class="title-link" href="#group_by_floor"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按楼层对设备进行分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> max_devices </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 20</span>)</span><a name="max_devices" class="title-link" href="#max_devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>在您的家庭以及每个上游设备下显示的最大设备数量。超出限制的设备会合并到一个<strong>其他</strong>节点中，从最小的开始，因此它们的总量仍然会被计入。在设备能量图中，<code>max_devices</code> 则会隐藏多余的设备。该限制适用于每个上游设备，而不是每个楼层或区域。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_values </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="show_values" class="title-link" href="#show_values"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否在每个节点上显示数值。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为 true 时，每种能源类型显示一个节点，例如为所有太阳能电池板显示一个<strong>太阳能</strong>节点。为 false 时，每种能源都有自己的节点。如果未设置，一旦链接的<a href="#energy-date-picker">能量日期选择器</a>显示<strong>合并能源</strong>选项，卡片将遵循该选项。只有一种能源的能源类型不会更改。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-39" href="#-39"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-sankey</span>
+</code></pre></div></div>
+<p>以下示例将流动方向设置为从上到下：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">energy-sankey</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">vertical</span>
+</code></pre></div></div>
+<h2>功率桑基图 <a class="title-link" name="-40" href="#-40"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/sankey.png" alt="功率桑基图卡片截图">
+  功率桑基图卡片的截图。
+</p>
+<p>功率桑基图显示您家中实时的功率流动。与基于所选日期范围显示历史能量数据的能量桑基卡片不同，此卡片显示当前的功率值，且不受日期选择器选择的影响。</p>
+<p>它将瞬时功率流动可视化，从能源（如电网、太阳能电池板和电池）流向您家中的用能设备。如果已配置楼层和区域，设备将按楼层和区域分组。合并到<strong>其他</strong>节点中的设备不属于任何楼层或区域。</p>
+<p>对于具有<a href="/home-assistant/docs/energy/battery/#sensors-for-each-direction">每个方向的传感器</a>的电池，卡片会显示电池的<a href="/home-assistant/docs/energy/battery/#power-sensors-for-each-direction">功率传感器</a>测量的功率。没有功率传感器的方向计为 0 W。对于只有总输入和总输出的电池，卡片会根据电池的净功率估算这些流动。</p>
+<p>图中没有从一个电池到另一个电池的流动。如果一个电池为另一个电池充电，图表显示的内容取决于您的电池：</p>
+<ul>
+<li>如果每个方向都有功率传感器，图表会显示这些传感器测量的内容。例如，从第一个电池到您家的功率，以及从电网或太阳能进入第二个电池的功率。</li>
+<li>如果只有总输入和总输出，充电和放电功率会相互抵消。此时图表可能完全不会显示该传输。</li>
+</ul>
+<h3>YAML 配置 <a class="title-link" name="yaml--15" href="#yaml--15"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>power-sankey</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能量仪表盘集合。如果未提供，默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> layout </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: auto</span>)</span><a name="layout" class="title-link" href="#layout"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>vertical</code>、<code>horizontal</code> 或 <code>auto</code>。决定卡片的方向（流动方向）。<code>auto</code> 会根据屏幕大小自动更改。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_area </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_area" class="title-link" href="#group_by_area"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按区域对设备进行分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> group_by_floor </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="group_by_floor" class="title-link" href="#group_by_floor"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否按楼层对设备进行分组</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> max_devices </span><span class="config-vars-type">integer</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: 20</span>)</span><a name="max_devices" class="title-link" href="#max_devices"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>在您的家庭以及每个上游设备下显示的最大设备数量。超出限制的设备会合并到一个<strong>其他</strong>节点中，从最小的开始，因此它们的总量仍然会被计入。在设备能量图中，<code>max_devices</code> 则会隐藏多余的设备。该限制适用于每个上游设备，而不是每个楼层或区域。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_values </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="show_values" class="title-link" href="#show_values"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>是否在每个节点上显示数值。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为 true 时，每种能源类型显示一个节点，例如为所有太阳能电池板显示一个<strong>太阳能</strong>节点。为 false 时，每种能源都有自己的节点。如果未设置，一旦链接的<a href="#energy-date-picker">能量日期选择器</a>显示<strong>合并能源</strong>选项，卡片将遵循该选项。只有一种能源的能源类型不会更改。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-41" href="#-41"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">power-sankey</span>
+</code></pre></div></div>
+<p>以下示例将流动方向设置为从左到右：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">power-sankey</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">horizontal</span>
+</code></pre></div></div>
+<p><span id="power-sources-graph"></span></p>
+<h2>功率概况图 <a class="title-link" name="-42" href="#-42"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/power-sources.png" alt="功率概况图卡片截图">
+  功率概况图卡片的截图。
+</p>
+<p>功率概况图显示历史功率数据。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--16" href="#yaml--16"></a>
+</h3>
+<p>以下 YAML 选项可用：</p>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>power-sources-graph</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片使用的集合键。这会将卡片链接到特定的能量仪表盘集合。如果未提供，默认为当前仪表盘页面的 URL。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> title </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default"></span>)</span><a name="title" class="title-link" href="#title"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片的标题。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> show_legend </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="show_legend" class="title-link" href="#show_legend"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>显示或隐藏图例</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> expand_legend </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: false</span>)</span><a name="expand_legend" class="title-link" href="#expand_legend"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>卡片加载时显示所有图例项。默认情况下，较长的图例会折叠，您可以选择<strong>更多</strong>来查看其余项目。</p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> combine_sources </span><span class="config-vars-type">boolean</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: true</span>)</span><a name="combine_sources" class="title-link" href="#combine_sources"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>为 true 时，每种能源类型显示一个区域，例如为所有太阳能电池板显示一个<strong>太阳能</strong>区域。为 false 时，每种能源都有自己的区域。如果未设置，一旦链接的<a href="#energy-date-picker">能量日期选择器</a>显示<strong>合并能源</strong>选项，卡片将遵循该选项。只有一种能源的能源类型不会更改。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-43" href="#-43"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">power-sources-graph</span>
+</code></pre></div></div>
+<h2>功率消耗徽章 <a class="title-link" name="-44" href="#-44"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/power-total-badge.png" alt="功率消耗徽章截图">
+  功率消耗徽章的截图。
+</p>
+<p>功率消耗徽章显示您家中当前的总功率消耗。它通过合并电网输入、太阳能和电池能源来计算总功率。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--17" href="#yaml--17"></a>
+</h3>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>power-total</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: energy_dashboard</span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>徽章使用的集合键。这会将徽章链接到特定的能量仪表盘集合。默认为 <code>energy_dashboard</code>。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-45" href="#-45"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">power-total</span>
+</code></pre></div></div>
+<h2>燃气流速徽章 <a class="title-link" name="-46" href="#-46"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/gas-total-badge.png" alt="燃气流速徽章截图">
+  燃气流速徽章的截图。
+</p>
+<p>燃气流速徽章显示所有已配置燃气来源的当前总燃气流速。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--18" href="#yaml--18"></a>
+</h3>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>gas-total</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: energy_dashboard</span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>徽章使用的集合键。这会将徽章链接到特定的能量仪表盘集合。默认为 <code>energy_dashboard</code>。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-47" href="#-47"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">gas-total</span>
+</code></pre></div></div>
+<h2>水流流速徽章 <a class="title-link" name="-48" href="#-48"></a>
+</h2>
+<p class="img">
+  <img src="/home-assistant/images/dashboards/energy/water-total-badge.png" alt="水流流速徽章截图">
+  水流流速徽章的截图。
+</p>
+<p>水流流速徽章显示所有已配置水源的当前总水流流速。</p>
+<h3>YAML 配置 <a class="title-link" name="yaml--19" href="#yaml--19"></a>
+</h3>
+<div class="config-vars">
+  <h4>
+    Configuration Variables <a class="title-link" name="energy-configuration-variables" href="#energy-configuration-variables"></a>
+  </h4>
+  <div class="configuration-link">
+    <a href="/home-assistant/docs/configuration/" target="_blank">Looking for your configuration file?</a>
+  </div>
+  <div class="">
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> type </span><span class="config-vars-type">string</span><span class="config-vars-required"> <span class="true">Required</span><span class="default"></span></span><a name="type" class="title-link" href="#type"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p><code>water-total</code></p>
+</span></div>
+</div>
+<div class="config-vars-item">
+<div class="config-vars-label">
+<span class="config-vars-label-name"> collection_key </span><span class="config-vars-type">string</span><span class="config-vars-required"> (<span class="false">Optional</span><span class="default">, default: energy_dashboard</span>)</span><a name="collection_key" class="title-link" href="#collection_key"></a>
+</div>
+<div class="config-vars-description-and-children"><span class="config-vars-description"><p>徽章使用的集合键。这会将徽章链接到特定的能量仪表盘集合。默认为 <code>energy_dashboard</code>。</p>
+</span></div>
+</div>
+</div>
+</div>
+<h3>示例 <a class="title-link" name="-49" href="#-49"></a>
+</h3>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">water-total</span>
+</code></pre></div></div>
+<h2>使用多个集合 <a class="title-link" name="-50" href="#-50"></a>
+</h2>
+<p>默认情况下，当前仪表盘上的所有能量卡片都相互关联。此仪表盘上的任何 <code>energy-date-selection</code> 卡片控制显示的数据。如果没有此类卡片，则使用默认日期（今天）。当您添加多个日期选择卡片时，它们始终显示相同的日期。其他仪表盘上的 <code>energy-date-selection</code> 卡片不会影响当前仪表盘上的能量卡片。</p>
+<p>要在同一仪表盘上显示不同的日期，请使用 <code>collection_key</code> 选项将卡片链接到不同的集合。
+所有能量卡片都支持 <code>collection_key</code>。
+每个键以 <code>energy_</code> 开头，后跟您选择的任意文本，例如 <code>energy_2</code>。</p>
+<ul>
+<li>在可视化编辑器中，<strong>能量卡片集合键</strong>字段已显示 <code>energy_</code>，因此只需输入其后的部分，例如 <code>2</code>。</li>
+<li>在 YAML 中，输入完整的键，例如 <code>energy_2</code>。不以 <code>energy_</code> 开头的键会导致错误。</li>
+</ul>
+<h3>示例 <a class="title-link" name="-51" href="#-51"></a>
+</h3>
+<p>包含多个集合的示例视图：</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code data-lang="yaml"><span class="na">type</span><span class="pi">:</span> <span class="s">masonry</span>
+<span class="na">path</span><span class="pi">:</span> <span class="s">example</span>
+<span class="na">cards</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">type</span><span class="pi">:</span> <span class="s">energy-date-selection</span>
+  <span class="pi">-</span> <span class="na">type</span><span class="pi">:</span> <span class="s">energy-date-selection</span>
+    <span class="na">collection_key</span><span class="pi">:</span> <span class="s">energy_2</span>
+
+  <span class="c1"># This card is linked to the first (default) date selection</span>
+  <span class="pi">-</span> <span class="na">type</span><span class="pi">:</span> <span class="s">energy-usage-graph</span>
+
+  <span class="c1"># This card is linked to the second date selection</span>
+  <span class="pi">-</span> <span class="na">type</span><span class="pi">:</span> <span class="s">energy-usage-graph</span>
+    <span class="na">collection_key</span><span class="pi">:</span> <span class="s">energy_2</span>
+</code></pre></div></div>
+
+
+  
+
+<div class="text related-topics">
+  <h2>相关主题<a class="title-link" href="#related-topics" name="related-topics"></a>
+</h2>
+  <ul>
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/integrations/frontend/" class="topic">
+        主题
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/dashboards/cards/" class="topic">
+        仪表盘卡片
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li>
+      <a href="/home-assistant/dashboards/badges/" class="topic">
+        仪表盘徽章
+      </a>
+    </li>
+    </ul>
+</div>
+
+
+
+  
+<div class="material-card text feedback">
+  <h4>
+<iconify-icon inline icon="mdi:feedback" title="Feedback"></iconify-icon> <b> 帮助我们改进文档</b><a href="#feedback_section" class="title-link" name="feedback_section"></a>
+</h4>
+  <div class="page-rating">
+    <div class="page-rating-ask">
+      <span id="page-rating-question">本页面是否有帮助？</span>
+      <button type="button" class="page-rating-button" data-rating="helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-up-outline"></iconify-icon> 是</button>
+      <button type="button" class="page-rating-button" data-rating="not_helpful" aria-describedby="page-rating-question"><iconify-icon inline icon="mdi:thumb-down-outline"></iconify-icon> 否</button>
+    </div>
+    <p class="page-rating-thanks" role="status"></p>
+  </div>
+  建议对本页面进行编辑，或提供/查看本页面的反馈。
+  <div class="links">
+    <ul aria-label="页面反馈选项">
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/tree/current/source/_dashboards/energy.markdown" target="_blank" title="编辑本页面"><iconify-icon inline icon="mdi:edit"></iconify-icon> 编辑</a></li>
+    <li><a href="https://contributors.home-assistant.io/writing/first-contribution/" target="_blank" title="如何编辑本页面"><iconify-icon inline icon="mdi:help-circle-outline"></iconify-icon> 如何编辑本页面</a></li>
+    
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&amp;url=https%3A%2F%2Fwww.hasscn.top%2Fdashboards%2Fenergy%2F&amp;version=2026.12.1&amp;labels=current" target="_blank" title="对本页面提供反馈"><iconify-icon inline icon="mdi:comment-edit-outline"></iconify-icon> 提供反馈</a></li>
+    <li><a rel="external nofollow" href="https://github.com/home-assistant/home-assistant.io/issues?utf8=%E2%9C%93&amp;q=%22%2Fdashboards%2Fenergy%2F%22&amp;in=body" target="_blank" title="查看本页面已有的反馈"><iconify-icon inline icon="mdi:comment-text-multiple-outline"></iconify-icon> 查看已有反馈</a></li>
+    
+  </ul>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var rating = document.querySelector(".page-rating");
+  if (!rating) return;
+
+  var ask = rating.querySelector(".page-rating-ask");
+  var thanks = rating.querySelector(".page-rating-thanks");
+  var storageKey = "page-rating:" + window.location.pathname;
+  var messages = {
+    helpful: "感谢告知我们！🫶",
+    not_helpful: "感谢告知我们。请使用下方的“提供反馈”告诉我们缺少了什么或哪里有误，以便我们改进本页面。",
+  };
+  var events = {
+    helpful: "Page helpful",
+    not_helpful: "Page not helpful",
+  };
+
+  function showThanks(value) {
+    ask.hidden = true;
+    thanks.textContent = messages[value];
+  }
+
+  // Remember the vote in this browser only, so one visitor can't vote twice.
+  var previous = null;
+  try {
+    previous = window.localStorage.getItem(storageKey);
+  } catch (e) {
+    // Storage can be blocked, for example in private browsing.
+  }
+
+  if (messages[previous]) {
+    showThanks(previous);
+    return;
+  }
+
+  ask.addEventListener("click", function (event) {
+    var button = event.target.closest(".page-rating-button");
+    if (!button) return;
+
+    var value = button.getAttribute("data-rating");
+    if (typeof window.plausible === "function") {
+      window.plausible(events[value]);
+    }
+
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch (e) {
+      // Not being able to remember the vote is fine.
+    }
+
+    showThanks(value);
+  });
+})();
+</script>
+
+
+</article>
+
+            
+          </div>
+
+
+          
+          
+          
+          
+            
+              <aside id="sidebar" class="grid__item one-third desk-wide-one-quarter lap-one-whole palm-one-whole">
+            
+            <div class="grid">
+  
+
+
+
+
+  <section class="vertical-nav aside-module grid__item one-whole lap-one-half">
+  <div class="section">
+    <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:bookshelf' title='Bookshelf'></iconify-icon> 文档</h2>
+    <ul class="divided sidebar-menu">
+      <li>
+        <a  href='/home-assistant/docs/'>概览 </a>
+        |
+        <a  href='/home-assistant/faq/'>常见问题 </a>
+        |
+        <a  href='/home-assistant/docs/glossary/'>术语表 </a>
+      </li>
+
+      <li>
+  <iconify-icon inline icon='mdi:transit-connection-variant' title='Transit connection variant'></iconify-icon> <a  href='/home-assistant/connectivity/'>连接性 </a>
+  
+</li><li>
+  <iconify-icon icon="mdi:robot-happy"></iconify-icon> <a  href='/home-assistant/docs/automation/'>自动化 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:gauge' title='Gauge'></iconify-icon> <a  href='/home-assistant/dashboards'>仪表盘 </a>
+  
+  <ul>
+    
+
+    <li>
+      <iconify-icon icon="mdi:about-circle"></iconify-icon> 仪表盘基础
+      <ul>
+        <li><a  href='/home-assistant/dashboards/'>Introduction </a></li>
+        <li><a  href='/home-assistant/dashboards/dashboards/'>Managing dashboards </a></li>
+        <li><a  href='/home-assistant/dashboards/customizing-the-sidebar/'>Customizing the sidebar </a></li>
+        <li><a  href='/home-assistant/dashboards/views/'>Views </a></li>
+        <li><a  href='/home-assistant/dashboards/cards/'>Cards </a></li>
+        <li><a  href='/home-assistant/dashboards/badges/'>Badges </a></li>
+      </ul>
+    </li>
+
+    <li>
+      <iconify-icon icon="mdi:view-dashboard"></iconify-icon> 视图类型
+      <ul>
+        
+          
+        
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/sidebar/'>Sidebar </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/sections/'>分区视图（默认） </a></li>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/masonry/'>瀑布流 </a></li>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/panel/'>Panel </a></li>
+          
+        
+      </ul>
+    </li>
+
+    <li>
+      <iconify-icon inline icon='mdi:card-multiple' title='Card multiple'></iconify-icon> 卡片类型
+      <ul>
+        
+          
+            <li><a  href='/home-assistant/dashboards/markdown/'>Markdown </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/gauge/'>仪表盘 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/sensor/'>传感器 </a></li>
+          
+        
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/distribution/'>分布 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/humidifier/'>加湿器 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/area/'>区域 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/history-graph/'>历史图表 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/picture-elements/'>图片元素 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/picture/'>图片 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/picture-glance/'>图片浏览 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/map/'>地图 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/vertical-stack/'>垂直堆叠 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/weather-forecast/'>天气预报 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/media-control/'>媒体控制 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/entities/'>实体 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/entity/'>实体 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/picture-entity/'>实体图片 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/entity-filter/'>实体筛选 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/todo-list/'>待办事项列表 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/shortcut/'>快捷方式 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/button/'>按钮 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/calendar/'>日历 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/date/'>日期 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/clock/'>Clock </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/conditional/'>条件 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/heading/'>标题 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/plant-status/'>植物状态 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/glance/'>概览 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/horizontal-stack/'>水平堆叠 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/logbook/'>活动 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/thermostat/'>温控器 </a></li>
+          
+        
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/light/'>灯光 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/tile/'>磁贴 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/statistic/'>统计 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/statistics-graph/'>统计图表 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/grid/'>Grid </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/iframe/'>网页 </a></li>
+          
+        
+          
+            <li><a class='active' href='/home-assistant/dashboards/energy/'>能源卡片 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/alert/'>警报 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/alarm-panel/'>警报面板 </a></li>
+          
+        
+          
+            <li><a  href='/home-assistant/dashboards/timer-list/'>计时器列表 </a></li>
+          
+        
+          
+        
+          
+        
+      </ul>
+    </li>
+
+    <li>
+      <iconify-icon inline icon='mdi:cog' title='Cog'></iconify-icon> 仪表盘配置
+      <ul>
+        <li><a  href='/home-assistant/dashboards/features/'>卡片功能 </a></li>
+        <li><a  href='/home-assistant/dashboards/header-footer/'>卡片页眉和页脚 </a></li>
+        <li><a  href='/home-assistant/dashboards/actions/'>仪表盘动作 </a></li>
+        <li><a
+            class="external-link"
+            href="https://contributors.home-assistant.io/frontend/custom-ui/card/"
+            >开发自定义卡片
+                     </a></li>
+      </ul>
+    </li>
+
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:microphone' title='Microphone'></iconify-icon> <a  href='/home-assistant/voice_control/'>语音助手 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:star-four-points' title='Star four points'></iconify-icon> <a  href='/home-assistant/docs/ai/'>Home Assistant 中的 AI </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:category' title='Category'></iconify-icon> <a  href='/home-assistant/docs/organizing/'>整理 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:solar-power-variant' title='Solar power variant'></iconify-icon> <a  href='/home-assistant/docs/energy/'>家庭能源管理 </a>
+  
+  <ul>
+    <li><a  href='/home-assistant/docs/energy/electricity-grid/'>电网 </a></li>
+    <li><a  href='/home-assistant/docs/energy/solar-panels/'>太阳能电池板 </a></li>
+    <li><a  href='/home-assistant/docs/energy/home-consumption/'>家庭用电 </a></li>
+    <li><a  href='/home-assistant/docs/energy/battery/'>家用电池 </a></li>
+    <li><a  href='/home-assistant/docs/energy/gas/'>燃气用量 </a></li>
+    <li><a  href='/home-assistant/docs/energy/water/'>用水量 </a></li>
+    <li><a  href='/home-assistant/docs/energy/individual-devices/'>单个设备 </a></li>
+    <li><a  href='/home-assistant/docs/energy/faq/'>常见问题 </a></li>
+  </ul>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:code-braces' title='Code braces'></iconify-icon> <a  href='/home-assistant/docs/templating/'>模板 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:update' title='Update'></iconify-icon> <a  href='/home-assistant/common-tasks/general/'>常见任务 </a>
+  
+</li><li>
+  <iconify-icon inline icon='mdi:lightbulb-on-outline' title='Lightbulb on outline'></iconify-icon> <a  href='/home-assistant/docs/configuration/entities_domains/'>Home Assistant 概念 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cogs' title='Cogs'></iconify-icon> <a  href='/home-assistant/docs/configuration/overview/'>配置 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:account-security' title='Account security'></iconify-icon> <a  href='/home-assistant/docs/authentication/'>身份验证 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:palette' title='Palette'></iconify-icon> <a  href='/home-assistant/docs/tools/'>工具和辅助功能 </a>
+  
+</li>
+
+<li>
+  <iconify-icon inline icon='mdi:cellphone' title='Cellphone'></iconify-icon> <a href="https://companion.home-assistant.io/docs">iOS 和 Android 应用</a>
+</li>
+
+<li>
+  <iconify-icon inline icon='bitcoin-icons:node-hardware-filled' title='Node hardware filled'></iconify-icon> <a  href='/home-assistant/products/'>官方产品 </a>
+  <ul>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/29400540866973">Home Assistant Connect ZBT-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/28669861145885">Home Assistant Connect ZWA-2</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24734575925149">Home Assistant Yellow</a></li>
+    <li><a target="_blank" href="https://support.nabucasa.com/hc/categories/24451727188125">Home Assistant Voice Preview Edition</a></li>
+  </ul>
+</li>
+
+    </ul>
+  </div>
+</section>
+
+
+<section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
+        <div class='section'>
+          <h2 class="h1 title epsilon"><iconify-icon inline icon='mdi:toc' title='Toc'></iconify-icon> 本页内容</h2>
+          <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E6%97%A5%E6%9C%9F%E9%80%89%E6%8B%A9%E5%99%A8">能源日期选择器</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E6%AF%94%E8%BE%83%E6%8F%90%E9%86%92">能源比较提醒</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-1">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-1">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E4%BD%BF%E7%94%A8%E5%9B%BE%E8%A1%A8">能源使用图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-2">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-2">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%A4%AA%E9%98%B3%E8%83%BD%E5%8F%91%E7%94%B5%E5%9B%BE%E8%A1%A8">太阳能发电图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-3">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-3">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%87%83%E6%B0%94%E6%B6%88%E8%80%97%E5%9B%BE%E8%A1%A8">燃气消耗图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-4">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-4">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%87%83%E6%B0%94%E6%A1%91%E5%9F%BA%E5%9B%BE">燃气桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-5">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-5">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%87%83%E6%B0%94%E6%B5%81%E9%87%8F%E6%A1%91%E5%9F%BA%E5%9B%BE">燃气流量桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-6">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-6">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%A8%E6%B0%B4%E6%B6%88%E8%80%97%E5%9B%BE%E8%A1%A8">用水消耗图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-7">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-7">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%A8%E6%B0%B4%E6%A1%91%E5%9F%BA%E5%9B%BE">用水桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-8">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-8">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%B0%B4%E6%B5%81%E6%A1%91%E5%9F%BA%E5%9B%BE">水流桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-9">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-9">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E5%88%86%E5%B8%83">能源分布</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-10">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-10">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%83%BD%E6%BA%90%E6%9D%A5%E6%BA%90%E8%A1%A8%E6%A0%BC">能源来源表格</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-11">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-11">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E7%BD%91%E4%B8%AD%E5%92%8C%E4%BB%AA%E8%A1%A8">电网中和仪表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-12">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%94%B5%E7%BD%91%E8%83%BD%E6%BA%90%E5%B9%B3%E8%A1%A1">电网能源平衡</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-13">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%A4%AA%E9%98%B3%E8%83%BD%E6%B6%88%E8%80%97%E4%BB%AA%E8%A1%A8">太阳能消耗仪表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-14">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%A2%B3%E6%B6%88%E8%80%97%E4%BB%AA%E8%A1%A8">碳消耗仪表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-15">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%87%AA%E7%BB%99%E8%87%AA%E8%B6%B3%E4%BB%AA%E8%A1%A8">自给自足仪表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-16">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%AE%BE%E5%A4%87%E8%83%BD%E6%BA%90%E5%9B%BE%E8%A1%A8">设备能源图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-12">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-17">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E8%AF%A6%E7%BB%86%E8%AE%BE%E5%A4%87%E8%83%BD%E6%BA%90%E5%9B%BE%E8%A1%A8">详细设备能源图表</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-13">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-18">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%A1%91%E5%9F%BA%E8%83%BD%E9%87%8F%E5%9B%BE">桑基能量图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-14">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-19">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%9F%E7%8E%87%E6%A1%91%E5%9F%BA%E5%9B%BE">功率桑基图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-15">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-20">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%9F%E7%8E%87%E6%A6%82%E5%86%B5%E5%9B%BE">功率概况图</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-16">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-21">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E5%8A%9F%E7%8E%87%E6%B6%88%E8%80%97%E5%BE%BD%E7%AB%A0">功率消耗徽章</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-17">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-22">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%87%83%E6%B0%94%E6%B5%81%E9%80%9F%E5%BE%BD%E7%AB%A0">燃气流速徽章</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-18">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-23">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E6%B0%B4%E6%B5%81%E6%B5%81%E9%80%9F%E5%BE%BD%E7%AB%A0">水流流速徽章</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#yaml-%E9%85%8D%E7%BD%AE-19">YAML 配置</a></li>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-24">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E4%BD%BF%E7%94%A8%E5%A4%9A%E4%B8%AA%E9%9B%86%E5%90%88">使用多个集合</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#%E7%A4%BA%E4%BE%8B-25">示例</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#%E7%9B%B8%E5%85%B3%E4%B8%BB%E9%A2%98">相关主题</a></li>
+</ul>
+        </div>
+      </section>
+</div>
+
+          </aside>
+          
+        </div>
+      </div>
+
+      
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <g id="back-to-top">
+              <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
+              <path id="arrow" d="M20 18.8L15.4 23.4L14 22L20 16L26 22L24.6 23.4L20 18.8Z" fill="white"/>
+              <circle id="depth" cx="20" cy="20.0098" r="17" transform="rotate(-90 20 20.0098)" stroke="white" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
+        </button>
+      
+
+      <footer>
+        <div class="grid-wrapper">
+  <div class="grid">
+    <div class="grid__item">
+      <div class="skyline grid">
+        <div class="skyline grid__item one-whole">
+          <div class="footer-skyline">
+          </div>
+        </div>
+      </div>
+      <div class="footer-nav grid">
+        <div class="company grid__item one-quarter lap-one-half palm-one-whole">
+          <div class="title">
+            <img
+              src="/home-assistant/images/footer-logo-text.svg"
+              height="72"
+              alt="Home Assistant"
+            />
+          </div>
+          <p>
+            Home Assistant 是 <a target="_blank" href="https://www.openhomefoundation.org/">Open Home Foundation</a> 的一个项目。
+          </p>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>加入我们，贡献力量！</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://github.com/home-assistant/">GitHub 仓库</a></li>
+            <li><a class="external-link" href="https://contributors.home-assistant.io">贡献者网站</a></li>
+            <li><a class="external-link" href="https://community.home-assistant.io">社区论坛</a></li>
+            <li><a class="external-link" href="https://creators.home-assistant.io/">创作者网络</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://works-with.home-assistant.io/">Works with Home Assistant</a></li>
+            <li><a href="/home-assistant/community">我们的社区</a></li>
+            <li><a href="/home-assistant/help/reporting_issues/">报告问题</a></li>
+          </ul>
+          <h3>系统状态</h3>
+          <ul>
+            <li>
+              <a class="external-link"  href="https://alerts.home-assistant.io">集成警报</a>
+            </li>
+            <li><a href="/home-assistant/security/">安全警报</a></li>
+            <li>
+              <a class="external-link" href="https://status.home-assistant.io">系统状态</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid__item one-quarter lap-one-half palm-one-whole">
+          <h3>伴侣应用</h3>
+          <ul>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://apps.apple.com/app/id1099568401">iOS 和 Apple 设备</a></li>
+            <li><a rel="external nofollow" target="_blank" class="external-link" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android">Android 和 Wear OS</a></li>
+            <li><a class="external-link" href="https://companion.home-assistant.io/">……以及更多！</a></li>
+          </ul>
+
+          <h3>支持我们</h3>
+          <ul>
+            <li><a href="https://store.openhomefoundation.org" target="_blank">周边商店</a></li>
+            <li><a href="/home-assistant/link/">Home Assistant Link</a></li>
+          </ul>
+
+          <h3>治理</h3>
+          <ul>
+            <li><a href="/home-assistant/privacy/">隐私声明</a></li>
+            <li><a href="/home-assistant/developers/cla/">贡献者许可协议</a></li>
+            <li><a href="/home-assistant/tos/">服务条款</a></li>
+            <li><a href="/home-assistant/code_of_conduct/">行为准则</a></li>
+            <li><a href="/home-assistant/developers/license/">许可证</a></li>
+          </ul>
+        </div>
+
+        <div class="socials grid__item one-quarter lap-one-half palm-one-whole">
+
+          <h3>关注我们</h3>
+          <p><a target="_blank" class="external-link" href='https://newsletter.openhomefoundation.org/#/portal'>订阅我们的新闻通讯</a></p>
+          <ul class="icons">
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://youtube.com/@home_assistant"
+                title="YouTube"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:youtube"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://reddit.com/r/homeassistant"
+                title="Reddit"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:reddit"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://github.com/home-assistant"
+                title="GitHub"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://fosstodon.org/@homeassistant"
+                title="Mastodon"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:mastodon"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://bsky.app/profile/home-assistant.io"
+                title="Bluesky"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:bluesky"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://x.com/home_assistant"
+                title="X (formerly Twitter)"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.facebook.com/homeassistantio"
+                title="Facebook"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:facebook"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.instagram.com/homeassistant/"
+                title="Instagram"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+            </li>
+            
+            <li>
+              <a
+                rel="me noopener noreferrer external nofollow"
+                href="https://www.linkedin.com/company/home-assistant"
+                title="LinkedIn"
+                target="_blank"
+              ><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            </li>
+            
+          </ul>
+
+          <div class="web-notice">
+            <p>
+              合作事宜请查看 <a rel="external nofollow" target="_blank" href="https://works-with.home-assistant.io/">Works with Home Assistant</a>。媒体事宜请<a href="mailto:media@openhomefoundation.org">发送邮件给我们的团队</a>。其他问题可以<a href="mailto:hello@home-assistant.io">联系支持团队</a>（不提供技术支持！）
+            </p>
+            <p class="analytics-notice">
+              本网站使用<a target="_blank" href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/" rel="noopener">隐私优先的分析工具</a>来帮助我们改进网站。您可以在我们的<a target="_blank" href="https://plausible.openhomefoundation.org/home-assistant.io" rel="noopener">公开仪表盘</a>中查看所有数据。
+            </p>
+            <p>
+              网站由 <a rel="external nofollow" target="_blank" href="https://jekyllrb.com/">Jekyll</a> 驱动<br />
+              最初基于 <a rel="external nofollow" target="_blank" href="https://github.com/coogie/oscailte">Oscailte 主题</a>
+            </p>
+            <a rel="external nofollow" target="_blank" href="https://www.netlify.com">
+              <img
+                src="/home-assistant/images/frontpage/netlify.svg"
+                alt="Deploys by Netlify Badge"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </footer>
+
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.3.1/lite-youtube.js" integrity="sha384-7o3d1sg8jSS1LMKzzIEucWtWFI1X4lFCC5gu2ylAgH3KmHcJgjTqp6LWfIvbbmf9" crossorigin="anonymous"></script>
+
+<script src="/home-assistant/javascripts/terminology_tooltip.js?e20ec01246c34f18bd926ceed25bc742" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/image-lightbox.js?00347598e26ce4610a1fab8a6ee3ffb4" type="text/javascript" defer></script>
+
+
+<script src="/home-assistant/javascripts/prism.js?5d6619066a1fc5cd819a93c132b539ac" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-signature.js?c46f2dc6f8d4fd987db580bda61368b5" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-jinja2.js?b7346561200c43c055e61149a77b3187" type="text/javascript" defer></script>
+<script src="/home-assistant/static/doc-data-8c1ea72d497a.js" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-template-links.js?20f9cba2ff67781997581c8de035442e" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/prism-doc-links.js?aecc2ca96596f960444d87dad9394ee3" type="text/javascript" defer></script>
+<script src="/home-assistant/javascripts/docsearch-options.js?e5a07874723ea642e221f06a88902a18" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.min.js" integrity="sha384-f/IEhh8fvOc2ALU79emLlUqAYXyqlA/zYhM+g5GlWMk15QBjTXy05TtmfT1TbtV6" crossorigin="anonymous"></script>
+<script type="text/javascript">
+  docsearch({
+    container: '#docsearch',
+    appId: 'FBHBYS3J0U',
+    indexName: 'home-assistant',
+    apiKey: "fcd41bf156f5ee0e390f8b860e3a2489",
+    transformItems(items) {
+      return items.map((item) => ({
+        ...item,
+        url: rewriteDocSearchPreviewUrl(item.url),
+        url_without_anchor: rewriteDocSearchPreviewUrl(item.url_without_anchor),
+      }));
+    },
+  });
+  document.querySelector('.site-title').addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    document.location.assign("https://contributors.home-assistant.io/brand/name-and-logo/")
+  });
+</script>
+
+
+
+
+<script type="text/javascript">
+  {
+    const article = document.querySelector("article.post");
+    if (article) {
+      const iframes = article.querySelectorAll("iframe[data-src]");
+      let loaded = false;
+      if (iframes) {
+        document.addEventListener('mousemove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('touchmove', loadLazyFrames, { passive: true, once: true });
+        document.addEventListener('scroll', loadLazyFrames, { passive: true, once: true });
+
+        function loadLazyFrames() {
+          if (loaded) return;
+          loaded = true;
+
+          iframes.forEach((iframe) => {
+            const src = iframe.getAttribute("data-src");
+            if (src) {
+              iframe.setAttribute("src", src);
+              iframe.removeAttribute("data-src");
+            }
+          });
+        }
+      }
+    }
+  }
+</script>
+
+
+<script type="text/javascript">
+  {
+    const scrollButton = document.getElementById("back-to-top-button");
+    const depthCircle = document.getElementById("depth");
+    const footer = document.querySelector("footer");
+
+    if (scrollButton && depthCircle && footer) {
+      const circumference = depthCircle.getTotalLength();
+
+      depthCircle.style.strokeDasharray = circumference;
+      depthCircle.style.strokeDashoffset = circumference;
+
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+
+        const footerTop = footer.offsetTop;
+        const windowHeight = window.innerHeight;
+
+        const scrollStart = 0;
+        const scrollEnd = footerTop - windowHeight;
+        let scrollProgress;
+
+        if (scrollEnd <= scrollStart) {
+          scrollProgress = 1;
+        } else {
+          scrollProgress = Math.min(
+            Math.max((scrollY - scrollStart) / (scrollEnd - scrollStart), 0),
+            1
+          );
+        }
+
+        const footerOffset = -50;
+        const footerIsVisible = scrollY + windowHeight >= footerTop - footerOffset;
+
+        if (scrollY > 100 && !footerIsVisible) {
+          scrollButton.classList.add("visible");
+        } else {
+          scrollButton.classList.remove("visible");
+        }
+
+        const offset = circumference - (scrollProgress * circumference);
+        depthCircle.style.strokeDashoffset = offset;
+      };
+
+      scrollButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      handleScroll();
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  // Re-scroll to the hash anchor after page layout has settled.
+  // Browsers attempt the initial scroll before fonts, icons, and deferred
+  // scripts finish loading, so the target position is often wrong.
+  if (window.location.hash) {
+    window.addEventListener("load", function () {
+      requestAnimationFrame(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView();
+      });
+    });
+  }
+</script>
+
+<script type="text/javascript">
+  {
+    const tocCurrent = document.querySelector(".toc-current");
+    const blogTocList = document.querySelector("#toc-module #toc");
+
+    if (tocCurrent || blogTocList) {
+      const headings = Array.from(
+        document.querySelectorAll("article h2, article h3")
+      );
+
+      if (headings.length > 0) {
+        const getHeadingText = (heading) =>
+          heading.childNodes[0].textContent.trim();
+
+        if (tocCurrent) {
+          tocCurrent.textContent = getHeadingText(headings[0]);
+        }
+
+        const siteHeader = document.querySelector(".site-header");
+        const tocBar = document.getElementById("toc-bar");
+
+        const getScrollOffset = () => {
+          if (siteHeader && (window.innerWidth > 1280)) {
+            return siteHeader.offsetHeight + 58;
+          } else if (siteHeader && tocBar) {
+            return siteHeader.offsetHeight + tocBar.offsetHeight + 20;
+          }
+
+          return 140;
+        };
+
+        const updateTocCurrent = () => {
+          const scrollY = window.scrollY + getScrollOffset();
+          let current = headings[0];
+
+          for (const heading of headings) {
+            if (heading.offsetTop <= scrollY) {
+              current = heading;
+            } else {
+              break;
+            }
+          }
+
+          if (tocCurrent) {
+            tocCurrent.textContent = getHeadingText(current);
+          }
+
+          const titleLink = current.querySelector("a.title-link");
+          const slug = titleLink && titleLink.getAttribute("name");
+
+          const tocLists = [
+            document.querySelector("#toc-bar #toc"),
+            blogTocList,
+          ].filter(Boolean);
+
+          for (const tocList of tocLists) {
+            tocList.querySelectorAll("a[aria-current]").forEach((a) => {
+              a.removeAttribute("aria-current");
+            });
+            if (slug) {
+              const activeLink = tocList.querySelector(`a[href="#${slug}"]`);
+              if (activeLink) {
+                activeLink.setAttribute("aria-current", "true");
+              }
+            }
+          }
+        };
+
+        window.addEventListener("scroll", updateTocCurrent, { passive: true });
+        updateTocCurrent();
+      }
+
+      const tocToggle = document.getElementById("toc-toggle");
+      const tocList = document.getElementById("toc");
+      if (tocToggle && tocList) {
+        tocList.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            tocToggle.checked = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+
+
+  </body>
+</html>
