@@ -2,7 +2,6 @@
 title: "集成单个设备的能耗"
 description: "了解如何在 Home Assistant 家庭能源管理中添加单个设备能耗的信息。"
 ---
-
 Home Assistant 可以将单个设备的能耗集成到 Home Assistant 中。这样你就可以看到单个设备对总能耗的影响。除了能耗之外，Home Assistant 还支持跟踪单个水表和燃气设备的用量，让你可以监控家中特定设备的用水量和燃气消耗量。
 
 ## 用于能源监测的硬件
@@ -15,7 +14,7 @@ Home Assistant 可以将单个设备的能耗集成到 Home Assistant 中。这�
 
 ### 智能继电器
 
-智能继电器安装在你“普通”开关的后面，使其变得智能。它让你可以通过 Home Assistant 以及连接的按钮/开关来控制设备。
+智能继电器安装在你"普通"开关的后面，使其变得智能。它让你可以通过 Home Assistant 以及连接的按钮/开关来控制设备。
 
 ## 用于用水监测的硬件
 
@@ -41,7 +40,7 @@ Home Assistant 可以将单个设备的能耗集成到 Home Assistant 中。这�
 
 ## 上游设备与层级关系
 
-你可以通过将一个设备设置为另一个设备的“上游设备”来创建设备层级。这意味着你可以在能源配置中建立设备之间的父子关系。这适用于能源、水和燃气设备。
+你可以通过将一个设备设置为另一个设备的"上游设备"来创建设备层级。这意味着你可以在能源配置中建立设备之间的父子关系。这适用于能源、水和燃气设备。
 
 例如，假设有一个断路器监测某条电路的总能耗，同时也单独跟踪连接到该电路的各个设备。
 
@@ -54,22 +53,22 @@ Home Assistant 可以将单个设备的能耗集成到 Home Assistant 中。这�
 这种层级视图帮助你了解哪些设备从哪些来源消耗能源、水或燃气，并防止用量被重复计算。
 
 {% important %}
-要设置层级关系，你必须先将所有相关实体作为单个设备添加到能源仪表盘中。只有已列在单个设备下的设备才能被选为其他设备的“上游设备”。
+要设置层级关系，你必须先将所有相关实体作为单个设备添加到能源仪表盘中。只有已列在单个设备下的设备才能被选为其他设备的"上游设备"。
 {% endimportant %}
 
-## Names of individual devices
+## 单个设备的名称
 
-On the Energy dashboard, an individual device is shown with the name of the device its sensor belongs to.
-For a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices), such as an outlet on a power strip, the name of the parent device comes first, unless the child device has its own area.
-If two individual devices would get the same name, for example, because you added two sensors of the same device, the entity name is added to tell them apart.
-A sensor that doesn't belong to a device is shown with its entity name. A statistic provided directly by an integration is shown with the statistic's name.
+在能源仪表盘中，单个设备会以其传感器所属设备的名称显示。
+对于[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)（例如插排上的插座），会先显示父设备的名称，除非该子设备有自己的区域。
+如果两个单个设备会得到相同的名称（例如，因为你添加了同一设备的两个传感器），则会附加实体名称以区分它们。
+不属于任何设备的传感器会以其实体名称显示。由集成直接提供的统计数据会以该统计数据的名称显示。
 
-To show a different name on the Energy dashboard, set a display name:
+要在能源仪表盘上显示不同的名称，请设置显示名称：
 
-1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. Under **Individual electrical devices**, **Individual water devices**, or **Individual gas devices**, select the device.
-3. Enter a **Display name**.
-   - If the field is empty, it shows the name that is used by default.
-4. Select **Save**.
+1. 转到 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
+2. 在**单个电气设备**、**单个用水设备**或**单个燃气设备**下，选择该设备。
+3. 输入**显示名称**。
+   - 如果该字段为空，则显示默认使用的名称。
+4. 选择**保存**。
 
-The display name doesn't rename the device or its entities.
+显示名称不会重命名设备或其实体。

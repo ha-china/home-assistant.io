@@ -124,9 +124,9 @@ join: ',' | split: ',' -%}
 <div class="integrations-browser">
 
 {%- comment -%}
-  On wide screens the categories are a sidebar and the filters sit above the
-  integrations. On phones both are a button that opens a full-screen panel.
-  Which one shows is up to the CSS, so resizing the window just works.
+  在宽屏上，分类显示为侧边栏，筛选器位于集成列表上方。
+  在手机上，两者都是按钮，点击后打开全屏面板。
+  显示哪一种由 CSS 决定，因此调整窗口大小即可自动适配。
 {%- endcomment -%}
 <div class="browse-toolbar">
   <button type="button" class="browse-button" data-open-panel="category-panel">
@@ -308,7 +308,7 @@ join: ',' | split: ',' -%}
       </button>
       <span class="results-count" aria-live="polite"></span>
     </div>
-    <p class="search-elsewhere" hidden>Not finding it? Entity integrations like Cover, system integrations, and additional integration pages like MQTT Light aren't listed here. Search them in <a href="/docs/configuration/all-entity-and-system-integrations/">All entity and system integrations</a>.</p>
+    <p class="search-elsewhere" hidden>找不到？Cover 等实体集成、系统集成以及 MQTT Light 等附加集成页面不在此处列出。请在 <a href="/docs/configuration/all-entity-and-system-integrations/">所有实体和系统集成</a> 中搜索。</p>
     <header class="category-header"{% unless current_category %} hidden{% endunless %}>
       <p class="category-description">
         <iconify-icon icon="{{ current_category.icon }}"></iconify-icon>
@@ -1105,9 +1105,8 @@ function searchScores(search) {
 </div>
 
 {%- comment -%}
-  Without JavaScript, the category panel can't open on phones, so the
-  categories are listed here too. A category or subcategory page only lists
-  its own integrations.
+  在没有 JavaScript 的情况下，分类面板无法在手机上打开，因此这里也列出了分类。
+  分类或子分类页面只列出其自身的集成。
 {%- endcomment -%}
 <noscript>
   <nav class="noscript-categories" aria-label="集成类别">

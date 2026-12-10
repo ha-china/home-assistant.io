@@ -1,6 +1,6 @@
 ---
-title: "All entity and system integrations"
-description: "Search the list of all entity integrations, system integrations, and additional integration pages that are not in the list of integrations, and find the documentation of each one."
+title: "所有实体和系统集成"
+description: "搜索所有实体集成、系统集成以及不在集成列表中的其他集成页面列表，并查找每个集成的文档。"
 feedback: false
 related:
   - docs: /docs/configuration/entity-and-system-integrations/
@@ -8,10 +8,9 @@ related:
   - docs: /integrations/
     title: Integrations
 ---
+实体集成、系统集成和附加集成页面不属于[集成列表](/integrations/)。要了解它们是什么，请参阅[实体集成和系统集成](/docs/configuration/entity-and-system-integrations/)。
 
-Entity integrations, system integrations, and additional integration pages are not part of the [list of integrations](/integrations/). To learn what they are, refer to [Entity and system integrations](/docs/configuration/entity-and-system-integrations/).
-
-Search the following list to find the documentation of an entity integration, a system integration, or an additional integration page.
+在以下列表中搜索，以查找实体集成、系统集成或附加集成页面的文档。
 
 {%- assign entity_integrations = site.integrations | where: "ha_integration_type", "entity" | sort: "title" -%}
 {%- assign additional_pages = site.integrations | where_exp: "item", "item.slug contains '.'" | sort: "title" -%}
@@ -20,14 +19,14 @@ Search the following list to find the documentation of an entity integration, a 
 <div class="component-search">
   <form onsubmit="event.preventDefault(); return false">
     <input type="text" name="search" id="search" class="search text-input"
-      aria-label="Search entity integrations, system integrations, and additional integration pages"
-      placeholder="Search entity integrations, system integrations, and additional pages..." />
+      aria-label="搜索实体集成、系统集成和附加集成页面"
+      placeholder="搜索实体集成、系统集成和附加页面..." />
   </form>
 </div>
 
 <div id="tf-container">
   <div class="tf-category">
-    <h2 id="entity-integrations">Entity integrations</h2>
+    <h2 id="entity-integrations">实体集成</h2>
     <ul class="tf-list">
       {%- for integration in entity_integrations %}
       {%- assign page_text = integration.content | strip -%}
@@ -40,7 +39,7 @@ Search the following list to find the documentation of an entity integration, a 
     </ul>
   </div>
   <div class="tf-category">
-    <h2 id="system-integrations">System integrations</h2>
+    <h2 id="system-integrations">系统集成</h2>
     <ul class="tf-list">
       {%- for integration in system_integrations %}
       {%- assign page_text = integration.content | strip -%}
@@ -53,7 +52,7 @@ Search the following list to find the documentation of an entity integration, a 
     </ul>
   </div>
   <div class="tf-category">
-    <h2 id="additional-integration-pages">Additional integration pages</h2>
+    <h2 id="additional-integration-pages">附加集成页面</h2>
     <ul class="tf-list">
       {%- for integration in additional_pages %}
       {%- assign page_text = integration.content | strip -%}
@@ -66,7 +65,7 @@ Search the following list to find the documentation of an entity integration, a 
     </ul>
   </div>
   <div class="tf-no-results" style="display:none">
-    <div class="alert alert-note"><p class="alert-content">No integrations match your search.</p></div>
+    <div class="alert alert-note"><p class="alert-content">没有与您的搜索匹配的集成。</p></div>
   </div>
 </div>
 

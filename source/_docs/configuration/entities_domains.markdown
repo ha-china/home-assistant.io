@@ -5,7 +5,6 @@ related:
   - docs: /docs/configuration/state_object/
     title: 状态对象、实体状态和属性
 ---
-
 您的设备在 Home Assistant 中以实体的形式呈现。实体是 Home Assistant 中承载数据的基本构建单元。一个实体代表 Home Assistant 中的一个 {% term sensor %}、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是某个 {% term device %} 或 {% term service %} 的一部分。实体具有[状态](/home-assistant/docs/configuration/state_object/)和[状态属性](/home-assistant/docs/configuration/state_object/#attributes)。
 
 您的所有实体都列在实体表中，位于 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 下。
@@ -23,4 +22,4 @@ Home Assistant 中的每个集成都有一个唯一的标识符：域（domain�
 - 集成域主要为其自身提供功能：例如 Hue、Matter 或 Zigbee。
 - 实体域本身并不使用其功能，而是为其他集成提供这些功能以供使用。
 
-The integrations that are used as entity domains are also referred to as *building block integrations* or *entity integrations*. For the list, refer to [All entity and system integrations](/docs/configuration/all-entity-and-system-integrations/#entity-integrations).
+用作实体域的集成也称为*构建块集成*或*实体集成*。有关列表，请参阅[所有实体和系统集成](/docs/configuration/all-entity-and-system-integrations/#entity-integrations)。

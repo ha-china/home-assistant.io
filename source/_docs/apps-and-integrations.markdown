@@ -2,17 +2,16 @@
 title: "应用与集成"
 description: "集成将 Home Assistant 连接到您的设备和服务。自定义集成是由社区创建的集成。应用是与 Home Assistant 一起运行的独立应用程序，例如文件编辑器。了解它们之间的区别。"
 ---
-
 集成和应用都能为 Home Assistant 增加功能，但它们的工作方式不同。集成将 Home Assistant 连接到您的设备和服务。自定义集成是由社区创建的集成。应用是在同一系统上与 Home Assistant 一起运行的独立应用程序。
 
 ## 集成
 
 {% term integration %}（集成）运行在 Home Assistant 内部。它将 Home Assistant 连接到某个设备或服务，例如您的灯具、扫地机器人或天气服务。集成可以添加设备和实体（entity），供您在仪表盘和自动化中使用。
 
-You add integrations under {% my integrations title="**Settings** > **Devices & services**" %}.
-Integrations are available on all installation types.
-For documentation on the integrations that come with Home Assistant, refer to the [list of integrations](/integrations/).
-For documentation on the entity and system integrations, which provide building blocks and core features, refer to [Entity and system integrations](/docs/configuration/entity-and-system-integrations/).
+您可以在 {% my integrations title="**Settings** > **Devices & services**" %} 下添加集成。
+集成在所有安装类型上都可用。
+有关 Home Assistant 自带集成的文档，请参阅[集成列表](/integrations/)。
+有关实体和系统集成（它们提供构建块和核心功能）的文档，请参阅[实体和系统集成](/docs/configuration/entity-and-system-integrations/)。
 
 ## 自定义集成
 

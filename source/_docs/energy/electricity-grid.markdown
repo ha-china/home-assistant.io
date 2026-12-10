@@ -2,7 +2,6 @@
 title: "将你的电网接入 Home Assistant"
 description: "了解如何将电网相关信息添加到 Home Assistant 家庭能源管理中。"
 ---
-
 能源管理的核心在于了解你消耗了多少能源、能源来自哪里以及去向何处。
 
 几乎所有房屋都连接到电网，由电网提供家庭所需的能源。能源使用量由你的电表记录，并由你的能源供应商向你计费。能源价格可能因时段而异，或随市场价格波动。
@@ -33,7 +32,7 @@ P1 端口是荷兰、比利时和卢森堡的一种标准化端口。P1 读取�
 
 #### 通过 Zigbee Energy Profile 连接
 
-Zigbee Energy Profile 是一种无线能源标准，用于提供有关用电量的实时信息。该标准在美国、英国、加拿大和澳大利亚的部分电表中可用。这不是 Home Assistant 所实现的“普通”Zigbee，而是需要特殊的认证硬件，并且通常需要由你的能源供应商来配置 Zigbee 连接。因此，如果你的能源供应商支持此功能，他们会提供一份当前支持的硬件列表。
+Zigbee Energy Profile 是一种无线能源标准，用于提供有关用电量的实时信息。该标准在美国、英国、加拿大和澳大利亚的部分电表中可用。这不是 Home Assistant 所实现的"普通"Zigbee，而是需要特殊的认证硬件，并且通常需要由你的能源供应商来配置 Zigbee 连接。因此，如果你的能源供应商支持此功能，他们会提供一份当前支持的硬件列表。
 
 [Rainforest Automation Eagle](/home-assistant/integrations/rainforest_eagle) 就是实现此标准的设备之一，它支持本地 API 并与 Home Assistant 兼容。
 
@@ -79,36 +78,36 @@ IEC62056-21 是一种常见协议，不仅适用于电表。它使用红外端�
 
 如果你手动集成传感器，例如使用 [MQTT](/home-assistant/integrations/mqtt) 或 [Template](/home-assistant/integrations/template) 集成：请确保为这些传感器设置并提供 `device_class`、`state_class` 和 `unit_of_measurement`。
 
-### Creating an energy sensor from a power sensor
+### 从功率传感器创建能源传感器
 
-A grid connection needs energy sensors, measured in kWh.
-If your meter or CT clamp only reports power, measured in W or kW, you can calculate energy from it with the [Integration (Riemann sum integral)](/home-assistant/integrations/integration/#energy) integration.
+电网连接需要以 kWh 为单位的能源传感器。
+如果你的电表或 CT 钳形传感器只报告功率，单位为 W 或 kW，你可以使用 [Integration (Riemann sum integral)](/home-assistant/integrations/integration/#energy) 集成从中计算能源。
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper**.
-2. Select **Integral sensor**.
-3. For **Input sensor**, select your power sensor.
-4. Set **Metric prefix** to **k** and **Time unit** to **Hours**, so the result is in kWh.
-5. Select **Submit**, then add the new sensor to your grid connection.
+1. 前往 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 并选择 **创建辅助元素**。
+2. 选择 **积分传感器**。
+3. 在 **输入传感器** 中，选择你的功率传感器。
+4. 将 **度量前缀** 设置为 **k**，将 **时间单位** 设置为 **小时**，这样结果就以 kWh 为单位。
+5. 选择 **提交**，然后将新传感器添加到你的电网连接中。
 
-The new sensor starts counting when you create it, so earlier values are not included.
+新传感器会在你创建它时开始计数，因此之前的值不会被包含在内。
 
-Each energy sensor needs a power sensor that only reports positive values.
-If your power sensor is positive when importing and negative when exporting, first split it into two positive power sensors, for example with [template sensors](/home-assistant/integrations/template/).
-Then create one energy sensor for energy consumed from the grid and one for energy returned to the grid.
-For details on the sign, see [power measurement sign conventions](/home-assistant/docs/energy/faq/#power-measurement-sign-conventions).
+每个能源传感器都需要一个只报告正值的功率传感器。
+如果你的功率传感器在从电网取电时为正、向电网回馈时为负，请先将其拆分为两个正值功率传感器，例如使用[模板传感器](/home-assistant/integrations/template/)。
+然后创建一个用于从电网消耗能源的能源传感器，以及一个用于向电网回馈能源的能源传感器。
+有关正负号的详细信息，请参阅[功率测量符号约定](/home-assistant/docs/energy/faq/#power-measurement-sign-conventions)。
 
-## Add the data to the Energy dashboard
+## 将数据添加到能源仪表盘
 
 一旦你的能源数据在 Home Assistant 中可用，就可以将其添加到能源仪表盘：
 
-1. Go to **Settings** > **Dashboards** > **Energy**.
-2. Under **Electricity grid**, select **Add grid connection**.
-3. Select the statistic that represents the energy consumed from the grid.
-4. If applicable, also select the statistic for energy returned to the grid.
-5. Optional: enter a **Display name** for the grid connection. If you leave it empty, each selected statistic is shown with its own name.
-6. Optional: to show real-time power on the dashboard, set **Type of power measurement** and select your power sensor or sensors. If you select **Two sensors**, select one sensor for **Power imported from grid** and one for **Power exported to grid**.
-   For details, see [power measurement sign conventions](/docs/energy/faq/#power-measurement-sign-conventions).
-7. Save the grid connection.
+1. 前往 **设置** > **仪表盘** > **能源**。
+2. 在 **电网** 下，选择 **添加电网连接**。
+3. 选择代表从电网消耗能源的统计项。
+4. 如适用，同时选择向电网回馈能源的统计项。
+5. 可选：为电网连接输入一个 **显示名称**。如果留空，每个选中的统计项将以其各自的名称显示。
+6. 可选：要在仪表盘上显示实时功率，请设置 **功率测量类型** 并选择你的功率传感器。如果你选择 **两个传感器**，请为 **从电网输入的功率** 选择一个传感器，为 **向电网输出的功率** 选择一个传感器。
+   有关详细信息，请参阅[功率测量符号约定](/docs/energy/faq/#power-measurement-sign-conventions)。
+7. 保存电网连接。
 
 只有兼容的统计项可供选择。这些统计项可以来自传感器实体，也可以由集成直接提供。由集成直接提供的统计项不会作为传感器实体显示在其集成页面上，但你可以在能源仪表盘配置中选择它们。
 

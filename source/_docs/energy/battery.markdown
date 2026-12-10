@@ -2,7 +2,6 @@
 title: "将家用电池接入 Home Assistant"
 description: "了解如何将家用电池的信息添加到 Home Assistant 的家庭能源管理中。"
 ---
-
 家用电池可以在太阳能发电量超过用电量时储存能量，也可以在当前电价较低时从电网储存能量。
 
 Home Assistant 允许您追踪流入/流出电池的能量。
@@ -23,13 +22,13 @@ Home Assistant 需要知道流入/流出电池的能量。这些数据可以通�
 
 一旦电池数据在 Home Assistant 中可用，就可以将电池添加到能源仪表盘：
 
-1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. Under **Home battery storage**, select **Add battery system**.
-3. Under **What does your battery measure?**, select the option that matches your battery's sensors. To find out which option fits, see [choose what your battery measures](#choose-what-your-battery-measures).
-4. Select the energy sensors for your battery.
-5. Optionally, enter a **Display name** for your battery. If you leave it empty, the name is taken from the selected statistics or the device they belong to.
-6. Optionally, select power sensors and a state of charge sensor, and set the [battery capacity](#battery-capacity). Power sensors are used by the live power views, such as the **Now** tab.
-7. Select **Save**.
+1. 前往 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
+2. 在 **Home battery storage** 下，选择 **Add battery system**。
+3. 在 **What does your battery measure?** 下，选择与您电池传感器相匹配的选项。要了解哪个选项适合，请参阅[选择电池测量内容](#choose-what-your-battery-measures)。
+4. 为您的电池选择能量传感器。
+5. 可选地，为您的电池输入一个 **Display name**。如果留空，名称将取自所选的统计信息或它们所属的设备。
+6. 可选地，选择功率传感器和荷电状态传感器，并设置[电池容量](#battery-capacity)。功率传感器用于实时功率视图，例如 **Now** 标签页。
+7. 选择 **Save**。
 
 只有兼容的统计信息可供选择。如果您有多个电池，请分别添加每个电池。每个电池可以使用不同的选项。
 
@@ -46,11 +45,11 @@ Home Assistant 需要知道流入/流出电池的能量。这些数据可以通�
 
 选择 **Energy charged into the battery** 的传感器和 **Energy discharged from the battery** 的传感器。
 
-If you add a power sensor, use the **Type of power measurement** setting to tell Home Assistant which sign your sensor uses for charging and discharging. For details, see [power measurement sign conventions](/home-assistant/docs/energy/faq/#power-measurement-sign-conventions).
+如果您添加了功率传感器，请使用 **Type of power measurement** 设置来告诉 Home Assistant 您的传感器在充电和放电时使用哪种符号。详情请参阅[功率测量符号约定](/home-assistant/docs/energy/faq/#power-measurement-sign-conventions)。
 
-If your battery only has one energy sensor that goes up when charging and down when discharging, split it into two sensors first. You can do this with [template sensors](/home-assistant/integrations/template/) that separate the increases and decreases into two cumulative sensors.
+如果您的电池只有一个能量传感器，充电时数值上升、放电时数值下降，请先将其拆分为两个传感器。您可以使用[模板传感器](/home-assistant/integrations/template/)将增加量和减少量分离为两个累计传感器。
 
-### Sensors for each direction
+### 各方向的传感器
 
 使用 **Separately for grid, solar and home** 时，您的电池有四个方向：
 
@@ -76,7 +75,7 @@ Home Assistant 会根据这些功率传感器创建一个电池功率传感器�
 将电池添加到能源仪表盘时，可以设置其可用容量。如果您有多个电池，Home Assistant 会使用容量来计算综合荷电状态，因此容量较大的电池权重更大。
 
 - 选择 **Enter manually** 手动输入以 kWh 为单位的可用容量。
-- 选择 **Use a sensor** 来选择一个 **Battery capacity sensor**。当容量可能变化时（例如某个集成（integration）组合了多个电池，而其中一个离线时），这会很有用。
+- 选择 **Use a sensor** 来选择一个 **Battery capacity sensor**。当容量可能变化时（例如某个集成组合了多个电池，而其中一个离线时），这会很有用。
 
 该传感器必须报告以 Wh、kWh 或 MWh 为单位的总可用容量，而不是剩余电量或累计充电量。Home Assistant 使用传感器的当前读数。如果传感器不可用、报告为零或使用其他单位，Home Assistant 将不使用该容量。
 
